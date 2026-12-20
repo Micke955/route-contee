@@ -126,12 +126,18 @@ public class NarrationLogicTest {
     @Test
     public void simulationRouteIsPlausible() {
         double total = 0;
-        double[][] r = SimulationRoute.A1_PARIS_LILLE;
+        double[][] r = SimulationRoute.MORILLON_SAINTE_HERMINE;
         for (int i = 0; i < r.length - 1; i++) {
             total += NarrationLogic.distance(r[i][0], r[i][1], r[i + 1][0], r[i + 1][1]);
         }
-        // Paris → Lille par l'A1 ≈ 220 km.
-        assertTrue("longueur " + total, total > 190_000 && total < 240_000);
+        // Morillon → Sainte-Hermine par les passages du parcours pilote ≈ 754 km.
+        assertTrue("longueur " + total, total > 740_000 && total < 770_000);
+        assertTrue("départ Morillon", NarrationLogic.distance(r[0][0],r[0][1],46.062,6.6717)<1000);
+        double[] end=r[r.length-1];
+        assertTrue("arrivée Sainte-Hermine", NarrationLogic.distance(end[0],end[1],46.5519,-1.0881)<1000);
+        java.util.List<double[]> line=java.util.Arrays.asList(r);
+        assertTrue("passage N145 près de Guéret", RouteGeometry.distanceToRoute(46.183395,1.872810,line)<200);
+        assertTrue("passage D942 près du Dorat", RouteGeometry.distanceToRoute(46.213272,1.079346,line)<200);
     }
 
     @Test public void incompleteShortTextIsNotSpoken() {

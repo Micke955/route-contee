@@ -108,7 +108,7 @@ public class MainActivity extends Activity {
         root.addView(startButton, buttonParams());
 
         simButton = bigButton();
-        simButton.setText("Simulation Paris → Lille");
+        simButton.setText("Simulation Morillon → Sainte-Hermine");
         setButtonColor(simButton, BLUE);
         simButton.setOnClickListener(v -> startSimulation());
         root.addView(simButton, buttonParams());

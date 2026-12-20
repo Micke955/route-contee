@@ -12,7 +12,7 @@ et la distance : « Sur votre droite, à environ 3 kilomètres : Senlis. »
 - **Déclenchement** : environ 75 s avant le lieu, entre 1,2 et 4 km selon la vitesse. Lieux devant la voiture ou à moins de 1,5 km seulement. Un récit à la fois, 15 s minimum entre deux. Les lieux dépassés sont retirés après chaque récit.
 - **Son** : synthèse vocale du téléphone en français. La musique baisse pendant le récit puis reprend. Un appel coupe le récit ; s'il y a un appel en cours, le récit est reporté.
 - **Historique** : conservé entre les sessions, un lieu n'est jamais raconté deux fois (même si le récit a été interrompu). Chaque lieu ouvre son article Wikipédia. Remise à zéro avec confirmation.
-- **Simulation** : Paris → Lille sur un tracé approximatif de l'A1, accéléré ×3 (l'anticipation est calculée pour 130 km/h). Ne touche pas au GPS du téléphone et marche sans autorisation de localisation, mais il faut Internet pour les récits.
+- **Simulation** : Morillon → Sainte-Hermine sur un tracé routier embarqué passant près de Guéret et du Dorat, accéléré ×3 (l'anticipation est calculée pour 130 km/h). Ne touche pas au GPS du téléphone et marche sans autorisation de localisation, mais il faut Internet pour les récits.
 
 ## Installation depuis le téléphone (Chrome sur Android)
 
@@ -73,7 +73,7 @@ Le contrôle Lint bloque maintenant les erreurs. L’APK publié est exclusiveme
 
 La création de clé refuse tout remplacement si l’un des deux secrets existe déjà, et s’arrête si leur liste ne peut pas être consultée. Les deux écritures de secrets ne sont pas une transaction : si la création échoue au milieu, ne supprimez et ne recréez aucune clé déjà utilisée pour une application installée. Examinez d’abord l’erreur et l’état des deux secrets. Le build bloque tant que la paire est incomplète.
 
-Après installation d’une voix française, arrêtez puis relancez la visite pour réinitialiser TTS. La simulation s’arrête automatiquement à Lille. Un GPS sans position récente suspend les nouvelles annonces. Les positions trop imprécises (plus de 250 mètres d’incertitude) sont ignorées ; privilégiez la position exacte. Un contrôle périodique maintient les tentatives réseau même à l’arrêt avec une position fraîche.
+Après installation d’une voix française, arrêtez puis relancez la visite pour réinitialiser TTS. La simulation s’arrête automatiquement à Sainte-Hermine. Un GPS sans position récente suspend les nouvelles annonces. Les positions trop imprécises (plus de 250 mètres d’incertitude) sont ignorées ; privilégiez la position exacte. Un contrôle périodique maintient les tentatives réseau même à l’arrêt avec une position fraîche.
 
 Limite connue : les écritures synchrones de l’historique peuvent ralentir l’interface si celui-ci devient très volumineux. Les identifiants anciens ne sont plus effacés automatiquement. Le numéro de version suit le compteur du workflow : conservez le même workflow lors des mises à jour ; changer son identité peut remettre le compteur à zéro. Les permissions Android, le moteur vocal, le routage Bluetooth et les interruptions téléphoniques nécessitent encore un essai sur appareil.
 
@@ -100,7 +100,7 @@ Les récits sont lisibles sur l’écran **Voir les récits téléchargés**, m�
 
 **Les textes sont téléchargés, pas les fichiers audio.** La lecture utilise toujours la voix Android ; Qwen n’est pas intégré. Pour écouter sans Internet, installer les données d’une voix française locale dans les paramètres de synthèse vocale Android. L’application sélectionne une voix locale disponible ; en mode strictement hors ligne, elle refuse de commencer la lecture si elle n’en trouve pas et indique quoi installer. Après installation d’une voix, arrêter et relancer la visite.
 
-La simulation demeure un tracé A1 approximatif Paris → Lille : préparer ce même trajet permet de tester les récits locaux, sans garantir que la simulation passe exactement à côté de tous les lieux du tracé OSRM.
+La simulation suit désormais Morillon → Sainte-Hermine, via la N145 près de Guéret et la D942 près du Dorat, comme le parcours pilote. Le tracé embarqué est simplifié à 100 m et mesure environ 754 km entre des points publics des communes ; il ne dépend pas du réseau pour les positions simulées. À 130 km/h ×3, la durée de lecture du parcours est d’environ 1 h 56. Préparez le parcours pilote pour tester ses récits locaux. Les extrémités choisies par le géocodeur et les évolutions du réseau routier peuvent différer du tracé embarqué. Source du tracé : OSRM / FOSSGIS, données © contributeurs OpenStreetMap (ODbL).
 
 Attribution du routage : OSRM / FOSSGIS, données © contributeurs OpenStreetMap (ODbL).
 - https://routing.openstreetmap.de/about.html

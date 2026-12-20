@@ -623,12 +623,12 @@ public class TourService extends Service implements LocationListener {
     }
 
     // ------------------------------------------------------------------
-    // Simulation Paris → Lille (positions fictives internes, le GPS du
+    // Simulation Morillon → Sainte-Hermine (positions fictives internes, le GPS du
     // téléphone n'est jamais remplacé)
     // ------------------------------------------------------------------
 
     static final class Simulator {
-        static final double[][] ROUTE = SimulationRoute.A1_PARIS_LILLE;
+        static final double[][] ROUTE = SimulationRoute.MORILLON_SAINTE_HERMINE;
         /** Vitesse annoncée au moteur : 130 km/h (l'anticipation se calcule là-dessus). */
         static final float REPORTED_SPEED = 130f / 3.6f;
         /** Déplacement réel par seconde : 130 km/h accéléré 3 fois. */
