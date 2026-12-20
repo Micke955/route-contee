@@ -113,7 +113,7 @@ public class MainActivity extends Activity {
         simButton.setOnClickListener(v -> startSimulation());
         root.addView(simButton, buttonParams());
 
-        TextView simNote = text("Tracé approximatif de l'A1, accéléré ×3. Sans GPS, "
+        TextView simNote = text("Tracé Morillon → Sainte-Hermine, accéléré ×3. Sans GPS, "
                 + "Internet nécessaire sauf si les récits du trajet ont été téléchargés.", 13, GREY, false);
         simNote.setPadding(0, dp(6), 0, 0);
         root.addView(simNote);

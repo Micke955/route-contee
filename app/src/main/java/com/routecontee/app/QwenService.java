@@ -18,13 +18,16 @@ public final class QwenService extends Service {
     private final ExecutorService worker=Executors.newSingleThreadExecutor();
     private PowerManager.WakeLock wake;
     private PowerManager power;
-    private boolean started,finished;
+    private boolean started,finished,computing;
     private volatile String message="Démarrage de Qwen…";
     private final Runnable heartbeat=new Runnable(){public void run(){
         if(!started)return;
         if(wake!=null)wake.acquire(5*60*1000L);
         if(Build.VERSION.SDK_INT>=29 && power.getCurrentThermalStatus()>=PowerManager.THERMAL_STATUS_SEVERE){
             end("Calcul arrêté : le téléphone chauffe trop. Laissez-le refroidir, puis reprenez.");return;
+        }
+        if(computing && QwenFiles.memoryPressure(QwenService.this)) {
+            end("Calcul arrêté : Android signale une pression mémoire. "+QwenFiles.memoryStatus(QwenService.this)+". Les audios terminés sont conservés.");return;
         }
         QwenFiles.state(QwenService.this,message,true);
         if(Build.VERSION.SDK_INT<33 || checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS)==PackageManager.PERMISSION_GRANTED)
@@ -39,12 +42,12 @@ public final class QwenService extends Service {
             if(Build.VERSION.SDK_INT>=29)startForeground(44,notification(),ServiceInfo.FOREGROUND_SERVICE_TYPE_DATA_SYNC);else startForeground(44,notification());
             started=true;power=(PowerManager)getSystemService(POWER_SERVICE);wake=power.newWakeLock(PowerManager.PARTIAL_WAKE_LOCK,"RouteContee:qwen");wake.setReferenceCounted(false);wake.acquire(5*60*1000L);main.post(heartbeat);
             String mode=intent.getStringExtra("mode"),voice=intent.getStringExtra("voice");
+            computing=!"download".equals(mode);
             worker.execute(()->{
                 try {
                     if("download".equals(mode)) {QwenDownload.install(this,s->message=s);main.post(()->end("Modèle Qwen installé. Faites maintenant l’essai court."));return;}
                     if(!QwenFiles.modelsReady(this))throw new IOException("Téléchargez d’abord le modèle Qwen");
-                    ActivityManager.MemoryInfo memory=new ActivityManager.MemoryInfo();((ActivityManager)getSystemService(ACTIVITY_SERVICE)).getMemoryInfo(memory);
-                    if(memory.lowMemory || memory.availMem<2400L*1024*1024)throw new IOException("Au moins 2,4 Go de mémoire disponible sont nécessaires. Fermez les autres applications et réessayez.");
+                    QwenFiles.checkMemory(this);
                     if(!"ryan".equals(voice) && !"serena".equals(voice))throw new IOException("Voix inconnue");
                     File folder=QwenFiles.audio(this);File[] old=folder.listFiles();if(old!=null)for(File f:old)if(f.getName().startsWith("work-") || f.getName().endsWith(".part"))f.delete();
                     TripStore.Trip trip="trip".equals(mode)?TripStore.load(this):null;
@@ -53,7 +56,7 @@ public final class QwenService extends Service {
                     long required=50000000;
                     for(NarrationLogic.Poi p:places)if(trip==null || !QwenFiles.ready(QwenFiles.story(this,p,voice)))required+=p.text.length()*5000L;
                     if(folder.getUsableSpace()<required)throw new IOException("Espace insuffisant pour les récits audio (environ "+(required/1000000)+" Mo requis)");
-                    message="Chargement du modèle Qwen…";
+                    message="Chargement Qwen en mémoire réduite…";
                     try(QwenEngine engine=new QwenEngine(QwenFiles.models(this))){
                         for(int i=0;i<places.size();i++) {
                             NarrationLogic.Poi p=places.get(i);
@@ -62,6 +65,7 @@ public final class QwenService extends Service {
                             List<String> texts=QwenText.chunks(p.text);List<File> segments=new ArrayList<>();
                             for(int n=0;n<texts.size();n++) {
                                 message=(trip==null?"Essai Qwen":"Récit "+(i+1)+" / "+places.size()+" · "+p.title)+" · partie "+(n+1)+" / "+texts.size();
+                                QwenFiles.checkMemory(this);
                                 File segment=new File(folder,"work-"+n+".wav");engine.generate(texts.get(n),voice,segment);segments.add(segment);
                             }
                             QwenFiles.merge(segments,target);for(File segment:segments)segment.delete();

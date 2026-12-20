@@ -8,12 +8,12 @@ public class QwenTextTest {
         String text="Nous longeons une ville ancienne. ".repeat(22).trim();
         List<String> chunks=QwenText.chunks(text);
         assertEquals(text,String.join(" ",chunks));
-        for(String chunk:chunks){assertFalse(chunk.isEmpty());assertTrue(chunk.length()<=160);}
+        for(String chunk:chunks){assertFalse(chunk.isEmpty());assertTrue(chunk.length()<=QwenText.MAX_CHUNK_CHARS);}
     }
     @Test public void veryLongWordIsPreserved(){String text="x".repeat(701);assertEquals(text,String.join("",QwenText.chunks(text)));}
     @Test public void emptyTextProducesNoAudioChunks(){assertTrue(QwenText.chunks("   ").isEmpty());}
     @Test public void unicodePairsAreNotSplit(){
-        String text="x".repeat(159)+"🚗"+"y".repeat(170);
+        String text="x".repeat(95)+"🚗"+"y".repeat(170);
         List<String> chunks=QwenText.chunks(text);
         assertEquals(text,String.join("",chunks));
         for(String chunk:chunks)assertFalse(Character.isHighSurrogate(chunk.charAt(chunk.length()-1)));

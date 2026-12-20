@@ -56,7 +56,7 @@ public final class QwenActivity extends Activity {
         download.setEnabled(!busy && !ready);test.setEnabled(!busy && ready);generate.setEnabled(!busy && ready && trip!=null);
         voices.setEnabled(!busy);clear.setEnabled(!busy);enabled.setEnabled(!busy);automatic.setEnabled(!busy);
         listen.setEnabled(!busy && QwenFiles.ready(new File(QwenFiles.audio(this),"sample-"+QwenFiles.voice(this)+".wav")));
-        status.setText((ready?"Modèle installé":"Modèle non installé")+"\n"+QwenFiles.readyCount(this,trip)+" / "+(trip==null?0:trip.places.size())+" récits prêts pour la voix choisie\n"+(TourService.running && QwenFiles.automatic(this)?TourService.lastStatus:QwenFiles.state(this)));
+        status.setText((ready?"Modèle installé · mémoire réduite":"Modèle non installé")+"\n"+QwenFiles.memoryStatus(this)+"\n"+QwenFiles.readyCount(this,trip)+" / "+(trip==null?0:trip.places.size())+" récits prêts pour la voix choisie\n"+(TourService.running && QwenFiles.automatic(this)?TourService.lastStatus:QwenFiles.state(this)));
     }
     private void playPreview(){
         stopPreview();AudioManager audio=(AudioManager)getSystemService(AUDIO_SERVICE);

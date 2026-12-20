@@ -17,6 +17,23 @@ final class QwenFiles {
     private QwenFiles() { }
     static File models(Context c){File d=new File(c.getFilesDir(),"qwen-models");d.mkdirs();return d;}
     static File audio(Context c){File d=new File(c.getFilesDir(),"qwen-audio");d.mkdirs();return d;}
+    static ActivityManager.MemoryInfo memory(Context c) {
+        ActivityManager.MemoryInfo info=new ActivityManager.MemoryInfo();
+        ((ActivityManager)c.getSystemService(Context.ACTIVITY_SERVICE)).getMemoryInfo(info);return info;
+    }
+    static boolean memoryPressure(Context c) {
+        ActivityManager.MemoryInfo info=memory(c);
+        return QwenMemory.pressured(info.availMem,info.threshold,info.lowMemory);
+    }
+    static String memoryStatus(Context c) {
+        ActivityManager.MemoryInfo info=memory(c);
+        return "RAM disponible : "+(info.availMem/(1024*1024))+" Mio / "+(info.totalMem/(1024*1024))+" Mio";
+    }
+    static void checkMemory(Context c)throws IOException {
+        ActivityManager.MemoryInfo info=memory(c);
+        if(QwenMemory.pressured(info.availMem,info.threshold,info.lowMemory))
+            throw new IOException("Android signale une pression mémoire. "+memoryStatus(c)+". Fermez d’autres applications puis réessayez.");
+    }
     static boolean modelsReady(Context c) {
         File d=models(c);
         return new File(d,TALKER).length()==SIZES[0] && new File(d,CODEC).length()==SIZES[1] && new File(d,"verified-"+REV).isFile();

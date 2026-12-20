@@ -3,11 +3,12 @@ import java.util.ArrayList;
 import java.util.List;
 /** Small chunks bound the native decoder working set; no text is discarded. */
 public final class QwenText {
+    public static final int MAX_CHUNK_CHARS=96;
     private QwenText() { }
     public static List<String> chunks(String text) {
         List<String> result=new ArrayList<>();String remaining=text.trim();
         while(!remaining.isEmpty()) {
-            int end=Math.min(160,remaining.length());
+            int end=Math.min(MAX_CHUNK_CHARS,remaining.length());
             if(end<remaining.length()) {
                 int sentence=-1;
                 for(int i=40;i<end;i++) if(".!?;".indexOf(remaining.charAt(i))>=0 && Character.isWhitespace(remaining.charAt(i+1)))sentence=i+1;

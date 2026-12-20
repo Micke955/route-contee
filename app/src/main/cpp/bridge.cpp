@@ -7,9 +7,10 @@
 #include <sys/resource.h>
 #include "qwen3_tts.h"
 #include "gguf_loader.h"
+#include "low_memory_tts.h"
 
 namespace {
-struct Engine { qwen3_tts::Qwen3TTS tts; };
+struct Engine { route_contee::LowMemoryTts tts; };
 std::string utf8(JNIEnv* env,jstring s) {
     if(!s) return {};
     // Java passes UTF-8 bytes for speech; filenames/voice identifiers are ASCII.

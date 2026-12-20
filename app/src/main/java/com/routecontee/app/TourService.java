@@ -119,6 +119,8 @@ public class TourService extends Service implements LocationListener {
             if (wakeLock != null) wakeLock.acquire(10 * 60 * 1000L);
             if(qwenOnly && qwenLive!=null && Build.VERSION.SDK_INT>=29 && ((PowerManager)getSystemService(POWER_SERVICE)).getCurrentThermalStatus()>=PowerManager.THERMAL_STATUS_SEVERE)
                 pauseQwen("Téléphone trop chaud. Laissez-le refroidir puis relancez la visite.");
+            if(qwenOnly && qwenLive!=null && QwenFiles.memoryPressure(TourService.this))
+                pauseQwen("Android signale une pression mémoire. "+QwenFiles.memoryStatus(TourService.this)+". Fermez d’autres applications puis relancez la visite.");
             if (lastLocation != null && freshPosition()) {
                 maybeFetch(lastLocation);
                 maybePrepareQwen();

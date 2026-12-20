@@ -1,6 +1,5 @@
 package com.routecontee.app;
 
-import android.app.ActivityManager;
 import android.app.Service;
 import android.content.Intent;
 import android.os.*;
@@ -36,13 +35,13 @@ public final class QwenLiveService extends Service {
                 if(!QwenFiles.ready(target)) {
                     if(folder.getUsableSpace()<50000000L+text.length()*5000L)throw new IOException("Espace insuffisant pour les voix Qwen");
                     if(engine==null) {
-                        ActivityManager.MemoryInfo info=new ActivityManager.MemoryInfo();((ActivityManager)getSystemService(ACTIVITY_SERVICE)).getMemoryInfo(info);
-                        if(info.lowMemory || info.availMem<2400L*1024*1024)throw new IOException("Qwen demande au moins 2,4 Go de mémoire disponible");
+                        QwenFiles.checkMemory(this);
                         engine=new QwenEngine(QwenFiles.models(this));
                     }
                     List<File> pieces=new ArrayList<>();List<String> chunks=QwenText.chunks(text);
                     try {
                         for(int i=0;i<chunks.size();i++) {
+                            QwenFiles.checkMemory(this);
                             File part=new File(folder,"live-work-"+i+".wav");pieces.add(part);engine.generate(chunks.get(i),voice,part);
                         }
                         if(alive)QwenFiles.merge(pieces,target);
