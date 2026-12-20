@@ -17,6 +17,8 @@ import android.location.LocationManager;
 import android.media.AudioAttributes;
 import android.media.AudioFocusRequest;
 import android.media.AudioManager;
+import android.media.MediaPlayer;
+import java.io.File;
 import android.os.Build;
 import android.os.Bundle;
 import android.os.Handler;
@@ -95,6 +97,9 @@ public class TourService extends Service implements LocationListener {
     private float speed = 0f;              // m/s
     private float heading = Float.NaN;     // degrés, 0 = nord
     private String currentUtterance = null;
+    private File pendingQwen;
+    private String pendingBody;
+    private MediaPlayer qwenPlayer;
     private long lastSpeechEnd = 0;
     private double distanceSinceQuery = 0;
     private long positionAt = 0;
@@ -151,7 +156,7 @@ public class TourService extends Service implements LocationListener {
             stopSelf();
             return START_NOT_STICKY;
         }
-        if (PrepareService.running) {stopSelf();return START_NOT_STICKY;}
+        if (PrepareService.running || QwenFiles.running(this)) {stopSelf();return START_NOT_STICKY;}
         if (running) return START_NOT_STICKY; // déjà en cours : on ignore le doublon
 
         boolean simulate = intent != null && intent.getBooleanExtra(EXTRA_SIMULATE, false);
@@ -226,6 +231,8 @@ public class TourService extends Service implements LocationListener {
             tts.shutdown();
             tts = null;
         }
+        pendingQwen = null; pendingBody = null;
+        releaseQwenPlayer();
         currentUtterance = null;
         stopForeground(STOP_FOREGROUND_REMOVE);
         abandonFocus();
@@ -422,7 +429,12 @@ public class TourService extends Service implements LocationListener {
             setStatus("Impossible d’enregistrer l’historique : récit annulé.");
             return;
         }
-        String text = NarrationLogic.intro(choice, !Float.isNaN(heading)) + " " + p.text;
+        String intro = NarrationLogic.intro(choice, !Float.isNaN(heading));
+        File preparedAudio = QwenFiles.story(this, p, QwenFiles.voice(this));
+        boolean useQwen = QwenFiles.enabled(this) && QwenFiles.ready(preparedAudio);
+        pendingQwen = useQwen ? preparedAudio : null;
+        pendingBody = useQwen ? p.text : null;
+        String text = intro + (useQwen ? "" : " " + p.text);
         setStatus("🔊 Lecture : " + p.title);
         speakNow(text, "poi-" + p.id);
     }
@@ -471,7 +483,7 @@ public class TourService extends Service implements LocationListener {
         tts.setAudioAttributes(speechAttributes);
         tts.setOnUtteranceProgressListener(new UtteranceProgressListener() {
             @Override public void onStart(String id) { }
-            @Override public void onDone(String id) { main.post(() -> speechFinished(id)); }
+            @Override public void onDone(String id) { main.post(() -> speechFinished(id, true)); }
             @Override public void onError(String id) { main.post(() -> speechFinished(id)); }
             @Override public void onError(String id, int code) { main.post(() -> speechFinished(id)); }
             @Override public void onStop(String id, boolean interrupted) { main.post(() -> speechFinished(id)); }
@@ -503,8 +515,40 @@ public class TourService extends Service implements LocationListener {
         }
     }
 
-    private void speechFinished(String id) {
+    private void speechFinished(String id) { speechFinished(id, false); }
+
+    private void releaseQwenPlayer() {
+        if (qwenPlayer != null) { qwenPlayer.setOnCompletionListener(null); qwenPlayer.setOnErrorListener(null); qwenPlayer.release(); qwenPlayer = null; }
+    }
+    private void startQwenAudio(String id) {
+        File audio = pendingQwen;
+        pendingQwen = null;
+        try {
+            qwenPlayer = new MediaPlayer();
+            qwenPlayer.setAudioAttributes(speechAttributes);
+            qwenPlayer.setDataSource(audio.getAbsolutePath());
+            qwenPlayer.setOnPreparedListener(player -> {
+                if (!alive || !id.equals(currentUtterance)) return;
+                main.removeCallbacks(speechTimeout); main.postDelayed(speechTimeout, 120000);
+                player.start();
+            });
+            qwenPlayer.setOnCompletionListener(player -> speechFinished(id, true));
+            qwenPlayer.setOnErrorListener((player, what, extra) -> { fallbackQwen(id); return true; });
+            qwenPlayer.prepareAsync();
+        } catch (Exception e) { fallbackQwen(id); }
+    }
+    private void fallbackQwen(String id) {
+        if (!alive || !id.equals(currentUtterance)) return;
+        releaseQwenPlayer();
+        String body = pendingBody;
+        pendingBody = null; pendingQwen = null;
+        if (body != null) speakNow(body, id + "-android"); else speechFinished(id, false);
+    }
+    private void speechFinished(String id, boolean completed) {
         if (!alive || id == null || !id.equals(currentUtterance)) return; // rappel en double ou périmé
+        if (completed && pendingQwen != null) { startQwenAudio(id); return; }
+        pendingQwen = null; pendingBody = null;
+        releaseQwenPlayer();
         currentUtterance = null;
         main.removeCallbacks(speechTimeout);
         lastSpeechEnd = SystemClock.elapsedRealtime();

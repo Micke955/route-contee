@@ -21,6 +21,8 @@ jobs:
       RC_KEY_ALIAS: routecontee
     steps:
       - uses: actions/checkout@v4
+        with:
+          submodules: recursive
 
       # Accepte les sources à la racine OU un .zip du projet téléversé depuis le téléphone.
       - name: Trouver le projet
@@ -62,7 +64,7 @@ jobs:
             SDKM=$(ls -d "$ANDROID_HOME"/cmdline-tools/*/bin/sdkmanager | sort -V | tail -n1)
           fi
           yes | "$SDKM" --licenses > /dev/null || true
-          "$SDKM" --install "platforms;android-34" "build-tools;34.0.0" "platform-tools" > /dev/null
+          "$SDKM" --install "platforms;android-34" "build-tools;34.0.0" "platform-tools" "ndk;27.2.12479018" "cmake;3.22.1" > /dev/null
           echo "sdk.dir=$ANDROID_HOME"
 
       - uses: gradle/actions/setup-gradle@v4

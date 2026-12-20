@@ -68,7 +68,7 @@ public final class TripActivity extends Activity {
         offline.setOnCheckedChangeListener((b,v)->{if(!rendering)TripStore.setOfflineOnly(this,v);});
         label(page,"Sans ce dernier choix, les récits téléchargés sont utilisés et la recherche en ligne complète les lieux. Pour écouter sans réseau, installez aussi une voix française hors ligne dans Android.",15);
         browse=button(page,"Voir les récits téléchargés");browse.setOnClickListener(v->showPlaces());
-        clear=button(page,"Supprimer le trajet téléchargé");clear.setOnClickListener(v->new AlertDialog.Builder(this).setMessage("Supprimer le trajet et ses récits ? L’historique des lieux entendus sera conservé.").setNegativeButton("Annuler",null).setPositiveButton("Supprimer",(d,w)->{if(!TourService.running && !PrepareService.running){TripStore.clear(this);render();}}).show());
+        clear=button(page,"Supprimer le trajet téléchargé");clear.setOnClickListener(v->new AlertDialog.Builder(this).setMessage("Supprimer le trajet et ses récits ? L’historique des lieux entendus sera conservé.").setNegativeButton("Annuler",null).setPositiveButton("Supprimer",(d,w)->{if(!TourService.running && !PrepareService.running && !QwenFiles.running(this)){TripStore.clear(this);render();}}).show());
         button(page,"Réglages de la voix française").setOnClickListener(v->{try{startActivity(new Intent("com.android.settings.TTS_SETTINGS"));}catch(Exception e){startActivity(new Intent(android.provider.Settings.ACTION_SETTINGS));}});
         label(page,"La préparation envoie les villes au service de localisation Android, les extrémités du trajet à OSRM/FOSSGIS et des points du parcours à Wikipédia. Les récits sont stockés sur ce téléphone. La recherche dépend de la disponibilité de ces services publics.",14);
         label(page,"Itinéraires OSRM / FOSSGIS · Données © contributeurs OpenStreetMap (ODbL). Récits Wikipédia (CC BY-SA 4.0), abrégés pour l’oral. Le nombre téléchargé n’est pas le nombre garanti de récits entendus.",14);
@@ -76,7 +76,7 @@ public final class TripActivity extends Activity {
     }
     @Override public void onRequestPermissionsResult(int code,String[] p,int[] result){super.onRequestPermissionsResult(code,p,result);if(code==20)resolve();}
     private void resolve() {
-        if(resolving || TourService.running || PrepareService.running)return;
+        if(resolving || TourService.running || PrepareService.running || QwenFiles.running(this))return;
         final String a=from.getText().toString().trim(),b=to.getText().toString().trim();
         if(a.isEmpty() || b.isEmpty()){progress.setText("Renseignez le départ et la destination.");return;}
         resolving=true;render();progress.setText("Recherche des villes…");
@@ -121,14 +121,14 @@ public final class TripActivity extends Activity {
                 .setOnCancelListener(d->{resolving=false;render();}).show();
     }
     private void startDownload(Address a,Address b,String aLabel,String bLabel) {
-        if(TourService.running || PrepareService.running)return;
+        if(TourService.running || PrepareService.running || QwenFiles.running(this))return;
         Intent i=new Intent(this,PrepareService.class).putExtra("from",aLabel).putExtra("to",bLabel)
                 .putExtra("a",a.getLatitude()).putExtra("b",a.getLongitude()).putExtra("c",b.getLatitude()).putExtra("d",b.getLongitude());
         try{startForegroundService(i);}catch(Exception e){progress.setText("Impossible de démarrer la préparation.");}
     }
     private void render() {
-        boolean busy=resolving || PrepareService.running || TourService.running;
-        prepare.setEnabled(!resolving && !TourService.running);prepare.setText(PrepareService.running?"Annuler le téléchargement":"Chercher et préparer le trajet");
+        boolean busy=resolving || PrepareService.running || TourService.running || QwenFiles.running(this);
+        prepare.setEnabled(!resolving && !TourService.running && !QwenFiles.running(this));prepare.setText(PrepareService.running?"Annuler le téléchargement":"Chercher et préparer le trajet");
         if(!resolving)progress.setText(PrepareService.status);
         TripStore.Trip trip=TripStore.load(this);
         summary.setText(trip==null?"Aucun trajet téléchargé.":trip.summary()+"\nEnregistré le "+DateFormat.getDateTimeInstance(DateFormat.SHORT,DateFormat.SHORT,Locale.FRANCE).format(new Date(trip.savedAt)));

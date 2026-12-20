@@ -4,3 +4,7 @@ local.properties
 *.jks
 *.keystore
 _src/
+
+.cxx/
+**/.cxx/
+.native-deps/

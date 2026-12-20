@@ -110,3 +110,28 @@ Attribution du routage : OSRM / FOSSGIS, données © contributeurs OpenStreetMap
 ### Vérification de cette évolution
 
 Les tests JUnit couvrent la géométrie du couloir (distance aux segments, virages, échantillonnage cumulatif, extrémités, segments nuls) en plus des tests de narration existants. La validation GitHub vérifie toujours les tests, Lint debug/release et l’assemblage release signé avant publication. Recette sur téléphone : préparation Paris → Lille, résultat et consultation des textes, annulation et conservation de l’ancien trajet, relance de l’application, voix locale absente puis installée, simulation avec mode hors ligne puis GPS en passager, coupure réseau, complément en ligne hors parcours. Les essais sur appareil sont distincts des tests et de la compilation.
+
+## v0.4 — Qwen entièrement sur le téléphone
+
+L’accueil propose **Voix Qwen · préparer sur ce téléphone**. Ce mode utilise le moteur natif CPU `qwen3-tts.cpp` et **Qwen3-TTS 0.6B CustomVoice Q4_K_M**, avec son décodeur Q4_K_M. Le portage est communautaire, distinct de l’implémentation Python officielle. Le modèle prend en charge le français ; Ryan et Serena sont proposés comme timbres. Aucun serveur de génération, compte ou abonnement n’est utilisé. La première installation télécharge environ **860 Mo** depuis Hugging Face, puis les textes sont traités localement. Les liens de modèles sont fixés à une révision et les fichiers sont vérifiés par taille et SHA-256 avant validation.
+
+1. Préparer d’abord le trajet et ses textes avec le mode de téléchargement habituel.
+2. Ouvrir **Voix Qwen**, télécharger le modèle (Wi-Fi conseillé).
+3. Choisir Ryan ou Serena et **Générer un essai court**, puis **Écouter l’essai**. Cette étape permet de mesurer le délai et de vérifier la qualité sur votre appareil.
+4. **Générer / reprendre les voix du trajet**. Le calcul peut être très long : il est effectué avant de rouler, pas à l’approche d’un lieu. Les audios terminés sont réutilisés pour le même texte et le même timbre. Un changement de texte ou de voix entraîne un autre fichier audio.
+5. Cocher **Utiliser les récits Qwen déjà prêts pendant la visite**. Les indications GPS de côté/distance utilisent toujours la voix Android, suivies du récit enregistré en Qwen. Un récit non préparé ou un audio illisible utilise la voix Android. Une voix Android française locale reste nécessaire pour les annonces GPS sans réseau.
+
+Le modèle nécessite un appareil **arm64-v8a**. Cette version conserve minSdk 26, compile/targetSdk 34 et Java 17 ; elle ajoute une bibliothèque C++ via JNI, sans AndroidX ni bibliothèque Java d’exécution supplémentaire. Le workflow `build.yml` conserve son identité, la clé de signature permanente et les étapes bloquantes tests/Lint. Il installe en plus NDK 27.2.12479018 et CMake 3.22.1, puis récupère récursivement les sous-modules à des commits fixés. Pour compiler localement : `git submodule update --init --recursive` avant Gradle.
+
+### Calcul, mémoire et interruptions
+
+- Le calcul s’exécute dans le processus Android séparé `:qwen`, avec un service au premier plan et un bouton d’arrêt. L’arrêt termine ce processus, y compris si le code natif est en cours de chargement ou de génération ; il ne termine pas le processus principal de Route Contée.
+- Au moins 2,4 Go de mémoire disponible sont exigés avant le chargement. Les textes sont traités par segments de 160 caractères, sur trois threads CPU ; la génération vérifie un budget de 2,2 Go de mémoire résidente au chargement et entre les trames. Ce n’est pas une garantie contre un arrêt par Android entre ces contrôles. Un processus tué ou une interruption laisse les fichiers audio déjà terminés disponibles ; reprenez depuis l’écran Qwen.
+- En cas d’état thermique sévère signalé par Android 10+, le calcul s’arrête. Le téléphone peut tout de même devenir chaud ; il faut mesurer la vitesse et la stabilité sur le modèle de téléphone utilisé.
+- Le téléchargement du modèle se reprend depuis un fichier partiel avec Range HTTP si le serveur le permet. Les modèles et fichiers audio restent dans le stockage privé de l’app. Supprimer le modèle et les audios n’efface ni les textes ni l’historique.
+- Il n’y a aucun calcul Qwen pendant une visite. La génération n’est autorisée ni pendant le suivi GPS, ni pendant le téléchargement des textes. Les récits Qwen sont stockés en WAV mono 24 kHz ; prévoir de l’espace supplémentaire selon le nombre de lieux.
+- Le cache audio est lié au texte, au timbre et à la version du modèle. Après une interruption, les récits incomplets sont régénérés, les récits terminés sont conservés.
+
+Les licences MIT du moteur/du code de build et de GGML, ainsi que la licence Apache 2.0 des modèles, sont intégrées dans **Licences du moteur et du modèle**. Les textes Wikipédia conservent leurs obligations d’attribution et leur licence propre.
+
+La compilation ne mesure pas les performances sur un S20 FE. Le premier essai court sur appareil est indispensable ; ne pas annoncer une génération en temps réel sur la seule base du build réussi.

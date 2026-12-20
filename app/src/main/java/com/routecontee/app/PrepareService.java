@@ -35,7 +35,7 @@ public final class PrepareService extends Service {
     @Override public int onStartCommand(Intent intent,int flags,int id) {
         if(intent==null || STOP.equals(intent.getAction())) {stopSelf();return START_NOT_STICKY;}
         if(running)return START_NOT_STICKY;
-        if(TourService.running){finished=true;status="Arrêtez la visite avant de préparer un trajet.";stopSelf();return START_NOT_STICKY;}
+        if(TourService.running || QwenFiles.running(this)){finished=true;status="Arrêtez la visite avant de préparer un trajet.";stopSelf();return START_NOT_STICKY;}
         try {
             status="Préparation du trajet…";
             if(Build.VERSION.SDK_INT>=29) startForeground(43,notification(),ServiceInfo.FOREGROUND_SERVICE_TYPE_DATA_SYNC);

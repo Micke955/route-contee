@@ -53,12 +53,15 @@ public class MainActivity extends Activity {
     private Button startButton;
     private Button simButton;
     private Button tripButton;
+    private Button qwenButton;
     private TextView tripSummary;
     private Button voiceButton;
     private Button locationButton;
     private LinearLayout historyList;
     private int shownHistorySize = -1;
     private boolean receiverRegistered = false;
+    private final android.os.Handler qwenPoll = new android.os.Handler(android.os.Looper.getMainLooper());
+    private final Runnable qwenRefresh = new Runnable() { public void run() { refresh(); qwenPoll.postDelayed(this, 2000); } };
 
     private final BroadcastReceiver receiver = new BroadcastReceiver() {
         @Override
@@ -120,6 +123,10 @@ public class MainActivity extends Activity {
         root.addView(tripButton);
         tripSummary = text("", 14, GREY, false);
         root.addView(tripSummary);
+        qwenButton = smallButton("Voix Qwen · préparer sur ce téléphone");
+        qwenButton.setMinHeight(dp(56));
+        qwenButton.setOnClickListener(v -> startActivity(new Intent(this, QwenActivity.class)));
+        root.addView(qwenButton);
 
         TextView historyTitle = text("Déjà raconté", 19, Color.WHITE, true);
         historyTitle.setPadding(0, dp(20), 0, dp(6));
@@ -150,12 +157,14 @@ public class MainActivity extends Activity {
         // Méthode à drapeaux disponible dès Android 8 (minSdk 26) ; le drapeau est ignoré avant Android 13.
         registerReceiver(receiver, filter, Context.RECEIVER_NOT_EXPORTED);
         receiverRegistered = true;
+        qwenPoll.post(qwenRefresh);
         shownHistorySize = -1; // force le rafraîchissement
         refresh();
     }
 
     @Override
     protected void onPause() {
+        qwenPoll.removeCallbacks(qwenRefresh);
         if (receiverRegistered) {
             unregisterReceiver(receiver);
             receiverRegistered = false;
@@ -164,7 +173,7 @@ public class MainActivity extends Activity {
     }
 
     private void refresh() {
-        statusView.setText(PrepareService.running ? PrepareService.status : TourService.lastStatus);
+        statusView.setText(QwenFiles.running(this) ? QwenFiles.state(this) : PrepareService.running ? PrepareService.status : TourService.lastStatus);
         TripStore.Trip trip = TripStore.load(this);
         tripSummary.setText(trip == null ? "Aucun trajet téléchargé" : trip.summary()
                 + (TripStore.enabled(this) ? (TripStore.offlineOnly(this) ? " · hors ligne uniquement" : " · complément en ligne activé") : " · non utilisé"));
@@ -174,8 +183,8 @@ public class MainActivity extends Activity {
                 ? (TourService.simulating ? "Arrêter la simulation" : "Arrêter la visite")
                 : "Démarrer la visite");
         setButtonColor(startButton, running ? RED : GREEN);
-        simButton.setEnabled(!running && !PrepareService.running);
-        startButton.setEnabled(!PrepareService.running);
+        simButton.setEnabled(!running && !PrepareService.running && !QwenFiles.running(this));
+        startButton.setEnabled(!PrepareService.running && !QwenFiles.running(this));
         simButton.setAlpha(running ? 0.4f : 1f);
         voiceButton.setVisibility(TourService.voiceMissing ? View.VISIBLE : View.GONE);
         locationButton.setVisibility(running && TourService.locationOff ? View.VISIBLE : View.GONE);
@@ -264,7 +273,7 @@ public class MainActivity extends Activity {
     }
 
     private void launch(boolean simulate) {
-        if (PrepareService.running) {
+        if (PrepareService.running || QwenFiles.running(this)) {
             statusView.setText("Attendez la fin de la préparation ou annulez-la.");
             return;
         }
