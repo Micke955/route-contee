@@ -611,6 +611,7 @@ public class TourService extends Service implements LocationListener {
     private void startQwenAudio(String id) {
         File audio = pendingQwen;
         pendingQwen = null;
+        releaseQwenPlayer();
         try {
             qwenPlayer = new MediaPlayer();
             qwenPlayer.setAudioAttributes(speechAttributes);
