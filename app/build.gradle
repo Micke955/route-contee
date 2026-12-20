@@ -1,0 +1,62 @@
+plugins {
+    id 'com.android.application'
+}
+
+// Clé de signature fournie par GitHub Actions (secrets), jamais stockée dans le dépôt.
+def keystorePath = System.getenv('RC_KEYSTORE_PATH')
+def hasReleaseKey = keystorePath != null && !keystorePath.isEmpty() && file(keystorePath).exists()
+
+android {
+    namespace 'com.routecontee.app'
+    compileSdk 34
+
+    defaultConfig {
+        applicationId 'com.routecontee.app'
+        minSdk 26
+        targetSdk 34
+        // Numéro de version qui augmente à chaque compilation GitHub (mises à jour sans désinstaller).
+        versionCode Integer.parseInt(System.getenv('GITHUB_RUN_NUMBER') ?: '1')
+        versionName '0.2.' + (System.getenv('GITHUB_RUN_NUMBER') ?: '0')
+    }
+
+    if (hasReleaseKey) {
+        signingConfigs {
+            release {
+                storeFile file(keystorePath)
+                storePassword System.getenv('RC_KEYSTORE_PASSWORD')
+                keyAlias System.getenv('RC_KEY_ALIAS') ?: 'routecontee'
+                keyPassword System.getenv('RC_KEYSTORE_PASSWORD')
+            }
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            if (hasReleaseKey) signingConfig signingConfigs.release
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+
+    lint {
+        // Les erreurs bloquent la publication ; les avertissements sont conservés dans le rapport.
+        abortOnError true
+        // targetSdk 34 est imposé par le cahier des charges (installation directe, pas de Play Store).
+        disable 'ExpiredTargetSdkVersion', 'OldTargetApi'
+        htmlReport true
+        textReport true
+    }
+}
+
+dependencies {
+    // Uniquement pour les tests, pas incluse dans l'application.
+    testImplementation 'junit:junit:4.13.2'
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+}

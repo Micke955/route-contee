@@ -1,0 +1,58 @@
+name: Créer la clé de signature (une seule fois)
+
+# À lancer manuellement une seule fois. La clé est générée sur le serveur GitHub
+# et enregistrée directement dans les secrets du dépôt : elle n'apparaît jamais
+# dans le dépôt, les logs, les artefacts ou les releases.
+on:
+  workflow_dispatch:
+
+concurrency:
+  group: route-contee-signing-and-build
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  key:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Générer la clé et l'enregistrer dans les secrets
+        env:
+          GH_TOKEN: ${{ secrets.SECRETS_PAT }}
+          REPO: ${{ github.repository }}
+        run: |
+          if [ -z "$GH_TOKEN" ]; then
+            echo "::error::Ajoutez d'abord le secret SECRETS_PAT (étapes dans le README)."
+            exit 1
+          fi
+          # Une erreur de lecture doit arrêter le job et ne jamais autoriser un remplacement.
+          existing=$(gh secret list --repo "$REPO" --json name --jq '.[].name')
+          if printf '%s\n' "$existing" | grep -Eq '^(KEYSTORE_BASE64|KEYSTORE_PASSWORD)$'; then
+            echo "::error::Une clé existe déjà. La remplacer empêcherait les mises à jour de l'app installée."
+            exit 1
+          fi
+          umask 077
+          trap 'rm -f "$RUNNER_TEMP/release.jks"' EXIT
+          PASS=$(openssl rand -hex 24)
+          echo "::add-mask::$PASS"
+          keytool -genkeypair -keystore "$RUNNER_TEMP/release.jks" -storetype PKCS12 \
+            -alias routecontee -keyalg RSA -keysize 4096 -validity 10000 \
+            -storepass "$PASS" -keypass "$PASS" \
+            -dname "CN=Route Contee, O=Micke955, C=FR" > /dev/null 2>&1
+          # Les deux écritures ne sont pas transactionnelles : le build exige les deux secrets.
+          KEY_B64=$(base64 -w0 "$RUNNER_TEMP/release.jks")
+          echo "::add-mask::$KEY_B64"
+          printf '%s' "$KEY_B64" | gh secret set KEYSTORE_BASE64 --repo "$REPO"
+          printf '%s' "$PASS" | gh secret set KEYSTORE_PASSWORD --repo "$REPO"
+          rm -f "$RUNNER_TEMP/release.jks"
+          echo "Clé créée et enregistrée. Vous pouvez maintenant supprimer le jeton SECRETS_PAT."
+
+      - name: Nettoyer la clé même en cas d’échec
+        if: always()
+        run: rm -f "$RUNNER_TEMP/release.jks"

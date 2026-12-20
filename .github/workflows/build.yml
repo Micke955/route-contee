@@ -1,0 +1,123 @@
+name: Construire l'APK
+
+on:
+  push:
+    branches: [main, master]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: route-contee-signing-and-build
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      RC_KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+      RC_KEY_ALIAS: routecontee
+    steps:
+      - uses: actions/checkout@v4
+
+      # Accepte les sources à la racine OU un .zip du projet téléversé depuis le téléphone.
+      - name: Trouver le projet
+        id: src
+        run: |
+          if [ -f settings.gradle ]; then
+            dir=.
+          else
+            mapfile -d '' archives < <(find . -maxdepth 1 -type f -name '*.zip' -print0)
+            if [ "${#archives[@]}" -ne 1 ]; then
+              echo "::error::Gardez exactement un ZIP du projet à la racine."
+              exit 1
+            fi
+            zip="${archives[0]}"
+            echo "Projet trouvé dans l'archive : $zip"
+            rm -rf _src && mkdir _src && unzip -q -o "$zip" -d _src
+            f=$(find _src -name settings.gradle -not -path '*/build/*' | head -n1)
+            if [ -z "$f" ]; then
+              echo "::error::Aucun settings.gradle dans $zip."
+              exit 1
+            fi
+            dir=$(dirname "$f")
+          fi
+          echo "dir=$dir" >> "$GITHUB_OUTPUT"
+          echo "Dossier du projet : $dir"
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - uses: android-actions/setup-android@v3
+
+      - name: Installer le SDK Android 34
+        run: sdkmanager --install "platforms;android-34" "build-tools;34.0.0" "platform-tools" > /dev/null
+
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.9'
+
+      # Tests et Lint d'abord : ils donnent un diagnostic même avant la création de la clé.
+      - name: Tests unitaires
+        run: gradle -p "${{ steps.src.outputs.dir }}" testDebugUnitTest --no-daemon --stacktrace
+
+      - name: Android Lint
+        run: gradle -p "${{ steps.src.outputs.dir }}" lintDebug lintRelease --no-daemon
+
+      - name: Préparer la clé de signature
+        id: sign
+        env:
+          KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
+          KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+        run: |
+          if [ -z "$KEYSTORE_BASE64" ] || [ -z "$KEYSTORE_PASSWORD" ]; then
+            echo "::error::Clé permanente absente ou incomplète. Exécutez create-key avant de compiler."
+            exit 1
+          fi
+          umask 077
+          printf '%s' "$KEYSTORE_BASE64" | base64 -d > "$RUNNER_TEMP/release.jks"
+          echo "RC_KEYSTORE_PATH=$RUNNER_TEMP/release.jks" >> "$GITHUB_ENV"
+          echo "mode=release" >> "$GITHUB_OUTPUT"
+
+      - name: Compiler l'APK
+        env:
+          RC_KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+          RC_KEY_ALIAS: routecontee
+        run: |
+          dir="${{ steps.src.outputs.dir }}"
+          gradle -p "$dir" assembleRelease --no-daemon
+          cp "$dir/app/build/outputs/apk/release/app-release.apk" RouteContee.apk
+          ls -l RouteContee.apk
+
+      - name: Supprimer la clé du runner
+        if: always()
+        run: rm -f "$RUNNER_TEMP/release.jks"
+
+      - name: Conserver l'APK et les rapports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: RouteContee
+          retention-days: 30
+          if-no-files-found: ignore
+          path: |
+            RouteContee.apk
+            ${{ steps.src.outputs.dir }}/app/build/reports/
+
+      - name: Publier dans la release apk-latest
+        if: success() && github.ref == format('refs/heads/{0}', github.event.repository.default_branch)
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          if gh release view apk-latest >/dev/null 2>&1; then
+            gh api --method PATCH "repos/$GH_REPO/git/refs/tags/apk-latest" -f sha="$GITHUB_SHA" -F force=true
+            gh release upload apk-latest RouteContee.apk --clobber
+          else
+            gh release create apk-latest RouteContee.apk --prerelease --target "$GITHUB_SHA" \
+              --title "Route Contée — dernière version" --notes "APK signé avec la clé permanente. Build $GITHUB_RUN_NUMBER."
+          fi
