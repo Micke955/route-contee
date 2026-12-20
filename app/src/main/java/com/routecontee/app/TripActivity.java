@@ -54,11 +54,11 @@ public final class TripActivity extends Activity {
         ScrollView scroll=new ScrollView(this);scroll.addView(page);setContentView(scroll);
         label(page,"Préparer mon trajet",28);
         label(page,"Téléchargez les récits avant de partir. Un trajet enregistré à la fois, jusqu’à 1 500 km.",16);
-        from=field(page,"Départ : ville, pays",1001);to=field(page,"Destination : ville, pays",1002);
+        from=field(page,"Départ : ville, pays",R.id.trip_from);to=field(page,"Destination : ville, pays",R.id.trip_to);
         if(state==null){from.setText("Paris, France");to.setText("Lille, France");}
-        via=field(page,"Étapes facultatives, séparées par ;",1003);
+        via=field(page,"Étapes facultatives, séparées par ;",R.id.trip_via);
         label(page,"Jusqu’à 6 étapes : villes ou coordonnées latitude,longitude. Une étape en ville peut imposer un détour dans son centre.",14);
-        pilot=new CheckBox(this);pilot.setId(1004);pilot.setText("Parcours pilote Morillon → Sainte-Hermine, par la N145 et la D942");pilot.setTextColor(Color.WHITE);page.addView(pilot);
+        pilot=new CheckBox(this);pilot.setId(R.id.trip_pilot);pilot.setText("Parcours pilote Morillon → Sainte-Hermine, par la N145 et la D942");pilot.setTextColor(Color.WHITE);page.addView(pilot);
         pilot.setOnCheckedChangeListener((b,v)->{if(v){from.setText("Morillon, France");to.setText("Sainte-Hermine, France");via.setText("");}render();});
         label(page,"Le parcours pilote impose deux passages sur des routes près de Guéret et du Dorat, sans imposer leurs centres-villes. Le calcul reste celui d’OSRM : ce n’est pas une importation du tracé ni du trafic Google Maps.",14);
         prepare=button(page,"Chercher et préparer le trajet");prepare.setOnClickListener(v->{
