@@ -37,6 +37,7 @@
 
         <activity android:name=".TripActivity" android:exported="false" />
         <activity android:name=".QwenActivity" android:exported="false" />
+        <service android:name=".QwenLiveService" android:process=":qwen" android:exported="false" />
         <service android:name=".QwenService" android:process=":qwen" android:exported="false" android:foregroundServiceType="dataSync" />
         <service android:name=".PrepareService" android:exported="false" android:foregroundServiceType="dataSync" />
         <service

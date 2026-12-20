@@ -22,6 +22,11 @@ final class QwenFiles {
         return new File(d,TALKER).length()==SIZES[0] && new File(d,CODEC).length()==SIZES[1] && new File(d,"verified-"+REV).isFile();
     }
     static String voice(Context c){return c.getSharedPreferences("qwen",0).getString("voice","ryan");}
+    static boolean automatic(Context c){return c.getSharedPreferences("qwen",0).getBoolean("automatic",false);}
+    static File fragment(Context c,String text,String voice) {
+        try{return new File(audio(c),"intro-"+hash((REV+"|pcm-v1|"+voice+"|"+text).getBytes(StandardCharsets.UTF_8))+".wav");}
+        catch(Exception e){throw new IllegalStateException(e);}
+    }
     static boolean enabled(Context c){return c.getSharedPreferences("qwen",0).getBoolean("enabled",false);}
     static String hash(byte[] bytes) throws Exception {
         StringBuilder s=new StringBuilder();for(byte b:MessageDigest.getInstance("SHA-256").digest(bytes))s.append(String.format(java.util.Locale.US,"%02x",b&255));return s.toString();

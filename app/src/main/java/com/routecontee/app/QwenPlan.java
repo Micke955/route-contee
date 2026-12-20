@@ -1,0 +1,43 @@
+package com.routecontee.app;
+
+import java.util.ArrayList;
+import java.util.Collection;
+import java.util.Comparator;
+import java.util.List;
+
+/** Timing and eligibility shared by automatic generation and its unit tests. */
+public final class QwenPlan {
+    private double millisPerCharacter;
+    public QwenPlan(double measured) { millisPerCharacter=Double.isFinite(measured)?Math.max(0,measured):0; }
+    public void observe(int characters,long millis) {
+        if(characters<1 || millis<1)return;
+        double sample=(double)millis/characters;
+        millisPerCharacter=millisPerCharacter==0?sample:Math.max(sample,millisPerCharacter*0.8+sample*0.2);
+    }
+    public double rate(){return millisPerCharacter;}
+    public double secondsAhead(){return Math.max(300,Math.min(1800,90+millisPerCharacter*700/1000*1.5));}
+    public static double travelSpeed(double speed,boolean simulation){return Math.max(0,Double.isFinite(speed)?speed:0)*(simulation?3:1);}
+    public List<NarrationLogic.Poi> upcoming(Collection<NarrationLogic.Poi> places,double lat,double lon,double heading,double speed,boolean simulation) {
+        List<NarrationLogic.Poi> out=new ArrayList<>();
+        double horizon=Math.max(4000,travelSpeed(speed,simulation)*secondsAhead()+NarrationLogic.triggerDistance(speed));
+        for(NarrationLogic.Poi p:places) {
+            double d=NarrationLogic.distance(lat,lon,p.lat,p.lon);
+            if(d>horizon)continue;
+            if(Double.isNaN(heading)){if(d>700)continue;}
+            else if(Math.abs(NarrationLogic.angleDiff(NarrationLogic.bearing(lat,lon,p.lat,p.lon),heading))>=100 && d>=700)continue;
+            out.add(p);
+        }
+        out.sort(Comparator.comparingDouble((NarrationLogic.Poi p)->NarrationLogic.distance(lat,lon,p.lat,p.lon))
+                .thenComparing(Comparator.comparingInt((NarrationLogic.Poi p)->p.length).reversed()));
+        return out;
+    }
+    /** Reusable Qwen fragments; the place name follows in the narrative itself. */
+    public static List<String> introParts(NarrationLogic.Choice c,boolean knownHeading) {
+        List<String> parts=new ArrayList<>();
+        if(!knownHeading || c.distance<700){parts.add("Tout près d'ici.");return parts;}
+        parts.add(Math.abs(c.relativeBearing)<25?"Droit devant.":c.relativeBearing>0?"Sur votre droite.":"Sur votre gauche.");
+        long km=Math.round(c.distance/1000);
+        parts.add(km<=1?"À environ un kilomètre.":"À environ "+Math.min(4,km)+" kilomètres.");
+        return parts;
+    }
+}

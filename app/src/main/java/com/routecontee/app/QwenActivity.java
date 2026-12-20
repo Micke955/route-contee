@@ -14,7 +14,7 @@ public final class QwenActivity extends Activity {
     private TextView status;
     private Button download,test,generate,listen,clear;
     private Spinner voices;
-    private CheckBox enabled;
+    private CheckBox enabled,automatic;
     private MediaPlayer preview;
     private AudioFocusRequest focus;
     private String pendingMode;
@@ -25,7 +25,7 @@ public final class QwenActivity extends Activity {
     @Override public void onCreate(Bundle state){
         super.onCreate(state);LinearLayout page=new LinearLayout(this);page.setOrientation(LinearLayout.VERTICAL);page.setPadding(32,32,32,32);page.setBackgroundColor(Color.rgb(18,22,28));ScrollView scroll=new ScrollView(this);scroll.addView(page);setContentView(scroll);
         text(page,"Voix Qwen sur ce téléphone",27);
-        text(page,"Gratuit, sans serveur. Téléchargez le modèle une fois, puis générez les récits avant de rouler. Le calcul peut prendre longtemps, consommer la batterie et chauffer le téléphone. Commencez par un essai court.",16);
+        text(page,"Gratuit, sans serveur. Téléchargez le modèle une fois. Vous pouvez préparer les voix avant de partir ou activer la génération automatique pendant la visite. Le calcul peut prendre longtemps, consommer la batterie et chauffer le téléphone. Commencez par un essai court.",16);
         download=button(page,"1. Télécharger / reprendre le modèle · 860 Mo");download.setOnClickListener(v->new AlertDialog.Builder(this).setTitle("Télécharger Qwen ?").setMessage("Environ 860 Mo depuis Hugging Face. Privilégiez le Wi-Fi et gardez au moins 1,5 Go libres. Une interruption permet de reprendre le téléchargement.").setNegativeButton("Annuler",null).setPositiveButton("Télécharger",(d,w)->launch("download")).show());
         text(page,"Voix du récit en français",18);voices=new Spinner(this);voices.setAdapter(new ArrayAdapter<>(this,android.R.layout.simple_spinner_dropdown_item,new String[]{"Ryan · homme","Serena · femme"}));voices.setSelection("serena".equals(QwenFiles.voice(this))?1:0);page.addView(voices);
         voices.setOnItemSelectedListener(new android.widget.AdapterView.OnItemSelectedListener(){public void onNothingSelected(android.widget.AdapterView<?> a){}public void onItemSelected(android.widget.AdapterView<?> a,android.view.View v,int p,long id){getSharedPreferences("qwen",0).edit().putString("voice",p==1?"serena":"ryan").apply();}});
@@ -35,9 +35,11 @@ public final class QwenActivity extends Activity {
         button(page,"Arrêter le téléchargement ou le calcul").setOnClickListener(v->stopService(new Intent(this,QwenService.class)));
         enabled=new CheckBox(this);enabled.setText("Utiliser les récits Qwen déjà prêts pendant la visite");enabled.setTextColor(Color.WHITE);enabled.setChecked(QwenFiles.enabled(this));page.addView(enabled);
         enabled.setOnCheckedChangeListener((b,v)->getSharedPreferences("qwen",0).edit().putBoolean("enabled",v).apply());
+        automatic=new CheckBox(this);automatic.setText("Qwen automatique · préparer 5 min avant, sans voix Android");automatic.setTextColor(Color.WHITE);automatic.setChecked(QwenFiles.automatic(this));page.addView(automatic);
+        automatic.setOnCheckedChangeListener((b,v)->{getSharedPreferences("qwen",0).edit().putBoolean("automatic",v).apply();if(v)enabled.setChecked(true);});
         status=text(page,"",17);
-        text(page,"Les indications GPS de côté et de distance utilisent la voix Android, suivies du récit Qwen. Un récit non préparé ou un audio illisible utilise la voix Android en secours. Aucun calcul Qwen n’a lieu pendant la conduite.",15);
-        clear=button(page,"Supprimer le modèle et les audios Qwen");clear.setOnClickListener(v->new AlertDialog.Builder(this).setMessage("Supprimer environ 860 Mo de modèles et les audios Qwen ? Les textes du trajet et l’historique sont conservés.").setNegativeButton("Annuler",null).setPositiveButton("Supprimer",(d,w)->{if(!busy()){QwenFiles.deleteFiles(QwenFiles.models(this));QwenFiles.deleteFiles(QwenFiles.audio(this));enabled.setChecked(false);render();}}).show());
+        text(page,"En mode automatique, Qwen prépare les prochains récits et toutes les introductions sur ce téléphone. L’avance visée commence à 5 minutes et augmente selon le temps de calcul mesuré, jusqu’à 30 minutes. Les huit fragments d’introduction sont générés une fois par voix : le premier démarrage peut donc être long. Le côté et la distance sont choisis au moment de la lecture. Un seul calcul à la fois, sans bloquer le GPS. Un récit prêt trop tard est ignoré ; il n’y a pas de voix Android en secours dans ce mode. Sans mode automatique, les récits prêts peuvent encore être lus avec les introductions et le secours Android.",15);
+        clear=button(page,"Supprimer le modèle et les audios Qwen");clear.setOnClickListener(v->new AlertDialog.Builder(this).setMessage("Supprimer environ 860 Mo de modèles et les audios Qwen ? Les textes du trajet et l’historique sont conservés.").setNegativeButton("Annuler",null).setPositiveButton("Supprimer",(d,w)->{if(!busy()){QwenFiles.deleteFiles(QwenFiles.models(this));QwenFiles.deleteFiles(QwenFiles.audio(this));enabled.setChecked(false);automatic.setChecked(false);render();}}).show());
         text(page,"Modèle Qwen3-TTS 0.6B CustomVoice quantifié : Apache 2.0. Moteur qwen3-tts.cpp / GGML : MIT. L’application télécharge les fichiers publics du modèle sur Hugging Face ; les textes et la voix sont ensuite traités uniquement sur votre téléphone.",14);
         button(page,"Licences du moteur et du modèle").setOnClickListener(v->{try(InputStream in=getAssets().open("qwen-notices.txt")){java.io.ByteArrayOutputStream out=new java.io.ByteArrayOutputStream();byte[] buffer=new byte[4096];int n;while((n=in.read(buffer))!=-1)out.write(buffer,0,n);String t=new String(out.toByteArray(),java.nio.charset.StandardCharsets.UTF_8);new AlertDialog.Builder(this).setTitle("Licences Qwen").setMessage(t).setPositiveButton("Fermer",null).show();}catch(Exception ignored){}});
     }
@@ -52,9 +54,9 @@ public final class QwenActivity extends Activity {
     private void render(){
         boolean busy=busy();TripStore.Trip trip=TripStore.load(this);boolean ready=QwenFiles.modelsReady(this);
         download.setEnabled(!busy && !ready);test.setEnabled(!busy && ready);generate.setEnabled(!busy && ready && trip!=null);
-        voices.setEnabled(!busy);clear.setEnabled(!busy);enabled.setEnabled(!busy);
+        voices.setEnabled(!busy);clear.setEnabled(!busy);enabled.setEnabled(!busy);automatic.setEnabled(!busy);
         listen.setEnabled(!busy && QwenFiles.ready(new File(QwenFiles.audio(this),"sample-"+QwenFiles.voice(this)+".wav")));
-        status.setText((ready?"Modèle installé":"Modèle non installé")+"\n"+QwenFiles.readyCount(this,trip)+" / "+(trip==null?0:trip.places.size())+" récits prêts pour la voix choisie\n"+QwenFiles.state(this));
+        status.setText((ready?"Modèle installé":"Modèle non installé")+"\n"+QwenFiles.readyCount(this,trip)+" / "+(trip==null?0:trip.places.size())+" récits prêts pour la voix choisie\n"+(TourService.running && QwenFiles.automatic(this)?TourService.lastStatus:QwenFiles.state(this)));
     }
     private void playPreview(){
         stopPreview();AudioManager audio=(AudioManager)getSystemService(AUDIO_SERVICE);
