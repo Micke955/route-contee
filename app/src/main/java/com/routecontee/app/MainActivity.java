@@ -113,7 +113,7 @@ public class MainActivity extends Activity {
         simButton.setOnClickListener(v -> startSimulation());
         root.addView(simButton, buttonParams());
 
-        TextView simNote = text("Tracé Morillon → Sainte-Hermine, accéléré ×3. Sans GPS, "
+        TextView simNote = text("Lecture continue des lieux Morillon → Sainte-Hermine, sans durée imposée. Sans GPS, "
                 + "Internet nécessaire sauf si les récits du trajet ont été téléchargés.", 13, GREY, false);
         simNote.setPadding(0, dp(6), 0, 0);
         root.addView(simNote);
@@ -128,7 +128,7 @@ public class MainActivity extends Activity {
         qwenButton.setMinHeight(dp(56));
         qwenButton.setOnClickListener(v -> startActivity(new Intent(this, QwenActivity.class)));
         root.addView(qwenButton);
-        root.addView(text("Pause minimale entre les récits",14,GREY,false));
+        root.addView(text("Pause minimale entre les récits (visite réelle)",14,GREY,false));
         storyPause = new android.widget.Spinner(this);
         storyPause.setAdapter(new android.widget.ArrayAdapter<>(this,android.R.layout.simple_spinner_dropdown_item,
                 new String[]{"Rapproché · 15 secondes","Équilibré · 1 minute","Tranquille · 3 minutes"}));

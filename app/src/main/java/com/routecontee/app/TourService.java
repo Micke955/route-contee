@@ -40,7 +40,6 @@ import java.util.Locale;
 import java.util.Map;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
-import java.util.function.Consumer;
 
 /**
  * Cœur de l'application : suit la position (réelle ou simulée), cherche les lieux
@@ -84,7 +83,10 @@ public class TourService extends Service implements LocationListener {
     private AudioFocusRequest focusRequest;
     private AudioAttributes speechAttributes;
     private PowerManager.WakeLock wakeLock;
-    private Simulator simulator;
+    private SimulationPlaylist simulationPlaylist;
+    private List<double[]> simulationWindows;
+    private int simulationWindow;
+    private boolean simulationPreparedOnly;
 
     private boolean qwenOnly;
     private String qwenVoice;
@@ -134,7 +136,7 @@ public class TourService extends Service implements LocationListener {
         speechFinished(currentUtterance);
     };
     private boolean freshPosition() {
-        return positionAt > 0 && SystemClock.elapsedRealtime() - positionAt < 20000 && !locationOff;
+        return simulating ? lastLocation!=null : positionAt > 0 && SystemClock.elapsedRealtime() - positionAt < 20000 && !locationOff;
     }
     private void stopWithStatus(String message) {
         preserveStatus = true;
@@ -170,13 +172,13 @@ public class TourService extends Service implements LocationListener {
         }
         if (PrepareService.running || QwenFiles.running(this)) {stopSelf();return START_NOT_STICKY;}
         if (running) return START_NOT_STICKY; // déjà en cours : on ignore le doublon
-        qwenOnly=QwenFiles.automatic(this);
+        boolean simulate = intent.getBooleanExtra(EXTRA_SIMULATE, false);
+        qwenOnly=QwenFiles.automatic(this) || (simulate && QwenFiles.enabled(this));
         qwenVoice=QwenFiles.voice(this);
         if(qwenOnly && !QwenFiles.modelsReady(this)) {
             stopWithStatus("Téléchargez le modèle dans Voix Qwen avant de lancer le mode automatique.");return START_NOT_STICKY;
         }
 
-        boolean simulate = intent != null && intent.getBooleanExtra(EXTRA_SIMULATE, false);
         boolean hasLocation = hasFine() || hasCoarse();
         if (!simulate && !hasLocation) {
             lastStatus = "Autorisez la localisation pour lancer une vraie visite.";
@@ -239,10 +241,16 @@ public class TourService extends Service implements LocationListener {
         } else initTts();
 
         if (simulate) {
-            simulator = new Simulator(l -> onLocationChanged(l),
-                    () -> stopWithStatus("Simulation terminée : arrivée à Sainte-Hermine."));
-            simulator.start(main);
-            setStatus("Simulation : départ de Morillon vers Sainte-Hermine…");
+            List<double[]> route=java.util.Arrays.asList(SimulationRoute.MORILLON_SAINTE_HERMINE);
+            simulationPlaylist=new SimulationPlaylist(route);
+            simulationWindows=RouteGeometry.sample(route,8000);
+            if(preparedTrip!=null)simulationPlaylist.add(candidates.values());
+            simulationPreparedOnly=simulationPlaylist.size()>0;
+            candidates.clear();
+            Location first=new Location("simulation");first.setLatitude(route.get(0)[0]);first.setLongitude(route.get(0)[1]);
+            first.setAccuracy(5);first.setSpeed(0);first.setTime(System.currentTimeMillis());
+            setStatus("Simulation en lecture continue : Morillon → Sainte-Hermine. Chaque récit attend son tour.");
+            onLocationChanged(first);
         } else {
             startLocationUpdates();
         }
@@ -256,7 +264,6 @@ public class TourService extends Service implements LocationListener {
         simulating = false;
         main.removeCallbacksAndMessages(null);
         stopLocationUpdates();
-        if (simulator != null) simulator.stop();
         if (tts != null) {
             tts.setOnUtteranceProgressListener(null);
             tts.stop();
@@ -378,6 +385,7 @@ public class TourService extends Service implements LocationListener {
     // ------------------------------------------------------------------
 
     private void maybeFetch(Location loc) {
+        if(simulating){fetchSimulationWindow();return;}
         if (offlineOnly || queryInFlight) return;
         if (SystemClock.elapsedRealtime() - lastQueryFailure < NETWORK_RETRY_DELAY) return;
         if (!freshPosition() || Float.isNaN(heading)) return;
@@ -412,6 +420,28 @@ public class TourService extends Service implements LocationListener {
         }
     }
 
+    private void fetchSimulationWindow() {
+        if(!alive || simulationPlaylist==null || queryInFlight || simulationPlaylist.peek()!=null)return;
+        if(simulationPreparedOnly || simulationWindow>=simulationWindows.size() || offlineOnly) {
+            if(currentUtterance==null)stopWithStatus("Simulation terminée : tous les récits disponibles ont été parcourus.");return;
+        }
+        if(SystemClock.elapsedRealtime()-lastQueryFailure<NETWORK_RETRY_DELAY)return;
+        final double[] point=simulationWindows.get(simulationWindow);queryInFlight=true;
+        if(currentUtterance==null)setStatus("Simulation : recherche des lieux · étape "+(simulationWindow+1)+" / "+simulationWindows.size());
+        network.execute(()->{
+            List<NarrationLogic.Poi> found=null;
+            try{found=WikiClient.fetchAround(point[0],point[1]);}catch(Exception ignored){}
+            final List<NarrationLogic.Poi> result=found;
+            main.post(()->{
+                if(!alive)return;queryInFlight=false;
+                if(result==null){lastQueryFailure=SystemClock.elapsedRealtime();setStatus("Simulation : réseau indisponible, nouvel essai dans 20 secondes.");return;}
+                simulationWindow++;
+                result.removeIf(p->HistoryStore.isTold(this,p.id));simulationPlaylist.add(result);
+                maybePrepareQwen();tryNarrate(lastLocation);
+                if(simulationPlaylist.peek()==null)main.post(()->fetchSimulationWindow());
+            });
+        });
+    }
     private void onFetchResult(List<NarrationLogic.Poi> found, Location at, double queriedDistance) {
         if (!alive) return;
         queryInFlight = false;
@@ -444,28 +474,38 @@ public class TourService extends Service implements LocationListener {
     private void tryNarrate(Location loc) {
         if (!alive || !running || loc == null || !freshPosition() || (!qwenOnly && !ttsReady) || currentUtterance != null) return;
         long sinceLast = SystemClock.elapsedRealtime() - lastSpeechEnd;
-        if (sinceLast < gapBetweenStories) {
+        if (!simulating && sinceLast < gapBetweenStories) {
             scheduleRecheck(gapBetweenStories - sinceLast + 200);
             return;
         }
 
         // Les lieux remis à zéro ou déjà racontés ailleurs sont réévalués ici.
         candidates.values().removeIf(p -> HistoryStore.isTold(this, p.id));
-        java.util.Collection<NarrationLogic.Poi> eligible=preparedTrip==null?candidates.values():new ArrayList<>(candidates.values());
-        if(qwenOnly) {
-            List<NarrationLogic.Poi> ready=new ArrayList<>();
-            for(NarrationLogic.Poi p:qwenPlan.upcoming(eligible,loc.getLatitude(),loc.getLongitude(),heading,speed,simulating)) {
-                if(!QwenFiles.ready(QwenFiles.story(this,p,qwenVoice)))continue;
-                double d=NarrationLogic.distance(loc.getLatitude(),loc.getLongitude(),p.lat,p.lon);
-                double rel=Float.isNaN(heading)?0:NarrationLogic.angleDiff(NarrationLogic.bearing(loc.getLatitude(),loc.getLongitude(),p.lat,p.lon),heading);
-                boolean complete=true;
-                for(String part:QwenPlan.introParts(new NarrationLogic.Choice(p,d,rel),!Float.isNaN(heading)))if(!QwenFiles.ready(QwenFiles.fragment(this,part,qwenVoice)))complete=false;
-                if(complete)ready.add(p);
+        NarrationLogic.Choice choice;
+        if(simulating) {
+            if(simulationPlaylist==null)return;
+            while(simulationPlaylist.peek()!=null && HistoryStore.isTold(this,simulationPlaylist.peek().id))simulationPlaylist.advance();
+            NarrationLogic.Poi next=simulationPlaylist.peek();
+            if(next==null){fetchSimulationWindow();return;}
+            if(qwenOnly && !QwenFiles.ready(QwenFiles.story(this,next,qwenVoice))){maybePrepareQwen();return;}
+            choice=new NarrationLogic.Choice(next,0,0);
+        }else {
+            java.util.Collection<NarrationLogic.Poi> eligible=preparedTrip==null?candidates.values():new ArrayList<>(candidates.values());
+            if(qwenOnly) {
+                List<NarrationLogic.Poi> ready=new ArrayList<>();
+                for(NarrationLogic.Poi p:qwenPlan.upcoming(eligible,loc.getLatitude(),loc.getLongitude(),heading,speed,simulating)) {
+                    if(!QwenFiles.ready(QwenFiles.story(this,p,qwenVoice)))continue;
+                    double d=NarrationLogic.distance(loc.getLatitude(),loc.getLongitude(),p.lat,p.lon);
+                    double rel=Float.isNaN(heading)?0:NarrationLogic.angleDiff(NarrationLogic.bearing(loc.getLatitude(),loc.getLongitude(),p.lat,p.lon),heading);
+                    boolean complete=true;
+                    for(String part:QwenPlan.introParts(new NarrationLogic.Choice(p,d,rel),!Float.isNaN(heading)))if(!QwenFiles.ready(QwenFiles.fragment(this,part,qwenVoice)))complete=false;
+                    if(complete)ready.add(p);
+                }
+                eligible=ready;
             }
-            eligible=ready;
+            choice = NarrationLogic.choose(eligible,
+                    loc.getLatitude(), loc.getLongitude(), heading, speed);
         }
-        NarrationLogic.Choice choice = NarrationLogic.choose(eligible,
-                loc.getLatitude(), loc.getLongitude(), heading, speed);
         if (choice == null) return;
 
         // Pas de récit pendant un appel ou si un autre son prioritaire joue.
@@ -477,7 +517,8 @@ public class TourService extends Service implements LocationListener {
         }
 
         NarrationLogic.Poi p = choice.poi;
-        candidates.remove(p.id);
+        if(simulating)simulationPlaylist.advance();
+        else candidates.remove(p.id);
         if (!HistoryStore.markTold(this, p.id, p.title)) {
             abandonFocus();
             setStatus("Impossible d’enregistrer l’historique : récit annulé.");
@@ -485,14 +526,14 @@ public class TourService extends Service implements LocationListener {
         }
         if(qwenOnly) {
             pendingClips.clear();
-            for(String part:QwenPlan.introParts(choice,!Float.isNaN(heading)))pendingClips.add(QwenFiles.fragment(this,part,qwenVoice));
+            if(!simulating)for(String part:QwenPlan.introParts(choice,!Float.isNaN(heading)))pendingClips.add(QwenFiles.fragment(this,part,qwenVoice));
             pendingClips.add(QwenFiles.story(this,p,qwenVoice));
             currentUtterance="poi-"+p.id;pendingBody=null;
             pendingQwen=pendingClips.removeFirst();
             main.removeCallbacks(speechTimeout);main.postDelayed(speechTimeout,120000);
             setStatus("🔊 Qwen : "+p.title);startQwenAudio(currentUtterance);return;
         }
-        String intro = NarrationLogic.intro(choice, !Float.isNaN(heading));
+        String intro = simulating?p.title+".":NarrationLogic.intro(choice, !Float.isNaN(heading));
         File preparedAudio = QwenFiles.story(this, p, QwenFiles.voice(this));
         boolean useQwen = QwenFiles.enabled(this) && QwenFiles.ready(preparedAudio);
         pendingQwen = useQwen ? preparedAudio : null;
@@ -511,6 +552,17 @@ public class TourService extends Service implements LocationListener {
         if(!alive || !running || !qwenOnly || qwenLive==null || !qwenLive.idle() || !freshPosition())return;
         PowerManager pm=(PowerManager)getSystemService(POWER_SERVICE);
         if(Build.VERSION.SDK_INT>=29 && pm.getCurrentThermalStatus()>=PowerManager.THERMAL_STATUS_SEVERE){pauseQwen("Téléphone trop chaud. Laissez-le refroidir puis relancez la visite.");return;}
+        if(simulating) {
+            NarrationLogic.Poi next=simulationPlaylist==null?null:simulationPlaylist.peek();
+            if(next==null)return;
+            File file=QwenFiles.story(this,next,qwenVoice);
+            if(!QwenFiles.ready(file)) {
+                generatingCharacters=next.text.length();
+                if(currentUtterance==null)setStatus("Simulation : Qwen prépare "+next.title+". Lecture dès que l’audio est prêt.");
+                qwenLive.generate(file,next.text);
+            }
+            return;
+        }
         List<NarrationLogic.Poi> upcoming=qwenPlan.upcoming(candidates.values(),lastLocation.getLatitude(),lastLocation.getLongitude(),heading,speed,simulating);
         upcoming.removeIf(p->HistoryStore.isTold(this,p.id));
         if(upcoming.isEmpty())return;
@@ -649,7 +701,7 @@ public class TourService extends Service implements LocationListener {
         lastSpeechEnd = SystemClock.elapsedRealtime();
         abandonFocus();
         if (lastLocation != null) setStatus("En route… à l'écoute du prochain lieu.");
-        scheduleRecheck(gapBetweenStories + 200);
+        scheduleRecheck(simulating?200:gapBetweenStories + 200);
     }
 
     /** Appel entrant, autre application qui prend le son… */
@@ -716,78 +768,4 @@ public class TourService extends Service implements LocationListener {
                 .build();
     }
 
-    // ------------------------------------------------------------------
-    // Simulation Morillon → Sainte-Hermine (positions fictives internes, le GPS du
-    // téléphone n'est jamais remplacé)
-    // ------------------------------------------------------------------
-
-    static final class Simulator {
-        static final double[][] ROUTE = SimulationRoute.MORILLON_SAINTE_HERMINE;
-        /** Vitesse annoncée au moteur : 130 km/h (l'anticipation se calcule là-dessus). */
-        static final float REPORTED_SPEED = 130f / 3.6f;
-        /** Déplacement réel par seconde : 130 km/h accéléré 3 fois. */
-        static final double STEP = REPORTED_SPEED * 3;
-
-        private final Consumer<Location> sink;
-        private final Runnable onFinish;
-        private Handler handler;
-        private int seg = 0;
-        private double pos = 0;
-        private boolean stopped = false;
-
-        Simulator(Consumer<Location> sink, Runnable onFinish) {
-            this.sink = sink;
-            this.onFinish = onFinish;
-        }
-
-        void start(Handler h) {
-            handler = h;
-            handler.post(tick);
-        }
-
-        void stop() {
-            stopped = true;
-            if (handler != null) handler.removeCallbacks(tick);
-        }
-
-        private final Runnable tick = new Runnable() {
-            @Override
-            public void run() {
-                if (stopped) return;
-                double remaining = STEP;
-                while (true) {
-                    if (seg >= ROUTE.length - 1) {
-                        stopped = true;
-                        onFinish.run();
-                        return;
-                    }
-                    double len = segLength(seg);
-                    if (pos + remaining <= len) {
-                        pos += remaining;
-                        break;
-                    }
-                    remaining -= (len - pos);
-                    pos = 0;
-                    seg++;
-                }
-                double[] a = ROUTE[seg];
-                double[] b = ROUTE[seg + 1];
-                double f = pos / segLength(seg);
-
-                Location l = new Location("simulation");
-                l.setLatitude(a[0] + (b[0] - a[0]) * f);
-                l.setLongitude(a[1] + (b[1] - a[1]) * f);
-                l.setSpeed(REPORTED_SPEED);
-                l.setBearing((float) NarrationLogic.bearing(a[0], a[1], b[0], b[1]));
-                l.setAccuracy(5);
-                l.setTime(System.currentTimeMillis());
-                sink.accept(l);
-                handler.postDelayed(this, 1000);
-            }
-        };
-
-        private static double segLength(int i) {
-            return NarrationLogic.distance(ROUTE[i][0], ROUTE[i][1], ROUTE[i + 1][0], ROUTE[i + 1][1]);
-        }
-    }
 }
