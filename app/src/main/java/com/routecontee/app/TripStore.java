@@ -18,11 +18,21 @@ final class TripStore {
         final double meters;
         final long savedAt;
         final List<NarrationLogic.Poi> places;
+        final List<Municipality> communes;
+        final int referenceCount;
+        final long referenceDate;
+        final String via,notice;
         Trip(String from,String to,double meters,long savedAt,List<NarrationLogic.Poi> places) {
+            this(from,to,meters,savedAt,places,Collections.emptyList(),0,0,"","");
+        }
+        Trip(String from,String to,double meters,long savedAt,List<NarrationLogic.Poi> places,List<Municipality> communes,
+             int referenceCount,long referenceDate,String via,String notice) {
             this.from=from;this.to=to;this.meters=meters;this.savedAt=savedAt;
+            this.communes=Collections.unmodifiableList(new ArrayList<>(communes));
+            this.referenceCount=referenceCount;this.referenceDate=referenceDate;this.via=via;this.notice=notice;
             this.places=Collections.unmodifiableList(new ArrayList<>(places));
         }
-        String summary() {return from+" → "+to+"\n"+Math.round(meters/1000)+" km · "+places.size()+" lieux téléchargés";}
+        String summary() {return from+" → "+to+(via.isEmpty()?"":"\nVia "+via)+"\n"+Math.round(meters/1000)+" km · "+places.size()+" récits téléchargés"+(referenceCount>0?"\n"+communes.size()+" communes repérées près du trajet":"")+(notice.isEmpty()?"":"\n"+notice);}
     }
     private static boolean loaded;
     private static Trip cached;
@@ -32,23 +42,34 @@ final class TripStore {
         if(loaded)return cached;
         try {
             JSONObject o=new JSONObject(new String(file(c).readFully(),StandardCharsets.UTF_8));
-            if(o.getInt("version")!=1)throw new IOException("Format de trajet inconnu");
+            if(o.getInt("version")<1 || o.getInt("version")>2)throw new IOException("Format de trajet inconnu");
             List<NarrationLogic.Poi> places=new ArrayList<>();JSONArray a=o.getJSONArray("places");
             for(int i=0;i<a.length();i++) {
                 JSONObject p=a.getJSONObject(i);
                 places.add(new NarrationLogic.Poi(p.getLong("id"),p.getString("title"),p.getDouble("lat"),p.getDouble("lon"),p.getString("text"),p.getInt("length")));
             }
-            cached=new Trip(o.getString("from"),o.getString("to"),o.getDouble("meters"),o.getLong("savedAt"),places);
+            List<Municipality> communes=new ArrayList<>();JSONArray towns=o.optJSONArray("communes");
+            if(towns!=null)for(int i=0;i<towns.length();i++) {
+                JSONObject entry=towns.getJSONObject(i);
+                Municipality town=new Municipality(entry.getString("code"),entry.getString("name"),entry.getString("department"),entry.getDouble("lat"),entry.getDouble("lon"));
+                town.articleId=entry.optLong("articleId");communes.add(town);
+            }
+            cached=new Trip(o.getString("from"),o.getString("to"),o.getDouble("meters"),o.getLong("savedAt"),places,communes,
+                    o.optInt("referenceCount"),o.optLong("referenceDate"),o.optString("via"),o.optString("notice"));
         } catch(Exception e) {cached=null;}
         loaded=true;return cached;
     }
     static synchronized void save(Context c,Trip trip) throws Exception {
-        JSONObject o=new JSONObject().put("version",1).put("from",trip.from).put("to",trip.to)
+        JSONObject o=new JSONObject().put("version",2).put("from",trip.from).put("to",trip.to)
                 .put("meters",trip.meters).put("savedAt",trip.savedAt);
         JSONArray a=new JSONArray();
         for(NarrationLogic.Poi p:trip.places) a.put(new JSONObject().put("id",p.id).put("title",p.title)
                 .put("lat",p.lat).put("lon",p.lon).put("text",p.text).put("length",p.length));
-        o.put("places",a);
+        o.put("places",a).put("referenceCount",trip.referenceCount).put("referenceDate",trip.referenceDate).put("via",trip.via).put("notice",trip.notice);
+        JSONArray towns=new JSONArray();
+        for(Municipality town:trip.communes)towns.put(new JSONObject().put("code",town.code).put("name",town.name).put("department",town.department)
+                .put("lat",town.lat).put("lon",town.lon).put("articleId",town.articleId));
+        o.put("communes",towns);
         AtomicFile target=file(c);FileOutputStream stream=null;
         try {
             stream=target.startWrite();stream.write(o.toString().getBytes(StandardCharsets.UTF_8));

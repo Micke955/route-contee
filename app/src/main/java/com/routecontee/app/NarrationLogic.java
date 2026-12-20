@@ -208,4 +208,8 @@ public final class NarrationLogic {
         String dist = km <= 1 ? "à environ un kilomètre" : "à environ " + km + " kilomètres";
         return side + ", " + dist + " : " + name + ".";
     }
+    /** Minimum silence after a completed/interrupted narration; choice 0 preserves v0.4. */
+    public static long pauseMillis(int choice) {
+        switch(choice) {case 1:return 60000;case 2:return 180000;default:return 15000;}
+    }
 }

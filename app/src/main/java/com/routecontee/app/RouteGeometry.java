@@ -45,4 +45,16 @@ public final class RouteGeometry {
         }
         return best;
     }
+
+    public static String routeCoordinates(List<double[]> stops) {
+        if(stops.size()<2 || stops.size()>8)throw new IllegalArgumentException("Entre deux et huit points sont nécessaires");
+        StringBuilder text=new StringBuilder();
+        for(double[] p:stops) {
+            if(p.length!=2 || !Double.isFinite(p[0]) || !Double.isFinite(p[1]) || Math.abs(p[0])>90 || Math.abs(p[1])>180)
+                throw new IllegalArgumentException("Coordonnées invalides");
+            if(text.length()>0)text.append(';');
+            text.append(String.format(java.util.Locale.US,"%.6f,%.6f",p[1],p[0]));
+        }
+        return text.toString();
+    }
 }

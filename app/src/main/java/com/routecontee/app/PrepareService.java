@@ -47,7 +47,10 @@ public final class PrepareService extends Service {
             final double a=intent.getDoubleExtra("a",0),b=intent.getDoubleExtra("b",0),c=intent.getDoubleExtra("c",0),d=intent.getDoubleExtra("d",0);
             worker.execute(()-> {
                 try {
-                    TripStore.Trip trip=TripDownloader.download(from,to,a,b,c,d,message->main.post(()->{
+                    java.util.List<double[]> via=new java.util.ArrayList<>();
+                    double[] points=intent.getDoubleArrayExtra("viaPoints");
+                    if(points!=null){if(points.length%2!=0 || points.length>12)throw new IllegalArgumentException("Étapes invalides");for(int n=0;n<points.length;n+=2)via.add(new double[]{points[n],points[n+1]});}
+                    TripStore.Trip trip=TripDownloader.download(this,from,to,a,b,c,d,via,intent.getStringExtra("viaLabel")==null?"":intent.getStringExtra("viaLabel"),message->main.post(()->{
                         if(!alive)return;
                         status=message;
                         if(wake!=null)wake.acquire(20*60*1000L);
@@ -58,7 +61,7 @@ public final class PrepareService extends Service {
                     main.post(()->{
                         if(!alive)return;
                         TripStore.setEnabled(this,true);
-                        finished=true;status="Prêt : "+trip.places.size()+" récits téléchargés. "+from+" → "+to;
+                        finished=true;status="Prêt : "+trip.places.size()+" récits et "+trip.communes.size()+" communes repérées. "+from+" → "+to;
                         stopSelf();
                     });
                 } catch(Exception e) {

@@ -54,6 +54,7 @@ public class MainActivity extends Activity {
     private Button simButton;
     private Button tripButton;
     private Button qwenButton;
+    private android.widget.Spinner storyPause;
     private TextView tripSummary;
     private Button voiceButton;
     private Button locationButton;
@@ -127,6 +128,18 @@ public class MainActivity extends Activity {
         qwenButton.setMinHeight(dp(56));
         qwenButton.setOnClickListener(v -> startActivity(new Intent(this, QwenActivity.class)));
         root.addView(qwenButton);
+        root.addView(text("Pause minimale entre les récits",14,GREY,false));
+        storyPause = new android.widget.Spinner(this);
+        storyPause.setAdapter(new android.widget.ArrayAdapter<>(this,android.R.layout.simple_spinner_dropdown_item,
+                new String[]{"Rapproché · 15 secondes","Équilibré · 1 minute","Tranquille · 3 minutes"}));
+        storyPause.setSelection(getSharedPreferences("tour-options",0).getInt("pause",0));
+        storyPause.setOnItemSelectedListener(new android.widget.AdapterView.OnItemSelectedListener(){
+            public void onNothingSelected(android.widget.AdapterView<?> a) { }
+            public void onItemSelected(android.widget.AdapterView<?> a,View view,int position,long id) {
+                getSharedPreferences("tour-options",0).edit().putInt("pause",position).apply();
+            }
+        });
+        root.addView(storyPause);
 
         TextView historyTitle = text("Déjà raconté", 19, Color.WHITE, true);
         historyTitle.setPadding(0, dp(20), 0, dp(6));
@@ -179,6 +192,7 @@ public class MainActivity extends Activity {
                 + (TripStore.enabled(this) ? (TripStore.offlineOnly(this) ? " · hors ligne uniquement" : " · complément en ligne activé") : " · non utilisé"));
         tripButton.setText(PrepareService.running ? "Voir / annuler le téléchargement" : "Préparer / gérer mon trajet");
         boolean running = TourService.running;
+        storyPause.setEnabled(!running);
         startButton.setText(running
                 ? (TourService.simulating ? "Arrêter la simulation" : "Arrêter la visite")
                 : "Démarrer la visite");

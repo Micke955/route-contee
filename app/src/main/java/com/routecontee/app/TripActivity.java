@@ -30,9 +30,10 @@ import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 
 public final class TripActivity extends Activity {
-    private EditText from,to;
+    private EditText from,to,via;
+    private CheckBox pilot;
     private TextView progress,summary;
-    private Button prepare,clear,browse;
+    private Button prepare,clear,browse,towns;
     private CheckBox enabled,offline;
     private boolean resolving,rendering;
     private final Handler main=new Handler(Looper.getMainLooper());
@@ -55,6 +56,11 @@ public final class TripActivity extends Activity {
         label(page,"Téléchargez les récits avant de partir. Un trajet enregistré à la fois, jusqu’à 1 500 km.",16);
         from=field(page,"Départ : ville, pays",1001);to=field(page,"Destination : ville, pays",1002);
         if(state==null){from.setText("Paris, France");to.setText("Lille, France");}
+        via=field(page,"Étapes facultatives, séparées par ;",1003);
+        label(page,"Jusqu’à 6 étapes : villes ou coordonnées latitude,longitude. Une étape en ville peut imposer un détour dans son centre.",14);
+        pilot=new CheckBox(this);pilot.setId(1004);pilot.setText("Parcours pilote Morillon → Sainte-Hermine, par la N145 et la D942");pilot.setTextColor(Color.WHITE);page.addView(pilot);
+        pilot.setOnCheckedChangeListener((b,v)->{if(v){from.setText("Morillon, France");to.setText("Sainte-Hermine, France");via.setText("");}render();});
+        label(page,"Le parcours pilote impose deux passages sur des routes près de Guéret et du Dorat, sans imposer leurs centres-villes. Le calcul reste celui d’OSRM : ce n’est pas une importation du tracé ni du trafic Google Maps.",14);
         prepare=button(page,"Chercher et préparer le trajet");prepare.setOnClickListener(v->{
             if(PrepareService.running){stopService(new Intent(this,PrepareService.class));return;}
             if(Build.VERSION.SDK_INT>=33 && checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS)!=PackageManager.PERMISSION_GRANTED)
@@ -68,35 +74,54 @@ public final class TripActivity extends Activity {
         offline.setOnCheckedChangeListener((b,v)->{if(!rendering)TripStore.setOfflineOnly(this,v);});
         label(page,"Sans ce dernier choix, les récits téléchargés sont utilisés et la recherche en ligne complète les lieux. Pour écouter sans réseau, installez aussi une voix française hors ligne dans Android.",15);
         browse=button(page,"Voir les récits téléchargés");browse.setOnClickListener(v->showPlaces());
+        towns=button(page,"Voir les communes repérées");towns.setOnClickListener(v->showCommunes());
         clear=button(page,"Supprimer le trajet téléchargé");clear.setOnClickListener(v->new AlertDialog.Builder(this).setMessage("Supprimer le trajet et ses récits ? L’historique des lieux entendus sera conservé.").setNegativeButton("Annuler",null).setPositiveButton("Supprimer",(d,w)->{if(!TourService.running && !PrepareService.running && !QwenFiles.running(this)){TripStore.clear(this);render();}}).show());
         button(page,"Réglages de la voix française").setOnClickListener(v->{try{startActivity(new Intent("com.android.settings.TTS_SETTINGS"));}catch(Exception e){startActivity(new Intent(android.provider.Settings.ACTION_SETTINGS));}});
-        label(page,"La préparation envoie les villes au service de localisation Android, les extrémités du trajet à OSRM/FOSSGIS et des points du parcours à Wikipédia. Les récits sont stockés sur ce téléphone. La recherche dépend de la disponibilité de ces services publics.",14);
-        label(page,"Itinéraires OSRM / FOSSGIS · Données © contributeurs OpenStreetMap (ODbL). Récits Wikipédia (CC BY-SA 4.0), abrégés pour l’oral. Le nombre téléchargé n’est pas le nombre garanti de récits entendus.",14);
+        label(page,"La préparation envoie les villes au service de localisation Android, les points de passage à OSRM/FOSSGIS et des points du parcours à Wikipédia. Les communes sont référencées par l’API Géo publique ; les récits associés sont vérifiés avec les codes INSEE de Wikidata. Les récits sont stockés sur ce téléphone. La recherche dépend de la disponibilité de ces services publics.",14);
+        label(page,"Itinéraires OSRM / FOSSGIS · Données © contributeurs OpenStreetMap (ODbL). Référentiel administratif : API Géo (Insee / données géographiques ouvertes, dont OpenStreetMap). Correspondances Wikidata : CC0. Récits Wikipédia (CC BY-SA 4.0), abrégés pour l’oral. Le nombre téléchargé n’est pas le nombre garanti de récits entendus.",14);
         button(page,"OpenStreetMap · consulter / corriger la carte").setOnClickListener(v->open("https://www.openstreetmap.org"));
     }
     @Override public void onRequestPermissionsResult(int code,String[] p,int[] result){super.onRequestPermissionsResult(code,p,result);if(code==20)resolve();}
     private void resolve() {
         if(resolving || TourService.running || PrepareService.running || QwenFiles.running(this))return;
         final String a=from.getText().toString().trim(),b=to.getText().toString().trim();
+        final boolean usePilot=pilot.isChecked();
+        final List<String> queries=new ArrayList<>();
+        if(!usePilot)for(String q:via.getText().toString().split(";"))if(!q.trim().isEmpty())queries.add(q.trim());
         if(a.isEmpty() || b.isEmpty()){progress.setText("Renseignez le départ et la destination.");return;}
-        resolving=true;render();progress.setText("Recherche des villes…");
+        if(queries.size()>6){progress.setText("Six étapes au maximum.");return;}
+        resolving=true;render();progress.setText("Recherche des villes et étapes…");
         worker.execute(()->{
             try {
                 List<Address> starts=geocode(a),ends=geocode(b);
+                List<List<Address>> options=new ArrayList<>();
+                for(String query:queries)options.add(geocode(query));
                 main.post(()->{
                     if(isFinishing() || isDestroyed())return;
                     choose("Choisir le départ",starts,start->choose("Choisir la destination",ends,end->{
-                        resolving=false;
-                        String fromLabel=addressLabel(start),toLabel=addressLabel(end);
-                        new AlertDialog.Builder(this).setTitle("Préparer ce trajet ?")
-                            .setMessage(fromLabel+" → "+toLabel+"\nItinéraire voiture calculé par OSRM. Téléchargement de quelques minutes selon le trajet ; le précédent reste disponible en cas d’échec.")
-                            .setNegativeButton("Annuler",(d,w)->render())
-                            .setPositiveButton("Télécharger",(d,w)->startDownload(start,end,fromLabel,toLabel)).show();
-                        render();
+                        List<Address> selected=new ArrayList<>();
+                        if(usePilot){
+                            Address first=new Address(Locale.FRANCE);first.setLatitude(46.183395);first.setLongitude(1.872810);first.setAddressLine(0,"N145 près de Guéret");
+                            Address second=new Address(Locale.FRANCE);second.setLatitude(46.213272);second.setLongitude(1.079346);second.setAddressLine(0,"D942 près du Dorat");
+                            selected.add(first);selected.add(second);confirmDownload(start,end,selected);
+                        }else chooseSteps(start,end,options,0,selected);
                     }));
                 });
             }catch(Exception e){main.post(()->{resolving=false;if(!isDestroyed()){render();progress.setText("Recherche impossible : "+e.getMessage());}});}
         });
+    }
+    private void chooseSteps(Address start,Address end,List<List<Address>> options,int at,List<Address> selected) {
+        if(at==options.size()){confirmDownload(start,end,selected);return;}
+        choose("Étape "+(at+1)+" / "+options.size(),options.get(at),choice->{selected.add(choice);chooseSteps(start,end,options,at+1,selected);});
+    }
+    private void confirmDownload(Address start,Address end,List<Address> stops) {
+        resolving=false;String fromLabel=addressLabel(start),toLabel=addressLabel(end);
+        List<String> labels=new ArrayList<>();for(Address step:stops)labels.add(addressLabel(step));String viaLabel=String.join(" → ",labels);
+        new AlertDialog.Builder(this).setTitle("Préparer ce trajet ?")
+            .setMessage(fromLabel+" → "+toLabel+(viaLabel.isEmpty()?"":"\nVia "+viaLabel)+"\nItinéraire OSRM et sélection de récits près du tracé. Le référentiel des communes est téléchargé au premier usage. La préparation peut prendre plusieurs minutes.")
+            .setNegativeButton("Annuler",(d,w)->render())
+            .setPositiveButton("Télécharger",(d,w)->startDownload(start,end,fromLabel,toLabel,stops,viaLabel)).show();
+        render();
     }
     @SuppressWarnings("deprecation")
     private List<Address> geocode(String query) throws IOException {
@@ -120,10 +145,12 @@ public final class TripActivity extends Activity {
                 .setNegativeButton("Annuler",(d,w)->{resolving=false;render();})
                 .setOnCancelListener(d->{resolving=false;render();}).show();
     }
-    private void startDownload(Address a,Address b,String aLabel,String bLabel) {
+    private void startDownload(Address a,Address b,String aLabel,String bLabel,List<Address> stops,String viaLabel) {
         if(TourService.running || PrepareService.running || QwenFiles.running(this))return;
         Intent i=new Intent(this,PrepareService.class).putExtra("from",aLabel).putExtra("to",bLabel)
                 .putExtra("a",a.getLatitude()).putExtra("b",a.getLongitude()).putExtra("c",b.getLatitude()).putExtra("d",b.getLongitude());
+        double[] points=new double[stops.size()*2];for(int n=0;n<stops.size();n++){points[n*2]=stops.get(n).getLatitude();points[n*2+1]=stops.get(n).getLongitude();}
+        i.putExtra("viaPoints",points).putExtra("viaLabel",viaLabel);
         try{startForegroundService(i);}catch(Exception e){progress.setText("Impossible de démarrer la préparation.");}
     }
     private void render() {
@@ -134,7 +161,7 @@ public final class TripActivity extends Activity {
         summary.setText(trip==null?"Aucun trajet téléchargé.":trip.summary()+"\nEnregistré le "+DateFormat.getDateTimeInstance(DateFormat.SHORT,DateFormat.SHORT,Locale.FRANCE).format(new Date(trip.savedAt)));
         rendering=true;enabled.setChecked(trip!=null && TripStore.enabled(this));offline.setChecked(TripStore.offlineOnly(this));rendering=false;
         enabled.setEnabled(!busy && trip!=null);offline.setEnabled(!busy && trip!=null);clear.setEnabled(!busy && trip!=null);browse.setEnabled(trip!=null);
-        from.setEnabled(!busy);to.setEnabled(!busy);
+        from.setEnabled(!busy && !pilot.isChecked());to.setEnabled(!busy && !pilot.isChecked());via.setEnabled(!busy && !pilot.isChecked());pilot.setEnabled(!busy);towns.setEnabled(trip!=null && trip.referenceCount>0);
     }
     private void showPlaces() {
         TripStore.Trip trip=TripStore.load(this);if(trip==null)return;
@@ -145,6 +172,22 @@ public final class TripActivity extends Activity {
                 .setPositiveButton("Article et auteurs",(dialog,which)->open("https://fr.wikipedia.org/?curid="+p.id))
                 .setNegativeButton("Fermer",null).show();
         }).setNegativeButton("Fermer",null).show();
+    }
+    private void showCommunes() {
+        TripStore.Trip trip=TripStore.load(this);if(trip==null)return;
+        String[] names=new String[trip.communes.size()];for(int i=0;i<names.length;i++){Municipality c=trip.communes.get(i);names[i]=c.name+" ("+c.department+")"+(c.articleId>0?" · récit associé":" · référencée");}
+        String date=DateFormat.getDateInstance(DateFormat.SHORT,Locale.FRANCE).format(new Date(trip.referenceDate));
+        new AlertDialog.Builder(this).setTitle(trip.communes.size()+" communes proches du tracé")
+            .setItems(names,(d,w)->{
+                Municipality c=trip.communes.get(w);
+                String message="Code INSEE : "+c.code+"\nDépartement : "+c.department+"\nCentre à moins de 4 km du tracé calculé. Cela ne signifie pas que la route entre dans son territoire.\nRéférentiel : "+trip.referenceCount+" communes, consulté le "+date+".\n"+(c.articleId>0?"Récit Wikipédia associé par le code INSEE dans Wikidata.":"Aucun récit associé au code INSEE n’a été trouvé. Aucun texte n’est inventé.");
+                AlertDialog.Builder dialog=new AlertDialog.Builder(this).setTitle(c.name).setMessage(message).setNegativeButton("Fermer",null);
+                if(c.articleId>0)dialog.setPositiveButton("Lire le récit",(a,b)->{
+                    for(NarrationLogic.Poi place:trip.places)if(place.id==c.articleId){new AlertDialog.Builder(this).setTitle(place.title).setMessage(place.text+"\nSource : Wikipédia, texte abrégé (CC BY-SA 4.0).")
+                        .setPositiveButton("Article et auteurs",(f,g)->open("https://fr.wikipedia.org/?curid="+place.id)).setNegativeButton("Fermer",null).show();break;}
+                });
+                dialog.show();
+            }).setNegativeButton("Fermer",null).show();
     }
     private void open(String url){try{startActivity(new Intent(Intent.ACTION_VIEW,Uri.parse(url)));}catch(Exception ignored){}}
     @Override protected void onResume(){super.onResume();main.post(tick);}

@@ -55,7 +55,7 @@ public class TourService extends Service implements LocationListener {
     private static final String CHANNEL = "visite";
     private static final int NOTIF_ID = 42;
 
-    private static final long GAP_BETWEEN_STORIES = 15_000;
+    private long gapBetweenStories = 15_000;
     private static final long FOCUS_RETRY_DELAY = 10_000;
     private static final double LOOKAHEAD = 4_000;
     private static final float REFETCH_DISTANCE = 2_000;
@@ -185,6 +185,7 @@ public class TourService extends Service implements LocationListener {
             return START_NOT_STICKY;
         }
 
+        gapBetweenStories = NarrationLogic.pauseMillis(getSharedPreferences("tour-options",0).getInt("pause",0));
         running = true;
         simulating = simulate;
         voiceMissing = false;
@@ -403,8 +404,8 @@ public class TourService extends Service implements LocationListener {
     private void tryNarrate(Location loc) {
         if (!alive || !running || loc == null || !freshPosition() || !ttsReady || currentUtterance != null) return;
         long sinceLast = SystemClock.elapsedRealtime() - lastSpeechEnd;
-        if (sinceLast < GAP_BETWEEN_STORIES) {
-            scheduleRecheck(GAP_BETWEEN_STORIES - sinceLast + 200);
+        if (sinceLast < gapBetweenStories) {
+            scheduleRecheck(gapBetweenStories - sinceLast + 200);
             return;
         }
 
@@ -554,7 +555,7 @@ public class TourService extends Service implements LocationListener {
         lastSpeechEnd = SystemClock.elapsedRealtime();
         abandonFocus();
         if (lastLocation != null) setStatus("En route… à l'écoute du prochain lieu.");
-        scheduleRecheck(GAP_BETWEEN_STORIES + 200);
+        scheduleRecheck(gapBetweenStories + 200);
     }
 
     /** Appel entrant, autre application qui prend le son… */

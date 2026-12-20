@@ -1,4 +1,4 @@
-# Route Contée — version 0.2
+# Route Contée
 
 Guide audio automatique pour la voiture. L'application suit votre position, repère les lieux
 intéressants devant vous sur Wikipédia (en français) et les raconte à voix haute, avec le côté
@@ -59,7 +59,7 @@ Le rapport Lint est dans l'artefact « RouteContee » de chaque exécution.
 
 ## Hors de cette version
 
-Mode hors ligne, réécriture des récits par IA, voix plus naturelle, Android Auto.
+Réécriture des récits par IA et Android Auto. Les versions ci-dessous ajoutent les textes hors ligne et la voix Qwen locale.
 
 Contenu : Wikipédia, licence CC BY-SA 4.0.
 
@@ -135,3 +135,33 @@ Le modèle nécessite un appareil **arm64-v8a**. Cette version conserve minSdk 2
 Les licences MIT du moteur/du code de build et de GGML, ainsi que la licence Apache 2.0 des modèles, sont intégrées dans **Licences du moteur et du modèle**. Les textes Wikipédia conservent leurs obligations d’attribution et leur licence propre.
 
 La compilation ne mesure pas les performances sur un S20 FE. Le premier essai court sur appareil est indispensable ; ne pas annoncer une génération en temps réel sur la seule base du build réussi.
+
+## v0.5 — communes référencées et trajet pilote
+
+La préparation utilise aussi le **référentiel national de l’API Géo** : noms, codes INSEE, départements et centres des communes actuelles. Une copie est conservée sur le téléphone, renouvelée après 30 jours lors d’une préparation ; si le renouvellement est indisponible, la dernière copie lisible est utilisée et sa date est conservée. Le premier téléchargement du référentiel requiert du réseau (environ 5,7 Mo pour le relevé vérifié pendant le développement).
+
+Le calcul repère les communes dont le centre fourni par cette base est à moins de 4 km de la géométrie routière. **Ce critère n’est pas une intersection des limites administratives** : une commune dont la route traverse seulement un bord et dont le centre est plus loin peut ne pas apparaître. Inversement, une commune voisine peut apparaître sans être traversée. Les communes associées/déléguées et anciennes communes ne sont pas ajoutées comme communes actuelles distinctes ; elles peuvent toujours apparaître comme lieux Wikipédia.
+
+La vue **Voir les communes repérées** distingue une référence administrative et un récit réellement associé. Les articles sont cherchés par nom et département, puis reliés à la commune par la propriété code INSEE (P374) de Wikidata. Les homonymes d’un autre département sont rejetés par ce contrôle. Un article court peut désormais être retenu pour une commune officielle s’il contient une phrase complète exploitable d’au moins 80 caractères, même sans géotag Wikipédia ; le centre administratif sert alors de position de repli. Aucun récit ni anecdote n’est inventé pour une commune qui n’en a pas.
+
+Le nombre de communes repérées, le nombre de récits téléchargés et le nombre d’histoires effectivement entendues restent différents. Wikipédia et Wikidata peuvent être incomplets ou en retard sur une fusion de communes. Le complément ciblé peut être signalé comme indisponible ; dans ce cas la préparation conserve la sélection par proximité et affiche cette limite. La recherche Wikipédia habituelle des monuments, sites et paysages est conservée.
+
+### Adapter le parcours à sa route
+
+L’écran de préparation accepte **jusqu’à six étapes facultatives**, séparées par un point-virgule. Les étapes peuvent être des noms de villes ou des coordonnées `latitude,longitude`, chacune confirmée par l’utilisateur. Une étape saisie comme ville peut imposer un détour dans le centre : ce n’est pas une simple préférence de passage à proximité. Les étapes sont transmises à OSRM avec le départ et l’arrivée et conservées dans le résumé du trajet.
+
+Le choix **Parcours pilote Morillon → Sainte-Hermine, par la N145 et la D942** remplit les villes et impose deux passages routiers publics près de Guéret et du Dorat. Ils ont été vérifiés sur un itinéraire OSRM et ne demandent pas de traverser ces centres-villes. Le test de référence a donné environ **747 km**, par A40/A406/N79/A79/A71/A714/N145/D942/N147/A10/A83, contre 836 km par A85 sans ces passages. Il s’agit d’un rapprochement des grands axes du parcours Maps fourni, **pas d’une importation du tracé Google ni d’une garantie de route identique**. Le calcul peut évoluer avec les données routières ; l’application n’affiche pas le trafic Google et n’effectue pas de guidage routier.
+
+Sur le test de référence, 312 centres de communes ont été trouvés dans le couloir de 4 km du tracé. Ce nombre dépend du départ/arrivée retenus, du routage et du millésime des données. Les points privés du départ et de l’arrivée utilisés pour la vérification ne sont pas intégrés au dépôt ni au préréglage : celui-ci utilise les villes choisies dans l’application.
+
+### Garder des moments de silence
+
+L’accueil permet de choisir une pause minimale **15 secondes, 1 minute ou 3 minutes** entre deux récits. Le réglage prend effet à la prochaine visite et est désactivé pendant celle-ci. Les 15 secondes restent le défaut pour conserver le comportement antérieur. Le temps de lecture vient s’ajouter à cette pause ; elle ne garantit pas une annonce à intervalle régulier.
+
+Les anciens trajets téléchargés sont conservés à la mise à jour. Pour bénéficier de la liste de communes, refaire la préparation du trajet ; les audios Qwen du même texte et du même timbre restent réutilisables.
+
+Sources et attribution :
+- API Découpage administratif : https://geo.api.gouv.fr/decoupage-administratif/communes — données ouvertes Insee / géographie issue notamment d’OpenStreetMap ; source et date du référentiel sont conservées dans le trajet.
+- Correspondances INSEE : Wikidata (CC0), https://www.wikidata.org/wiki/Property:P374
+- Récits : Wikipédia FR (CC BY-SA 4.0), lien vers chaque article et ses auteurs dans l’application.
+- Routage : OSRM / FOSSGIS et données © contributeurs OpenStreetMap (ODbL).

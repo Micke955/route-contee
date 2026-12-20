@@ -20,7 +20,7 @@ android {
         externalNativeBuild { cmake { cppFlags '-std=c++17'; targets 'route_qwen'; arguments '-DANDROID_STL=c++_shared' } }
         // Numéro de version qui augmente à chaque compilation GitHub (mises à jour sans désinstaller).
         versionCode Integer.parseInt(System.getenv('GITHUB_RUN_NUMBER') ?: '1')
-        versionName '0.4.' + (System.getenv('GITHUB_RUN_NUMBER') ?: '0')
+        versionName '0.5.' + (System.getenv('GITHUB_RUN_NUMBER') ?: '0')
     }
 
     if (hasReleaseKey) {
