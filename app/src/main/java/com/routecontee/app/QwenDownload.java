@@ -39,7 +39,8 @@ final class QwenDownload {
                 } finally {c.disconnect();}
             }
             progress.accept("Vérification du modèle "+(i+1)+" / 2…");
-            if(part.length()!=QwenFiles.SIZES[i] || !verify(part,QwenFiles.HASHES[i])){part.delete();throw new IOException("Modèle incomplet ou corrompu : relancez le téléchargement");}
+            if(part.length()!=QwenFiles.SIZES[i])throw new IOException("Téléchargement incomplet : relancez pour reprendre");
+            if(!verify(part,QwenFiles.HASHES[i])){part.delete();throw new IOException("Modèle corrompu : relancez le téléchargement");}
             if(target.exists() && !target.delete())throw new IOException("Ancien modèle inaccessible");
             if(!part.renameTo(target))throw new IOException("Sauvegarde du modèle impossible");
         }

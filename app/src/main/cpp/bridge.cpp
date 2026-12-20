@@ -59,6 +59,7 @@ extern "C" JNIEXPORT void JNICALL Java_com_routecontee_app_QwenEngine_generateNa
         out.write("RIFF",4);le32(out,36+bytes);out.write("WAVEfmt ",8);le32(out,16);le16(out,1);le16(out,1);
         le32(out,24000);le32(out,48000);le16(out,2);le16(out,16);out.write("data",4);le32(out,bytes);
         for(float sample:audio.audio)le16(out,static_cast<uint16_t>(static_cast<int16_t>((std::isfinite(sample)?std::clamp(sample,-1.0f,1.0f):0.0f)*32767)));
+        out.close();
         if(!out)throw std::runtime_error("Impossible d’enregistrer le son Qwen");
     } catch(const std::exception& e){fail(env,e.what());}
 }
