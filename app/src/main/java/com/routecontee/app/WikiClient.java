@@ -24,8 +24,7 @@ final class WikiClient {
         String cont = "";
         for (int page = 0; page < 6; page++) {
             if (Thread.currentThread().isInterrupted()) throw new InterruptedException();
-            JSONObject root = new JSONObject(NetClient.get(base + cont));
-            if (root.has("error")) throw new IOException("Erreur de l’API Wikipédia");
+            JSONObject root = responseWithRetry(base + cont);
             JSONObject query = root.optJSONObject("query");
             JSONArray pages = query == null ? null : query.optJSONArray("pages");
             if (pages != null) {
@@ -73,4 +72,26 @@ final class WikiClient {
         return out;
     }
 
+
+    private static JSONObject responseWithRetry(String url) throws Exception {
+        IOException failure = null;
+        for (int attempt = 0; attempt < 4; attempt++) {
+            if (Thread.currentThread().isInterrupted()) throw new InterruptedException();
+            try {
+                JSONObject response = new JSONObject(NetClient.get(url));
+                JSONObject error = response.optJSONObject("error");
+                if (error == null) return response;
+                String code = error.optString("code");
+                if (!code.equals("maxlag") && !code.equals("ratelimited")
+                        && !code.equals("cirrussearch-too-busy-error") && !code.equals("readonly")) {
+                    throw new IllegalStateException("Wikipédia : " + code);
+                }
+                failure = new IOException("Wikipédia temporairement occupée (" + code + ")");
+            } catch (IOException e) {
+                failure = e;
+            }
+            if (attempt < 3) Thread.sleep((attempt + 1) * 3000L);
+        }
+        throw failure == null ? new IOException("Wikipédia indisponible") : failure;
+    }
 }
