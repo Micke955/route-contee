@@ -16,7 +16,7 @@ android {
         targetSdk 34
         // Numéro de version qui augmente à chaque compilation GitHub (mises à jour sans désinstaller).
         versionCode Integer.parseInt(System.getenv('GITHUB_RUN_NUMBER') ?: '1')
-        versionName '0.2.' + (System.getenv('GITHUB_RUN_NUMBER') ?: '0')
+        versionName '0.3.' + (System.getenv('GITHUB_RUN_NUMBER') ?: '0')
     }
 
     if (hasReleaseKey) {

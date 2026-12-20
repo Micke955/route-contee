@@ -52,6 +52,8 @@ public class MainActivity extends Activity {
     private TextView statusView;
     private Button startButton;
     private Button simButton;
+    private Button tripButton;
+    private TextView tripSummary;
     private Button voiceButton;
     private Button locationButton;
     private LinearLayout historyList;
@@ -108,9 +110,16 @@ public class MainActivity extends Activity {
         root.addView(simButton, buttonParams());
 
         TextView simNote = text("Tracé approximatif de l'A1, accéléré ×3. Sans GPS, "
-                + "mais avec Internet pour les récits.", 13, GREY, false);
+                + "Internet nécessaire sauf si les récits du trajet ont été téléchargés.", 13, GREY, false);
         simNote.setPadding(0, dp(6), 0, 0);
         root.addView(simNote);
+
+        tripButton = smallButton("Préparer / gérer mon trajet");
+        tripButton.setMinHeight(dp(56));
+        tripButton.setOnClickListener(v -> startActivity(new Intent(this, TripActivity.class)));
+        root.addView(tripButton);
+        tripSummary = text("", 14, GREY, false);
+        root.addView(tripSummary);
 
         TextView historyTitle = text("Déjà raconté", 19, Color.WHITE, true);
         historyTitle.setPadding(0, dp(20), 0, dp(6));
@@ -118,9 +127,7 @@ public class MainActivity extends Activity {
 
         historyList = new LinearLayout(this);
         historyList.setOrientation(LinearLayout.VERTICAL);
-        ScrollView scroll = new ScrollView(this);
-        scroll.addView(historyList);
-        root.addView(scroll, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0, 1f));
+        root.addView(historyList);
 
         TextView attribution = text("Récits tirés de Wikipédia (licence CC BY-SA 4.0). "
                 + "Touchez un lieu pour ouvrir son article.", 12, GREY, false);
@@ -131,7 +138,9 @@ public class MainActivity extends Activity {
         reset.setOnClickListener(v -> confirmReset());
         root.addView(reset);
 
-        setContentView(root);
+        ScrollView page = new ScrollView(this);
+        page.addView(root);
+        setContentView(page);
     }
 
     @Override
@@ -155,13 +164,18 @@ public class MainActivity extends Activity {
     }
 
     private void refresh() {
-        statusView.setText(TourService.lastStatus);
+        statusView.setText(PrepareService.running ? PrepareService.status : TourService.lastStatus);
+        TripStore.Trip trip = TripStore.load(this);
+        tripSummary.setText(trip == null ? "Aucun trajet téléchargé" : trip.summary()
+                + (TripStore.enabled(this) ? (TripStore.offlineOnly(this) ? " · hors ligne uniquement" : " · complément en ligne activé") : " · non utilisé"));
+        tripButton.setText(PrepareService.running ? "Voir / annuler le téléchargement" : "Préparer / gérer mon trajet");
         boolean running = TourService.running;
         startButton.setText(running
                 ? (TourService.simulating ? "Arrêter la simulation" : "Arrêter la visite")
                 : "Démarrer la visite");
         setButtonColor(startButton, running ? RED : GREEN);
-        simButton.setEnabled(!running);
+        simButton.setEnabled(!running && !PrepareService.running);
+        startButton.setEnabled(!PrepareService.running);
         simButton.setAlpha(running ? 0.4f : 1f);
         voiceButton.setVisibility(TourService.voiceMissing ? View.VISIBLE : View.GONE);
         locationButton.setVisibility(running && TourService.locationOff ? View.VISIBLE : View.GONE);
@@ -250,6 +264,10 @@ public class MainActivity extends Activity {
     }
 
     private void launch(boolean simulate) {
+        if (PrepareService.running) {
+            statusView.setText("Attendez la fin de la préparation ou annulez-la.");
+            return;
+        }
         if (!simulate) {
             LocationManager lm = (LocationManager) getSystemService(LOCATION_SERVICE);
             String provider = granted(Manifest.permission.ACCESS_FINE_LOCATION)

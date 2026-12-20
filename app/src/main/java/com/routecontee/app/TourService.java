@@ -25,20 +25,13 @@ import android.os.Looper;
 import android.os.PowerManager;
 import android.os.SystemClock;
 import android.speech.tts.TextToSpeech;
+import android.speech.tts.Voice;
+import java.util.HashSet;
+import java.util.Set;
 import android.speech.tts.UtteranceProgressListener;
 
-import org.json.JSONArray;
-import org.json.JSONObject;
 
-import java.io.BufferedReader;
-import java.io.IOException;
-import java.io.InputStreamReader;
-import java.net.HttpURLConnection;
-import java.net.URL;
-import java.net.URLEncoder;
-import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
-import java.util.Iterator;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Locale;
@@ -91,6 +84,10 @@ public class TourService extends Service implements LocationListener {
     private PowerManager.WakeLock wakeLock;
     private Simulator simulator;
 
+    private boolean offlineOnly;
+    private TripStore.Trip preparedTrip;
+    private String voiceProblem = "Voix française indisponible : installez-la puis arrêtez et relancez la visite.";
+    private final Set<Long> downloadedIds = new HashSet<>();
     private Location lastLocation;
     private Location lastQueryLocation;
     private long lastQueryFailure = -NETWORK_RETRY_DELAY;
@@ -154,6 +151,7 @@ public class TourService extends Service implements LocationListener {
             stopSelf();
             return START_NOT_STICKY;
         }
+        if (PrepareService.running) {stopSelf();return START_NOT_STICKY;}
         if (running) return START_NOT_STICKY; // déjà en cours : on ignore le doublon
 
         boolean simulate = intent != null && intent.getBooleanExtra(EXTRA_SIMULATE, false);
@@ -193,6 +191,14 @@ public class TourService extends Service implements LocationListener {
         wakeLock.acquire(10 * 60 * 1000L); // renouvelé par le contrôle périodique
         main.post(watchdog);
 
+        if (TripStore.enabled(this)) preparedTrip = TripStore.load(this);
+        offlineOnly = preparedTrip != null && TripStore.offlineOnly(this);
+        if (preparedTrip != null) {
+            for (NarrationLogic.Poi place : preparedTrip.places) {
+                downloadedIds.add(place.id);
+                if (!HistoryStore.isTold(this, place.id)) candidates.put(place.id, place);
+            }
+        }
         initTts();
 
         if (simulate) {
@@ -330,7 +336,7 @@ public class TourService extends Service implements LocationListener {
     // ------------------------------------------------------------------
 
     private void maybeFetch(Location loc) {
-        if (queryInFlight) return;
+        if (offlineOnly || queryInFlight) return;
         if (SystemClock.elapsedRealtime() - lastQueryFailure < NETWORK_RETRY_DELAY) return;
         if (!freshPosition() || Float.isNaN(heading)) return;
         if (lastQueryLocation != null && distanceSinceQuery < REFETCH_DISTANCE) return;
@@ -347,7 +353,7 @@ public class TourService extends Service implements LocationListener {
             network.execute(() -> {
                 List<NarrationLogic.Poi> found = null;
                 try {
-                    found = fetchAround(point[0], point[1]);
+                    found = WikiClient.fetchAround(point[0], point[1]);
                 } catch (Exception e) {
                     found = null;
                 }
@@ -371,7 +377,7 @@ public class TourService extends Service implements LocationListener {
         }
         lastQueryLocation = at;
         distanceSinceQuery = Math.max(0, distanceSinceQuery - queriedDistance);
-        candidates.values().removeIf(p -> NarrationLogic.distance(at.getLatitude(), at.getLongitude(), p.lat, p.lon) > 16000);
+        candidates.values().removeIf(p -> !downloadedIds.contains(p.id) && NarrationLogic.distance(at.getLatitude(), at.getLongitude(), p.lat, p.lon) > 16000);
         for (NarrationLogic.Poi p : found) {
             if (!HistoryStore.isTold(this, p.id)) candidates.putIfAbsent(p.id, p);
         }
@@ -381,94 +387,6 @@ public class TourService extends Service implements LocationListener {
                     : "En route… " + candidates.size() + " lieu(x) repéré(s) devant vous.");
         }
         tryNarrate(lastLocation);
-    }
-
-    /** Appelé hors du thread principal. Gère la pagination (« continue ») de l'API. */
-    private List<NarrationLogic.Poi> fetchAround(double lat, double lon) throws Exception {
-        String base = "https://fr.wikipedia.org/w/api.php?action=query&format=json&formatversion=2"
-                + "&generator=geosearch"
-                + "&ggscoord=" + String.format(Locale.US, "%.5f%%7C%.5f", lat, lon)
-                + "&ggsradius=10000&ggslimit=20&ggsnamespace=0"
-                + "&prop=extracts%7Cinfo%7Ccoordinates"
-                // TextExtracts : 20 extraits maximum par requête en mode introduction.
-                + "&exintro=1&explaintext=1&exsentences=6&exlimit=20&colimit=20";
-
-        Map<Long, JSONObject> merged = new LinkedHashMap<>();
-        String cont = "";
-        for (int page = 0; page < 4; page++) {
-            if (Thread.currentThread().isInterrupted()) throw new InterruptedException();
-            JSONObject root = new JSONObject(httpGet(base + cont));
-            if (root.has("error")) throw new IOException("Erreur de l’API Wikipédia");
-            JSONObject query = root.optJSONObject("query");
-            JSONArray pages = query == null ? null : query.optJSONArray("pages");
-            if (pages != null) {
-                for (int i = 0; i < pages.length(); i++) {
-                    JSONObject p = pages.getJSONObject(i);
-                    long id = p.optLong("pageid", -1);
-                    if (id < 0) continue;
-                    JSONObject known = merged.get(id);
-                    if (known == null) {
-                        merged.put(id, p);
-                    } else { // une page peut arriver en plusieurs morceaux
-                        Iterator<String> keys = p.keys();
-                        while (keys.hasNext()) {
-                            String k = keys.next();
-                            if (!known.has(k)) known.put(k, p.get(k));
-                        }
-                    }
-                }
-            }
-            JSONObject next = root.optJSONObject("continue");
-            if (next == null) break;
-            StringBuilder sb = new StringBuilder();
-            Iterator<String> keys = next.keys();
-            while (keys.hasNext()) {
-                String k = keys.next();
-                sb.append('&').append(URLEncoder.encode(k, "UTF-8"))
-                        .append('=').append(URLEncoder.encode(next.optString(k), "UTF-8"));
-            }
-            cont = sb.toString();
-        }
-
-        List<NarrationLogic.Poi> out = new ArrayList<>();
-        for (JSONObject p : merged.values()) {
-            JSONArray coords = p.optJSONArray("coordinates");
-            if (coords == null || coords.length() == 0) continue;
-            String title = p.optString("title", "");
-            String extract = p.optString("extract", "");
-            int length = p.optInt("length", 0);
-            if (!NarrationLogic.isAcceptable(title, length, extract)) continue;
-            JSONObject c0 = coords.getJSONObject(0);
-            out.add(new NarrationLogic.Poi(p.getLong("pageid"), title,
-                    c0.getDouble("lat"), c0.getDouble("lon"),
-                    NarrationLogic.clean(extract), length));
-        }
-        return out;
-    }
-
-    private static String httpGet(String url) throws IOException {
-        HttpURLConnection c = (HttpURLConnection) new URL(url).openConnection();
-        c.setRequestProperty("User-Agent",
-                "RouteContee/0.2 (application Android de guide audio routier; https://github.com/Micke955)");
-        c.setConnectTimeout(10_000);
-        c.setReadTimeout(15_000);
-        try {
-            int code = c.getResponseCode();
-            if (code != 200) throw new IOException("HTTP " + code);
-            StringBuilder body = new StringBuilder();
-            try (BufferedReader r = new BufferedReader(
-                    new InputStreamReader(c.getInputStream(), StandardCharsets.UTF_8))) {
-                String line;
-                while ((line = r.readLine()) != null) {
-                    if (Thread.currentThread().isInterrupted()) throw new IOException("Requête annulée");
-                    body.append(line);
-                    if (body.length() > 3000000) throw new IOException("Réponse excessive");
-                }
-            }
-            return body.toString();
-        } finally {
-            c.disconnect();
-        }
     }
 
     // ------------------------------------------------------------------
@@ -485,7 +403,7 @@ public class TourService extends Service implements LocationListener {
 
         // Les lieux remis à zéro ou déjà racontés ailleurs sont réévalués ici.
         candidates.values().removeIf(p -> HistoryStore.isTold(this, p.id));
-        NarrationLogic.Choice choice = NarrationLogic.choose(candidates.values(),
+        NarrationLogic.Choice choice = NarrationLogic.choose(preparedTrip == null ? candidates.values() : new ArrayList<>(candidates.values()),
                 loc.getLatitude(), loc.getLongitude(), heading, speed);
         if (choice == null) return;
 
@@ -530,6 +448,24 @@ public class TourService extends Service implements LocationListener {
             voiceMissing = true;
             setStatus("Voix française manquante : installez-la puis arrêtez et relancez la visite.");
             return; // on ne lit pas en anglais par erreur
+        }
+        // Downloaded narratives can be voiced offline only with a locally installed voice.
+        if (preparedTrip != null) {
+            Voice local = null;
+            Set<Voice> voices = tts.getVoices();
+            if (voices != null) for (Voice v : voices) {
+                if ("fr".equals(v.getLocale().getLanguage()) && !v.isNetworkConnectionRequired()
+                        && (v.getFeatures() == null || !v.getFeatures().contains(TextToSpeech.Engine.KEY_FEATURE_NOT_INSTALLED))
+                        && (local == null || v.getLocale().equals(Locale.FRANCE))) local = v;
+            }
+            if (local != null && tts.setVoice(local) == TextToSpeech.SUCCESS) {
+                // The selected offline voice also works when the online complement is enabled.
+            } else if (offlineOnly) {
+                voiceMissing = true;
+                voiceProblem = "Installez une voix française hors ligne dans Android, puis arrêtez et relancez la visite.";
+                setStatus(voiceProblem);
+                return;
+            }
         }
         tts.setSpeechRate(0.95f);
         tts.setAudioAttributes(speechAttributes);
@@ -600,7 +536,7 @@ public class TourService extends Service implements LocationListener {
     // ------------------------------------------------------------------
 
     private void setStatus(String s) {
-        lastStatus = voiceMissing ? "Voix française indisponible : installez-la puis arrêtez et relancez la visite." : s;
+        lastStatus = voiceMissing ? voiceProblem : s;
         if (running && alive && (Build.VERSION.SDK_INT < 33 ||
                 checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) == PackageManager.PERMISSION_GRANTED)) {
             NotificationManager nm = (NotificationManager) getSystemService(NOTIFICATION_SERVICE);

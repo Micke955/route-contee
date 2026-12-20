@@ -8,6 +8,7 @@
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_LOCATION" />
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK" />
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_DATA_SYNC" />
     <uses-permission android:name="android.permission.WAKE_LOCK" />
 
     <!-- Nécessaire depuis Android 11 pour trouver le moteur de synthèse vocale -->
@@ -34,6 +35,8 @@
             </intent-filter>
         </activity>
 
+        <activity android:name=".TripActivity" android:exported="false" />
+        <service android:name=".PrepareService" android:exported="false" android:foregroundServiceType="dataSync" />
         <service
             android:name=".TourService"
             android:exported="false"

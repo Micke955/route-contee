@@ -78,3 +78,35 @@ Après installation d’une voix française, arrêtez puis relancez la visite po
 Limite connue : les écritures synchrones de l’historique peuvent ralentir l’interface si celui-ci devient très volumineux. Les identifiants anciens ne sont plus effacés automatiquement. Le numéro de version suit le compteur du workflow : conservez le même workflow lors des mises à jour ; changer son identité peut remettre le compteur à zéro. Les permissions Android, le moteur vocal, le routage Bluetooth et les interruptions téléphoniques nécessitent encore un essai sur appareil.
 
 Correctifs complémentaires (relecture Claude) : le verrou de veille est renouvelé à chaque contrôle, avant son expiration, pour que la visite ne s'arrête pas écran éteint ; le récepteur de l'écran est déclaré avec le drapeau « non exporté » sur toutes les versions d'Android, pour éviter une erreur Lint bloquante.
+
+## v0.3 — préparer les récits d’un trajet
+
+Depuis l’accueil, **Préparer / gérer mon trajet** permet de saisir une ville de départ et une destination (préciser le pays). Choisir les résultats de localisation, puis confirmer le téléchargement. Il est également possible de saisir des coordonnées `latitude,longitude`, notamment si le téléphone n’a pas de service de recherche de villes. La préparation ne demande pas la permission GPS.
+
+L’itinéraire voiture est calculé par **OSRM sur le service public FOSSGIS**. Ce n’est pas une navigation : pas d’instructions de conduite, de trafic ou de choix de variantes. Les coordonnées de départ/arrivée sont transmises à ce service. Les recherches de villes passent par le service de géocodage Android du téléphone. Les points recherchés le long de la route sont transmis à Wikipédia. Aucun compte ou abonnement supplémentaire n’est requis pour cette version personnelle ; la disponibilité des services publics n’est pas garantie.
+
+Le téléchargement parcourt la vraie géométrie routière par étapes de 8 km, cherche les articles dans un rayon de 10 km et retient les lieux à moins de 4 km du tracé. Jusqu’à 50 résultats par zone, avec pagination des introductions ; il s’agit d’une sélection, pas d’un inventaire exhaustif. Les lieux sont dédupliqués par identifiant Wikipédia. Le nombre affiché est celui des récits enregistrés, pas une promesse de tous les entendre : la direction, la vitesse, le temps de lecture et l’historique continuent de décider des annonces.
+
+Un seul trajet est conservé à la fois, jusqu’à 1 500 km. Le téléchargement continue écran éteint via une notification **Annuler**. Il peut prendre plusieurs minutes selon la distance et le réseau. La sauvegarde du fichier est atomique : une erreur sur une zone, une annulation ou un résultat vide ne remplace pas le trajet précédent par un fichier partiel. Un trajet terminé avant un arrêt du processus peut néanmoins avoir été sauvegardé intégralement. Les téléchargements interrompus ne reprennent pas automatiquement.
+
+Les récits sont lisibles sur l’écran **Voir les récits téléchargés**, même sans réseau ; le bouton source ouvre l’article et l’historique des auteurs lorsque le réseau est disponible. Les textes Wikipédia abrégés conservent leur licence CC BY-SA 4.0 et leur attribution par page. Supprimer le trajet n’efface pas l’historique des lieux déjà racontés.
+
+### Visite avec ou sans réseau
+
+- **Utiliser les récits de ce trajet** : activé après un téléchargement réussi. Les récits locaux sont chargés au démarrage de la prochaine visite (ou simulation). Ils sont réévalués selon la position GPS ; aucun recalcul routier automatique n’est effectué.
+- **Hors ligne uniquement** : aucune requête Wikipédia n’est envoyée par la visite ; seuls les récits téléchargés sont utilisés. Si vous quittez le couloir préparé, aucun nouveau récit ne peut être téléchargé sans désactiver ce choix puis relancer la visite.
+- Si **Hors ligne uniquement** est décoché : les récits locaux sont utilisés et les recherches existantes tous les 2 km ajoutent les lieux proches du déplacement réel, y compris si vous changez de route. Le téléchargement initial reste inchangé.
+- Sans trajet actif : la visite conserve son fonctionnement en ligne précédent.
+
+**Les textes sont téléchargés, pas les fichiers audio.** La lecture utilise toujours la voix Android ; Qwen n’est pas intégré. Pour écouter sans Internet, installer les données d’une voix française locale dans les paramètres de synthèse vocale Android. L’application sélectionne une voix locale disponible ; en mode strictement hors ligne, elle refuse de commencer la lecture si elle n’en trouve pas et indique quoi installer. Après installation d’une voix, arrêter et relancer la visite.
+
+La simulation demeure un tracé A1 approximatif Paris → Lille : préparer ce même trajet permet de tester les récits locaux, sans garantir que la simulation passe exactement à côté de tous les lieux du tracé OSRM.
+
+Attribution du routage : OSRM / FOSSGIS, données © contributeurs OpenStreetMap (ODbL).
+- https://routing.openstreetmap.de/about.html
+- https://www.openstreetmap.org/copyright
+- https://www.openstreetmap.org (consultation et correction de la carte)
+
+### Vérification de cette évolution
+
+Les tests JUnit couvrent la géométrie du couloir (distance aux segments, virages, échantillonnage cumulatif, extrémités, segments nuls) en plus des tests de narration existants. La validation GitHub vérifie toujours les tests, Lint debug/release et l’assemblage release signé avant publication. Recette sur téléphone : préparation Paris → Lille, résultat et consultation des textes, annulation et conservation de l’ancien trajet, relance de l’application, voix locale absente puis installée, simulation avec mode hors ligne puis GPS en passager, coupure réseau, complément en ligne hors parcours. Les essais sur appareil sont distincts des tests et de la compilation.

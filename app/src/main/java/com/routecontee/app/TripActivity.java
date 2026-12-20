@@ -1,0 +1,153 @@
+package com.routecontee.app;
+
+import android.Manifest;
+import android.app.Activity;
+import android.app.AlertDialog;
+import android.content.Intent;
+import android.content.pm.PackageManager;
+import android.graphics.Color;
+import android.location.Address;
+import android.location.Geocoder;
+import android.net.Uri;
+import android.os.Build;
+import android.os.Bundle;
+import android.os.Handler;
+import android.os.Looper;
+import android.text.InputType;
+import android.widget.Button;
+import android.widget.CheckBox;
+import android.widget.EditText;
+import android.widget.LinearLayout;
+import android.widget.ScrollView;
+import android.widget.TextView;
+import java.io.IOException;
+import java.text.DateFormat;
+import java.util.ArrayList;
+import java.util.Date;
+import java.util.List;
+import java.util.Locale;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
+
+public final class TripActivity extends Activity {
+    private EditText from,to;
+    private TextView progress,summary;
+    private Button prepare,clear,browse;
+    private CheckBox enabled,offline;
+    private boolean resolving,rendering;
+    private final Handler main=new Handler(Looper.getMainLooper());
+    private final ExecutorService worker=Executors.newSingleThreadExecutor();
+    private final Runnable tick=new Runnable(){public void run(){render();main.postDelayed(this,1000);}};
+    private int dp(int n){return Math.round(n*getResources().getDisplayMetrics().density);}
+    private TextView label(LinearLayout parent,String text,int size) {
+        TextView v=new TextView(this);v.setText(text);v.setTextColor(Color.WHITE);v.setTextSize(size);v.setPadding(0,dp(8),0,dp(8));parent.addView(v);return v;
+    }
+    private Button button(LinearLayout parent,String text){Button b=new Button(this);b.setText(text);b.setAllCaps(false);b.setTextSize(18);b.setMinHeight(dp(56));parent.addView(b,new LinearLayout.LayoutParams(-1,-2));return b;}
+    private EditText field(LinearLayout parent,String hint,int id) {
+        EditText v=new EditText(this);v.setId(id);v.setHint(hint);v.setTextColor(Color.WHITE);v.setHintTextColor(Color.LTGRAY);
+        v.setTextSize(18);v.setSingleLine();v.setInputType(InputType.TYPE_CLASS_TEXT|InputType.TYPE_TEXT_FLAG_CAP_WORDS);parent.addView(v);return v;
+    }
+    @Override public void onCreate(Bundle state) {
+        super.onCreate(state);
+        LinearLayout page=new LinearLayout(this);page.setOrientation(LinearLayout.VERTICAL);page.setPadding(dp(20),dp(20),dp(20),dp(20));page.setBackgroundColor(Color.rgb(18,22,28));
+        ScrollView scroll=new ScrollView(this);scroll.addView(page);setContentView(scroll);
+        label(page,"Préparer mon trajet",28);
+        label(page,"Téléchargez les récits avant de partir. Un trajet enregistré à la fois, jusqu’à 1 500 km.",16);
+        from=field(page,"Départ : ville, pays",1001);to=field(page,"Destination : ville, pays",1002);
+        if(state==null){from.setText("Paris, France");to.setText("Lille, France");}
+        prepare=button(page,"Chercher et préparer le trajet");prepare.setOnClickListener(v->{
+            if(PrepareService.running){stopService(new Intent(this,PrepareService.class));return;}
+            if(Build.VERSION.SDK_INT>=33 && checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS)!=PackageManager.PERMISSION_GRANTED)
+                requestPermissions(new String[]{Manifest.permission.POST_NOTIFICATIONS},20);
+            else resolve();
+        });
+        progress=label(page,"",16);summary=label(page,"",19);
+        enabled=new CheckBox(this);enabled.setText("Utiliser les récits de ce trajet pendant la visite");enabled.setTextColor(Color.WHITE);page.addView(enabled);
+        enabled.setOnCheckedChangeListener((b,v)->{if(!rendering)TripStore.setEnabled(this,v);});
+        offline=new CheckBox(this);offline.setText("Hors ligne uniquement : aucune recherche pendant la visite");offline.setTextColor(Color.WHITE);page.addView(offline);
+        offline.setOnCheckedChangeListener((b,v)->{if(!rendering)TripStore.setOfflineOnly(this,v);});
+        label(page,"Sans ce dernier choix, les récits téléchargés sont utilisés et la recherche en ligne complète les lieux. Pour écouter sans réseau, installez aussi une voix française hors ligne dans Android.",15);
+        browse=button(page,"Voir les récits téléchargés");browse.setOnClickListener(v->showPlaces());
+        clear=button(page,"Supprimer le trajet téléchargé");clear.setOnClickListener(v->new AlertDialog.Builder(this).setMessage("Supprimer le trajet et ses récits ? L’historique des lieux entendus sera conservé.").setNegativeButton("Annuler",null).setPositiveButton("Supprimer",(d,w)->{if(!TourService.running && !PrepareService.running){TripStore.clear(this);render();}}).show());
+        button(page,"Réglages de la voix française").setOnClickListener(v->{try{startActivity(new Intent("com.android.settings.TTS_SETTINGS"));}catch(Exception e){startActivity(new Intent(android.provider.Settings.ACTION_SETTINGS));}});
+        label(page,"La préparation envoie les villes au service de localisation Android, les extrémités du trajet à OSRM/FOSSGIS et des points du parcours à Wikipédia. Les récits sont stockés sur ce téléphone. La recherche dépend de la disponibilité de ces services publics.",14);
+        label(page,"Itinéraires OSRM / FOSSGIS · Données © contributeurs OpenStreetMap (ODbL). Récits Wikipédia (CC BY-SA 4.0), abrégés pour l’oral. Le nombre téléchargé n’est pas le nombre garanti de récits entendus.",14);
+        button(page,"OpenStreetMap · consulter / corriger la carte").setOnClickListener(v->open("https://www.openstreetmap.org"));
+    }
+    @Override public void onRequestPermissionsResult(int code,String[] p,int[] result){super.onRequestPermissionsResult(code,p,result);if(code==20)resolve();}
+    private void resolve() {
+        if(resolving || TourService.running || PrepareService.running)return;
+        final String a=from.getText().toString().trim(),b=to.getText().toString().trim();
+        if(a.isEmpty() || b.isEmpty()){progress.setText("Renseignez le départ et la destination.");return;}
+        resolving=true;render();progress.setText("Recherche des villes…");
+        worker.execute(()->{
+            try {
+                List<Address> starts=geocode(a),ends=geocode(b);
+                main.post(()->{
+                    if(isFinishing() || isDestroyed())return;
+                    choose("Choisir le départ",starts,start->choose("Choisir la destination",ends,end->{
+                        resolving=false;
+                        String fromLabel=addressLabel(start),toLabel=addressLabel(end);
+                        new AlertDialog.Builder(this).setTitle("Préparer ce trajet ?")
+                            .setMessage(fromLabel+" → "+toLabel+"\nItinéraire voiture calculé par OSRM. Téléchargement de quelques minutes selon le trajet ; le précédent reste disponible en cas d’échec.")
+                            .setNegativeButton("Annuler",(d,w)->render())
+                            .setPositiveButton("Télécharger",(d,w)->startDownload(start,end,fromLabel,toLabel)).show();
+                        render();
+                    }));
+                });
+            }catch(Exception e){main.post(()->{resolving=false;if(!isDestroyed()){render();progress.setText("Recherche impossible : "+e.getMessage());}});}
+        });
+    }
+    @SuppressWarnings("deprecation")
+    private List<Address> geocode(String query) throws IOException {
+        // Coordinates also work on devices without an Android geocoding backend.
+        String[] parts=query.split(",");
+        if(parts.length==2) try {
+            double lat=Double.parseDouble(parts[0].trim()),lon=Double.parseDouble(parts[1].trim());
+            if(!Double.isFinite(lat) || !Double.isFinite(lon) || Math.abs(lat)>90 || Math.abs(lon)>180)throw new IOException("Coordonnées invalides");
+            Address address=new Address(Locale.FRANCE);address.setLatitude(lat);address.setLongitude(lon);address.setAddressLine(0,query);
+            List<Address> result=new ArrayList<>();result.add(address);return result;
+        }catch(NumberFormatException ignored) { }
+        if(!Geocoder.isPresent())throw new IOException("Service de recherche de villes absent. Utilisez latitude,longitude.");
+        List<Address> result=new Geocoder(getApplicationContext(),Locale.FRANCE).getFromLocationName(query,5);
+        if(result==null || result.isEmpty())throw new IOException("Ville introuvable. Précisez le pays.");
+        return result;
+    }
+    private String addressLabel(Address a){return a.getAddressLine(0)!=null?a.getAddressLine(0):a.getLatitude()+", "+a.getLongitude();}
+    private void choose(String title,List<Address> addresses,java.util.function.Consumer<Address> selected) {
+        String[] labels=new String[addresses.size()];for(int i=0;i<labels.length;i++)labels[i]=addressLabel(addresses.get(i));
+        new AlertDialog.Builder(this).setTitle(title).setItems(labels,(d,w)->selected.accept(addresses.get(w)))
+                .setNegativeButton("Annuler",(d,w)->{resolving=false;render();})
+                .setOnCancelListener(d->{resolving=false;render();}).show();
+    }
+    private void startDownload(Address a,Address b,String aLabel,String bLabel) {
+        if(TourService.running || PrepareService.running)return;
+        Intent i=new Intent(this,PrepareService.class).putExtra("from",aLabel).putExtra("to",bLabel)
+                .putExtra("a",a.getLatitude()).putExtra("b",a.getLongitude()).putExtra("c",b.getLatitude()).putExtra("d",b.getLongitude());
+        try{startForegroundService(i);}catch(Exception e){progress.setText("Impossible de démarrer la préparation.");}
+    }
+    private void render() {
+        boolean busy=resolving || PrepareService.running || TourService.running;
+        prepare.setEnabled(!resolving && !TourService.running);prepare.setText(PrepareService.running?"Annuler le téléchargement":"Chercher et préparer le trajet");
+        if(!resolving)progress.setText(PrepareService.status);
+        TripStore.Trip trip=TripStore.load(this);
+        summary.setText(trip==null?"Aucun trajet téléchargé.":trip.summary()+"\nEnregistré le "+DateFormat.getDateTimeInstance(DateFormat.SHORT,DateFormat.SHORT,Locale.FRANCE).format(new Date(trip.savedAt)));
+        rendering=true;enabled.setChecked(trip!=null && TripStore.enabled(this));offline.setChecked(TripStore.offlineOnly(this));rendering=false;
+        enabled.setEnabled(!busy && trip!=null);offline.setEnabled(!busy && trip!=null);clear.setEnabled(!busy && trip!=null);browse.setEnabled(trip!=null);
+        from.setEnabled(!busy);to.setEnabled(!busy);
+    }
+    private void showPlaces() {
+        TripStore.Trip trip=TripStore.load(this);if(trip==null)return;
+        String[] labels=new String[trip.places.size()];for(int i=0;i<labels.length;i++)labels[i]=trip.places.get(i).title;
+        new AlertDialog.Builder(this).setTitle(labels.length+" récits disponibles").setItems(labels,(d,w)->{
+            NarrationLogic.Poi p=trip.places.get(w);
+            new AlertDialog.Builder(this).setTitle(p.title).setMessage(p.text+"\n\nSource : Wikipédia, texte abrégé (CC BY-SA 4.0).")
+                .setPositiveButton("Article et auteurs",(dialog,which)->open("https://fr.wikipedia.org/?curid="+p.id))
+                .setNegativeButton("Fermer",null).show();
+        }).setNegativeButton("Fermer",null).show();
+    }
+    private void open(String url){try{startActivity(new Intent(Intent.ACTION_VIEW,Uri.parse(url)));}catch(Exception ignored){}}
+    @Override protected void onResume(){super.onResume();main.post(tick);}
+    @Override protected void onPause(){main.removeCallbacks(tick);super.onPause();}
+    @Override protected void onDestroy(){worker.shutdownNow();main.removeCallbacksAndMessages(null);super.onDestroy();}
+}
