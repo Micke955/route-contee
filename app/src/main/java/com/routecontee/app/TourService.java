@@ -521,6 +521,7 @@ public class TourService extends Service implements LocationListener {
         for(NarrationLogic.Poi p:upcoming) {
             File file=QwenFiles.story(this,p,qwenVoice);
             if(QwenFiles.ready(file))continue;
+            if(!qwenPlan.canPrepare(p,lastLocation.getLatitude(),lastLocation.getLongitude(),heading,speed,simulating))continue;
             generatingCharacters=p.text.length();
             if(currentUtterance==null)setStatus("Qwen prépare : "+p.title+" · avance visée "+Math.round(qwenPlan.secondsAhead()/60)+" min");
             qwenLive.generate(file,p.text);return;

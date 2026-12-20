@@ -7,6 +7,9 @@ import static org.junit.Assert.*;
 public class QwenPlanTest {
     private NarrationLogic.Poi point(long id,double lat,double lon){return new NarrationLogic.Poi(id,"Commune "+id,lat,lon,"Un lieu historique.",10000);}
     @Test public void initialLeadIsFiveMinutes(){assertEquals(300,new QwenPlan(0).secondsAhead(),0);}
+    @Test public void tooLatePlaceDoesNotStarveFutureGeneration(){QwenPlan p=new QwenPlan(0);assertFalse(p.canPrepare(point(1,46.01,2),46,2,0,36,false));assertTrue(p.canPrepare(point(2,46.1,2),46,2,0,36,false));}
+    @Test public void stoppedCarCanPrepareNearbyStory(){assertTrue(new QwenPlan(5000).canPrepare(point(1,46.001,2),46,2,Double.NaN,0,false));}
+    @Test public void slowGenerationAndSimulationRequireMoreDistance(){QwenPlan p=new QwenPlan(5000);NarrationLogic.Poi poi=point(1,46.1,2);assertTrue(p.canPrepare(poi,46,2,0,36,false));assertFalse(p.canPrepare(poi,46,2,0,36,true));}
     @Test public void slowGenerationIncreasesLead(){QwenPlan p=new QwenPlan(0);p.observe(700,400000);assertEquals(690,p.secondsAhead(),0.01);}
     @Test public void leadIsBounded(){assertEquals(1800,new QwenPlan(100000).secondsAhead(),0);assertEquals(300,new QwenPlan(Double.NaN).secondsAhead(),0);}
     @Test public void invalidMeasurementDoesNotChangePlan(){QwenPlan p=new QwenPlan(500);p.observe(0,100);p.observe(100,0);assertEquals(500,p.rate(),0);}

@@ -17,6 +17,18 @@ public final class QwenPlan {
     public double rate(){return millisPerCharacter;}
     public double secondsAhead(){return Math.max(300,Math.min(1800,90+millisPerCharacter*700/1000*1.5));}
     public static double travelSpeed(double speed,boolean simulation){return Math.max(0,Double.isFinite(speed)?speed:0)*(simulation?3:1);}
+    /** Do not spend the single worker on a place that will be passed before its audio is ready. */
+    public boolean canPrepare(NarrationLogic.Poi p,double lat,double lon,double heading,double speed,boolean simulation) {
+        double moving=travelSpeed(speed,simulation);
+        if(moving<1)return true;
+        if(Double.isNaN(heading))return false;
+        double distance=NarrationLogic.distance(lat,lon,p.lat,p.lon);
+        double relative=NarrationLogic.angleDiff(NarrationLogic.bearing(lat,lon,p.lat,p.lon),heading);
+        double forward=distance*Math.cos(Math.toRadians(relative));
+        double secondsUntilTrigger=(forward-NarrationLogic.triggerDistance(speed))/moving;
+        double estimate=millisPerCharacter==0?60:15+p.text.length()*millisPerCharacter/1000*1.2;
+        return secondsUntilTrigger>=estimate;
+    }
     public List<NarrationLogic.Poi> upcoming(Collection<NarrationLogic.Poi> places,double lat,double lon,double heading,double speed,boolean simulation) {
         List<NarrationLogic.Poi> out=new ArrayList<>();
         double horizon=Math.max(4000,travelSpeed(speed,simulation)*secondsAhead()+NarrationLogic.triggerDistance(speed));
