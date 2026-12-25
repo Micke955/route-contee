@@ -35,7 +35,7 @@ public class StoryCueTest {
     @Test public void sentences() {
         StoryCue side=new StoryCue(StoryCue.Mode.COTE,"X.");
         assertEquals(Arrays.asList("Sur votre droite, dans environ deux kilomètres.","X."),side.sentences(true,2200));
-        assertEquals(Arrays.asList("Sur votre gauche.","X."),side.sentences(false,-100));
+        assertEquals(Arrays.asList("C'est par ici, sur votre gauche.","X."),side.sentences(false,-100));
         assertEquals("Sur votre droite, dans environ quatre kilomètres.",side.sentences(true,9000).get(0));
         assertEquals("Droit devant, dans environ un kilomètre.",StoryCue.position(StoryCue.Mode.TRAVERSE,true,900));
         assertEquals(Collections.singletonList("X."),new StoryCue(StoryCue.Mode.LIBRE,"X.").sentences(true,0));
