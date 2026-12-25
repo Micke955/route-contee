@@ -171,4 +171,13 @@ public class NarrationLogicTest {
         assertEquals("Texte complet de M.", NarrationLogic.truncateAtSentence("Texte complet de M.", 100));
         assertEquals("Quel site !", NarrationLogic.truncateAtSentence("Quel site ! Il" + " mot".repeat(300), 100));
     }
+
+    @Test public void resumesFromTheCurrentSentence() {
+        String text = "Première phrase. Il vit M. Dupont ici. Dernière phrase.";
+        assertEquals(text, NarrationLogic.resumeText(text, 5));
+        assertEquals("Il vit M. Dupont ici. Dernière phrase.", NarrationLogic.resumeText(text, text.indexOf("Dupont") + 2));
+        assertEquals("Dernière phrase.", NarrationLogic.resumeText(text, text.length()));
+        assertEquals(0, NarrationLogic.rewind(900));
+        assertEquals(8000, NarrationLogic.rewind(10000));
+    }
 }

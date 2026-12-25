@@ -37,6 +37,12 @@ public class StoryTrailTest {
             assertEquals(titles().get(48),told.get(48));
         }
     }
+    @Test public void departureStoryStartsAtOnce() throws Exception {
+        StoryTrail trail=new StoryTrail(ROUTE,stories());int metres=0;
+        for(double[] p:RouteGeometry.sample(ROUTE,50)){trail.moveTo(p[0],p[1]);if(trail.next(0,15)!=null)break;metres+=50;}
+        assertTrue("après "+metres+" m",metres<=400);
+        assertEquals(titles().get(0),trail.next(0,15).title);
+    }
     @Test public void parallelRoadStillWorks() throws Exception { assertTrue(drive(ROUTE,110,15,3000).size()>=47); }
     @Test public void returnTripSkipsDepartureAndArrival() throws Exception {
         List<double[]> back=new ArrayList<>(ROUTE);Collections.reverse(back);

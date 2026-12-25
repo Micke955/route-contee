@@ -45,7 +45,8 @@ public final class StoryTrail {
         }
         for (int i = 0; i < stories.size(); i++) {
             NarrationLogic.Poi p = stories.get(i);
-            stops.add(new Stop(p, locate(p.lat, p.lon)[0], i == 0 || i == stories.size() - 1));
+            // Le récit de départ se lance dès les premiers mètres, sans attendre la traversée du village.
+            stops.add(new Stop(p, i == 0 ? 0 : locate(p.lat, p.lon)[0], i == 0 || i == stories.size() - 1));
         }
     }
 
