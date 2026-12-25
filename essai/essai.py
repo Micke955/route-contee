@@ -51,30 +51,43 @@ toucher("Passer");verifier("bouton Passer",attendre(lambda:etat()[0]=="lecture" 
 trois=etat()[1];time.sleep(2);toucher("Réécouter");time.sleep(3);verifier("bouton Réécouter",etat()==("lecture",trois) and en_lecture(),etat())
 sh("cmd statusbar expand-notifications");time.sleep(3);ecran("5-notification");sh("cmd statusbar collapse");time.sleep(1)
 toucher("Arrêter la simulation");time.sleep(3);verifier("arrêt",etat()[0]=="absent" and not en_lecture(),etat())
-# Vraie visite : GPS joué le long de l'itinéraire, 60 m/s
+# Vraie visite : GPS joué autour de Mâcon et Solutré, à l'aller puis au retour, 60 m/s
+import math
 src=open("app/src/main/java/com/routecontee/app/SimulationRoute.java").read()
 R=[tuple(map(float,m)) for m in re.findall(r"\{\s*(-?\d+\.\d+)\s*,\s*(-?\d+\.\d+)\s*\}",src)]
-import math
 def dist(a,b):return math.hypot((b[0]-a[0])*111195,(b[1]-a[1])*111195*math.cos(math.radians(a[0])))
 pts=[];reste=0
 for a,b in zip(R,R[1:]):
     L=dist(a,b);x=reste
     while x<L:pts.append((a[0]+(b[0]-a[0])*x/L,a[1]+(b[1]-a[1])*x/L));x+=60
     reste=x-L
-    if len(pts)>400:break
-adb("emu","geo","fix",str(pts[0][1]),str(pts[0][0]))
-open(out/"logcat.txt","w").write(adb("logcat","-d"))
-toucher("Démarrer la visite");time.sleep(3);sh("input keyevent KEYCODE_HOME");vus=[];t0=time.time();dernier=0
-while time.time()-t0<330:
-    k=int(time.time()-t0)
-    if k<len(pts):adb("emu","geo","fix",str(pts[k][1]),str(pts[k][0]))
-    e=etat()
-    if e[0]=="lecture" and not e[1].startswith("Route Contée") and (not vus or vus[-1][1]!=e[1]):
-        vus.append((round(k*.06,1),e[1]));print("  km",*vus[-1],flush=True)
-        if len(vus)==1:ecran("6-visite-arriere-plan")
-    time.sleep(1)
-verifier("vraie visite : Morillon se lance malgré la simulation",bool(vus) and "Morillon" in vus[0][1],vus)
-verifier("vraie visite : plusieurs récits, app en arrière-plan",len(vus)>=3)
+def statut():
+    d=sh("dumpsys notification --noredact");i=d.find("pkg="+P);m=re.search(r"android.text=\S+ \((.*?)\)\n",d[i:],re.S);return m[1] if m else ""
+def rouler(route,duree,nom):
+    adb("emu","geo","fix",str(route[0][1]),str(route[0][0]));time.sleep(3)
+    sh(f"am start -n {P}/.MainActivity");time.sleep(2);toucher("Démarrer la visite");time.sleep(2);sh("input keyevent KEYCODE_HOME")
+    vus={};t0=time.time()
+    while time.time()-t0<duree:
+        k=int(time.time()-t0)
+        if k<len(route):adb("emu","geo","fix",str(route[k][1]),str(route[k][0]))
+        s=statut()
+        if "\U0001F449" in s:
+            t,o=s.split("\U0001F449",1);t=t.strip()
+            if t not in vus:vus[t]=o.strip();print("  "+nom,"|",t,"|",vus[t],flush=True);ecran("6-"+nom)
+        time.sleep(1)
+    sh(f"am start -n {P}/.MainActivity");time.sleep(2);ecran("7-ecran-"+nom);toucher("Arrêter la visite");time.sleep(2)
+    return vus
+def de(v,n):return next((o for t,o in v.items() if n in t),"")
+km=lambda a,b:pts[int(a*1000/60):int(b*1000/60)]
+aller=rouler(km(191,209),300,"aller")
+verifier("aller : Mâcon à droite",de(aller,"Mâcon").startswith("Sur votre droite"),de(aller,"Mâcon"))
+verifier("aller : Solutré à gauche",de(aller,"Solutré").startswith("Sur votre gauche"),de(aller,"Solutré"))
+# Oublier l'historique pour rejouer les mêmes récits au retour
+sh("am force-stop "+P);sh(f"pm clear {P}")
+for p in ("ACCESS_FINE_LOCATION","ACCESS_COARSE_LOCATION","POST_NOTIFICATIONS"):sh(f"pm grant {P} android.permission.{p}")
+retour=rouler(km(191,209)[::-1],300,"retour")
+verifier("retour : Solutré à droite",de(retour,"Solutré").startswith("Sur votre droite"),de(retour,"Solutré"))
+verifier("retour : Mâcon à gauche",de(retour,"Mâcon").startswith("Sur votre gauche"),de(retour,"Mâcon"))
 log=adb("logcat","-d");open(out/"logcat.txt","a").write(log)
 verifier("aucun plantage","FATAL EXCEPTION" not in log or P not in log.split("FATAL EXCEPTION",1)[1][:600])
 print("ECHECS :",echecs or "aucun");sys.exit(bool(echecs))

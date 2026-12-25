@@ -101,6 +101,36 @@ public final class StoryTrail {
         return best == null ? null : best.poi;
     }
 
+    /** Vrai si le lieu est à droite quand on suit l'itinéraire dans le sens donné (1 aller, -1 retour). */
+    boolean onRight(NarrationLogic.Poi p, int way) {
+        double at = locate(p.lat, p.lon)[0];
+        // Direction générale de la route sur deux kilomètres : un virage isolé ne change pas le côté.
+        double[] a = pointAt(at - 1000), b = pointAt(at + 1000), m = pointAt(at);
+        double sx = Math.cos(Math.toRadians(p.lat));
+        double cross = (p.lon - m[1]) * sx * (b[0] - a[0]) - (p.lat - m[0]) * (b[1] - a[1]) * sx;
+        return cross * way > 0;
+    }
+
+    private double[] pointAt(double d) {
+        d = Math.max(0, Math.min(along[along.length - 1], d));
+        int i = 1;
+        while (i < along.length - 1 && along[i] < d) i++;
+        double step = along[i] - along[i - 1], t = step <= 0 ? 0 : (d - along[i - 1]) / step;
+        double[] a = route.get(i - 1), b = route.get(i);
+        return new double[]{a[0] + t * (b[0] - a[0]), a[1] + t * (b[1] - a[1])};
+    }
+
+    /** Phrases à dire avant le récit, selon la position et le sens de marche actuels. */
+    public List<String> announce(NarrationLogic.Poi p, StoryCue cue, double heading) {
+        if (onRoute() && direction != 0) return cue.sentences(onRight(p, direction), (locate(p.lat, p.lon)[0] - position) * direction);
+        double rel = Double.isNaN(heading) ? 0 : NarrationLogic.angleDiff(NarrationLogic.bearing(lat, lon, p.lat, p.lon), heading);
+        double d = NarrationLogic.distance(lat, lon, p.lat, p.lon);
+        return cue.sentences(rel > 0, Math.abs(rel) > 100 ? -d : d);
+    }
+
+    /** Simulation : à l'aller, à hauteur du lieu. */
+    public List<String> announceOutbound(NarrationLogic.Poi p, StoryCue cue) { return cue.sentences(onRight(p, 1), 0); }
+
     public void remove(long id) { stops.removeIf(s -> s.poi.id == id); }
 
     /** Vrai si l'article Wikipédia porte sur le lieu d'un récit : on évite de raconter deux fois la même ville. */
