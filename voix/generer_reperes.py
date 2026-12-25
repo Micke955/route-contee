@@ -7,8 +7,7 @@ from qwen_tts import Qwen3TTSModel
 lot, lots = int(sys.argv[1]), int(sys.argv[2])
 source = pathlib.Path("app/src/main/assets/recits-morillon-sainte-hermine.txt").read_text(encoding="utf-8")
 phrases = pathlib.Path("voix/reperes.txt").read_text(encoding="utf-8").split("\n")
-phrases = [p.strip() for p in phrases if p.strip()] + [l.split("|")[4].strip() for l in source.split("\n") if l.startswith("## ")]
-assert len(phrases) == 18 + 49
+phrases = [p.strip() for p in phrases if p.strip()]  # seulement les phrases à refaire
 CHIFFRES = {"1": "un", "2": "deux", "3": "trois", "4": "quatre", "5": "cinq", "6": "six", "7": "sept", "8": "huit", "9": "neuf", "10": "dix", "15": "quinze", "km": "kilometres"}
 
 def lettres(s):
@@ -22,7 +21,7 @@ sortie = pathlib.Path("audio"); sortie.mkdir(exist_ok=True); rapport = []
 for n, phrase in enumerate(phrases):
     if n % lots != lot: continue
     meilleur = None
-    for essai in range(6):
+    for essai in range(8):
         torch.manual_seed(42 + 100 * essai)
         wavs, sr = modele.generate_voice_clone(text=phrase, language="French", voice_clone_prompt=prompt, max_new_tokens=160)
         onde = np.asarray(wavs[0], dtype=np.float32)
