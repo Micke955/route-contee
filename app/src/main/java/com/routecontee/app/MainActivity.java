@@ -58,6 +58,7 @@ public class MainActivity extends Activity {
     private TextView tripSummary;
     private Button voiceButton;
     private Button locationButton;
+    private android.widget.CheckBox wikipediaBox;
     private LinearLayout historyList;
     private int shownHistorySize = -1;
     private boolean receiverRegistered = false;
@@ -140,6 +141,15 @@ public class MainActivity extends Activity {
             }
         });
         root.addView(storyPause);
+        wikipediaBox = new android.widget.CheckBox(this);
+        wikipediaBox.setText("Ajouter des lieux Wikipédia entre les récits du conteur");
+        wikipediaBox.setTextColor(Color.WHITE);
+        wikipediaBox.setTextSize(15);
+        wikipediaBox.setMinHeight(dp(48));
+        wikipediaBox.setChecked(getSharedPreferences("tour-options",0).getBoolean("wikipedia",true));
+        wikipediaBox.setOnCheckedChangeListener((box,on)->getSharedPreferences("tour-options",0).edit().putBoolean("wikipedia",on).apply());
+        root.addView(wikipediaBox);
+        root.addView(text("Décoché : seulement les récits enregistrés du trajet Morillon ↔ Sainte-Hermine, sans Internet. Ailleurs, l’application reste silencieuse.",13,GREY,false));
 
         TextView historyTitle = text("Déjà raconté", 19, Color.WHITE, true);
         historyTitle.setPadding(0, dp(20), 0, dp(6));
@@ -149,8 +159,8 @@ public class MainActivity extends Activity {
         historyList.setOrientation(LinearLayout.VERTICAL);
         root.addView(historyList);
 
-        TextView attribution = text("Récits des visites tirés de Wikipédia (licence CC BY-SA 4.0). "
-                + "Touchez un lieu pour ouvrir son article.", 12, GREY, false);
+        TextView attribution = text("Hors récits du conteur, textes tirés de Wikipédia (licence CC BY-SA 4.0). "
+                + "Touchez un lieu pour en savoir plus.", 12, GREY, false);
         attribution.setPadding(0, dp(8), 0, 0);
         root.addView(attribution);
 
@@ -193,6 +203,7 @@ public class MainActivity extends Activity {
         tripButton.setText(PrepareService.running ? "Voir / annuler le téléchargement" : "Préparer / gérer mon trajet");
         boolean running = TourService.running;
         storyPause.setEnabled(!running);
+        wikipediaBox.setEnabled(!running);
         startButton.setText(running
                 ? (TourService.simulating ? "Arrêter la simulation" : "Arrêter la visite")
                 : "Démarrer la visite");

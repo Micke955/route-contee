@@ -29,6 +29,9 @@ public final class SimulationStories {
         }
     }
 
+    /** Historique séparé : écouter la simulation ne supprime pas les récits du vrai trajet. */
+    public static long visitId(long id) { return id + 10_000_000_000L; }
+
     public static boolean isStory(long id) { return id >= FIRST_ID; }
 
     /** Chaque récit : « ## titre | latitude | longitude », puis le texte sur les lignes suivantes. */

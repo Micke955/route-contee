@@ -227,3 +227,11 @@ Les 49 récits de la simulation sont lus par une voix de conteur générée à l
 La voix est synthétique : elle a été créée avec Qwen3-TTS 1.7B VoiceDesign, puis appliquée à chaque récit avec Qwen3-TTS 1.7B Base (licence Apache 2.0). La génération s’exécute dans GitHub Actions sur la branche `essai-voix` ; chaque passage est retranscrit par Whisper et refait s’il s’écarte du texte. L’extrait de référence de la voix est conservé dans la branche `essai-voix-audio`.
 
 Chaque fichier porte l’empreinte de son texte. Après modification d’un récit, il faut donc régénérer son enregistrement : un test bloque la compilation s’il en manque un.
+
+## v0.10 — récits du conteur pendant la vraie visite
+
+« Démarrer la visite » lit maintenant les 49 récits enregistrés sur le trajet Morillon ↔ Sainte-Hermine. La voiture est repérée sur l’itinéraire (écart toléré : 5 km) et chaque récit se déclenche à son kilomètre, y compris pour les lieux éloignés de la route. Un récit peut commencer jusqu’à 6 km en retard quand plusieurs lieux se suivent. Hors itinéraire, un récit se déclenche à l’approche du lieu lui-même.
+
+Au retour, les récits de départ (Morillon) et d’arrivée (Sainte-Hermine) sont omis. Les récits du conteur passent avant les lieux Wikipédia, et l’article de la même commune n’est pas lu en double. Une case permet de n’écouter que les récits du conteur, sans Internet ni voix de synthèse.
+
+L’historique de la simulation est séparé de celui des vraies visites : écouter la simulation ne retire aucun récit du trajet.
