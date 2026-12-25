@@ -1,0 +1,11 @@
+name: Positions des lieux
+on:
+  push:
+    branches: [essai-positions]
+permissions: { contents: read }
+jobs:
+  positions:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 voix/positions.py
