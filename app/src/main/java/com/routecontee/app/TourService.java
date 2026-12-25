@@ -574,12 +574,8 @@ public class TourService extends Service implements LocationListener {
             return;
         }
         if(recordedVoices) {
-<<<<<<< HEAD
-            narrate(p.title,()->startRecording(newUtterance("poi-"+p.id),SimulationStories.recording(p.text)));return;
-=======
             StoryTrail outbound=new StoryTrail(java.util.Arrays.asList(SimulationRoute.MORILLON_SAINTE_HERMINE),new ArrayList<>());
             narrate(p.title,()->startStory(newUtterance("poi-"+p.id),p,outbound.announceOutbound(p,cues.get(p.id))));return;
->>>>>>> main
         }
         if(qwenOnly) {
             List<File> clips=new ArrayList<>();
@@ -620,12 +616,8 @@ public class TourService extends Service implements LocationListener {
             abandonFocus();setStatus("Impossible d’enregistrer l’historique : récit annulé.");return;
         }
         trail.remove(p.id);
-<<<<<<< HEAD
-        narrate(p.title,()->startRecording(newUtterance("recit-"+p.id),SimulationStories.recording(p.text)));
-=======
         // Recalculé à chaque écoute : au moment de « Réécouter », le lieu peut être derrière.
         narrate(p.title,()->startStory(newUtterance("recit-"+p.id),p,trail.announce(p,cues.get(p.id),heading)));
->>>>>>> main
     }
 
     // ------------------------------------------------------------------
@@ -636,18 +628,11 @@ public class TourService extends Service implements LocationListener {
     private void narrate(String title,Runnable start) {
         nowTitle=title;replay=start;focusHeld=false;
         start.run();
-<<<<<<< HEAD
-        if(currentUtterance!=null)setStatus("🔊 "+title);
-    }
-    /** Identifiant neuf à chaque lecture : un rappel tardif de la précédente est ignoré. */
-    private String newUtterance(String base) {
-=======
         if(currentUtterance!=null)setStatus(nowPlaying());
     }
     /** Identifiant neuf à chaque lecture : un rappel tardif de la précédente est ignoré. */
     private String newUtterance(String base) {
         pendingRecordings.clear();nowWhere="";
->>>>>>> main
         pendingClips.clear();pendingQwen=null;pendingBody=null;
         currentUtterance=base+"#"+(++serial);
         return currentUtterance;
@@ -669,15 +654,10 @@ public class TourService extends Service implements LocationListener {
         if(qwenPlayer!=null) {
             if(playerReady){qwenPlayer.seekTo(NarrationLogic.rewind(qwenPlayer.getCurrentPosition()));qwenPlayer.start();}
         } else if(tts!=null)speakNow(NarrationLogic.resumeText(spokenText,spokenAt),currentUtterance);
-<<<<<<< HEAD
-        setStatus("🔊 "+nowTitle);
-    }
-=======
         setStatus(nowPlaying());
     }
     /** Le repère reste affiché : le passager peut le relire. */
     private String nowPlaying() { return "🔊 "+nowTitle+(nowWhere.isEmpty()?"":"\n👉 "+nowWhere); }
->>>>>>> main
 
     /** Commandes de l'écran, de la notification et du volant. Renvoie faux si ce n'en est pas une. */
     private boolean control(String action) {

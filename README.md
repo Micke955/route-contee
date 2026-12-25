@@ -241,12 +241,9 @@ L’historique de la simulation est séparé de celui des vraies visites : écou
 Quand Maps annonce une direction ou qu’un appel arrive, le récit se met en pause puis reprend deux secondes en arrière (au début de la phrase pour la voix Android). Boutons Pause / Reprendre, Réécouter et Passer sur l’écran et dans la notification ; les touches multimédia (volant, casque) fonctionnent pendant un récit et reviennent à la musique ensuite. Si une musique est lancée pendant un récit, la visite réelle continue et la simulation se met en pause.
 
 Ces comportements sont vérifiés sur un émulateur Android par la branche `essai-android`.
-<<<<<<< HEAD
-=======
 
 ## v0.12 — où regarder
 
 Avant chaque récit, le conteur annonce de quel côté se trouve le lieu et à combien de kilomètres (« Sur votre gauche, dans environ deux kilomètres. »), puis le nomme et décrit ce qu’il faut chercher. Le côté est calculé d’après l’itinéraire et le sens de marche : droite et gauche s’inversent au retour. Un lieu déjà dépassé est annoncé « Derrière vous ». Quand un lieu est trop éloigné pour être visible, l’annonce le dit.
 
 Dans le fichier des récits, l’en-tête devient `## titre | latitude | longitude | mode | annonce`, avec les modes `cote`, `traverse` (la route passe dans le lieu) et `libre` (annonce sans direction). Chaque phrase d’annonce a son enregistrement ; `voix/generer_reperes.py`, sur la branche `essai-voix`, les produit.
->>>>>>> main
