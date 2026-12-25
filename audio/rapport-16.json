@@ -1,0 +1,74 @@
+[
+ {
+  "numero": 17,
+  "titre": "La roche de Solutré et son plus beau mensonge",
+  "fichier": "54080ff777c21741",
+  "duree": 52.5,
+  "morceaux": [
+   {
+    "score": 0.993,
+    "rythme": 18.3,
+    "essais": 1,
+    "texte": "Cette proue de pierre dressée au-dessus des vignes, c'est la roche de Solutré. Vous connaissez peut-être sa légende : les hommes préhistoriques poursuivaient les chevaux sauvages jusqu'au sommet, et les faisaient sauter dans le vide. Des hordes entières basculant de la falaise.",
+    "entendu": "Cette proue de pierre dressée au-dessus des vignes, c'est la roche de Solutré.  Vous connaissez peut-être sa légende.  Les hommes préhistoriques poursuivaient les chevaux sauvages jusqu'au sommet  et les faisaient sauter dans le vide.  Des hordes entières basculents de la falaise."
+   },
+   {
+    "score": 0.991,
+    "rythme": 15.4,
+    "essais": 1,
+    "texte": "Quelle image ! Eh bien, c'est faux. Elle sort d'un roman, publié en 1872 par Adrien Arcelin, l'un des hommes qui fouillaient le site. Son histoire était si belle que tout le monde l'a crue. La vérité est plus rusée.",
+    "entendu": "Quelle image ! Et bien, c'est faux !  Elle sort d'un roman publié en 1872 par Adrien Arcelin, l'un des hommes qui fouillaient le site.  Son histoire était si belle que tout le monde l'a cru. La vérité est plus rusée."
+   },
+   {
+    "score": 0.983,
+    "rythme": 17.6,
+    "essais": 1,
+    "texte": "Au pied de la roche, on a bien trouvé les ossements de dizaines de milliers de chevaux. Mais les chasseurs les attendaient en bas, année après année, sur le chemin de leurs migrations, et les coinçaient contre les éboulis. Plus tard, la roche a eu un autre fidèle.",
+    "entendu": "Au pied de la roche, on a bien trouvé les ossements de dizaines de milliers de chevaux.  Mais les chasseurs les attendaient en bas, année après année, sur le chemin de leur migration et les coincés contre les éboulis.  Plus tard, la roche a eu un autre fidèle."
+   },
+   {
+    "score": 1.0,
+    "rythme": 18.9,
+    "essais": 1,
+    "texte": "Chaque année, à la Pentecôte, François Mitterrand en faisait l'ascension, avec quelques proches, et une nuée de journalistes essoufflés.",
+    "entendu": "Chaque année, à la Pentecôte, François Mitterrand en faisait l'ascension avec quelques proches et une nuée de journalistes essoufflés."
+   }
+  ]
+ },
+ {
+  "numero": 34,
+  "titre": "Le Dorat, l'ange d'or et les saints en promenade",
+  "fichier": "4962e35e0f9f0c1e",
+  "duree": 58.0,
+  "morceaux": [
+   {
+    "score": 0.945,
+    "rythme": 15.0,
+    "essais": 1,
+    "texte": "Au sommet du clocher du Dorat, à soixante mètres du sol, un ange de cuivre doré guette l'horizon. Il est là depuis le treizième siècle. Il a tout vu passer, les Anglais, les guerres, les orages, et il brille toujours.",
+    "entendu": "Au sommet du clocher du dorat, à 60 mètres du sol,  un ange de cuivre doré guette l'horizon.  Il est là depuis le XIIIe siècle.  Il a tout vu passer, les Anglais, les guerres, les orages, et il brille toujours."
+   },
+   {
+    "score": 0.98,
+    "rythme": 16.6,
+    "essais": 1,
+    "texte": "Sous ses pieds, l'église de granit ressemble presque à une forteresse. On y conserve les reliques de deux chanoines de l'an mil, Israël et Théobald, aimés pour leur bonté envers les pauvres. Et tous les sept ans, il se passe ici quelque chose d'unique.",
+    "entendu": "Sous ses pieds, l'église de Granit ressemble presque à une forteresse.  On y conserve les reliques de deux chanoines de l'an 1000,  Israël et Théobald, aimées pour leur bonté envers les pauvres.  Et tous les sept ans, il se passe ici quelque chose d'unique."
+   },
+   {
+    "score": 0.97,
+    "rythme": 17.1,
+    "essais": 1,
+    "texte": "On décore les rues de guirlandes et de fleurs, on ouvre les châsses, et on promène les saints dans la ville, au son des tambours, escortés d'une garde en grand uniforme. Ce sont les ostensions.",
+    "entendu": "On décore les rues de guirlande et de fleurs, on ouvre les chasses et on promène les seins dans la ville au son des tambours,  escorter d'une garde en grande uniforme. Ce sont les ostentions."
+   },
+   {
+    "score": 0.995,
+    "rythme": 15.2,
+    "essais": 1,
+    "texte": "Le Limousin les célèbre depuis mille ans, et elles sont inscrites au patrimoine de l'Unesco. Mais Le Dorat sait se renouveler. En 2019, la ville a accueilli le championnat du monde de tonte de moutons. L'ange, là-haut, a dû en rester sans voix.",
+    "entendu": "Le limousin les célèbre depuis mille ans et elles sont inscrites au patrimoine de l'Unesco.  Mais le dorate sait se renouveler.  En 2019, la ville a accueilli le championnat du monde de tonte de mouton.  L'ange, là-haut, a dû en rester sans voix."
+   }
+  ]
+ }
+]

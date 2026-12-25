@@ -1,0 +1,110 @@
+[
+ {
+  "numero": 2,
+  "titre": "La chartreuse de Mélan, le chagrin d'une mère",
+  "fichier": "ee2d77a31b879996",
+  "duree": 54.9,
+  "morceaux": [
+   {
+    "score": 0.983,
+    "rythme": 15.4,
+    "essais": 1,
+    "texte": "À Taninges, une église solitaire se dresse au milieu d'un grand parc. C'est la chartreuse de Mélan, et tout commence par le chagrin d'une mère. Vers 1285, Béatrice de Faucigny, l'une des femmes les plus puissantes des Alpes, installe ici des religieuses.",
+    "entendu": "À Taninj, une église solitaire se dresse au milieu d'un grand parc.  C'est la chartreuse de Mélan et tout commence par le chagrin d'une mère.  Vers 1285, Béatrice de Faussigny,  l'une des femmes les plus puissantes des Alpes, installe ici des religieuses."
+   },
+   {
+    "score": 1.0,
+    "rythme": 17.2,
+    "essais": 1,
+    "texte": "Elle vient de perdre son fils Jean, le jeune dauphin. Elle fait transporter son corps à Mélan, pour que des femmes prient auprès de lui, jour et nuit. Elles le feront pendant cinq siècles, jusqu'à la Révolution. Le monastère devient ensuite un collège, puis un orphelinat.",
+    "entendu": "Elle vient de perdre son fils Jean, le jeune dauphin.  Elle fait transporter son corps à Mélan pour que des femmes prient auprès de lui jour et nuit.  Elles le feront pendant cinq siècles jusqu'à la révolution.  Le monastère devient ensuite un collège, puis un orphelinat."
+   },
+   {
+    "score": 0.963,
+    "rythme": 14.9,
+    "essais": 1,
+    "texte": "Et là, l'histoire se brise une seconde fois. Le 6 mars 1967, le feu prend dans les bâtiments. Dix-huit enfants y perdent la vie. On a presque tout rasé, sauf l'église et le cloître. Aujourd'hui, des sculptures contemporaines peuplent la pelouse.",
+    "entendu": "Et là, l'histoire se brise une seconde fois, le 6 mars 1967, le feu prend dans les bâtiments.  18 enfants y perdent la vie, on a presque tout rasé, sauf l'église et le cloître.  Aujourd'hui, des sculptures contemporaines peuples l'Apelouze."
+   },
+   {
+    "score": 0.984,
+    "rythme": 15.4,
+    "essais": 1,
+    "texte": "Un lieu né d'un deuil, marqué par un autre, et qui a pourtant choisi la beauté.",
+    "entendu": "Un lieu n'est d'un deuil marqué par un autre et qui a pourtant choisi la beauté."
+   }
+  ]
+ },
+ {
+  "numero": 19,
+  "titre": "Charolles, la vache et l'empereur",
+  "fichier": "026a0cb8147c6757",
+  "duree": 52.1,
+  "morceaux": [
+   {
+    "score": 0.995,
+    "rythme": 17.8,
+    "essais": 1,
+    "texte": "Dans ces prairies fermées par des haies, des taches blanches. Vous êtes au pays de la charolaise. Cette vache couleur crème, née de ces herbages, a conquis la planète : on l'élève aujourd'hui dans des dizaines de pays, sur tous les continents.",
+    "entendu": "Dans ces prairies fermées par des haies, des taches blanches, vous êtes au pays de la  charolaise.  Cette vache couleur crème, née de ses herbages, a conquis la planète.  On l'élève aujourd'hui dans des dizaines de pays, sur tous les continents."
+   },
+   {
+    "score": 0.956,
+    "rythme": 15.8,
+    "essais": 1,
+    "texte": "Mais Charolles a connu un autre genre de vedettes. Au quinzième siècle, le titre de comte de Charolais appartient à un jeune homme au tempérament de feu : le futur Charles le Téméraire, dernier grand duc de Bourgogne.",
+    "entendu": "Mais Charol a connu un autre genre de vedette.  Au XVe siècle, le titre de compte de Charolais appartient à un jeune homme au tempérament de feu.  Le futur Charles le Téméraire, dernier grand duc de Bourgogne."
+   },
+   {
+    "score": 0.98,
+    "rythme": 18.6,
+    "essais": 1,
+    "texte": "Après sa mort, la région se retrouve ballottée d'un héritage à l'autre. Tant et si bien qu'elle finit dans les mains de Charles Quint, puis des rois d'Espagne.",
+    "entendu": "Après sa mort, la région se retrouve balottée d'un héritage à l'autre.  Tant est si bien qu'elle finit dans les mains de Charlequien, puis des Rois d'Espagne."
+   },
+   {
+    "score": 0.974,
+    "rythme": 17.0,
+    "essais": 1,
+    "texte": "Pendant près de deux siècles, en plein cœur du royaume de France, au milieu des vaches et des haies, il y a donc eu un petit morceau d'Espagne. Il ne redevient tout à fait français qu'à la fin du dix-septième siècle. Les vaches, elles, n'ont rien remarqué.",
+    "entendu": "Pendant près de deux siècles, en plein cœur du royaume de France,  au milieu des vaches et des haies, il y a donc eu un petit morceau d'Espagne.  Il ne redevient tout à fait français qu'à la fin du XVIIe siècle.  Les vaches, elles n'ont rien remarqué."
+   }
+  ]
+ },
+ {
+  "numero": 36,
+  "titre": "Le chevalier borgne du pont de Lussac",
+  "fichier": "233c5a48b60bff18",
+  "duree": 60.6,
+  "morceaux": [
+   {
+    "score": 0.966,
+    "rythme": 15.5,
+    "essais": 1,
+    "texte": "Lussac garde aussi le souvenir d'une mort absurde. Nous sommes le 31 décembre 1369, en pleine guerre de Cent Ans. Sir John Chandos est l'un des plus grands chevaliers anglais. Ami du Prince Noir, héros de la bataille de Poitiers, respecté même par ses ennemis.",
+    "entendu": "Lucac garde aussi le souvenir d'une mort absurde.  Nous sommes le 31 décembre 1369, en pleine guerre de 100 ans.  Sir John Shandos est l'un des plus grands chevaliers anglais.  Amis du Prince Noir, héros de la bataille de Poitiers,  respectés même par ses ennemis."
+   },
+   {
+    "score": 0.995,
+    "rythme": 15.2,
+    "essais": 1,
+    "texte": "Ce matin-là, il gèle. Près du pont, sur la Vienne, il tombe sur une troupe française et met pied à terre pour se battre. Il porte par-dessus son armure une longue robe d'apparat, très élégante. Le sol est couvert de givre. Il glisse, se prend les pieds dans le tissu.",
+    "entendu": "Ce matin-là, il gele, près du pont, sur la vienne, il tombe sur une troupe française et met pieds à terre pour se battre.  Il porte par-dessus son armure une longue robe d'appara, très élégante.  Le sol est couvert de givre, il glisse, se prend les pieds dans le tissu."
+   },
+   {
+    "score": 0.992,
+    "rythme": 16.9,
+    "essais": 1,
+    "texte": "Un écuyer français lui porte un coup de lance au visage. Or Chandos avait perdu un œil à la chasse, des années plus tôt, et il n'a pas vu le coup venir de ce côté. De plus, il avait oublié de baisser sa visière. Il meurt peu après.",
+    "entendu": "Un écuier français lui porte un coup de lance au visage.  Or, Chando avait perdu un œil à la chasse des années plus tôt et il n'a pas vu le coup venir de ce côté.  De plus, il avait oublié de baisser sa visière.  Il meurt peu après."
+   },
+   {
+    "score": 0.961,
+    "rythme": 17.8,
+    "essais": 1,
+    "texte": "Le chroniqueur Froissart raconte que des chevaliers le pleurèrent dans les deux camps. Certains pensaient qu'il aurait pu, lui, négocier la paix. Un peu de givre, une robe trop longue, et la guerre continua.",
+    "entendu": "Le chroniqueur Françard raconte que des chevaliers le pleuraient dans les deux camps.  Certains pensaient qu'il aurait pu lui négocier la paix.  Un peu de givre, une robe trop longue et la guerre continua."
+   }
+  ]
+ }
+]

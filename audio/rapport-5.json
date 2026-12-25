@@ -1,0 +1,110 @@
+[
+ {
+  "numero": 6,
+  "titre": "Le Salève, la montagne de Frankenstein",
+  "fichier": "6664a2a068f6be70",
+  "duree": 51.5,
+  "morceaux": [
+   {
+    "score": 0.982,
+    "rythme": 17.1,
+    "essais": 1,
+    "texte": "Cette longue muraille de calcaire, c'est le Salève. Il est en France, mais les Genevois l'appellent leur balcon. Et il a une célébrité que peu de gens connaissent. Un soir d'orage, un jeune savant revient à Genève.",
+    "entendu": "Cette longue muraille de Calcaire, c'est le Salève.  Il est en France, mais les jeunes voix l'appellent leur balcon.  Et il a une célébrité que peu de gens connaissent.  Un soir d'orage, un jeune savant revient à Genève."
+   },
+   {
+    "score": 0.997,
+    "rythme": 16.4,
+    "essais": 1,
+    "texte": "Un éclair déchire le ciel, et il aperçoit, accrochée à la paroi du Salève, une silhouette immense qui grimpe à une vitesse impossible. Ce savant s'appelle Victor Frankenstein, et la silhouette est celle de sa créature.",
+    "entendu": "Un éclair déchire le ciel et il aperçoit, accroché à la paroi du salève,  une silhouette immense qui grimpe à une vitesse impossible.  Ce savant s'appelle Victor Frankenstein et la silhouette est celle de sa créature."
+   },
+   {
+    "score": 0.997,
+    "rythme": 17.1,
+    "essais": 1,
+    "texte": "Mary Shelley imagina ce roman en 1816, dans une villa au bord du lac Léman, pendant un été si froid et si pluvieux qu'on ne pouvait que raconter des histoires. Des grimpeurs bien réels, eux, ont fait du Salève leur terrain de jeu.",
+    "entendu": "Mary Shelley imagina ce roman en 1816 dans une villa au bord du Lac Léman pendant un été  si froid et si plus vieux qu'on ne pouvait que raconter des histoires.  Des grimpeurs bien réels, eux, ont fait du salève leur terrain de jeu."
+   },
+   {
+    "score": 0.979,
+    "rythme": 19.3,
+    "essais": 1,
+    "texte": "Ils aimaient tant l'un de ses couloirs rocheux, appelé la Varappe, que son nom est passé dans la langue française. Alors la prochaine fois que vous entendrez parler de varappe, vous saurez que le mot est né juste là.",
+    "entendu": "Ils aimaient tant l'un de ces couloirs rocheux appeler la Varap que son nom est passé dans la langue française.  Alors la prochaine fois que vous entendrez parler de Varap, vous saurez que le mot est né juste là."
+   }
+  ]
+ },
+ {
+  "numero": 23,
+  "titre": "Moulins, la ville où naquit Coco",
+  "fichier": "4ffec674cfd68f2a",
+  "duree": 53.5,
+  "morceaux": [
+   {
+    "score": 0.988,
+    "rythme": 16.1,
+    "essais": 1,
+    "texte": "Au centre de Moulins, une petite famille habite en haut d'un beffroi. Le père, Jacquemart, sa femme et leurs deux enfants. Ils sont en métal, et ils frappent les heures sur leurs cloches, sans jamais prendre de vacances.",
+    "entendu": "Au centre de Moulin, une petite famille habite en haut d'un béfroi.  Le père, Jacques-Mar, sa femme et leurs deux enfants.  Ils sont en métal et ils frappent les heures sur leurs cloches sans jamais prendre de vacances."
+   },
+   {
+    "score": 0.958,
+    "rythme": 18.8,
+    "essais": 1,
+    "texte": "Au début du vingtième siècle, à leurs pieds, une jeune femme élevée dans un orphelinat coud des ourlets dans une boutique. Elle s'appelle Gabrielle. Le soir, elle chante dans un café où se retrouvent les officiers de cavalerie.",
+    "entendu": "Au début du 20e siècle à leur pied,  une jeune femme élevée dans un orphelinacou des urlets dans une boutique.  Elle s'appelle Gabrielle.  Le soir, elle chante dans un café où se retrouvent les officiers de cavalerie."
+   },
+   {
+    "score": 1.0,
+    "rythme": 15.3,
+    "essais": 1,
+    "texte": "Elle n'a pas une grande voix, et son répertoire tient en quelques chansons. L'une d'elles parle d'un chien perdu, nommé Coco. Les militaires la réclament, soir après soir : Coco, Coco ! Le surnom reste. La jeune femme ne sera jamais chanteuse.",
+    "entendu": "Elle n'a pas une grande voix, et son répertoire tient en quelques chansons.  L'une d'elles parle d'un chien perdu, nommé Coco.  Les militaires la réclament, soir après soir, Coco, Coco, le surnom reste.  La jeune femme ne sera jamais chanteuse."
+   },
+   {
+    "score": 1.0,
+    "rythme": 17.2,
+    "essais": 1,
+    "texte": "Mais elle a compris deux ou trois choses dans cette ville de garnison : la coupe d'un uniforme, l'élégance d'un vêtement simple, la liberté de bouger. Son nom de famille, c'était Chanel.",
+    "entendu": "Mais elle a compris deux ou trois choses dans cette ville de Garnison.  La coupe d'un uniforme, l'élégance d'un vêtement simple, la liberté de bouger.  Son nom de famille, c'était Chanel."
+   }
+  ]
+ },
+ {
+  "numero": 40,
+  "titre": "Lusignan et le secret de Mélusine",
+  "fichier": "b85b6eecd4ab896e",
+  "duree": 64.2,
+  "morceaux": [
+   {
+    "score": 0.991,
+    "rythme": 16.3,
+    "essais": 1,
+    "texte": "À Lusignan vivait une fée, et elle avait posé une seule condition. Raymondin, jeune seigneur perdu dans la forêt, la rencontre une nuit près d'une fontaine. Elle est belle, elle est sage, et elle accepte de l'épouser. Mais il doit jurer de ne jamais chercher à la voir le samedi.",
+    "entendu": "Allusignan vivait une fée et elle avait posé une seule condition.  Rémondin, jeune seigneur perdu dans la forêt,  la rencontre une nuit près d'une fontaine.  Elle est belle, elle est sage et elle accepte de l'épouser.  Mais il doit jurer de ne jamais chercher à la voir le samedi."
+   },
+   {
+    "score": 0.97,
+    "rythme": 16.0,
+    "essais": 1,
+    "texte": "Il jure. Mélusine lui apporte le bonheur, la richesse, dix fils, et bâtit des châteaux en une nuit, en portant les pierres dans son tablier. On lui attribue la moitié des forteresses du Poitou. Puis un jour, la jalousie s'en mêle.",
+    "entendu": "Ils jurent, mais l'usine lui apporte le bonheur, la richesse,  difils et bâti des châteaux en une nuit,  en portant les pierres dans son tablier.  On lui attribue la moitié des forteresses du poitou,  puis un jour, la jalousie s'emmêle."
+   },
+   {
+    "score": 0.995,
+    "rythme": 15.3,
+    "essais": 1,
+    "texte": "Un samedi, Raymondin perce la porte de la pointe de son épée, et regarde. Dans son bain, sa femme peigne ses cheveux. Et sous l'eau ondule une longue queue de serpent. Il se tait d'abord. Mais un jour de colère, il la traite de serpente, devant tout le monde.",
+    "entendu": "Un samedi, Raymond d'Inperce la porte de la pointe de son épée et regarde.  Dans son bain, sa femme peigne ses cheveux et sous l'eau ondule une longue queue de serpents.  Il se tait d'abord.  Mais un jour de colère, il la traite de serpente devant tout le monde."
+   },
+   {
+    "score": 0.992,
+    "rythme": 16.4,
+    "essais": 1,
+    "texte": "Alors elle pousse un cri, s'envole par la fenêtre, et ne revient jamais. Sauf la nuit, dit-on, pour bercer ses plus jeunes enfants. Les seigneurs de Lusignan, eux, sont devenus rois de Jérusalem et de Chypre. Fiers de leur ancêtre à écailles.",
+    "entendu": "Alors elle pousse un cri, s'envole par la fenêtre, et ne revient jamais.  Sauf la nuit dit-on pour bercer ses plus jeunes enfants.  Les seigneurs de l'usignant, eux, sont devenus rois de Jérusalem et de Chypre.  Fier de leur ancêtre à Écaille."
+   }
+  ]
+ }
+]

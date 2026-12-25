@@ -1,0 +1,74 @@
+[
+ {
+  "numero": 16,
+  "titre": "Mâcon, le poète qui sauva le drapeau",
+  "fichier": "bf16af9518097949",
+  "duree": 59.6,
+  "morceaux": [
+   {
+    "score": 1.0,
+    "rythme": 13.9,
+    "essais": 1,
+    "texte": "Mâcon a vu naître un homme qui a changé la France avec des mots. Alphonse de Lamartine, né en 1790, devient célèbre d'un seul coup avec un poème, Le Lac, écrit pour Julie, une femme aimée et trop vite perdue. Il aurait pu en rester là. Mais nous voici en février 1848.",
+    "entendu": "Macon a vu naître un homme qui a changé la France avec des mots.  Alphonse de la Martine, né en 1790, devient célèbre d'un seul coup avec un poème.  Le lac écrit pour Julie, une femme aimée et trop vite perdue.  Il aurait pu en rester là. Mais nous voici en février 1848."
+   },
+   {
+    "score": 0.998,
+    "rythme": 15.6,
+    "essais": 1,
+    "texte": "Paris s'est soulevé, le roi a fui. Devant l'Hôtel de Ville, une foule armée exige que l'on remplace le drapeau tricolore par le drapeau rouge. Le gouvernement hésite, la situation peut basculer à tout instant. Alors Lamartine sort, monte sur une chaise, dit-on, et il parle.",
+    "entendu": "Paris s'est soulevée, le roi a fui.  Devant l'Hôtel de Ville, une foule armée exige que l'on remplace le drapeau tricolore par le drapeau rouge.  Le gouvernement hésite, la situation peut basculer à tout instant.  Alors la Martine sort, monte sur une chaise, dit-on, et il parle."
+   },
+   {
+    "score": 1.0,
+    "rythme": 16.1,
+    "essais": 1,
+    "texte": "Il dit que le drapeau rouge n'a fait que le tour du Champ-de-Mars, quand le tricolore a fait le tour du monde. La foule se calme, puis applaudit. Le drapeau est sauvé. Quelques mois plus tard, le poète se présente à l'élection présidentielle, et subit une défaite humiliante.",
+    "entendu": "Il dit que le drapeau rouge n'a fait que le tour du champ de Mars quand le tricolore a fait le tour du monde.  La foule se calme, puis applaudit.  Le drapeau est sauvé. Quelques mois plus tard, le poète se présente à l'élection présidentielle et subit une défaite humiliante."
+   },
+   {
+    "score": 0.992,
+    "rythme": 16.6,
+    "essais": 1,
+    "texte": "Il finira couvert de dettes, écrivant sans relâche pour payer ses créanciers.",
+    "entendu": "Il finira couvert de dette, écrivant sans relâche pour payer ses créanciers."
+   }
+  ]
+ },
+ {
+  "numero": 33,
+  "titre": "Magnac-Laval, la procession qui ne dort pas",
+  "fichier": "e0cc6d53376aa040",
+  "duree": 57.6,
+  "morceaux": [
+   {
+    "score": 0.995,
+    "rythme": 14.6,
+    "essais": 1,
+    "texte": "Combien de temps tiendriez-vous sans dormir, en marchant ? À Magnac-Laval, une fois par an, on se pose sérieusement la question. Dans la nuit qui suit le dimanche de Pentecôte, il y a d'abord une messe, à minuit. Puis on sort, dans le noir, derrière la croix. Et on marche.",
+    "entendu": "Combien de temps tiendriez-vous sans dormir, en marchant ?  À Maniac Laval, une fois par an, on se pose sérieusement la question.  Dans la nuit qui suit le dimanche de Pentecôte, il y a d'abord une messe à minuit.  Puis on sort dans le noir derrière la croix. Et on marche."
+   },
+   {
+    "score": 0.908,
+    "rythme": 16.5,
+    "essais": 4,
+    "texte": "Neuf lieues, à l'ancienne mesure, un peu plus de cinquante kilomètres d'une traite, à travers les bois, les prés et les hameaux. On rentre le soir, vers neuf heures, les jambes en coton. C'est l'une des plus longues processions connues au monde.",
+    "entendu": "Neuf lieux à l'ancienne mesure, un peu plus de 50 km d'une traite à travers les bois, les prêts et les hameaux.  On rentre le soir, vers 9h, les jambes en coton. C'est l'une des plus longues processions connues au monde."
+   },
+   {
+    "score": 0.966,
+    "rythme": 18.8,
+    "essais": 1,
+    "texte": "Elle se fait en l'honneur de saint Maximin, et elle dure depuis au moins le seizième siècle. Tout au long du chemin, des familles attendent, à côté de croix qu'elles ont couvertes de fleurs.",
+    "entendu": "Elle se fait en l'honneur de Saint-Maximain, et elle dure depuis au moins le 16e siècle.  Tout au long du chemin, des familles attendent, à côté de croix qu'elles ont couvertes de fleurs."
+   },
+   {
+    "score": 0.992,
+    "rythme": 18.2,
+    "essais": 1,
+    "texte": "Certains viennent pour la foi, d'autres pour l'exploit, d'autres encore parce que leur grand-père la faisait. Au petit matin, dans la brume, paraît-il, plus personne ne sait très bien pourquoi il marche. Mais personne ne veut s'arrêter.",
+    "entendu": "Certains viennent pour la foi, d'autres pour l'exploit, d'autres encore parce que leur grand-père la faisait.  Au petit matin, dans la brume, paraît-il, plus personne ne sait très bien pourquoi ils marchent, mais personne ne veut s'arrêter."
+   }
+  ]
+ }
+]

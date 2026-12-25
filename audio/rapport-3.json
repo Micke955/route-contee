@@ -1,0 +1,110 @@
+[
+ {
+  "numero": 4,
+  "titre": "Bonneville et la rivière enchaînée",
+  "fichier": "5fc11f3b754caadd",
+  "duree": 49.9,
+  "morceaux": [
+   {
+    "score": 0.955,
+    "rythme": 15.9,
+    "essais": 1,
+    "texte": "À Bonneville, un roi de marbre veille du haut d'une colonne de dix-neuf mètres. Ce n'est pas un roi de France. C'est Charles-Félix, roi de Sardaigne, car la Savoie n'est française que depuis 1860. Pourquoi l'avoir perché si haut ? Parce qu'il a vaincu un monstre.",
+    "entendu": "A Bonneville, un roi de marbre veille du haut d'une colonne de 19 mètres.  Ce n'est pas un roi de France, c'est Charles Félix, roi de Sardegnes,  car la Savoie n'est française que depuis 1860.  Pourquoi l'avoir perché Sio ? Parce qu'il a vaincu un monstre."
+   },
+   {
+    "score": 0.98,
+    "rythme": 16.6,
+    "essais": 1,
+    "texte": "Ce monstre, c'est l'Arve, la rivière que nous longeons. Elle descend des glaciers du Mont-Blanc, et autrefois, à chaque colère, elle changeait de lit, avalait les champs et noyait les villages.",
+    "entendu": "Ce monstre, ses larves, la rivière que nous longions, elle descend des glaciers du Mont-Blanc et autrefois, à chaque colère, elle changeait de lit, avalait les champs et noyait les villages."
+   },
+   {
+    "score": 1.0,
+    "rythme": 17.0,
+    "essais": 1,
+    "texte": "En 1824, le roi vient sur place, voit les dégâts et sort sa bourse : soixante mille livres pour bâtir des digues. Deux ans plus tard, la ville reconnaissante lui offre sa colonne.",
+    "entendu": "En 1824, le roi vient sur place, voit les dégâts et sort sa bourse.  Soixante mille livres pour bâtir des digues.  Deux ans plus tard, la ville reconnaissante lui offre sa colonne."
+   },
+   {
+    "score": 1.0,
+    "rythme": 16.4,
+    "essais": 1,
+    "texte": "Et si vous passez un jour à son pied, cherchez le détail savoureux : sur le socle, le sculpteur a représenté l'Arve enchaînée, comme une bête sauvage enfin capturée.",
+    "entendu": "Et si vous passez un jour à son pied, cherchez le détail savoureux.  Sur le socle, le sculpteur a représenté l'arve enchaînée,  comme une bête sauvage enfin capturée."
+   }
+  ]
+ },
+ {
+  "numero": 21,
+  "titre": "Digoin, le pont où passent les bateaux",
+  "fichier": "cb2c61063bcc1af8",
+  "duree": 55.0,
+  "morceaux": [
+   {
+    "score": 0.99,
+    "rythme": 16.8,
+    "essais": 1,
+    "texte": "D'habitude, les bateaux passent sous les ponts. À Digoin, ils passent dessus. Il fallait bien résoudre un problème : la Loire est un fleuve magnifique, mais impossible. Trop maigre l'été, furieuse à la première crue, pleine de bancs de sable qui changent de place.",
+    "entendu": "D'habitude, les bateaux passent sous les ponts.  À Digouin, ils passent dessus.  Il fallait bien résoudre un problème.  La Loire est un fleuve magnifique, mais impossible.  Trop maigre l'été, furieuse à la première cru, pleine de bancs de sable qui change de place."
+   },
+   {
+    "score": 0.909,
+    "rythme": 15.4,
+    "essais": 4,
+    "texte": "Les mariniers y perdaient leurs cargaisons, et parfois leur vie. Alors, au dix-neuvième siècle, on creuse à côté d'elle un canal bien sage, long de près de deux cents kilomètres. Seulement voilà, à Digoin, ce canal doit changer de rive.",
+    "entendu": "Les mariniers y perdaient leur cargaison et parfois leur vie.  Alors, au XIXe siècle, on creuse à côté d'elle un canal bien sage, long de près de 200 km.  Seulement voilà, à Digouin, ce canal doit changer de rive."
+   },
+   {
+    "score": 0.979,
+    "rythme": 17.3,
+    "essais": 1,
+    "texte": "La solution est aussi simple qu'audacieuse : lui construire un pont. Onze arches de pierre, terminées vers 1838, portent une rivière artificielle au-dessus de la vraie. L'eau franchit l'eau. Aujourd'hui, les péniches de marchandises ont laissé la place aux plaisanciers.",
+    "entendu": "La solution est aussi simple qu'audacieuse, lui construire un pont.  11 arches de pierre, terminées vers 1838,  portent une rivière artificielle au-dessus de la vraie.  L'eau franchit l'eau.  Aujourd'hui, les péniches de marchandise ont laissé la place au plaisancier."
+   },
+   {
+    "score": 0.983,
+    "rythme": 16.7,
+    "essais": 1,
+    "texte": "Ils glissent là-haut, sans un bruit, un verre à la main, tandis que sous eux, la Loire continue de n'en faire qu'à sa tête.",
+    "entendu": "Il glisse là-haut sans un bruit, un verre à la main,  tandis que sous eux, la loire continue de n'en faire qu'à sa tête."
+   }
+  ]
+ },
+ {
+  "numero": 38,
+  "titre": "Nouaillé-Maupertuis, le jour où la France perdit son roi",
+  "fichier": "7af5aad604f0d255",
+  "duree": 59.9,
+  "morceaux": [
+   {
+    "score": 0.995,
+    "rythme": 15.1,
+    "essais": 1,
+    "texte": "Le 19 septembre 1356, dans ces champs au sud de Poitiers, la France perd son roi. Il n'est pas mort. Il est capturé, ce qui va coûter beaucoup plus cher. L'armée de Jean le Bon est bien plus nombreuse que celle du Prince Noir. La victoire semble acquise.",
+    "entendu": "Le 19 septembre 1356, dans ses champs au sud de Poitiers,  la France perd son roi.  Il n'est pas mort, il est capturé, ce qui va coûter beaucoup plus cher.  L'armée de Jean-Lebon est bien plus nombreuse que celle du prince noir.  La victoire semble acquise."
+   },
+   {
+    "score": 0.975,
+    "rythme": 14.8,
+    "essais": 1,
+    "texte": "Mais les archers anglais, abrités derrière les haies, brisent les charges l'une après l'autre. Autour du roi, on fuit. Lui refuse. Il se bat à pied, à la hache, avec à ses côtés son plus jeune fils, Philippe, quatorze ans, qui lui crie : Père, gardez-vous à droite !",
+    "entendu": "Mais les archers anglais, abrités derrière les haies, brisent les charges l'une après  l'autre.  Autour du roi, on fuit, lui refuse.  Il se bat à pied à la hache avec à ses côtés son plus jeune fils, Philippe, 14 ans, qui  lui crie.  Père, gardez-vous à droite."
+   },
+   {
+    "score": 0.983,
+    "rythme": 15.1,
+    "essais": 1,
+    "texte": "Père, gardez-vous à gauche ! Le roi finit prisonnier à Londres. Pour le libérer, l'Angleterre exige trois millions d'écus d'or. En 1360, on frappe une nouvelle monnaie, qui célèbre le roi redevenu libre, c'est-à-dire franc. Voilà d'où vient le nom de notre ancien franc.",
+    "entendu": "Père, gardez-vous à gauche. Le roi finit prisonnier à Londres.  Pour le libérer, l'Angleterre exige 3 millions d'écues d'or.  En 1360, on frappe une nouvelle monnaie qui célèbre le roi redevenu libre,  c'est-à-dire franc.  Voilà d'où vient le nom de notre ancien franc."
+   },
+   {
+    "score": 1.0,
+    "rythme": 16.1,
+    "essais": 1,
+    "texte": "Et le petit Philippe ? Son courage lui valut un surnom, le Hardi, et bientôt un cadeau : la Bourgogne.",
+    "entendu": "Et le petit Philippe, son courage lui valut un surnom, le hardi et bientôt un cadeau, la bourgogne."
+   }
+  ]
+ }
+]

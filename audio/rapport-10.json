@@ -1,0 +1,117 @@
+[
+ {
+  "numero": 11,
+  "titre": "Le lac de Sylans, l'usine à glaçons de Paris",
+  "fichier": "2e1ee63b683c49d2",
+  "duree": 59.7,
+  "morceaux": [
+   {
+    "score": 0.984,
+    "rythme": 13.7,
+    "essais": 1,
+    "texte": "Voici le lac de Sylans. Il est long, sombre, coincé entre des falaises où le soleil d'hiver n'entre presque pas. Un endroit glacial. Et c'est justement ce qui a fait sa fortune. En 1865, Joachim Moinat, cafetier à Nantua, remarque que la glace du lac est d'une pureté parfaite.",
+    "entendu": "Voici le lac de Cilan, il est long, sombre, coincé entre des falaises où le soleil d'hiver n'entre presque pas, un endroit glacial, et c'est justement ce qui a fait sa fortune.  En 1865, Joachim Moanat, cafetier à Nantua, remarque que la glace du lac est d'une pureté parfaite."
+   },
+   {
+    "score": 0.995,
+    "rythme": 17.2,
+    "essais": 1,
+    "texte": "Il en met dans les verres de ses clients. Succès immédiat. Alors il voit plus grand, et bientôt, chaque hiver, des centaines d'hommes descendent sur le lac gelé pour le découper en blocs, à la scie. On les entasse dans d'immenses bâtiments aux murs isolés avec de la sciure.",
+    "entendu": "Il en met dans les verres de ses clients succès immédiat.  Alors il voit plus grand et bientôt, chaque hiver,  des centaines d'hommes descendent sur le lac gelé pour le découper en bloc, à la scie.  On les entasse dans d'immenses bâtiments aux murs isolés avec de la siure."
+   },
+   {
+    "score": 0.926,
+    "rythme": 15.7,
+    "essais": 4,
+    "texte": "L'été venu, le train passe au milieu des entrepôts, et vingt à trente wagons partent chaque jour. Vers Lyon, vers Paris, et même jusqu'à Alger ! Sur dix tonnes chargées, huit arrivaient à Paris. Le reste avait fondu en route.",
+    "entendu": "L'été venu, le train passe au milieu des entrepôts, et 20 à 30 wagons partent chaque jour.  Vers Lyon, vers Paris, et même jusqu'à Alger, sur 10 tonnes chargées, 8 arrivaient à Paris.  Le reste avait fondu en route."
+   },
+   {
+    "score": 1.0,
+    "rythme": 17.5,
+    "essais": 1,
+    "texte": "Puis on a su fabriquer la glace à la machine, et les hommes sont partis. Au bord de l'eau, il reste des ruines de pierre, avalées par la forêt.",
+    "entendu": "Puis on a su fabriquer la glace à la machine et les hommes sont partis.  Au bord de l'eau, il reste des ruines de pierre avalées par la forêt."
+   }
+  ]
+ },
+ {
+  "numero": 28,
+  "titre": "L'étang des Landes, l'aéroport des oiseaux",
+  "fichier": "2085a8feb4cba684",
+  "duree": 54.5,
+  "morceaux": [
+   {
+    "score": 0.942,
+    "rythme": 16.2,
+    "essais": 1,
+    "texte": "Voici l'un des aéroports les plus fréquentés de la Creuse. Aucun avion, pourtant. Tout près de Lussat s'étend l'étang des Landes, une centaine d'hectares d'eau, bordés de roseaux.",
+    "entendu": "Voici l'un des aéroports les plus fréquentés de la creuse.  Aucun avion pourtant.  Tout près de l'USA, c'est en l'étang des Landes,  une centaine d'hectardos bordées de roseaux."
+   },
+   {
+    "score": 1.0,
+    "rythme": 17.3,
+    "essais": 1,
+    "texte": "Dans une région où presque tous les étangs ont été creusés par l'homme, celui-ci passe pour le seul grand étang naturel du Limousin. Il est étonnamment peu profond : moins d'un mètre en moyenne. Vous pourriez presque le traverser à pied, à condition d'aimer la vase.",
+    "entendu": "Dans une région où presque tous les étangs ont été creusés par l'homme,  celui-ci passe pour le seul grand étang naturel du limousin.  Il est étonnamment peu profond, moins d'un mètre en moyenne.  Vous pourriez presque le traverser à pied, à condition d'aimer la vase."
+   },
+   {
+    "score": 0.929,
+    "rythme": 19.0,
+    "essais": 4,
+    "texte": "C'est ce qui le rend irrésistible. On y a observé plus de deux cent quarante espèces d'oiseaux. Certains y nichent, comme les hérons, qui s'installent en colonie dans les arbres.",
+    "entendu": "C'est ce qui le rend irrésistible.  On y a observé plus de 240 espèces d'oiseaux.  Certains y nichent, comme les hérons, qui s'installent en colonie dans les arbres."
+   },
+   {
+    "score": 1.0,
+    "rythme": 15.6,
+    "essais": 1,
+    "texte": "D'autres ne font qu'une escale, entre le nord de l'Europe et l'Afrique : ils se posent, mangent, dorment, et repartent. Depuis 2004, l'endroit est une réserve nationale.",
+    "entendu": "D'autres ne font qu'une escale entre le nord de l'Europe et l'Afrique.  Ils se posent, mangent, dorment et repartent.  Depuis 2004, l'endroit est une réserve nationale."
+   },
+   {
+    "score": 0.984,
+    "rythme": 17.8,
+    "essais": 1,
+    "texte": "Le règlement y est simple : on marche doucement, on parle bas, et ce sont les voyageurs à plumes qui ont la priorité.",
+    "entendu": "Le règlement, il est simple. On marche doucement, on parle bas.  Et ce sont les voyageurs à plumes qui ont la priorité."
+   }
+  ]
+ },
+ {
+  "numero": 45,
+  "titre": "Le Marais poitevin, où l'eau prend feu",
+  "fichier": "40aa885053ba9191",
+  "duree": 59.8,
+  "morceaux": [
+   {
+    "score": 0.988,
+    "rythme": 15.1,
+    "essais": 1,
+    "texte": "Au sud de notre route s'étend un pays où les vaches prennent le bateau. Le Marais poitevin était autrefois un golfe, et la mer entrait loin dans les terres. Au Moyen Âge, des moines se mettent en tête de l'assécher.",
+    "entendu": "Au sud de notre route s'étend un pays où les vaches prennent le bateau.  Le marais Poit-Vin était autrefois un golf et la mer rentrait loin dans les terres.  Au Moyen-Âge, des moines se mettent en tête de la sécher."
+   },
+   {
+    "score": 0.936,
+    "rythme": 15.0,
+    "essais": 2,
+    "texte": "Cinq abbayes s'associent et creusent, en 1217, un canal qui s'appelle toujours le canal des Cinq-Abbés. Siècle après siècle, des hommes, les huttiers, ont façonné ce labyrinthe de fossés et de frênes taillés, que l'on nomme la Venise verte. Ici, la barque servait à tout.",
+    "entendu": "Saint-Cabéi s'associe et creuse, en 1217, un canal qui s'appelle toujours le canal des Saint-Cabé.  siècle après siècle, des hommes, les utiers ont façonné ce labyrinthe de fossés et de freines taillés que l'on nomme la vénisverte, ici la barque servait à tout."
+   },
+   {
+    "score": 0.998,
+    "rythme": 17.0,
+    "essais": 1,
+    "texte": "Pour aller à l'école, au marché, à son mariage, et pour son dernier voyage. On y transportait aussi les vaches, debout, très dignes. Et le marais connaît un tour de sorcier. Le batelier remue la vase avec sa longue perche, approche une allumette, et l'eau s'enflamme.",
+    "entendu": "Pour aller à l'école, au marché, à son mariage, et pour son dernier voyage,  on y transportait aussi les vaches, debout, très dignes.  Et le marais connaît un tour de sorciers.  Le bâtelier remue la vase avec sa longue perche,  approche une allumette et l'eau s'enflamme."
+   },
+   {
+    "score": 1.0,
+    "rythme": 17.9,
+    "essais": 1,
+    "texte": "Pas de diable là-dedans : c'est le gaz des plantes qui pourrissent au fond. Mais allez expliquer cela, une nuit de brume, à quelqu'un qui voit danser une flamme bleue au-dessus de l'eau noire.",
+    "entendu": "Pas de diable là-dedans. C'est le gaz des plantes qui pourrissent au fond.  Mais allez expliquer cela. Une nuit de brume à quelqu'un qui voit danser une flamme bleue au-dessus de l'eau noire."
+   }
+  ]
+ }
+]

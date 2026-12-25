@@ -1,0 +1,110 @@
+[
+ {
+  "numero": 15,
+  "titre": "La Bresse, le royaume du poulet tricolore",
+  "fichier": "59eda6bfe11413ff",
+  "duree": 58.4,
+  "morceaux": [
+   {
+    "score": 0.995,
+    "rythme": 14.8,
+    "essais": 1,
+    "texte": "Nous traversons la Bresse, et ici, la vraie noblesse a des plumes. Regardons le portrait officiel : une crête rouge, un plumage blanc, des pattes bleues. Vous avez reconnu les couleurs ? Le poulet de Bresse est un drapeau français sur pattes.",
+    "entendu": "Nous traversons la Bresse et ici, la vraie noblesse à des plumes.  Regardons le portrait officiel.  Une crête rouge, un plumage blanc, des pâtes bleues.  Vous avez reconnu les couleurs ?  Le poulet de Bresse est un drapeau français sur pâtes."
+   },
+   {
+    "score": 1.0,
+    "rythme": 15.6,
+    "essais": 1,
+    "texte": "Et il est protégé comme un grand vin, avec sa propre appellation, depuis 1957. Son existence ferait rêver bien des citadins. Chaque volaille dispose d'au moins dix mètres carrés de prairie.",
+    "entendu": "Et il est protégé comme un grand vin avec sa propre appellation depuis 1957.  Son existence ferait rêver bien des citadins.  Chaque volaille dispose d'au moins dix mètres carrés de prairie."
+   },
+   {
+    "score": 0.987,
+    "rythme": 16.2,
+    "essais": 1,
+    "texte": "Elle y passe l'essentiel de sa vie à courir et à chercher des vers, et on lui sert du maïs, du blé et du lait. Le gastronome Brillat-Savarin, un enfant du pays, né à Belley, passe pour l'avoir appelée la reine des volailles et la volaille des rois.",
+    "entendu": "Elle y passe l'essentiel de sa vie à courir et à chercher des vers et on lui sert du maïs, du blé et du lait.  Le gastronome Brilla Savarin, un enfant du pays, né à Belet, passe pour l'avoir appelé la reine des volailles et la volaille des rois."
+   },
+   {
+    "score": 0.978,
+    "rythme": 16.3,
+    "essais": 1,
+    "texte": "Chaque année en décembre, les éleveurs se retrouvent pour les Glorieuses, un concours de beauté où les chapons défilent, roulés et cousus dans une toile fine, comme dans un corset. Oui, un concours de beauté. Pour poulets.",
+    "entendu": "Chaque année, en décembre, les éleveurs se retrouvent pour les glorieuses.  Un concours de beauté où les chapeaux défilent,  roulés et cousus dans une toile fine, comme dans un corset.  Oui, un concours de beauté pour poulet."
+   }
+  ]
+ },
+ {
+  "numero": 32,
+  "titre": "La Souterraine, une ville posée sur un secret",
+  "fichier": "2c72ed5626c2c681",
+  "duree": 56.7,
+  "morceaux": [
+   {
+    "score": 0.998,
+    "rythme": 15.1,
+    "essais": 1,
+    "texte": "Quel drôle de nom, La Souterraine. Il dit pourtant la vérité. Sous l'église de granit, au centre de la vieille ville, il y a une seconde église. Une crypte, fraîche et obscure, bien plus ancienne que ce qui la recouvre. C'est elle qui aurait donné son nom à la cité.",
+    "entendu": "Quel drôle de nom la souterraine ? Il dit pourtant la vérité.  Sous l'église de Granith, au centre de la vieille ville, il y a une seconde église.  Une crypte, fraîche et obscure, bien plus ancienne que ce qui la recouvre.  C'est elle qui aurait donné son nom à la cité."
+   },
+   {
+    "score": 0.969,
+    "rythme": 15.6,
+    "essais": 1,
+    "texte": "On y descend, et l'on remonte le temps. Car tout près d'ici, à Bridiers, sous les prés, se trouvait déjà une bourgade à l'époque romaine. Elle s'est éteinte, on a oublié ses rues et ses temples, et les vaches ont pris le relais.",
+    "entendu": "On y descend et l'on remonte le temps, car tout près d'ici, abridiés, sous les prêts,  se trouvaient déjà une bourgade à l'époque romaine.  Elles s'étaient teintes, on a oublié ses rues et ses temples et les vaches ont pris le relais."
+   },
+   {
+    "score": 0.94,
+    "rythme": 17.0,
+    "essais": 1,
+    "texte": "Une grosse tour ronde y monte encore la garde, seule survivante d'un château du Moyen Âge. Pendant des siècles, des marcheurs ont fait halte dans ces murs, en route vers Compostelle, à plus de mille kilomètres de là.",
+    "entendu": "Une grosse tour ronde y monte encore la garde, seule survivante d'un château du Moyen Âge.  Pendant des siècles, des marcheurs ont fait hâte dans ces murs, en route vers Compostelle, à plus de 1000 km de là."
+   },
+   {
+    "score": 1.0,
+    "rythme": 18.8,
+    "essais": 1,
+    "texte": "Ils arrivaient les pieds en sang, passaient sous la porte fortifiée, et descendaient prier dans la fraîcheur. Une ville qui garde le meilleur sous ses pieds, il fallait bien que son nom nous prévienne.",
+    "entendu": "Ils arrivaient les pieds en sang, passaient sous la porte fortifiée et descendaient prier dans la fraîcheur.  Une ville qui garde le meilleur sous ses pieds, il fallait bien que son nom nous prévienne."
+   }
+  ]
+ },
+ {
+  "numero": 49,
+  "titre": "Sainte-Hermine, le Tigre qui perdit la tête",
+  "fichier": "74beaa0e4326c4f1",
+  "duree": 61.3,
+  "morceaux": [
+   {
+    "score": 0.994,
+    "rythme": 15.6,
+    "essais": 1,
+    "texte": "Nous voici presque arrivés, et quelqu'un nous attend sur la place de Sainte-Hermine. Un vieil homme de pierre, moustache, chapeau cabossé, debout au milieu des soldats. C'est Georges Clemenceau, le Tigre, l'enfant de la Vendée.",
+    "entendu": "Nous voici presque arrivés et quelqu'un nous attend sur la place de Saint-Hermine.  Un vieil homme de pierre, moustache, chapeau cabossé, debout au milieu des soldats.  C'est George Clemenceau, le tigre, l'enfant de la Vendée."
+   },
+   {
+    "score": 0.949,
+    "rythme": 15.6,
+    "essais": 1,
+    "texte": "Pendant la Grande Guerre, à soixante-seize ans, il allait voir les poilus jusque dans les tranchées, et c'est ainsi que le sculpteur Sicard l'a représenté. Le plus étonnant ? Clemenceau était là, bien vivant, à l'inauguration, le 2 octobre 1921. Il a pu se regarder en face.",
+    "entendu": "Pendant la Grande Guerre, à 76 ans, il allait voir les poilus jusque dans l'étranché et c'est ainsi que le sculpteur Sikar l'a représenté.  Le plus étonnant, Clémenceau était là, bien vivant, à l'inauguration le 2 octobre 1921. Il a pu se regarder en face."
+   },
+   {
+    "score": 0.974,
+    "rythme": 16.0,
+    "essais": 1,
+    "texte": "Vingt ans plus tard, l'histoire se venge. En 1941, la statue est mutilée, sans doute par des soldats allemands, et la tête du Tigre est brisée. Mais on n'efface pas ce genre d'homme. Après la guerre, on lui a rendu son visage.",
+    "entendu": "20 ans plus tard, l'histoire se vange.  En 1941, la statue est mutilée, sans doute par des soldats allemands,  et la tête du tigre est brisée.  Mais on n'efface pas ce genre d'homme.  Après la guerre, on lui a rendu son visage."
+   },
+   {
+    "score": 0.997,
+    "rythme": 16.2,
+    "essais": 1,
+    "texte": "L'original abîmé se trouve aujourd'hui dans sa petite maison face à l'océan, à Saint-Vincent-sur-Jard. Depuis Morillon, nous avons croisé des fées, des rois, des maçons et des ânes. Bienvenue en Vendée. Et merci d'avoir écouté.",
+    "entendu": "L'original abîmée se trouve aujourd'hui dans sa petite maison face à l'océan à Saint-Vincent-sur-Jard.  Depuis Morillon, nous avons croisé des fées, des rois, des maçons et des ânes.  Bienvenue en Vendée et merci d'avoir écouté."
+   }
+  ]
+ }
+]
