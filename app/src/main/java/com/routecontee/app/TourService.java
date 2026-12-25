@@ -103,6 +103,10 @@ public class TourService extends Service implements LocationListener {
     /** Visite réelle : récits originaux déclenchés par la position, null si aucun n'est disponible. */
     private StoryTrail trail;
     private List<NarrationLogic.Poi> allStories=new ArrayList<>();
+    private Map<Long,StoryCue> cues=new LinkedHashMap<>();
+    /** Suite d'enregistrements d'un même récit : annonces puis texte. */
+    private final java.util.ArrayDeque<String> pendingRecordings=new java.util.ArrayDeque<>();
+    private String nowWhere="";
     /** Visite réelle limitée aux récits du conteur : ni Wikipédia, ni voix de synthèse. */
     private boolean storiesOnly;
     private String qwenVoice;
@@ -481,7 +485,9 @@ public class TourService extends Service implements LocationListener {
             java.io.ByteArrayOutputStream out=new java.io.ByteArrayOutputStream();
             byte[] buffer=new byte[8192];int n;
             while((n=in.read(buffer))>0)out.write(buffer,0,n);
-            return SimulationStories.parse(new String(out.toByteArray(),java.nio.charset.StandardCharsets.UTF_8));
+            String source=new String(out.toByteArray(),java.nio.charset.StandardCharsets.UTF_8);
+            cues=SimulationStories.cues(source);
+            return SimulationStories.parse(source);
         }
     }
     private void onFetchResult(List<NarrationLogic.Poi> found, Location at, double queriedDistance) {
@@ -568,7 +574,8 @@ public class TourService extends Service implements LocationListener {
             return;
         }
         if(recordedVoices) {
-            narrate(p.title,()->startRecording(newUtterance("poi-"+p.id),SimulationStories.recording(p.text)));return;
+            StoryTrail outbound=new StoryTrail(java.util.Arrays.asList(SimulationRoute.MORILLON_SAINTE_HERMINE),new ArrayList<>());
+            narrate(p.title,()->startStory(newUtterance("poi-"+p.id),p,outbound.announceOutbound(p,cues.get(p.id))));return;
         }
         if(qwenOnly) {
             List<File> clips=new ArrayList<>();
@@ -609,7 +616,8 @@ public class TourService extends Service implements LocationListener {
             abandonFocus();setStatus("Impossible d’enregistrer l’historique : récit annulé.");return;
         }
         trail.remove(p.id);
-        narrate(p.title,()->startRecording(newUtterance("recit-"+p.id),SimulationStories.recording(p.text)));
+        // Recalculé à chaque écoute : au moment de « Réécouter », le lieu peut être derrière.
+        narrate(p.title,()->startStory(newUtterance("recit-"+p.id),p,trail.announce(p,cues.get(p.id),heading)));
     }
 
     // ------------------------------------------------------------------
@@ -620,10 +628,11 @@ public class TourService extends Service implements LocationListener {
     private void narrate(String title,Runnable start) {
         nowTitle=title;replay=start;focusHeld=false;
         start.run();
-        if(currentUtterance!=null)setStatus("🔊 "+title);
+        if(currentUtterance!=null)setStatus(nowPlaying());
     }
     /** Identifiant neuf à chaque lecture : un rappel tardif de la précédente est ignoré. */
     private String newUtterance(String base) {
+        pendingRecordings.clear();nowWhere="";
         pendingClips.clear();pendingQwen=null;pendingBody=null;
         currentUtterance=base+"#"+(++serial);
         return currentUtterance;
@@ -645,8 +654,10 @@ public class TourService extends Service implements LocationListener {
         if(qwenPlayer!=null) {
             if(playerReady){qwenPlayer.seekTo(NarrationLogic.rewind(qwenPlayer.getCurrentPosition()));qwenPlayer.start();}
         } else if(tts!=null)speakNow(NarrationLogic.resumeText(spokenText,spokenAt),currentUtterance);
-        setStatus("🔊 "+nowTitle);
+        setStatus(nowPlaying());
     }
+    /** Le repère reste affiché : le passager peut le relire. */
+    private String nowPlaying() { return "🔊 "+nowTitle+(nowWhere.isEmpty()?"":"\n👉 "+nowWhere); }
 
     /** Commandes de l'écran, de la notification et du volant. Renvoie faux si ce n'en est pas une. */
     private boolean control(String action) {
@@ -868,9 +879,17 @@ public class TourService extends Service implements LocationListener {
     private boolean hasRecordings(List<NarrationLogic.Poi> stories) {
         try {
             Set<String> files=new HashSet<>(java.util.Arrays.asList(getAssets().list(SimulationStories.RECORDINGS)));
-            for(NarrationLogic.Poi p:stories)if(!files.contains(SimulationStories.recording(p.text)))return false;
+            for(NarrationLogic.Poi p:stories)
+                if(!files.contains(SimulationStories.recording(p.text)) || !files.contains(SimulationStories.recording(cues.get(p.id).place)))return false;
+            for(String s:StoryCue.allPositions())if(!files.contains(SimulationStories.recording(s)))return false;
             return !stories.isEmpty();
         }catch(java.io.IOException e){return false;}
+    }
+    private void startStory(String id,NarrationLogic.Poi p,List<String> announce) {
+        nowWhere=String.join(" ",announce);
+        for(String s:announce)pendingRecordings.add(SimulationStories.recording(s));
+        pendingRecordings.add(SimulationStories.recording(p.text));
+        startRecording(id,pendingRecordings.removeFirst());
     }
     private void startRecording(String id,String file) {
         releaseQwenPlayer();
@@ -901,6 +920,8 @@ public class TourService extends Service implements LocationListener {
     }
     private void speechFinished(String id, boolean completed) {
         if (!alive || id == null || !id.equals(currentUtterance)) return; // rappel en double ou périmé
+        if(completed && !pendingRecordings.isEmpty()){startRecording(id,pendingRecordings.removeFirst());return;}
+        pendingRecordings.clear();
         if(completed && !pendingClips.isEmpty()){pendingQwen=pendingClips.removeFirst();startQwenAudio(id);return;}
         if (completed && pendingQwen != null) { startQwenAudio(id); return; }
         pendingClips.clear();
