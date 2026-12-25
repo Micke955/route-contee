@@ -5,10 +5,11 @@ import java.nio.file.*;
 import java.util.*;
 import static org.junit.Assert.*;
 public class SimulationStoriesTest {
-    private static List<NarrationLogic.Poi> stories() throws Exception {
+    private static List<NarrationLogic.Poi> stories() throws Exception { return SimulationStories.parse(source()); }
+    static String source() throws Exception {
         Path p=Paths.get("src/main/assets",SimulationStories.ASSET);
         if(!Files.exists(p))p=Paths.get("app").resolve(p);
-        return SimulationStories.parse(new String(Files.readAllBytes(p),StandardCharsets.UTF_8));
+        return new String(Files.readAllBytes(p),StandardCharsets.UTF_8);
     }
     @Test public void storiesAreCompleteAndSpeakable() throws Exception {
         List<NarrationLogic.Poi> all=stories();
@@ -32,6 +33,17 @@ public class SimulationStoriesTest {
         SimulationPlaylist list=SimulationPlaylist.ordered(all);
         for(NarrationLogic.Poi p:all){assertEquals(p.id,list.peek().id);list.advance();}
         assertNull(list.peek());
+    }
+    @Test public void everyStoryHasItsRecording() throws Exception {
+        Path folder=Paths.get("src/main/assets",SimulationStories.RECORDINGS);
+        if(!Files.exists(folder))folder=Paths.get("app").resolve(folder);
+        for(NarrationLogic.Poi p:stories()) {
+            Path file=folder.resolve(SimulationStories.recording(p.text));
+            assertTrue("Voix manquante : "+p.title,Files.exists(file) && Files.size(file)>100_000);
+        }
+        List<String> announces=new ArrayList<>(StoryCue.allPositions());
+        for(StoryCue c:SimulationStories.cues(source()).values())announces.add(c.place);
+        for(String s:announces)assertTrue("Annonce manquante : "+s,Files.exists(folder.resolve(SimulationStories.recording(s))));
     }
     @Test(expected=IllegalArgumentException.class) public void malformedStoryIsRejected() {SimulationStories.parse("## Titre sans position\nTexte.");}
 }

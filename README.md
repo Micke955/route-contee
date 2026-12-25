@@ -219,3 +219,31 @@ La simulation Morillon → Sainte-Hermine lit désormais 49 récits écrits pour
 Format du fichier : une ligne `## titre | latitude | longitude`, puis le texte. L’ordre du fichier est l’ordre de lecture. La simulation reprend après le dernier récit entendu et recommence au début quand tout a été lu. Certains lieux sont à plus de 4 km de la route, jusqu’à 15 km.
 
 Les légendes sont présentées comme telles. Les textes sont originaux ; ils ne reprennent pas d’article Wikipédia. Cette section remplace la description v0.7 de la liste de lecture de la simulation.
+
+## v0.9 — voix enregistrées pour la simulation
+
+Les 49 récits de la simulation sont lus par une voix de conteur générée à l’avance, incluse dans l’APK (`app/src/main/assets/voix`, Ogg Opus). La lecture démarre sans attente, sans Internet, sans modèle Qwen à télécharger et sans calcul sur le téléphone, quels que soient les réglages Voix Qwen. Les visites réelles ne changent pas.
+
+La voix est synthétique : elle a été créée avec Qwen3-TTS 1.7B VoiceDesign, puis appliquée à chaque récit avec Qwen3-TTS 1.7B Base (licence Apache 2.0). La génération s’exécute dans GitHub Actions sur la branche `essai-voix` ; chaque passage est retranscrit par Whisper et refait s’il s’écarte du texte. L’extrait de référence de la voix est conservé dans la branche `essai-voix-audio`.
+
+Chaque fichier porte l’empreinte de son texte. Après modification d’un récit, il faut donc régénérer son enregistrement : un test bloque la compilation s’il en manque un.
+
+## v0.10 — récits du conteur pendant la vraie visite
+
+« Démarrer la visite » lit maintenant les 49 récits enregistrés sur le trajet Morillon ↔ Sainte-Hermine. La voiture est repérée sur l’itinéraire (écart toléré : 5 km) et chaque récit se déclenche à son kilomètre, y compris pour les lieux éloignés de la route. Un récit peut commencer jusqu’à 6 km en retard quand plusieurs lieux se suivent. Hors itinéraire, un récit se déclenche à l’approche du lieu lui-même.
+
+Au retour, les récits de départ (Morillon) et d’arrivée (Sainte-Hermine) sont omis. Les récits du conteur passent avant les lieux Wikipédia, et l’article de la même commune n’est pas lu en double. Une case permet de n’écouter que les récits du conteur, sans Internet ni voix de synthèse.
+
+L’historique de la simulation est séparé de celui des vraies visites : écouter la simulation ne retire aucun récit du trajet.
+
+## v0.11 — pause automatique et commandes
+
+Quand Maps annonce une direction ou qu’un appel arrive, le récit se met en pause puis reprend deux secondes en arrière (au début de la phrase pour la voix Android). Boutons Pause / Reprendre, Réécouter et Passer sur l’écran et dans la notification ; les touches multimédia (volant, casque) fonctionnent pendant un récit et reviennent à la musique ensuite. Si une musique est lancée pendant un récit, la visite réelle continue et la simulation se met en pause.
+
+Ces comportements sont vérifiés sur un émulateur Android par la branche `essai-android`.
+
+## v0.12 — où regarder
+
+Avant chaque récit, le conteur annonce de quel côté se trouve le lieu et à combien de kilomètres (« Sur votre gauche, dans environ deux kilomètres. »), puis le nomme et décrit ce qu’il faut chercher. Le côté est calculé d’après l’itinéraire et le sens de marche : droite et gauche s’inversent au retour. Un lieu déjà dépassé est annoncé « Derrière vous ». Quand un lieu est trop éloigné pour être visible, l’annonce le dit.
+
+Dans le fichier des récits, l’en-tête devient `## titre | latitude | longitude | mode | annonce`, avec les modes `cote`, `traverse` (la route passe dans le lieu) et `libre` (annonce sans direction). Chaque phrase d’annonce a son enregistrement ; `voix/generer_reperes.py`, sur la branche `essai-voix`, les produit.

@@ -52,12 +52,17 @@ public class MainActivity extends Activity {
     private TextView statusView;
     private Button startButton;
     private Button simButton;
+    private LinearLayout controls;
+    private Button pauseButton;
+    private Button replayButton;
+    private Button skipButton;
     private Button tripButton;
     private Button qwenButton;
     private android.widget.Spinner storyPause;
     private TextView tripSummary;
     private Button voiceButton;
     private Button locationButton;
+    private android.widget.CheckBox wikipediaBox;
     private LinearLayout historyList;
     private int shownHistorySize = -1;
     private boolean receiverRegistered = false;
@@ -107,6 +112,12 @@ public class MainActivity extends Activity {
         });
         root.addView(startButton, buttonParams());
 
+        controls = new LinearLayout(this);
+        pauseButton = controlButton("Pause", () -> TourService.paused ? TourService.ACTION_RESUME : TourService.ACTION_PAUSE);
+        replayButton = controlButton("Réécouter", () -> TourService.ACTION_REPLAY);
+        skipButton = controlButton("Passer", () -> TourService.ACTION_SKIP);
+        root.addView(controls);
+
         simButton = bigButton();
         simButton.setText("Simulation Morillon → Sainte-Hermine");
         setButtonColor(simButton, BLUE);
@@ -114,7 +125,7 @@ public class MainActivity extends Activity {
         root.addView(simButton, buttonParams());
 
         TextView simNote = text("Lecture continue des lieux Morillon → Sainte-Hermine, sans durée imposée. Sans GPS, "
-                + "Récits originaux inclus, sans Internet.", 13, GREY, false);
+                + "Récits et voix inclus, sans Internet.", 13, GREY, false);
         simNote.setPadding(0, dp(6), 0, 0);
         root.addView(simNote);
 
@@ -140,6 +151,15 @@ public class MainActivity extends Activity {
             }
         });
         root.addView(storyPause);
+        wikipediaBox = new android.widget.CheckBox(this);
+        wikipediaBox.setText("Ajouter des lieux Wikipédia entre les récits du conteur");
+        wikipediaBox.setTextColor(Color.WHITE);
+        wikipediaBox.setTextSize(15);
+        wikipediaBox.setMinHeight(dp(48));
+        wikipediaBox.setChecked(getSharedPreferences("tour-options",0).getBoolean("wikipedia",true));
+        wikipediaBox.setOnCheckedChangeListener((box,on)->getSharedPreferences("tour-options",0).edit().putBoolean("wikipedia",on).apply());
+        root.addView(wikipediaBox);
+        root.addView(text("Décoché : seulement les récits enregistrés du trajet Morillon ↔ Sainte-Hermine, sans Internet. Ailleurs, l’application reste silencieuse.",13,GREY,false));
 
         TextView historyTitle = text("Déjà raconté", 19, Color.WHITE, true);
         historyTitle.setPadding(0, dp(20), 0, dp(6));
@@ -149,8 +169,8 @@ public class MainActivity extends Activity {
         historyList.setOrientation(LinearLayout.VERTICAL);
         root.addView(historyList);
 
-        TextView attribution = text("Récits des visites tirés de Wikipédia (licence CC BY-SA 4.0). "
-                + "Touchez un lieu pour ouvrir son article.", 12, GREY, false);
+        TextView attribution = text("Hors récits du conteur, textes tirés de Wikipédia (licence CC BY-SA 4.0). "
+                + "Touchez un lieu pour en savoir plus.", 12, GREY, false);
         attribution.setPadding(0, dp(8), 0, 0);
         root.addView(attribution);
 
@@ -193,6 +213,7 @@ public class MainActivity extends Activity {
         tripButton.setText(PrepareService.running ? "Voir / annuler le téléchargement" : "Préparer / gérer mon trajet");
         boolean running = TourService.running;
         storyPause.setEnabled(!running);
+        wikipediaBox.setEnabled(!running);
         startButton.setText(running
                 ? (TourService.simulating ? "Arrêter la simulation" : "Arrêter la visite")
                 : "Démarrer la visite");
@@ -200,6 +221,10 @@ public class MainActivity extends Activity {
         simButton.setEnabled(!running && !PrepareService.running && !QwenFiles.running(this));
         startButton.setEnabled(!PrepareService.running && !QwenFiles.running(this));
         simButton.setAlpha(running ? 0.4f : 1f);
+        controls.setVisibility(running ? View.VISIBLE : View.GONE);
+        pauseButton.setText(TourService.paused ? "Reprendre" : "Pause");
+        enable(replayButton, TourService.canReplay);
+        enable(skipButton, TourService.narrating);
         voiceButton.setVisibility(TourService.voiceMissing ? View.VISIBLE : View.GONE);
         locationButton.setVisibility(running && TourService.locationOff ? View.VISIBLE : View.GONE);
         refreshHistory();
@@ -387,6 +412,29 @@ public class MainActivity extends Activity {
         b.setTextColor(Color.WHITE);
         b.setGravity(Gravity.CENTER);
         return b;
+    }
+
+    private Button controlButton(String label, java.util.function.Supplier<String> action) {
+        Button b = new Button(this);
+        b.setText(label);
+        b.setTextSize(16);
+        b.setAllCaps(false);
+        b.setMaxLines(1);
+        b.setPadding(0, 0, 0, 0);
+        b.setTextColor(Color.WHITE);
+        setButtonColor(b, BLUE);
+        b.setOnClickListener(v -> {
+            if (TourService.running) startService(new Intent(this, TourService.class).setAction(action.get()));
+        });
+        LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(0, dp(60), 1);
+        lp.setMargins(dp(3), dp(12), dp(3), 0);
+        controls.addView(b, lp);
+        return b;
+    }
+
+    private void enable(Button b, boolean on) {
+        b.setEnabled(on);
+        b.setAlpha(on ? 1f : 0.4f);
     }
 
     private Button smallButton(String label) {
