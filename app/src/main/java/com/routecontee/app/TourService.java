@@ -88,6 +88,8 @@ public class TourService extends Service implements LocationListener {
     private SimulationPlaylist simulationPlaylist;
 
     private boolean qwenOnly;
+    /** Simulation : voix enregistrées incluses dans l'application, sans synthèse sur le téléphone. */
+    private boolean recordedVoices;
     private String qwenVoice;
     private QwenPlan qwenPlan;
     private QwenLiveClient qwenLive;
@@ -172,7 +174,13 @@ public class TourService extends Service implements LocationListener {
         if (PrepareService.running || QwenFiles.running(this)) {stopSelf();return START_NOT_STICKY;}
         if (running) return START_NOT_STICKY; // déjà en cours : on ignore le doublon
         boolean simulate = intent.getBooleanExtra(EXTRA_SIMULATE, false);
-        qwenOnly=QwenFiles.automatic(this) || (simulate && QwenFiles.enabled(this));
+        List<NarrationLogic.Poi> stories=null;
+        if(simulate) {
+            try{stories=loadStories();}
+            catch(Exception e){stopWithStatus("Récits de la simulation illisibles : réinstallez l’application.");return START_NOT_STICKY;}
+            recordedVoices=hasRecordings(stories);
+        }
+        qwenOnly=!recordedVoices && (QwenFiles.automatic(this) || (simulate && QwenFiles.enabled(this)));
         qwenVoice=QwenFiles.voice(this);
         if(qwenOnly && !QwenFiles.modelsReady(this)) {
             stopWithStatus("Téléchargez le modèle dans Voix Qwen avant de lancer le mode automatique.");return START_NOT_STICKY;
@@ -237,13 +245,10 @@ public class TourService extends Service implements LocationListener {
                 public void disconnected(){if(alive)pauseQwen("Le processus Qwen s’est arrêté. Arrêtez puis relancez la visite pour réessayer.");}
             });
             qwenLive.connect();
-        } else initTts();
+        } else if(!recordedVoices) initTts();
 
         if (simulate) {
             List<double[]> route=java.util.Arrays.asList(SimulationRoute.MORILLON_SAINTE_HERMINE);
-            List<NarrationLogic.Poi> stories;
-            try{stories=loadStories();}
-            catch(Exception e){stopWithStatus("Récits de la simulation illisibles : réinstallez l’application.");return START_NOT_STICKY;}
             // Reprise après le dernier récit entendu ; tout recommence une fois la liste terminée.
             List<NarrationLogic.Poi> remaining=new ArrayList<>(stories);
             remaining.removeIf(p->HistoryStore.isTold(this,p.id));
@@ -463,7 +468,7 @@ public class TourService extends Service implements LocationListener {
     // ------------------------------------------------------------------
 
     private void tryNarrate(Location loc) {
-        if (!alive || !running || loc == null || !freshPosition() || (!qwenOnly && !ttsReady) || currentUtterance != null) return;
+        if (!alive || !running || loc == null || !freshPosition() || (!qwenOnly && !recordedVoices && !ttsReady) || currentUtterance != null) return;
         long sinceLast = SystemClock.elapsedRealtime() - lastSpeechEnd;
         if (!simulating && sinceLast < gapBetweenStories) {
             scheduleRecheck(gapBetweenStories - sinceLast + 200);
@@ -513,6 +518,10 @@ public class TourService extends Service implements LocationListener {
             abandonFocus();
             setStatus("Impossible d’enregistrer l’historique : récit annulé.");
             return;
+        }
+        if(recordedVoices) {
+            currentUtterance="poi-"+p.id;pendingClips.clear();pendingQwen=null;pendingBody=null;
+            setStatus("🔊 "+p.title);startRecording(currentUtterance,SimulationStories.recording(p.text));return;
         }
         if(qwenOnly) {
             pendingClips.clear();
@@ -671,6 +680,30 @@ public class TourService extends Service implements LocationListener {
             qwenPlayer.prepareAsync();
         } catch (Exception e) { fallbackQwen(id); }
     }
+    private boolean hasRecordings(List<NarrationLogic.Poi> stories) {
+        try {
+            Set<String> files=new HashSet<>(java.util.Arrays.asList(getAssets().list(SimulationStories.RECORDINGS)));
+            for(NarrationLogic.Poi p:stories)if(!files.contains(SimulationStories.recording(p.text)))return false;
+            return !stories.isEmpty();
+        }catch(java.io.IOException e){return false;}
+    }
+    private void startRecording(String id,String file) {
+        releaseQwenPlayer();
+        main.removeCallbacks(speechTimeout);main.postDelayed(speechTimeout,SPEECH_TIMEOUT);
+        try(android.content.res.AssetFileDescriptor audio=getAssets().openFd(SimulationStories.RECORDINGS+"/"+file)) {
+            qwenPlayer=new MediaPlayer();
+            qwenPlayer.setAudioAttributes(speechAttributes);
+            qwenPlayer.setDataSource(audio.getFileDescriptor(),audio.getStartOffset(),audio.getLength());
+            qwenPlayer.setOnPreparedListener(player->{if(alive && id.equals(currentUtterance))player.start();});
+            qwenPlayer.setOnCompletionListener(player->speechFinished(id,true));
+            qwenPlayer.setOnErrorListener((player,what,extra)->{recordingFailed();return true;});
+            qwenPlayer.prepareAsync();
+        }catch(Exception e){recordingFailed();}
+    }
+    /** On s'arrête au lieu de sauter les récits en silence. */
+    private void recordingFailed() {
+        if(alive)stopWithStatus("Un enregistrement est illisible : réinstallez l’application.");
+    }
     private void fallbackQwen(String id) {
         if (!alive || !id.equals(currentUtterance)) return;
         releaseQwenPlayer();
@@ -691,7 +724,7 @@ public class TourService extends Service implements LocationListener {
         lastSpeechEnd = SystemClock.elapsedRealtime();
         abandonFocus();
         if (lastLocation != null) setStatus("En route… à l'écoute du prochain lieu.");
-        scheduleRecheck(simulating?200:gapBetweenStories + 200);
+        scheduleRecheck(simulating?1500:gapBetweenStories + 200);
     }
 
     /** Appel entrant, autre application qui prend le son… */

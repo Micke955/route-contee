@@ -1,7 +1,11 @@
 package com.routecontee.app;
 
+import java.nio.charset.StandardCharsets;
+import java.security.MessageDigest;
+import java.security.NoSuchAlgorithmException;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Locale;
 
 /** Récits originaux de la simulation, embarqués dans l'application et lus dans l'ordre du fichier. */
 public final class SimulationStories {
@@ -9,6 +13,21 @@ public final class SimulationStories {
     /** Hors de la plage des identifiants Wikipédia. */
     static final long FIRST_ID = 9_100_000_000L;
     private SimulationStories() { }
+
+    /** Dossier des voix enregistrées dans les assets. */
+    public static final String RECORDINGS = "voix";
+
+    /** Nom lié au texte : un récit modifié ne peut pas être lu avec son ancien enregistrement. */
+    public static String recording(String text) {
+        try {
+            byte[] hash = MessageDigest.getInstance("SHA-256").digest(text.getBytes(StandardCharsets.UTF_8));
+            StringBuilder name = new StringBuilder();
+            for (int i = 0; i < 8; i++) name.append(String.format(Locale.ROOT, "%02x", hash[i] & 255));
+            return name.append(".ogg").toString();
+        } catch (NoSuchAlgorithmException e) {
+            throw new IllegalStateException(e);
+        }
+    }
 
     public static boolean isStory(long id) { return id >= FIRST_ID; }
 

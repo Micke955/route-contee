@@ -33,5 +33,13 @@ public class SimulationStoriesTest {
         for(NarrationLogic.Poi p:all){assertEquals(p.id,list.peek().id);list.advance();}
         assertNull(list.peek());
     }
+    @Test public void everyStoryHasItsRecording() throws Exception {
+        Path folder=Paths.get("src/main/assets",SimulationStories.RECORDINGS);
+        if(!Files.exists(folder))folder=Paths.get("app").resolve(folder);
+        for(NarrationLogic.Poi p:stories()) {
+            Path file=folder.resolve(SimulationStories.recording(p.text));
+            assertTrue("Voix manquante : "+p.title,Files.exists(file) && Files.size(file)>100_000);
+        }
+    }
     @Test(expected=IllegalArgumentException.class) public void malformedStoryIsRejected() {SimulationStories.parse("## Titre sans position\nTexte.");}
 }

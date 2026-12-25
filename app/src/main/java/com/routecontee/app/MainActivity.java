@@ -114,7 +114,7 @@ public class MainActivity extends Activity {
         root.addView(simButton, buttonParams());
 
         TextView simNote = text("Lecture continue des lieux Morillon → Sainte-Hermine, sans durée imposée. Sans GPS, "
-                + "Récits originaux inclus, sans Internet.", 13, GREY, false);
+                + "Récits et voix inclus, sans Internet.", 13, GREY, false);
         simNote.setPadding(0, dp(6), 0, 0);
         root.addView(simNote);
 

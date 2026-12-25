@@ -219,3 +219,11 @@ La simulation Morillon → Sainte-Hermine lit désormais 49 récits écrits pour
 Format du fichier : une ligne `## titre | latitude | longitude`, puis le texte. L’ordre du fichier est l’ordre de lecture. La simulation reprend après le dernier récit entendu et recommence au début quand tout a été lu. Certains lieux sont à plus de 4 km de la route, jusqu’à 15 km.
 
 Les légendes sont présentées comme telles. Les textes sont originaux ; ils ne reprennent pas d’article Wikipédia. Cette section remplace la description v0.7 de la liste de lecture de la simulation.
+
+## v0.9 — voix enregistrées pour la simulation
+
+Les 49 récits de la simulation sont lus par une voix de conteur générée à l’avance, incluse dans l’APK (`app/src/main/assets/voix`, Ogg Opus). La lecture démarre sans attente, sans Internet, sans modèle Qwen à télécharger et sans calcul sur le téléphone, quels que soient les réglages Voix Qwen. Les visites réelles ne changent pas.
+
+La voix est synthétique : elle a été créée avec Qwen3-TTS 1.7B VoiceDesign, puis appliquée à chaque récit avec Qwen3-TTS 1.7B Base (licence Apache 2.0). La génération s’exécute dans GitHub Actions sur la branche `essai-voix` ; chaque passage est retranscrit par Whisper et refait s’il s’écarte du texte. L’extrait de référence de la voix est conservé dans la branche `essai-voix-audio`.
+
+Chaque fichier porte l’empreinte de son texte. Après modification d’un récit, il faut donc régénérer son enregistrement : un test bloque la compilation s’il en manque un.
