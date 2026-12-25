@@ -11,7 +11,7 @@ public final class QwenText {
             int end=Math.min(MAX_CHUNK_CHARS,remaining.length());
             if(end<remaining.length()) {
                 int sentence=-1;
-                for(int i=40;i<end;i++) if(".!?;".indexOf(remaining.charAt(i))>=0 && Character.isWhitespace(remaining.charAt(i+1)))sentence=i+1;
+                for(int i=40;i<end;i++) if(NarrationLogic.isSentenceEnd(remaining,i) || remaining.charAt(i)==';' && Character.isWhitespace(remaining.charAt(i+1)))sentence=i+1;
                 if(sentence>0)end=sentence;
                 else {int space=remaining.lastIndexOf(' ',end);if(space>0)end=space;}
                 if(end>0 && Character.isHighSurrogate(remaining.charAt(end-1)))end--;

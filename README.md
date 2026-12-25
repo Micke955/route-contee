@@ -207,3 +207,7 @@ Le modèle officiel Qwen3-TTS 0.6B CustomVoice prend en charge le français, mai
 L’utilisateur a choisi de conserver Qwen et de chercher une référence française. Une source identifiée est la banque Kyutai TTS voices : les enregistrements français `cml-tts/fr/` sont annoncés CC BY 4.0, les dons de voix `voice-donations/` CC0, et les enregistrements propres `unmute-prod-website/` CC0 sous réserve des exceptions nommées dans le README. Sources : https://huggingface.co/kyutai/tts-voices et https://huggingface.co/kyutai/tts-voices/tree/main/cml-tts/fr
 
 Les fichiers d’embedding Kyutai ne sont pas des voix Qwen directement interchangeables. La voie documentée par Qwen pour utiliser un échantillon vocal est le modèle Base : https://huggingface.co/Qwen/Qwen3-TTS-12Hz-0.6B-Base . L’intégration devra inclure sélection et écoute d’une référence avec accent de France, prise en compte de sa licence et test de l’adaptation sur le moteur mobile. Cet APK conserve les voix actuelles ; il n’annonce pas un accent de France corrigé sans validation à l’écoute. Aucun basculement automatique vers la voix Android n’est ajouté.
+
+## Correctif — coupures sur les abréviations
+
+Un récit long pouvait s’arrêter sur « M. », « av. » ou une initiale, prises pour une fin de phrase. Ces points sont maintenant ignorés, dans la sélection du texte comme dans son découpage pour Qwen. Les textes déjà téléchargés gardent leur ancienne coupure : refaire la préparation du trajet pour les corriger. Seuls les audios Qwen dont le texte change sont à régénérer.

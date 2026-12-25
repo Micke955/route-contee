@@ -1,8 +1,11 @@
 package com.routecontee.app;
 
+import java.util.Arrays;
 import java.util.Collection;
+import java.util.HashSet;
 import java.util.Iterator;
 import java.util.Locale;
+import java.util.Set;
 
 /**
  * Logique pure (sans dépendance Android) : filtrage, nettoyage du texte,
@@ -101,14 +104,40 @@ public final class NarrationLogic {
         return truncateAtSentence(t, MAX_SPOKEN_CHARS);
     }
 
+    /** Abréviations toujours suivies de la suite de la phrase : « M. Dupont », « av. J.-C. ». */
+    private static final Set<String> ABBREVIATIONS = new HashSet<>(Arrays.asList(
+            "M", "MM", "Mr", "Mme", "Mlle", "Me", "Mgr", "Dr", "Pr", "St", "Ste", "Cie", "Ch", "Th", "Ph",
+            "av", "apr", "env", "cf", "p", "pp", "vol", "éd", "ex", "art", "chap", "fig", "n", "no", "dép"));
+    /** Abréviations qui peuvent aussi terminer une phrase : la majuscule suivante tranche. */
+    private static final Set<String> AMBIGUOUS = new HashSet<>(Arrays.asList(
+            "J.-C", "etc", "s", "hab", "al"));
+
+    /** Vrai si le caractère `i` termine une phrase, et non une abréviation ou une initiale. */
+    public static boolean isSentenceEnd(String t, int i) {
+        char c = t.charAt(i);
+        if (c != '.' && c != '!' && c != '?') return false;
+        if (i + 1 >= t.length()) return true;
+        if (!Character.isWhitespace(t.charAt(i + 1))) return false;
+        if (c != '.') return true;
+        int start = i;
+        while (start > 0 && !Character.isWhitespace(t.charAt(start - 1))
+                && "'’«\"(".indexOf(t.charAt(start - 1)) < 0) start--;
+        String word = t.substring(start, i);
+        if (AMBIGUOUS.contains(word)) {
+            int next = i + 1;
+            while (next < t.length() && !Character.isLetterOrDigit(t.charAt(next))) next++;
+            return next >= t.length() || Character.isUpperCase(t.charAt(next));
+        }
+        // Initiales : « V. Hugo », « J.-B. Colbert ».
+        return !ABBREVIATIONS.contains(word) && !word.matches("\\p{Lu}(\\.-?\\p{Lu})*");
+    }
+
     /** Coupe à la dernière fin de phrase avant `max` caractères. */
     public static String truncateAtSentence(String t, int max) {
         if (max <= 0 || t == null || t.isEmpty()) return "";
         int limit = Math.min(max, t.length());
         for (int i = limit - 1; i >= 0; i--) {
-            char c = t.charAt(i);
-            if ((c == '.' || c == '!' || c == '?')
-                    && (i + 1 == t.length() || Character.isWhitespace(t.charAt(i + 1)))) {
+            if (isSentenceEnd(t, i)) {
                 return t.substring(0, i + 1).trim();
             }
         }

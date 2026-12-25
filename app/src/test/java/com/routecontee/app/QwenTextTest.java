@@ -18,4 +18,10 @@ public class QwenTextTest {
         assertEquals(text,String.join("",chunks));
         for(String chunk:chunks)assertFalse(Character.isHighSurrogate(chunk.charAt(chunk.length()-1)));
     }
+
+    @Test public void doesNotSplitAfterAnAbbreviation() {
+        String text="Le château du village, bâti au Moyen Âge, fut acheté par M. Dupont de Nemours en 1850 puis restauré avec soin.";
+        for(String chunk:QwenText.chunks(text))assertFalse(chunk,chunk.endsWith("M."));
+        assertEquals(text,String.join(" ",QwenText.chunks(text)));
+    }
 }

@@ -153,4 +153,22 @@ public class NarrationLogicTest {
         String input = "x".repeat(699) + ".";
         assertEquals(700, NarrationLogic.clean(input).length());
     }
+
+    @Test public void truncationIgnoresAbbreviationsAndInitials() {
+        String first = "Le village possède une église romane.";
+        for (String tail : new String[]{"Il fut acheté par M. Dupont", "Il date de 50 av. J.-C. environ",
+                "On y vit V. Hugo", "On doit le pont à J.-B. Colbert", "C'est l'œuvre d'E. Viollet",
+                "Il date du XIXe s. environ", "Il compte 300 hab. environ"}) {
+            String text = first + " " + tail + " mot".repeat(300);
+            assertEquals(tail, first, NarrationLogic.truncateAtSentence(text, 100));
+        }
+    }
+
+    @Test public void truncationKeepsRealSentenceEnds() {
+        String dated = "Le site est occupé dès 50 av. J.-C.";
+        assertEquals(dated, NarrationLogic.truncateAtSentence(dated + " Il est ensuite" + " mot".repeat(300), 100));
+        assertEquals("Il fut vendu en 1850.", NarrationLogic.truncateAtSentence("Il fut vendu en 1850. Puis" + " mot".repeat(300), 100));
+        assertEquals("Texte complet de M.", NarrationLogic.truncateAtSentence("Texte complet de M.", 100));
+        assertEquals("Quel site !", NarrationLogic.truncateAtSentence("Quel site ! Il" + " mot".repeat(300), 100));
+    }
 }
