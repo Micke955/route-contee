@@ -1,6 +1,6 @@
 """Usage : generer_tout.py <lot> <nombre de lots>. Génère les récits du lot dans audio/<empreinte du texte>.wav."""
 import difflib, hashlib, json, pathlib, re, sys, time, unicodedata
-import numpy as np, soundfile as sf, torch
+import numpy as np, soundfile as sf, torch, torchaudio
 from faster_whisper import WhisperModel
 from qwen_tts import Qwen3TTSModel
 
@@ -36,8 +36,9 @@ for numero, (titre, texte) in enumerate(recits):
             torch.manual_seed(42 + 100 * essai + i)
             wavs, sr = modele.generate_voice_clone(text=morceau, language="French", voice_clone_prompt=prompt, max_new_tokens=600)
             onde = np.asarray(wavs[0], dtype=np.float32); rythme = len(morceau) / (len(onde) / sr)
-            sf.write("controle.wav", onde, sr)
-            entendu = " ".join(s.text for s in oreille.transcribe("controle.wav", language="fr", beam_size=3)[0])
+            # Tableau 16 kHz plutôt qu'un fichier : évite le décodeur PyAV, incompatible ici.
+            seize = torchaudio.functional.resample(torch.from_numpy(onde.copy()), sr, 16000).numpy()
+            entendu = " ".join(s.text for s in oreille.transcribe(seize, language="fr", beam_size=3)[0])
             score = difflib.SequenceMatcher(None, "".join(mots(morceau)), "".join(mots(entendu)), autojunk=False).ratio()
             note = score - (0.2 if not 10 <= rythme <= 21 else 0)
             if meilleur is None or note > meilleur[0]: meilleur = (note, score, rythme, onde, entendu)
