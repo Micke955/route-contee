@@ -1,67 +1,57 @@
-name: Essai des voix
+name: Voix des récits
 on:
   push:
     branches: [essai-voix]
 permissions:
   contents: read
+  actions: read
 concurrency:
   group: essai-voix
   cancel-in-progress: true
 jobs:
-  references:
-    runs-on: ubuntu-latest
-    timeout-minutes: 90
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
-        with: { python-version: '3.12' }
-      - run: |
-          sudo apt-get update -qq && sudo apt-get install -y -qq sox libsox-fmt-all ffmpeg > /dev/null
-          pip install -q torch torchaudio --index-url https://download.pytorch.org/whl/cpu
-          pip install -q qwen-tts soundfile
-      - run: python voix/concevoir.py
-      - uses: actions/upload-artifact@v4
-        with: { name: refs, path: refs }
   recits:
-    needs: references
     runs-on: ubuntu-latest
-    timeout-minutes: 150
+    timeout-minutes: 300
     strategy:
       fail-fast: false
       matrix:
-        voix: [conteur, conteuse, lecteur]
-        recit:
-          - { id: nantua, titre: "Nantua" }
-          - { id: saleve, titre: "Le Salève" }
-          - { id: lusignan, titre: "Lusignan" }
+        lot: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: { python-version: '3.12' }
+      # Voix « conteur » choisie à l'écoute : la même référence que les essais.
       - uses: actions/download-artifact@v4
-        with: { name: refs, path: refs }
+        with: { name: refs, path: refs, run-id: 51757341625, github-token: '${{ github.token }}' }
       - run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq sox libsox-fmt-all ffmpeg > /dev/null
           pip install -q torch torchaudio --index-url https://download.pytorch.org/whl/cpu
-          pip install -q qwen-tts soundfile
-      - run: python voix/generer.py "${{ matrix.voix }}" "${{ matrix.recit.titre }}" sortie.wav
-      - run: ffmpeg -loglevel error -i sortie.wav -af loudnorm=I=-16:TP=-1.5 -ar 24000 -b:a 80k "${{ matrix.recit.id }}-${{ matrix.voix }}.mp3"
+          pip install -q qwen-tts soundfile faster-whisper
+      - run: python voix/generer_tout.py ${{ matrix.lot }} 17
+      - run: |
+          for f in audio/*.wav; do
+            ffmpeg -loglevel error -i "$f" -af loudnorm=I=-16:TP=-1.5 -ar 48000 -ac 1 -c:a libopus -b:a 40k "${f%.wav}.ogg"
+            rm "$f"
+          done
       - uses: actions/upload-artifact@v4
-        with: { name: "audio-${{ matrix.recit.id }}-${{ matrix.voix }}", path: "*.mp3" }
+        with: { name: "audio-${{ matrix.lot }}", path: audio }
   deposer:
     needs: recits
     if: always()
     runs-on: ubuntu-latest
     permissions:
       contents: write
+      actions: read
     steps:
       - uses: actions/checkout@v4
       - uses: actions/download-artifact@v4
         with: { pattern: 'audio-*', path: audio, merge-multiple: true }
+      - uses: actions/download-artifact@v4
+        with: { name: refs, path: refs, run-id: 51757341625, github-token: '${{ github.token }}' }
       - run: |
-          ls -l audio
+          ls audio | wc -l
           git checkout --orphan essai-voix-audio
           git rm -rfq --cached .
-          git add -f audio
-          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -qm "Essais de voix"
+          git add -f audio refs
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -qm "Voix des récits"
           git push -f origin essai-voix-audio
