@@ -23,7 +23,7 @@ public final class QwenLiveService extends Service {
         if(msg.what!=GENERATE || msg.replyTo==null)return true;
         Bundle data=msg.getData();Messenger reply=msg.replyTo;
         String token=data.getString("token",""),name=data.getString("file",""),text=data.getString("text",""),voice=data.getString("voice","");
-        if(busy || !name.matches("[a-zA-Z0-9-]+\\.wav") || text.isEmpty() || text.length()>800 || !("ryan".equals(voice)||"serena".equals(voice))) {
+        if(busy || !name.matches("[a-zA-Z0-9-]+\\.wav") || text.isEmpty() || text.length()>2000 || !("ryan".equals(voice)||"serena".equals(voice))) {
             respond(reply,token,name,0,"Demande Qwen invalide ou calcul déjà occupé");return true;
         }
         busy=true;

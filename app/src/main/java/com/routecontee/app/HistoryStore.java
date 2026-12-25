@@ -29,6 +29,10 @@ public final class HistoryStore {
         }
 
         public String url() {
+            if (SimulationStories.isStory(id)) {
+                // Récit original : pas d’article associé, on ouvre une recherche sur son titre.
+                return "https://www.google.com/search?q=" + android.net.Uri.encode(title);
+            }
             return "https://fr.wikipedia.org/?curid=" + id;
         }
     }

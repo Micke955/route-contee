@@ -12,7 +12,7 @@ et la distance : « Sur votre droite, à environ 3 kilomètres : Senlis. »
 - **Déclenchement** : environ 75 s avant le lieu, entre 1,2 et 4 km selon la vitesse. Lieux devant la voiture ou à moins de 1,5 km seulement. Un récit à la fois, 15 s minimum entre deux. Les lieux dépassés sont retirés après chaque récit.
 - **Son** : synthèse vocale du téléphone en français. La musique baisse pendant le récit puis reprend. Un appel coupe le récit ; s'il y a un appel en cours, le récit est reporté.
 - **Historique** : conservé entre les sessions, un lieu n'est jamais raconté deux fois (même si le récit a été interrompu). Chaque lieu ouvre son article Wikipédia. Remise à zéro avec confirmation.
-- **Simulation** : Morillon → Sainte-Hermine en lecture continue : les récits s’enchaînent dans l’ordre du parcours, sans vitesse ni durée imposée. Ne touche pas au GPS du téléphone et marche sans autorisation de localisation, mais il faut Internet pour les récits.
+- **Simulation** : Morillon → Sainte-Hermine en lecture continue : les récits s’enchaînent dans l’ordre du parcours, sans vitesse ni durée imposée. Ne touche pas au GPS du téléphone et marche sans autorisation de localisation ni Internet : ses récits sont inclus dans l’application.
 
 ## Installation depuis le téléphone (Chrome sur Android)
 
@@ -211,3 +211,11 @@ Les fichiers d’embedding Kyutai ne sont pas des voix Qwen directement intercha
 ## Correctif — coupures sur les abréviations
 
 Un récit long pouvait s’arrêter sur « M. », « av. » ou une initiale, prises pour une fin de phrase. Ces points sont maintenant ignorés, dans la sélection du texte comme dans son découpage pour Qwen. Les textes déjà téléchargés gardent leur ancienne coupure : refaire la préparation du trajet pour les corriger. Seuls les audios Qwen dont le texte change sont à régénérer.
+
+## v0.8 — récits originaux pour la simulation
+
+La simulation Morillon → Sainte-Hermine lit désormais 49 récits écrits pour l’écoute (environ 50 minutes), embarqués dans `app/src/main/assets/recits-morillon-sainte-hermine.txt`. Elle ne dépend plus de Wikipédia, du réseau ni du trajet téléchargé. Les visites réelles gardent les textes Wikipédia.
+
+Format du fichier : une ligne `## titre | latitude | longitude`, puis le texte. L’ordre du fichier est l’ordre de lecture. La simulation reprend après le dernier récit entendu et recommence au début quand tout a été lu. Certains lieux sont à plus de 4 km de la route, jusqu’à 15 km.
+
+Les légendes sont présentées comme telles. Les textes sont originaux ; ils ne reprennent pas d’article Wikipédia. Cette section remplace la description v0.7 de la liste de lecture de la simulation.

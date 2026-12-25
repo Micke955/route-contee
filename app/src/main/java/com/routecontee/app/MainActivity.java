@@ -114,7 +114,7 @@ public class MainActivity extends Activity {
         root.addView(simButton, buttonParams());
 
         TextView simNote = text("Lecture continue des lieux Morillon → Sainte-Hermine, sans durée imposée. Sans GPS, "
-                + "Internet nécessaire sauf si les récits du trajet ont été téléchargés.", 13, GREY, false);
+                + "Récits originaux inclus, sans Internet.", 13, GREY, false);
         simNote.setPadding(0, dp(6), 0, 0);
         root.addView(simNote);
 
@@ -149,7 +149,7 @@ public class MainActivity extends Activity {
         historyList.setOrientation(LinearLayout.VERTICAL);
         root.addView(historyList);
 
-        TextView attribution = text("Récits tirés de Wikipédia (licence CC BY-SA 4.0). "
+        TextView attribution = text("Récits des visites tirés de Wikipédia (licence CC BY-SA 4.0). "
                 + "Touchez un lieu pour ouvrir son article.", 12, GREY, false);
         attribution.setPadding(0, dp(8), 0, 0);
         root.addView(attribution);

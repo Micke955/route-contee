@@ -13,6 +13,12 @@ public final class SimulationPlaylist {
     private final Set<Long> seen=new HashSet<>();
     private double playedProgress=-1;
     public SimulationPlaylist(List<double[]> route){this.route=new ArrayList<>(route);}
+    /** Récits déjà classés : l'ordre donné est conservé, sans filtre de distance. */
+    public static SimulationPlaylist ordered(List<NarrationLogic.Poi> places) {
+        SimulationPlaylist list=new SimulationPlaylist(Collections.emptyList());
+        for(NarrationLogic.Poi p:places)if(list.seen.add(p.id))list.entries.add(new Entry(p,list.entries.size()));
+        return list;
+    }
     public void add(Collection<NarrationLogic.Poi> places) {
         for(NarrationLogic.Poi p:places) {
             if(seen.contains(p.id) || RouteGeometry.distanceToRoute(p.lat,p.lon,route)>4000)continue;
