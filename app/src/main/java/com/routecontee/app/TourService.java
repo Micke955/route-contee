@@ -906,13 +906,14 @@ public class TourService extends Service implements LocationListener {
         pendingClips.clear();
         pendingQwen = null; pendingBody = null;
         releaseQwenPlayer();
+        boolean welcome = id.startsWith("bienvenue");
         currentUtterance = null;
         focusHeld = false;
         main.removeCallbacks(speechTimeout);
-        lastSpeechEnd = SystemClock.elapsedRealtime();
+        lastSpeechEnd = welcome ? SystemClock.elapsedRealtime() - gapBetweenStories : SystemClock.elapsedRealtime();
         abandonFocus();
         if (lastLocation != null) setStatus("En route… à l'écoute du prochain lieu.");
-        scheduleRecheck(simulating?1500:gapBetweenStories + 200);
+        scheduleRecheck(simulating || welcome?1500:gapBetweenStories + 200);
     }
 
     /** Appel entrant, autre application qui prend le son… */

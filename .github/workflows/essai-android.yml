@@ -3,7 +3,7 @@ on:
   push:
     branches: [essai-android]
 permissions:
-  contents: read
+  contents: write
 concurrency:
   group: essai-android
   cancel-in-progress: true
@@ -36,6 +36,14 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with: { name: resultats, path: resultats }
-      - name: Déposer les captures
+      # Les résultats passent par une branche, lisible avec un simple git fetch.
+      - name: Déposer les résultats
         if: always()
-        run: for f in resultats/*.png; do echo "IMG $(basename $f)"; done
+        run: |
+          [ -f resultats/logcat.txt ] && grep -E "RouteContee|routecontee|FATAL|AndroidRuntime|MediaFocus|AudioService|MediaSession|Telecom|MediaKey" resultats/logcat.txt | tail -c 900000 > resultats/log.txt || true
+          rm -f resultats/logcat.txt
+          git checkout -q --orphan essai-android-resultats
+          git rm -rfq --cached .
+          git add -f resultats
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -qm "Résultats de l'essai"
+          git push -f origin essai-android-resultats

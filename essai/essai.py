@@ -7,7 +7,7 @@ def toucher(texte):
     for _ in range(6):
         sh("uiautomator dump /sdcard/u.xml");x=sh("cat /sdcard/u.xml")
         for m in re.finditer(r'<node [^>]*?text="([^"]*)"[^>]*?bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"',x):
-            if texte in m[1]:
+            if m[1]==texte or (len(texte)>12 and texte in m[1]):
                 a,b,c,d=map(int,m.groups()[1:]);sh(f"input tap {(a+c)//2} {(b+d)//2}");return True
         time.sleep(1)
     print("  introuvable :",texte);return False
@@ -27,6 +27,7 @@ def attendre(f,s=12):
 def en_lecture():
     # vérifie le lecteur audio lui-même, pas seulement l'affichage
     return bool(re.search(r"state:started",'\n'.join(l for l in sh("dumpsys audio").split("\n") if "AudioPlaybackConfiguration" in l and "SPEECH" in l)))
+adb("logcat","-G","8M")
 for p in ("ACCESS_FINE_LOCATION","ACCESS_COARSE_LOCATION","POST_NOTIFICATIONS"):sh(f"pm grant {P} android.permission.{p}")
 sh("settings put secure location_mode 3");sh(f"am start -W -n {P}/.MainActivity");time.sleep(4);ecran("1-accueil")
 toucher("Simulation Morillon");verifier("simulation : lecture",attendre(lambda:etat()[0]=="lecture" and en_lecture()),etat());time.sleep(4);ecran("2-simulation")
@@ -34,9 +35,13 @@ un=etat()[1]
 sh(f"am broadcast -n {P}/.FauxMaps");time.sleep(2)
 verifier("annonce type Maps : pause",etat()[0]=="pause" and not en_lecture(),etat());ecran("3-annonce")
 verifier("annonce finie : reprise seule",attendre(lambda:etat()[0]=="lecture" and en_lecture(),8) and etat()[1]==un,etat())
-adb("emu","gsm","call","5551234");verifier("appel : pause",attendre(lambda:etat()[0]=="pause" and not en_lecture(),10),etat())
+def diag(t):
+    a=sh("dumpsys audio");print("--",t);print("  mode",re.findall(r"(?i)^.*(?:mMode|mode owner|requested mode|actual mode).*$",a,re.M)[:4])
+    i=a.find("Audio Focus stack");print(a[i:i+1100]);print("  tel",re.findall(r"mCallState=\d|mCallIncomingNumber=.*",sh("dumpsys telephony.registry"))[:3],flush=True)
+print("gsm:",adb("emu","gsm","call","5551234"));time.sleep(5);diag("pendant appel");ecran("3b-appel")
+verifier("appel : pause",attendre(lambda:etat()[0]=="pause" and not en_lecture(),10),etat())
 adb("emu","gsm","cancel","5551234");verifier("appel fini : reprise seule",attendre(lambda:etat()[0]=="lecture" and en_lecture(),15) and etat()[1]==un,etat())
-sh("cmd media_session dispatch pause");verifier("touche pause",attendre(lambda:etat()[0]=="pause" and not en_lecture()),etat())
+time.sleep(3);diag("après appel");print("dispatch:",repr(sh("cmd media_session dispatch pause 2>&1")));verifier("touche pause",attendre(lambda:etat()[0]=="pause" and not en_lecture()),etat())
 sh(f"am broadcast -n {P}/.FauxMaps");time.sleep(6);verifier("une annonce ne relance pas une pause voulue",etat()[0]=="pause" and not en_lecture(),etat())
 sh("cmd media_session dispatch play");verifier("touche lecture",attendre(lambda:etat()[0]=="lecture" and en_lecture()),etat())
 sh("cmd media_session dispatch next");verifier("touche suivant : autre récit",attendre(lambda:etat()[0]=="lecture" and etat()[1]!=un),etat())
@@ -59,17 +64,18 @@ for a,b in zip(R,R[1:]):
     reste=x-L
     if len(pts)>400:break
 adb("emu","geo","fix",str(pts[0][1]),str(pts[0][0]))
+open(out/"logcat.txt","w").write(adb("logcat","-d"))
 toucher("Démarrer la visite");time.sleep(3);sh("input keyevent KEYCODE_HOME");vus=[];t0=time.time();dernier=0
 while time.time()-t0<330:
     k=int(time.time()-t0)
     if k<len(pts):adb("emu","geo","fix",str(pts[k][1]),str(pts[k][0]))
     e=etat()
-    if e[0]=="lecture" and (not vus or vus[-1][1]!=e[1]):
+    if e[0]=="lecture" and not e[1].startswith("Route Contée") and (not vus or vus[-1][1]!=e[1]):
         vus.append((round(k*.06,1),e[1]));print("  km",*vus[-1],flush=True)
         if len(vus)==1:ecran("6-visite-arriere-plan")
     time.sleep(1)
 verifier("vraie visite : Morillon se lance malgré la simulation",bool(vus) and "Morillon" in vus[0][1],vus)
 verifier("vraie visite : plusieurs récits, app en arrière-plan",len(vus)>=3)
-log=adb("logcat","-d");open(out/"logcat.txt","w").write(log)
+log=adb("logcat","-d");open(out/"logcat.txt","a").write(log)
 verifier("aucun plantage","FATAL EXCEPTION" not in log or P not in log.split("FATAL EXCEPTION",1)[1][:600])
 print("ECHECS :",echecs or "aucun");sys.exit(bool(echecs))
