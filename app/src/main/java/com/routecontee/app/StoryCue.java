@@ -34,13 +34,13 @@ public final class StoryCue {
     static String position(Mode mode, boolean right, double ahead) {
         boolean near = Math.abs(ahead) < NEAR;
         String distance = "dans environ " + NUMBERS[(int) Math.max(1, Math.min(4, Math.round(ahead / 1000)))] + ".";
-        if (mode == Mode.TRAVERSE) return near ? "Autour de vous." : ahead < 0 ? "Nous venons d'y passer." : "Droit devant, " + distance;
+        if (mode == Mode.TRAVERSE) return near ? "Nous y sommes, tout autour de vous." : ahead < 0 ? "Nous venons d'y passer." : "Droit devant, " + distance;
         String side = right ? "droite" : "gauche";
-        if (near) return "Sur votre " + side + ".";
+        if (near) return "C'est par ici, sur votre " + side + ".";
         return ahead < 0 ? "Derrière vous, sur la " + side + "." : "Sur votre " + side + ", " + distance;
     }
 
-    /** Toutes les phrases de position possibles : chacune doit être enregistrée. */
+    /** Toutes les phrases de position possibles : chacune doit être enregistrée (les phrases de deux mots sortent muettes). */
     static List<String> allPositions() {
         List<String> out = new ArrayList<>();
         for (Mode m : new Mode[]{Mode.COTE, Mode.TRAVERSE})
