@@ -144,6 +144,16 @@ public final class NarrationLogic {
         return ""; // pas de phrase complète : ne pas inventer une fin
     }
 
+    /** Reprise après une pause : on recule un peu pour retrouver le fil. */
+    public static int rewind(int positionMs) { return Math.max(0, positionMs - 2_000); }
+
+    /** Texte à relire après une interruption au caractère `at` : depuis le début de la phrase en cours. */
+    public static String resumeText(String text, int at) {
+        for (int i = Math.min(at, text.length()) - 1; i > 0; i--)
+            if (Character.isWhitespace(text.charAt(i)) && isSentenceEnd(text, i - 1)) return text.substring(i).trim();
+        return text;
+    }
+
     /** Différence d'angle ramenée dans [-180, 180) (positif = à droite). */
     public static double angleDiff(double a, double b) {
         double d = ((a - b) % 360 + 540) % 360 - 180;

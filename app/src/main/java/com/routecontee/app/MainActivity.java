@@ -52,6 +52,10 @@ public class MainActivity extends Activity {
     private TextView statusView;
     private Button startButton;
     private Button simButton;
+    private LinearLayout controls;
+    private Button pauseButton;
+    private Button replayButton;
+    private Button skipButton;
     private Button tripButton;
     private Button qwenButton;
     private android.widget.Spinner storyPause;
@@ -107,6 +111,12 @@ public class MainActivity extends Activity {
             }
         });
         root.addView(startButton, buttonParams());
+
+        controls = new LinearLayout(this);
+        pauseButton = controlButton("Pause", () -> TourService.paused ? TourService.ACTION_RESUME : TourService.ACTION_PAUSE);
+        replayButton = controlButton("Réécouter", () -> TourService.ACTION_REPLAY);
+        skipButton = controlButton("Passer", () -> TourService.ACTION_SKIP);
+        root.addView(controls);
 
         simButton = bigButton();
         simButton.setText("Simulation Morillon → Sainte-Hermine");
@@ -211,6 +221,10 @@ public class MainActivity extends Activity {
         simButton.setEnabled(!running && !PrepareService.running && !QwenFiles.running(this));
         startButton.setEnabled(!PrepareService.running && !QwenFiles.running(this));
         simButton.setAlpha(running ? 0.4f : 1f);
+        controls.setVisibility(running ? View.VISIBLE : View.GONE);
+        pauseButton.setText(TourService.paused ? "Reprendre" : "Pause");
+        enable(replayButton, TourService.canReplay);
+        enable(skipButton, TourService.narrating);
         voiceButton.setVisibility(TourService.voiceMissing ? View.VISIBLE : View.GONE);
         locationButton.setVisibility(running && TourService.locationOff ? View.VISIBLE : View.GONE);
         refreshHistory();
@@ -398,6 +412,29 @@ public class MainActivity extends Activity {
         b.setTextColor(Color.WHITE);
         b.setGravity(Gravity.CENTER);
         return b;
+    }
+
+    private Button controlButton(String label, java.util.function.Supplier<String> action) {
+        Button b = new Button(this);
+        b.setText(label);
+        b.setTextSize(16);
+        b.setAllCaps(false);
+        b.setMaxLines(1);
+        b.setPadding(0, 0, 0, 0);
+        b.setTextColor(Color.WHITE);
+        setButtonColor(b, BLUE);
+        b.setOnClickListener(v -> {
+            if (TourService.running) startService(new Intent(this, TourService.class).setAction(action.get()));
+        });
+        LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(0, dp(60), 1);
+        lp.setMargins(dp(3), dp(12), dp(3), 0);
+        controls.addView(b, lp);
+        return b;
+    }
+
+    private void enable(Button b, boolean on) {
+        b.setEnabled(on);
+        b.setAlpha(on ? 1f : 0.4f);
     }
 
     private Button smallButton(String label) {

@@ -235,3 +235,9 @@ Chaque fichier porte l’empreinte de son texte. Après modification d’un réc
 Au retour, les récits de départ (Morillon) et d’arrivée (Sainte-Hermine) sont omis. Les récits du conteur passent avant les lieux Wikipédia, et l’article de la même commune n’est pas lu en double. Une case permet de n’écouter que les récits du conteur, sans Internet ni voix de synthèse.
 
 L’historique de la simulation est séparé de celui des vraies visites : écouter la simulation ne retire aucun récit du trajet.
+
+## v0.11 — pause automatique et commandes
+
+Quand Maps annonce une direction ou qu’un appel arrive, le récit se met en pause puis reprend deux secondes en arrière (au début de la phrase pour la voix Android). Boutons Pause / Reprendre, Réécouter et Passer sur l’écran et dans la notification ; les touches multimédia (volant, casque) fonctionnent pendant un récit et reviennent à la musique ensuite. Si une musique est lancée pendant un récit, la visite réelle continue et la simulation se met en pause.
+
+Ces comportements sont vérifiés sur un émulateur Android par la branche `essai-android`.
