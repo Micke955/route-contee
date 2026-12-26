@@ -15,19 +15,18 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        lot: [0]
+        lot: [0, 1, 2, 3, 4]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: { python-version: '3.12' }
       # Voix « conteur » choisie à l'écoute : la même référence que les essais.
-      - uses: actions/download-artifact@v4
-        with: { name: refs, path: refs, run-id: 51757341625, github-token: '${{ github.token }}' }
+      - run: git fetch -q --depth 1 origin essai-voix-reperes2 && git checkout FETCH_HEAD -- refs
       - run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq sox libsox-fmt-all ffmpeg > /dev/null
           pip install -q torch torchaudio --index-url https://download.pytorch.org/whl/cpu
           pip install -q qwen-tts soundfile faster-whisper
-      - run: python voix/generer_reperes.py ${{ matrix.lot }} 1
+      - run: python voix/generer_blagues.py ${{ matrix.lot }} 5
       - run: |
           # Phrases trop courtes pour loudnorm : gain fixe vers -16 LUFS, comme les récits.
           for f in audio/*.wav; do
@@ -49,12 +48,11 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/download-artifact@v4
         with: { pattern: 'audio-*', path: audio, merge-multiple: true }
-      - uses: actions/download-artifact@v4
-        with: { name: refs, path: refs, run-id: 51757341625, github-token: '${{ github.token }}' }
+      - run: git fetch -q --depth 1 origin essai-voix-reperes2 && git checkout FETCH_HEAD -- refs
       - run: |
           ls audio | wc -l
-          git checkout --orphan essai-voix-reperes2
+          git checkout --orphan essai-voix-blagues
           git rm -rfq --cached .
           git add -f audio refs
-          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -qm "Annonces"
-          git push -f origin essai-voix-reperes2
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -qm "Blagues"
+          git push -f origin essai-voix-blagues
