@@ -288,7 +288,7 @@ Le cinéma a choisi son camp. Un film de François Truffaut, l'Argent de poche, 
 ## 349529 | Abbaye de Noirlac
 Près de Bruère-Allichamps, il y a un endroit fait pour le silence. Et il en a vu passer, du bruit.
 
-En onze cent trente-six, des moines s'installent dans ce fond de vallée. Ce sont des cisterciens. Ils ne veulent rien de superflu. Pas de couleurs, pas d'or, pas de statues. Rien que la pierre blanche, et la lumière qui tourne avec les heures. Ils se lèvent la nuit pour chanter. Le reste du temps, ils se taisent.
+En onze cent trente-six, des moines s'installent dans ce fond de vallée. Ce sont des cisterciens. Ils ne veulent rien de superflu. Pas de couleurs, pas d'or, pas de statues. Rien que la pierre blanche, et la lumière qui tourne avec les heures. Ils se lèvent la nuit pour chanter. Le reste du temps, c'est le silence.
 
 Six siècles et demi plus tard, la Révolution vend l'abbaye. Et l'on y installe une usine de porcelaine. Des fours, de la fumée, des ouvriers, des piles d'assiettes, là où l'on priait à voix basse. L'église sert d'atelier.
 
@@ -342,7 +342,7 @@ Dans ce village, il y a une salle de classe où l'on entre comme dans un livre.
 
 En dix-huit cent quatre-vingt-onze, un petit garçon de cinq ans arrive ici avec ses parents. Ils sont instituteurs. L'école, c'est sa maison. En bas, les pupitres, l'encre, le poêle. En haut, le grenier où il dort, où le vent siffle, où les souris courent. Le soir, quand les autres enfants rentrent chez eux, lui, il reste. Il reste sept ans.
 
-Il s'appelle Henri. Plus tard, il devient Alain-Fournier, et il met tout dans un roman : la cour, le grenier, les camarades, et ce grand élève qui arrive un jour et qui change tout. C'est le Grand Meaulnes. Le livre paraît en mille neuf cent treize. C'est un succès.
+Il s'appelle Henri. Plus tard, il devient Alain-Fournier, et il met tout dans un roman : la cour, le grenier, les camarades, et ce grand élève qui arrive un jour et qui change tout. C'est le Grand Meaulnes. Le livre paraît en mille neuf cent treize, et c'est un succès.
 
 Il n'en écrira pas d'autre. L'année suivante, la guerre éclate. Le vingt-deux septembre, le lieutenant Fournier disparaît dans un bois, près de Verdun. Il a vingt-sept ans. On ne retrouvera son corps que soixante-dix-sept ans plus tard, parmi ses camarades.
 
@@ -440,7 +440,7 @@ Une plaque, sur l'église, rappelle ce séjour. C'est tout ce qu'il en reste. Au
 ## 349729 | Sainte-Solange
 Ce village a changé de nom pour une bergère.
 
-Nous sommes au neuvième siècle, il y a plus de mille cent ans. Solange garde ses moutons, tout près d'ici. Elle a promis sa vie à Dieu. Un jour, le fils d'un comte l'aperçoit. Il est puissant, et il n'a pas l'habitude qu'on lui dise non. Elle dit non. Il la tue.
+Nous sommes au neuvième siècle, il y a plus de mille cent ans. Solange garde ses moutons, tout près d'ici. Elle a promis sa vie à Dieu. Un jour, le fils d'un comte l'aperçoit. Il est puissant, et il n'a pas l'habitude qu'on lui dise non. Elle dit non. Alors, il la tue.
 
 Il avait un nom, des terres, une armée. Presque plus personne ne sait qui il était. Elle, elle n'avait rien, et le village entier a pris son nom. La légende raconte même qu'elle a ramassé sa tête, et qu'elle a marché jusqu'à l'église.
 

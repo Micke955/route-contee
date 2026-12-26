@@ -19,9 +19,10 @@ def lettres(s):
     s = unicodedata.normalize("NFD", s.lower().replace("œ", "oe")); s = "".join(c for c in s if not unicodedata.combining(c))
     return "".join(re.findall(r"[a-z]+", s))
 def decouper(t):
+    # Une phrase trop courte, seule, sort muette : elle reste avec sa voisine.
     m = [""]
     for p in re.split(r"(?<=[.!?])\s+", t):
-        if m[-1] and len(m[-1]) + len(p) > 260: m.append("")
+        if m[-1] and len(m[-1]) + len(p) > 260 and len(p) >= 45: m.append("")
         m[-1] = (m[-1] + " " + p).strip()
     return m
 modele = Qwen3TTSModel.from_pretrained("Qwen/Qwen3-TTS-12Hz-1.7B-Base", device_map="cpu", dtype=torch.float32, attn_implementation="sdpa")
