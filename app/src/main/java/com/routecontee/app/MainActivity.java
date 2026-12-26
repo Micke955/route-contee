@@ -264,8 +264,8 @@ public class MainActivity extends Activity {
             startButton.setTextSize(17);
             simButton.setTextSize(15);
             LinearLayout actions = ui.row();
-            actions.addView(startButton, ui.box(0, 64, 1.2f, 0, 6, 10, 0));
-            actions.addView(simButton, ui.box(0, 64, 1, 0, 6, 0, 0));
+            actions.addView(startButton, ui.box(0, 64, 1.2f, 0, 0, 10, 0));
+            actions.addView(simButton, ui.box(0, 64, 1, 0, 0, 0, 0));
             info.addView(actions, ui.wide(14));
             LinearLayout right = ui.column();
             right.addView(brand);
