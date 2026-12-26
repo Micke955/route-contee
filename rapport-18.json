@@ -1,5 +1,47 @@
 [
 {
+"id": 12600788,
+"titre": "La cathédrale de Jean Linard",
+"duree": 29.3,
+"parties": [
+{
+"score": 0.98,
+"rythme": 18.4,
+"essais": 1,
+"texte": "Tout près de Neuvy-Deux-Clochers, un homme a construit une cathédrale, tout seul, dans une ancienne carrière. Jean Linard était céramiste. Il a commencé par bâtir sa maison et ses ateliers, puis il ne s'est plus arrêté.",
+"entendu": "Tout près de Neuvie-de-Clocher, un homme a construit une cathédrale, tout seul dans une ancienne carrière.  Jean Linar était céramiste. Il a commencé par bâtir sa maison et ses ateliers, puis il ne s'est plus arrêté."
+},
+{
+"score": 0.995,
+"rythme": 15.4,
+"essais": 1,
+"texte": "Des colonnes, des mosaïques, des couleurs partout, et le ciel pour seul plafond. Pas d'évêque, pas de messe : une cathédrale de plein air, ouverte à toutes les croyances. On l'a pris pour un doux rêveur. Son œuvre est aujourd'hui classée monument historique.",
+"entendu": "Des colonnes, des mosaïques, des couleurs partout, et le ciel pour seul plafond.  Pas d'évêques, pas de messes, une cathédrale de plein air, ouverte à toutes les croyances.  On l'a pris pour un doux rêveur.  Son œuvre est aujourd'hui classée monument historique."
+}
+]
+},
+{
+"id": 6757033,
+"titre": "Basilique de Châteauneuf-sur-Cher",
+"duree": 30.0,
+"parties": [
+{
+"score": 0.973,
+"rythme": 15.9,
+"essais": 1,
+"texte": "Comment construire une basilique quand on est curé de campagne, et sans le sou ? À Châteauneuf-sur-Cher, l'abbé Ducros a eu une idée de génie. Au dix-neuvième siècle, il écrit aux enfants de France, et leur demande à chacun une toute petite pièce : deux sous.",
+"entendu": "Comment construire une basilique quand on est curé de campagne et sans le sous ?  À Château 9 sur Cher, l'abbé du croix a eu une idée de génie.  Au 19e siècle, il écrit aux enfants de France et leur demande à chacun une toute petite pièce,  de sous."
+},
+{
+"score": 1.0,
+"rythme": 16.7,
+"essais": 1,
+"texte": "Les pièces arrivent, par milliers. Avec elles, il bâtit cette grande église, Notre-Dame-des-Enfants. Et le nom ? Il vient aussi d'une enfant. Une fillette de dix ans l'avait écrit, tout simplement, au bas de sa lettre.",
+"entendu": "Les pièces arrivent par milliers avec elles il bâtit cette grande église Notre-Dame des enfants et le nom  il vient aussi d'une enfant. Une fillette de dix ans l'avait écrit tout simplement au bas de sa lettre."
+}
+]
+},
+{
 "id": 10304,
 "titre": "Bourges",
 "duree": 36.3,
@@ -220,27 +262,6 @@
 "essais": 1,
 "texte": "Le nom du village est plus jeune : il vient d'un ermite, Dulcardus, qui s'était installé là au Moyen Âge. Et avant lui, les Romains appelaient l'endroit d'un mot qui voulait dire : le coteau aux vignes.",
 "entendu": "Le nom du village est plus jeune. Il vient d'un ermite, d'ulcardus, qui s'était installé là au Moyen-Âge.  Et avant lui, les Romains appelaient l'endroit d'un mot qui voulait dire « le coteau au vigne »."
-}
-]
-},
-{
-"id": 12600788,
-"titre": "La cathédrale de Jean Linard",
-"duree": 30.1,
-"parties": [
-{
-"score": 0.972,
-"rythme": 16.5,
-"essais": 1,
-"texte": "Tout près de Neuvy-Deux-Clochers, un homme a construit une cathédrale, tout seul, dans son jardin. Jean Linard était céramiste. Il a commencé par bâtir sa maison et ses ateliers, puis il ne s'est plus arrêté.",
-"entendu": "Tout près de 9 vies de clocher, un homme a construit une cathédrale, tout seul dans son jardin.  Jean Linar était céramiste.  Il a commencé par bâtir sa maison et ses ateliers, puis il ne s'est plus arrêté."
-},
-{
-"score": 0.995,
-"rythme": 15.4,
-"essais": 1,
-"texte": "Des colonnes, des mosaïques, des couleurs partout, et le ciel pour seul plafond. Pas d'évêque, pas de messe : une cathédrale de plein air, ouverte à toutes les croyances. On l'a pris pour un doux rêveur. Son œuvre est aujourd'hui classée monument historique.",
-"entendu": "Des colonnes, des mosaïques, des couleurs partout, et le ciel pour seul plafond.  Pas d'évêques, pas de messes, une cathédrale de plein air, ouverte à toutes les croyances.  On l'a pris pour un doux rêveur.  Son œuvre est aujourd'hui classée monument historique."
 }
 ]
 },
@@ -780,27 +801,6 @@
 "essais": 1,
 "texte": "Pendant la Grande Guerre, on forme ici des pilotes par milliers, et c'est l'une des premières écoles à leur apprendre une chose que l'on croyait folle : voler la nuit.",
 "entendu": "Pendant la Grande Guerre, on forme ici des pilotes par milliers.  Et c'est l'une des premières écoles à leur apprendre une chose que l'on croyait  folle, voler la nuit."
-}
-]
-},
-{
-"id": 6757033,
-"titre": "Basilique de Châteauneuf-sur-Cher",
-"duree": 32.3,
-"parties": [
-{
-"score": 0.973,
-"rythme": 15.9,
-"essais": 1,
-"texte": "Comment construire une basilique quand on est curé de campagne, et sans le sou ? À Châteauneuf-sur-Cher, l'abbé Ducros a eu une idée de génie. Au dix-neuvième siècle, il écrit aux enfants de France, et leur demande à chacun une toute petite pièce : deux sous.",
-"entendu": "Comment construire une basilique quand on est curé de campagne et sans le sous ?  À Château 9 sur Cher, l'abbé du croix a eu une idée de génie.  Au 19e siècle, il écrit aux enfants de France et leur demande à chacun une toute petite pièce.  De sous."
-},
-{
-"score": 0.997,
-"rythme": 16.0,
-"essais": 1,
-"texte": "Les pièces arrivent, par milliers. Avec elles, il bâtit cette grande église, Notre-Dame-des-Enfants. Parmi les enfants qui ont écrit, il y avait une certaine Thérèse Martin, de Lisieux. Elle deviendra l'une des saintes les plus célèbres du monde.",
-"entendu": "Les pièces arrivent. Par milliers, avec elles, il bâtit cette grande église Notre-Dame des enfants.  Parmi les enfants qui ont écrit, il y avait une certaine thérèse, Martin de Lisieux.  Elle deviendra l'une des sainte les plus célèbres du monde."
 }
 ]
 },
