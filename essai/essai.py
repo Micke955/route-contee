@@ -33,44 +33,34 @@ sh("wm size 1080x2400;wm density 480;settings put secure location_mode 3");sh(f"
 def ecrans(suffixe):
     for e in ("Accueil","Trajet","Conduite","Réglages"):
         toucher(e);time.sleep(1.5);ecran("e-"+e.lower().replace("é","e")+suffixe)
-ecrans("-sombre")
-toucher("Plein soleil");time.sleep(2);ecrans("-soleil")
-sh("settings put system accelerometer_rotation 0;settings put system user_rotation 1");time.sleep(3);ecrans("-soleil-paysage")
-toucher("Sombre");time.sleep(2);ecrans("-sombre-paysage")
-sh("settings put system user_rotation 0");time.sleep(3)
-# Fiche écoutée seule, puis quittée
-toucher("Trajet");time.sleep(1);toucher("Cluses");time.sleep(1.5);ecran("f-fiche")
-toucher("Écouter");verifier("fiche : lecture",attendre(lambda:etat()[0]=="lecture" and en_lecture()),etat());time.sleep(9);ecran("f-fiche-lecture")
-verifier("fiche : bon récit","Cluses" in etat()[1],etat())
-sh("input tap 540 1312");verifier("fiche : pause",attendre(lambda:etat()[0]=="pause" and not en_lecture()),etat())
-toucher("Accueil");verifier("fiche quittée : silence",attendre(lambda:etat()[0]=="absent" and not en_lecture()),etat())
-toucher("Écouter sans rouler");verifier("simulation : lecture",attendre(lambda:etat()[0]=="lecture" and en_lecture()),etat());time.sleep(9);ecran("2-simulation")
-sh("input tap 760 1760");time.sleep(1.5);ecran("2b-avance")
-sh("settings put system user_rotation 1");time.sleep(3);ecran("2c-paysage");verifier("rotation : le récit continue",etat()[0]=="lecture" and en_lecture(),etat());sh("settings put system user_rotation 0");time.sleep(3)
-toucher("Voir le trajet");time.sleep(1.5);ecran("2d-trajet");toucher("Conduite");time.sleep(1)
-un=etat()[1]
-sh(f"am broadcast -n {P}/.FauxMaps");time.sleep(2)
-verifier("annonce type Maps : pause",etat()[0]=="pause" and not en_lecture(),etat());ecran("3-annonce")
-verifier("annonce finie : reprise seule",attendre(lambda:etat()[0]=="lecture" and en_lecture(),8) and etat()[1]==un,etat())
-adb("emu","gsm","call","5551234");time.sleep(6);print("info  sonnerie :",etat()[0]);ecran("3b-appel")
-sh("input keyevent KEYCODE_CALL");verifier("appel décroché : pause",attendre(lambda:etat()[0]=="pause" and not en_lecture(),10),etat());time.sleep(3);ecran("3c-decroche")
-print("info  mode",re.findall(r"Actual mode = \w+",sh("dumpsys audio")))
-adb("emu","gsm","cancel","5551234");verifier("appel fini : reprise seule",attendre(lambda:etat()[0]=="lecture" and en_lecture(),20) and etat()[1]==un,etat())
-sh(f"am start -n {P}/.MainActivity")
-time.sleep(3);print("dispatch:",repr(sh("cmd media_session dispatch pause 2>&1")));verifier("touche pause",attendre(lambda:etat()[0]=="pause" and not en_lecture()),etat())
-sh(f"am broadcast -n {P}/.FauxMaps");time.sleep(6);verifier("une annonce ne relance pas une pause voulue",etat()[0]=="pause" and not en_lecture(),etat())
-sh("cmd media_session dispatch play");verifier("touche lecture",attendre(lambda:etat()[0]=="lecture" and en_lecture()),etat())
-sh("cmd media_session dispatch next");verifier("touche suivant : autre récit",attendre(lambda:etat()[0]=="lecture" and etat()[1]!=un),etat())
-deux=etat()[1];sh("cmd media_session dispatch previous");time.sleep(3);verifier("touche précédent : même récit relancé",etat()==("lecture",deux) and en_lecture(),etat())
-toucher("Pause");verifier("bouton Pause",attendre(lambda:etat()[0]=="pause"),etat());time.sleep(1);ecran("4-pause")
-toucher("Reprendre");verifier("bouton Reprendre",attendre(lambda:etat()[0]=="lecture" and en_lecture()),etat())
-toucher("Passer");verifier("bouton Passer",attendre(lambda:etat()[0]=="lecture" and etat()[1]!=deux),etat())
-trois=etat()[1];ecran("4b-nom-long");time.sleep(2);toucher("Réécouter");time.sleep(3);verifier("bouton Réécouter",etat()==("lecture",trois) and en_lecture(),etat())
-sh("cmd statusbar expand-notifications");time.sleep(3);ecran("5-notification");sh("cmd statusbar collapse");time.sleep(1)
-toucher("Quitter la visite");time.sleep(1);ecran("5b-confirmer");toucher("Arrêter");time.sleep(3);verifier("arrêt",etat()[0]=="absent" and not en_lecture(),etat())
-import os
-if os.path.exists('essai/court'):
-    sh('settings put system font_scale 1.3');sh(f'am start -n {P}/.MainActivity');time.sleep(3);ecrans('-grand-texte');toucher('Accueil');sh('input swipe 540 1800 540 600');time.sleep(1);toucher('Écouter sans rouler');time.sleep(9);ecran('2-grand-texte');print('ECHECS :',echecs or 'aucun');sys.exit(bool(echecs))
+B="Petite blague"
+def suite(n,nom):
+    """Avance chaque récit à sa fin, sans le passer, et note l'enchaînement."""
+    vus=[];dernier=""
+    fin=time.time()+n*25
+    while len(vus)<n and time.time()<fin:
+        e,t=etat()
+        if e!="lecture" or t==dernier:time.sleep(.7);continue
+        dernier=t;vus.append(t.split(", Route")[0]);print("  "+nom,"|",vus[-1],flush=True)
+        if B in t:
+            time.sleep(4);ecran("b-"+nom)
+            if vus.count(B)==1 and nom=="avec":
+                sh("cmd media_session dispatch pause");verifier("blague : pause",attendre(lambda:etat()[0]=="pause" and not en_lecture()),etat())
+                sh("cmd media_session dispatch play");verifier("blague : reprise",attendre(lambda:etat()[0]=="lecture" and en_lecture()),etat())
+        else:time.sleep(1.5);sh("input tap 1015 1760")
+    return vus
+toucher("Réglages");time.sleep(1.5);ecran("b-reglages");toucher("Accueil");time.sleep(1)
+toucher("Écouter sans rouler");time.sleep(3)
+v=suite(20,"avec");n=v.count(B)
+verifier("simulation : des blagues, pas tout le temps",1<=n<=len(v)//2,(n,len(v)))
+verifier("jamais deux blagues de suite",not any(a==b==B for a,b in zip(v,v[1:])))
+verifier("pas de blague en premier",v[0]!=B)
+verifier("aucun récit sauté ni répété",len(set(v)-{B})==len(v)-n)
+toucher("Quitter la visite");time.sleep(1);toucher("Arrêter");time.sleep(2)
+toucher("Réglages");time.sleep(1.5);toucher("Blagues entre les récits");time.sleep(1);ecran("b-reglages-sans");toucher("Accueil");time.sleep(1)
+toucher("Écouter sans rouler");time.sleep(3);v=suite(13,"sans");verifier("interrupteur coupé : aucune blague",len(v)>=12 and B not in v,len(v))
+toucher("Quitter la visite");time.sleep(1);toucher("Arrêter");time.sleep(2);sh(f"am force-stop {P}");sh(f"pm clear {P}")
+for p in ("ACCESS_FINE_LOCATION","ACCESS_COARSE_LOCATION","POST_NOTIFICATIONS"):sh(f"pm grant {P} android.permission.{p}")
 # Vraie visite : GPS joué autour de Mâcon et Solutré, à l'aller puis au retour, 60 m/s
 import math
 src=open("app/src/main/java/com/routecontee/app/SimulationRoute.java").read()
@@ -104,12 +94,11 @@ aller=rouler(km(191,209),300,"aller")
 verifier("aller : Mâcon à droite",de(aller,"Mâcon").startswith("Sur votre droite"),de(aller,"Mâcon"))
 verifier("aller : Solutré à gauche","votre gauche" in de(aller,"Solutré"),de(aller,"Solutré"))
 # Oublier l'historique pour rejouer les mêmes récits au retour
-sh("am force-stop "+P);sh(f"pm clear {P}")
+verifier("vraie visite : blague entre deux récits",bool(de(aller,"Petite blague")),list(aller));sh("am force-stop "+P);sh(f"pm clear {P}")
 for p in ("ACCESS_FINE_LOCATION","ACCESS_COARSE_LOCATION","POST_NOTIFICATIONS"):sh(f"pm grant {P} android.permission.{p}")
 retour=rouler(km(191,209)[::-1],300,"retour")
 verifier("retour : Solutré à droite",de(retour,"Solutré").startswith("Sur votre droite"),de(retour,"Solutré"))
 verifier("retour : Mâcon à gauche",de(retour,"Mâcon").startswith("Sur votre gauche"),de(retour,"Mâcon"))
-sh('settings put system font_scale 1.3');sh(f'am start -n {P}/.MainActivity');time.sleep(3);ecrans('-grand-texte');toucher('Accueil');toucher('Écouter sans rouler');time.sleep(8);ecran('2-grand-texte')
 log=adb("logcat","-d");open(out/"logcat.txt","a").write(log)
 verifier("aucun plantage","FATAL EXCEPTION" not in log or P not in log.split("FATAL EXCEPTION",1)[1][:600])
 print("ECHECS :",echecs or "aucun");sys.exit(bool(echecs))

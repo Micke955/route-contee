@@ -305,7 +305,7 @@ public class MainActivity extends Activity {
 
     private int current() {
         NarrationLogic.Poi p = TourService.story();
-        if (p == null) p = TourService.nextStory();
+        if (p == null || p.id == Jokes.ID) p = TourService.nextStory();
         StoryBook.Entry e = p == null ? null : book.find(p.id);
         return e == null ? 0 : e.number;
     }
@@ -468,7 +468,7 @@ public class MainActivity extends Activity {
         look.setGravity(Gravity.CENTER);
         arrow = ui.icon(R.drawable.ic_chevron, 0, ui.amber);
         look.addView(arrow, ui.box(ui.landscape ? 170 : 200, 0, 1, 0, 0, 0, 0));
-        if (Ui.hasPhoto(name)) { // à la place de la flèche quand il n'y a pas de côté à montrer
+        if (Ui.hasPhoto(name) || p.id == Jokes.ID) { // à la place de la flèche quand il n'y a pas de côté à montrer
             picture = ui.photo(name, 20, true);
             look.addView(picture, ui.box(-1, 0, 1, 0, 0, 0, 8));
         }
@@ -689,14 +689,9 @@ public class MainActivity extends Activity {
         first.addView(ui.heading("Pause entre les récits", 24), ui.wide(24));
         first.addView(choices(new String[]{"15 s", "1 min", "3 min"}, options.getInt("pause", 0), free,
                 at -> { options.edit().putInt("pause", at).apply(); draw(); refresh(); }), ui.wide(10));
-        Switch wiki = new Switch(this);
-        wiki.setText("Ajout de lieux Wikipédia");
-        wiki.setTypeface(ui.bold);
-        wiki.setTextSize(16);
-        wiki.setTextColor(ui.text);
-        wiki.setMinHeight(ui.dp(56));
-        wiki.setChecked(options.getBoolean("wikipedia", true));
-        wiki.setOnCheckedChangeListener((b, on) -> options.edit().putBoolean("wikipedia", on).apply());
+        first.addView(toggle(options, "Blagues entre les récits", "blagues"), ui.wide(16));
+        first.addView(ui.note("De temps en temps, au hasard, avec la voix du conteur. Jamais juste avant un lieu à voir.", 14), ui.wide(0));
+        Switch wiki = toggle(options, "Ajout de lieux Wikipédia", "wikipedia");
         ui.enable(wiki, free);
         first.addView(wiki, ui.wide(16));
         first.addView(ui.note(free ? "Lus par la voix du téléphone, entre les récits du conteur. Désactivé : seulement les récits enregistrés du trajet Morillon ↔ Sainte-Hermine, sans Internet."
@@ -742,6 +737,18 @@ public class MainActivity extends Activity {
             page.addView(second);
         }
         return scroll(page);
+    }
+
+    private Switch toggle(android.content.SharedPreferences options, String label, String key) {
+        Switch s = new Switch(this);
+        s.setText(label);
+        s.setTypeface(ui.bold);
+        s.setTextSize(16);
+        s.setTextColor(ui.text);
+        s.setMinHeight(ui.dp(56));
+        s.setChecked(options.getBoolean(key, true));
+        s.setOnCheckedChangeListener((b, on) -> options.edit().putBoolean(key, on).apply());
+        return s;
     }
 
     private View choices(String[] labels, int chosen, boolean enabled, java.util.function.IntConsumer pick) {
