@@ -1,6 +1,6 @@
-"""Usage : articles.py <département> <nombre>. Texte complet des lieux les mieux classés."""
+"""Usage : articles.py <département> <nombre> | articles.py <département> 0 <identifiants…>. Texte complet des lieux."""
 import json, sys, time, urllib.parse, urllib.request
-dep, n = sys.argv[1], int(sys.argv[2]); d = json.load(open(f"{dep}.json"))[:n]; out = {}
+dep, n = sys.argv[1], int(sys.argv[2]); d = [dict(id=int(i)) for i in sys.argv[3:]] if n == 0 else json.load(open(f"{dep}.json"))[:n]; out = {}
 for p in d:
     u = "https://fr.wikipedia.org/w/api.php?" + urllib.parse.urlencode(dict(action="query", format="json", prop="extracts", explaintext=1, pageids=p["id"]))
     for i in range(6):
