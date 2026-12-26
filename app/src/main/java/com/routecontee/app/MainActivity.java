@@ -111,7 +111,6 @@ public class MainActivity extends Activity {
             root.addView(nav, ui.box(-1, 76, 0, 0, 0, 0, 0));
         }
         setContentView(root);
-        ui.bars(this, ui.surface);
         show(screen);
     }
 
@@ -198,7 +197,9 @@ public class MainActivity extends Activity {
     }
 
     private void drawNav() {
-        nav.setVisibility(shown.startsWith("recit") || shown.startsWith("entre") ? View.GONE : View.VISIBLE); // rien de superflu en roulant
+        boolean driving = shown.startsWith("recit") || shown.startsWith("entre");
+        nav.setVisibility(driving ? View.GONE : View.VISIBLE); // rien de superflu en roulant
+        ui.bars(this, driving ? ui.back : ui.surface);
         nav.removeAllViews();
         navItem("Accueil", R.drawable.nav_accueil, Screen.ACCUEIL);
         navItem("Trajet", R.drawable.nav_trajet, Screen.TRAJET);
@@ -233,7 +234,7 @@ public class MainActivity extends Activity {
         brand.addView(name);
 
         ImageView photo = ui.photo("Morillon", 0, true);
-        photo.setMinimumHeight(ui.dp(170));
+        photo.setMinimumHeight(ui.dp(130));
 
         LinearLayout info = ui.column();
         info.setPadding(ui.dp(20), ui.dp(ui.landscape ? 0 : 14), ui.dp(20), ui.dp(ui.landscape ? 8 : 16));
@@ -841,7 +842,7 @@ public class MainActivity extends Activity {
             StoryBook.Entry e = p == null ? null : book.find(p.id);
             double m = p == null ? Double.NaN : TourService.metersTo(p);
             Ui.put(nextView, e == null ? "À l’écoute du prochain lieu" : "Prochain récit :" + (ui.landscape ? " " : "\n") + e.name
-                    + (Double.isNaN(m) ? "" : m < 1500 ? ", tout près" : ", dans " + Math.round(m / 1000) + " km"));
+                    + (Double.isNaN(m) ? "" : m < 1500 ? ", tout près" : ", dans\u00a0" + Math.round(m / 1000) + "\u00a0km"));
             String s = paused ? "En pause" : e == null || TourService.locationOff || TourService.voiceMissing ? TourService.lastStatus : "";
             Ui.put(noteView, s);
             noteView.setVisibility(s.isEmpty() ? View.GONE : View.VISIBLE);

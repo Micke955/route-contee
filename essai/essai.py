@@ -42,10 +42,10 @@ sh("settings put system user_rotation 0");time.sleep(3)
 toucher("Trajet");time.sleep(1);toucher("Cluses");time.sleep(1.5);ecran("f-fiche")
 toucher("Écouter");verifier("fiche : lecture",attendre(lambda:etat()[0]=="lecture" and en_lecture()),etat());time.sleep(9);ecran("f-fiche-lecture")
 verifier("fiche : bon récit","Cluses" in etat()[1],etat())
-toucher("Pause");verifier("fiche : pause",attendre(lambda:etat()[0]=="pause" and not en_lecture()),etat())
+sh("input tap 540 1312");verifier("fiche : pause",attendre(lambda:etat()[0]=="pause" and not en_lecture()),etat())
 toucher("Accueil");verifier("fiche quittée : silence",attendre(lambda:etat()[0]=="absent" and not en_lecture()),etat())
 toucher("Écouter sans rouler");verifier("simulation : lecture",attendre(lambda:etat()[0]=="lecture" and en_lecture()),etat());time.sleep(9);ecran("2-simulation")
-sh("input tap 760 1840");time.sleep(1.5);ecran("2b-avance")
+sh("input tap 760 1760");time.sleep(1.5);ecran("2b-avance")
 sh("settings put system user_rotation 1");time.sleep(3);ecran("2c-paysage");verifier("rotation : le récit continue",etat()[0]=="lecture" and en_lecture(),etat());sh("settings put system user_rotation 0");time.sleep(3)
 toucher("Voir le trajet");time.sleep(1.5);ecran("2d-trajet");toucher("Conduite");time.sleep(1)
 un=etat()[1]
@@ -68,6 +68,9 @@ toucher("Passer");verifier("bouton Passer",attendre(lambda:etat()[0]=="lecture" 
 trois=etat()[1];ecran("4b-nom-long");time.sleep(2);toucher("Réécouter");time.sleep(3);verifier("bouton Réécouter",etat()==("lecture",trois) and en_lecture(),etat())
 sh("cmd statusbar expand-notifications");time.sleep(3);ecran("5-notification");sh("cmd statusbar collapse");time.sleep(1)
 toucher("Quitter la visite");time.sleep(1);ecran("5b-confirmer");toucher("Arrêter");time.sleep(3);verifier("arrêt",etat()[0]=="absent" and not en_lecture(),etat())
+import os
+if os.path.exists('essai/court'):
+    sh('settings put system font_scale 1.3');sh(f'am start -n {P}/.MainActivity');time.sleep(3);ecrans('-grand-texte');toucher('Accueil');sh('input swipe 540 1800 540 600');time.sleep(1);toucher('Écouter sans rouler');time.sleep(9);ecran('2-grand-texte');print('ECHECS :',echecs or 'aucun');sys.exit(bool(echecs))
 # Vraie visite : GPS joué autour de Mâcon et Solutré, à l'aller puis au retour, 60 m/s
 import math
 src=open("app/src/main/java/com/routecontee/app/SimulationRoute.java").read()

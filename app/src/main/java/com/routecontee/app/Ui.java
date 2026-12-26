@@ -64,7 +64,7 @@ final class Ui {
     int dp(float v) { return Math.round(v * density); }
 
     LinearLayout column() { LinearLayout l = new LinearLayout(c); l.setOrientation(LinearLayout.VERTICAL); return l; }
-    LinearLayout row() { LinearLayout l = new LinearLayout(c); l.setGravity(Gravity.CENTER_VERTICAL); return l; }
+    LinearLayout row() { LinearLayout l = new LinearLayout(c); l.setGravity(Gravity.CENTER_VERTICAL); l.setBaselineAligned(false); return l; }
 
     /** Largeur et hauteur en dp ; -1 et -2 gardent leur sens Android. */
     LinearLayout.LayoutParams box(float w, float h, float weight, int left, int top, int right, int bottom) {
