@@ -6,6 +6,13 @@ from num2words import num2words
 from qwen_tts import Qwen3TTSModel
 dep, lot, lots = sys.argv[1], int(sys.argv[2]), int(sys.argv[3])
 blocs = [b.split("\n", 1) for b in pathlib.Path(f"bibliotheque/recits-{dep}.txt").read_text(encoding="utf-8").split("## ")[1:]]
+# Ce qui est déjà publié avec le même texte n'est pas refait.
+deja = pathlib.Path(f"deja/{dep}.tsv")
+fait = {l.split("\t")[0]: l.split("\t")[5] for l in deja.read_text(encoding="utf-8").split("\n") if l} if deja.exists() else {}
+blocs = [b for b in blocs if fait.get(b[0].split(" | ")[0].strip()) != " ".join(b[1].split())]
+print(len(blocs), "récits à enregistrer")
+sortie = pathlib.Path("audio"); sortie.mkdir(exist_ok=True); rapport = []
+if lot >= len(blocs): sys.exit()
 def lettres(s):
     s = re.sub(r"(\d) (\d{3})\b", r"\1\2", s)
     s = re.sub(r"\d+", lambda m: num2words(int(m[0]), lang="fr"), s)
@@ -20,7 +27,6 @@ def decouper(t):
 modele = Qwen3TTSModel.from_pretrained("Qwen/Qwen3-TTS-12Hz-1.7B-Base", device_map="cpu", dtype=torch.float32, attn_implementation="sdpa")
 oreille = WhisperModel("small", device="cpu", compute_type="int8")
 prompt = modele.create_voice_clone_prompt(ref_audio="refs/conteur.wav", ref_text=pathlib.Path("refs/conteur.txt").read_text(encoding="utf-8"))
-sortie = pathlib.Path("audio"); sortie.mkdir(exist_ok=True); rapport = []
 for n, (tete, corps) in enumerate(blocs):
     if n % lots != lot: continue
     ident, titre = [x.strip() for x in tete.split(" | ")]; parties, notes = [], []

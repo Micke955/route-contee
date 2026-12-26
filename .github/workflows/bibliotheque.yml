@@ -22,15 +22,17 @@ jobs:
           sudo apt-get update -qq && sudo apt-get install -y -qq sox libsox-fmt-all ffmpeg > /dev/null
           pip install -q torch torchaudio --index-url https://download.pytorch.org/whl/cpu
           pip install -q qwen-tts soundfile faster-whisper num2words
+      - run: mkdir -p deja audio; git fetch -q --depth 1 origin bibliotheque && git show FETCH_HEAD:$DEP.tsv > deja/$DEP.tsv || rm -f deja/$DEP.tsv
       - run: python bibliotheque/generer.py $DEP ${{ matrix.lot }} 14
       - run: |
+          shopt -s nullglob
           for f in audio/*.wav; do
             i=$(ffmpeg -hide_banner -nostats -i "$f" -af ebur128 -f null - 2>&1 | awk '/I:/{v=$2} END{print v}')
             g=$(python3 -c "print(round(max(-12,min(12,-16-($i))),1))")
             ffmpeg -loglevel error -i "$f" -af "volume=${g}dB,alimiter=limit=0.84:level=false" -ar 48000 -ac 1 -c:a libopus -b:a 40k "${f%.wav}.ogg" && rm "$f"
           done
       - uses: actions/upload-artifact@v4
-        with: { name: "audio-${{ matrix.lot }}", path: audio }
+        with: { name: "audio-${{ matrix.lot }}", path: audio, if-no-files-found: ignore }
   publier:
     needs: voix
     if: always()
@@ -40,17 +42,21 @@ jobs:
       - uses: actions/download-artifact@v4
         with: { pattern: 'audio-*', path: audio, merge-multiple: true }
       - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg > /dev/null
+      # Les récits inchangés reviennent de la version déjà publiée.
+      - env: { GH_TOKEN: '${{ github.token }}' }
+        run: mkdir -p audio neuf ancien; mv audio/*.ogg neuf/; gh release download voix-$DEP -D ancien -p '*.ogg' || true; cp ancien/*.ogg audio/ || true; cp neuf/*.ogg audio/
       - run: |
           mkdir -p sortie; git fetch -q origin bibliotheque && git show FETCH_HEAD:departements.tsv > sortie/departements.tsv || rm -f sortie/departements.tsv
           python3 bibliotheque/index.py $DEP $NOM
       - env: { GH_TOKEN: '${{ github.token }}' }
         run: |
           gh release view voix-$DEP > /dev/null 2>&1 || gh release create voix-$DEP --prerelease --title "Voix : $NOM ($DEP)" --notes "Récits audio de Route Contée. Textes tirés de Wikipédia, CC BY-SA 4.0 : voir la branche bibliotheque."
-          gh release upload voix-$DEP audio/*.ogg --clobber
+          gh release upload voix-$DEP neuf/*.ogg --clobber
       - run: |
           cat audio/rapport-*.json | python3 -c "import sys,json;t=sys.stdin.read();d=json.JSONDecoder();o=[];i=0
           while i<len(t.rstrip()):
               v,i=d.raw_decode(t,i);o+=v
+          import subprocess as sp;ids={x['id'] for x in o};v=sp.run(['git','show','FETCH_HEAD:rapport-$DEP.json'],capture_output=True,text=True).stdout;o+=[x for x in json.loads(v or '[]') if x['id'] not in ids]
           json.dump(o,open('sortie/rapport-'+'$DEP'+'.json','w'),ensure_ascii=False,indent=0)"
           cp -r sortie /tmp/sortie
           git fetch -q origin bibliotheque && git checkout -q -B bibliotheque FETCH_HEAD || { git checkout -q --orphan bibliotheque; git rm -rfq .; }
