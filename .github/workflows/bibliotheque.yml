@@ -2,11 +2,11 @@ name: Bibliothèque de voix
 on:
   push:
     branches: [essai-voix]
-    paths: ['bibliotheque/recits-[0-9]*.txt']
+    paths: ['bibliotheque/a-enregistrer.txt']
 permissions:
   contents: write
-concurrency: { group: bibliotheque, cancel-in-progress: true }
-env: { DEP: '18', NOM: 'Cher' }
+concurrency: { group: bibliotheque, cancel-in-progress: false }
+# a-enregistrer.txt : « code nom » du département à enregistrer.
 jobs:
   voix:
     runs-on: ubuntu-latest
@@ -16,6 +16,7 @@ jobs:
       matrix: { lot: [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17] }
     steps:
       - uses: actions/checkout@v4
+      - run: read -r D N < bibliotheque/a-enregistrer.txt; echo "DEP=$D" >> $GITHUB_ENV; echo "NOM=$N" >> $GITHUB_ENV
       - uses: actions/setup-python@v5
         with: { python-version: '3.12' }
       - run: git fetch -q --depth 1 origin essai-voix-reperes2 && git checkout FETCH_HEAD -- refs
@@ -40,6 +41,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - run: read -r D N < bibliotheque/a-enregistrer.txt; echo "DEP=$D" >> $GITHUB_ENV; echo "NOM=$N" >> $GITHUB_ENV
       - uses: actions/download-artifact@v4
         with: { pattern: 'audio-*', path: audio, merge-multiple: true }
       - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg > /dev/null
@@ -48,7 +50,7 @@ jobs:
         run: mkdir -p audio neuf ancien; mv audio/*.ogg neuf/; gh release download voix-$DEP -D ancien -p '*.ogg' || true; cp ancien/*.ogg audio/ || true; cp neuf/*.ogg audio/
       - run: |
           mkdir -p sortie; git fetch -q origin bibliotheque && git show FETCH_HEAD:departements.tsv > sortie/departements.tsv || rm -f sortie/departements.tsv
-          python3 bibliotheque/index.py $DEP $NOM
+          python3 bibliotheque/index.py $DEP "$NOM"
       - env: { GH_TOKEN: '${{ github.token }}' }
         run: |
           gh release view voix-$DEP > /dev/null 2>&1 || gh release create voix-$DEP --prerelease --title "Voix : $NOM ($DEP)" --notes "Récits audio de Route Contée. Textes tirés de Wikipédia, CC BY-SA 4.0 : voir la branche bibliotheque."
