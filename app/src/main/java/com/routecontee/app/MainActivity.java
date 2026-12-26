@@ -261,13 +261,12 @@ public class MainActivity extends Activity {
         simButton = ui.secondary("");
         simButton.setOnClickListener(v -> { if (TourService.running) confirmStop(); else startSimulation(); });
         if (ui.landscape) {
-            info.addView(new View(this), ui.box(-1, 0, 1, 0, 0, 0, 0));
             startButton.setTextSize(17);
             simButton.setTextSize(15);
             LinearLayout actions = ui.row();
             actions.addView(startButton, ui.box(0, 64, 1.2f, 0, 6, 10, 0));
             actions.addView(simButton, ui.box(0, 64, 1, 0, 6, 0, 0));
-            info.addView(actions);
+            info.addView(actions, ui.wide(14));
             LinearLayout right = ui.column();
             right.addView(brand);
             right.addView(info, ui.box(-1, 0, 1, 0, 0, 0, 0));
@@ -520,8 +519,10 @@ public class MainActivity extends Activity {
         TextView t = ui.strong(label, main ? 17 : 15);
         t.setTextColor(main ? ui.onAmber : ui.text);
         t.setMaxLines(1);
-        t.setPadding(0, ui.dp(8), 0, 0);
-        b.addView(t, ui.box(-2, -2, 0, 0, 0, 0, 0));
+        t.setGravity(Gravity.CENTER);
+        // Rétrécit si le téléphone est réglé sur un très gros texte.
+        t.setAutoSizeTextTypeUniformWithConfiguration(10, main ? 17 : 15, 1, android.util.TypedValue.COMPLEX_UNIT_SP);
+        b.addView(t, ui.box(-1, 30, 0, 4, 4, 4, 0));
         b.setBackground(ui.press(main ? ui.shape(ui.amber, 22, 0) : ui.shape(ui.surface, 22, ui.line), 22));
         b.setFocusable(true);
         b.setOnClickListener(v -> command(action != null ? action : TourService.paused ? TourService.ACTION_RESUME : TourService.ACTION_PAUSE));
