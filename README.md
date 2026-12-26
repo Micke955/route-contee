@@ -30,6 +30,10 @@ Style « Horizon Automobile », en sombre (par défaut) ou « Plein soleil », e
 `voix/musique.ogg` est la petite musique jouée avant chaque récit, composée par `outils/musique.py` (synthèse originale, sans enregistrement extérieur).
 Polices Barlow Condensed et Plus Jakarta Sans (SIL OFL 1.1, voir `licences-polices.txt`).
 
+## Bibliothèque du conteur
+
+Récits enregistrés d'avance, par département, pour ne rien calculer en voiture. L'application lit `departements.tsv` et `NN.tsv` sur la branche `bibliotheque`, puis télécharge les voix depuis la version `voix-NN`. Tout reste ensuite sur le téléphone. Les textes sont écrits d'après Wikipédia (CC BY-SA 4.0, liens dans `SOURCES-NN.md`). Les outils sont dans la branche `essai-voix`, dossier `bibliotheque/` : `choisir.py` recense les lieux, `recits-NN.txt` contient les textes, `generer.py` les enregistre.
+
 ## Installation depuis le téléphone (Chrome sur Android)
 
 ### 1. Mettre le projet sur GitHub

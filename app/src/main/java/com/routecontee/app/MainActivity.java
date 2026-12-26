@@ -701,7 +701,7 @@ public class MainActivity extends Activity {
         Switch wiki = toggle(options, "Ajout de lieux Wikipédia", "wikipedia");
         ui.enable(wiki, free);
         first.addView(wiki, ui.wide(16));
-        first.addView(ui.note(free ? "Lus par la voix du téléphone, entre les récits du conteur. Désactivé : seulement les récits enregistrés du trajet Morillon ↔ Sainte-Hermine, sans Internet."
+        first.addView(ui.note(free ? "Pour les lieux que le conteur n’a pas encore enregistrés. Désactivé : seulement les récits du conteur, et le silence ailleurs."
                 : "La pause et Wikipédia se changent quand la visite est arrêtée.", 14), ui.wide(0));
 
         first.addView(ui.heading("Trajet et voix", 24), ui.wide(24));
@@ -710,6 +710,9 @@ public class MainActivity extends Activity {
         tripButton = ui.secondary("Préparer un autre trajet");
         tripButton.setOnClickListener(v -> startActivity(new Intent(this, TripActivity.class)));
         first.addView(tripButton, ui.wide(10));
+        Button books = ui.secondary("Bibliothèque du conteur");
+        books.setOnClickListener(v -> startActivity(new Intent(this, LibraryActivity.class)));
+        first.addView(books, ui.wide(10));
         Button qwen = ui.secondary("Voix Qwen");
         qwen.setOnClickListener(v -> startActivity(new Intent(this, QwenActivity.class)));
         first.addView(qwen, ui.wide(10));
@@ -723,7 +726,7 @@ public class MainActivity extends Activity {
             reset.setOnClickListener(v -> confirmReset());
             second.addView(reset, ui.wide(16));
         }
-        second.addView(ui.note("Hors récits du conteur, textes tirés de Wikipédia (licence CC BY-SA 4.0). Tracé : © contributeurs OpenStreetMap (ODbL).", 13), ui.wide(20));
+        second.addView(ui.note("Textes de la bibliothèque écrits d’après Wikipédia, autres lieux lus dans Wikipédia (licence CC BY-SA 4.0). Tracé : © contributeurs OpenStreetMap (ODbL).", 13), ui.wide(20));
         Button fonts = ui.quiet("Licences des polices");
         fonts.setOnClickListener(v -> {
             try { new AlertDialog.Builder(this).setTitle("Licences des polices").setMessage(StoryBook.read(this, "licences-polices.txt")).setPositiveButton("Fermer", null).show(); }

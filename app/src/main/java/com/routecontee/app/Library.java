@@ -1,0 +1,155 @@
+package com.routecontee.app;
+
+import android.content.Context;
+
+import java.io.File;
+import java.io.FileOutputStream;
+import java.io.IOException;
+import java.io.InputStream;
+import java.net.HttpURLConnection;
+import java.net.URL;
+import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.Comparator;
+import java.util.List;
+
+/**
+ * Récits enregistrés d'avance avec la voix du conteur, rangés par département.
+ * Listes sur la branche « bibliotheque » du dépôt, voix dans les versions « voix-NN ».
+ */
+final class Library {
+    static final String LISTS = "https://raw.githubusercontent.com/Micke955/route-contee/bibliotheque/";
+    static final String VOICES = "https://github.com/Micke955/route-contee/releases/download/voix-";
+    private static final double MARGIN = 0.25; // environ 25 km autour du département
+    private static final long DAY = 24 * 3600_000L;
+
+    static final class Department {
+        final String code, name;
+        final int count;
+        private final double south, north, west, east;
+        Department(String line) {
+            String[] p = line.split("\t");
+            code = p[0]; name = p[1];
+            south = Double.parseDouble(p[2]); north = Double.parseDouble(p[3]); west = Double.parseDouble(p[4]); east = Double.parseDouble(p[5]);
+            count = Integer.parseInt(p[6]);
+            if (!code.matches("[0-9AB]{2,3}")) throw new IllegalArgumentException("Département illisible");
+        }
+        boolean near(double lat, double lon) {
+            return lat > south - MARGIN && lat < north + MARGIN && lon > west - MARGIN * 1.4 && lon < east + MARGIN * 1.4;
+        }
+    }
+
+    static final class Story {
+        final NarrationLogic.Poi poi;
+        final int seconds;
+        final String department;
+        Story(String department, String line) {
+            String[] p = line.split("\t");
+            this.department = department;
+            seconds = Integer.parseInt(p[3]);
+            poi = new NarrationLogic.Poi(Long.parseLong(p[0]), p[4], Double.parseDouble(p[1]), Double.parseDouble(p[2]), p[5], 10_000);
+        }
+        /** Le nom suit le texte : un récit corrigé est téléchargé de nouveau. */
+        String fileName() { return poi.id + "-" + SimulationStories.recording(poi.text); }
+    }
+
+    private Library() { }
+
+    static List<Department> departments(String source) {
+        List<Department> out = new ArrayList<>();
+        for (String l : source.split("\n")) if (!l.trim().isEmpty()) out.add(new Department(l.trim()));
+        return out;
+    }
+    static List<Story> stories(String department, String source) {
+        List<Story> out = new ArrayList<>();
+        for (String l : source.split("\n")) if (!l.trim().isEmpty()) out.add(new Story(department, l.trim()));
+        return out;
+    }
+    static void nearestFirst(List<Story> list, double lat, double lon) {
+        list.sort(Comparator.comparingDouble(s -> NarrationLogic.distance(lat, lon, s.poi.lat, s.poi.lon)));
+    }
+
+    /** Vrai si un récit enregistré existe à moins de 25 km, écouté ou non. */
+    static boolean covers(List<Story> list, double lat, double lon) {
+        for (Story s : list) if (NarrationLogic.distance(lat, lon, s.poi.lat, s.poi.lon) < 25_000) return true;
+        return false;
+    }
+
+    private static File folder(Context c) {
+        File d = new File(c.getFilesDir(), "bibliotheque");
+        d.mkdirs();
+        return d;
+    }
+    static File audio(Context c, Story s) { return new File(folder(c), s.fileName()); }
+    static boolean ready(Context c, Story s) { return audio(c, s).length() > 10_000; }
+
+    /** Liste enregistrée sur le téléphone, rafraîchie une fois par jour quand le réseau le permet. */
+    private static String list(Context c, String name, boolean fresh) throws IOException {
+        File f = new File(folder(c), name);
+        boolean old = !f.exists() || System.currentTimeMillis() - f.lastModified() > DAY;
+        if (fresh && old) {
+            try {
+                String source = NetClient.get(LISTS + name);
+                if (name.startsWith("dep")) departments(source); else stories("", source); // vérifiée avant d'être gardée
+                File part = new File(f.getPath() + ".part");
+                Files.write(part.toPath(), source.getBytes(StandardCharsets.UTF_8));
+                if (!part.renameTo(f)) throw new IOException("Écriture impossible");
+                return source;
+            } catch (IOException | RuntimeException e) {
+                if (!f.exists()) throw e instanceof IOException ? (IOException) e : new IOException("Liste illisible", e);
+            }
+        }
+        return f.exists() ? new String(Files.readAllBytes(f.toPath()), StandardCharsets.UTF_8) : "";
+    }
+    static List<Department> departments(Context c, boolean fresh) throws IOException { return departments(list(c, "departements.tsv", fresh)); }
+    static List<Story> stories(Context c, String department, boolean fresh) throws IOException {
+        return stories(department, list(c, department + ".tsv", fresh));
+    }
+    /** Récits des départements autour de ce point. */
+    static List<Story> around(Context c, double lat, double lon) throws IOException {
+        List<Story> out = new ArrayList<>();
+        for (Department d : departments(c, true)) if (d.near(lat, lon)) out.addAll(stories(c, d.code, true));
+        return out;
+    }
+
+    /** Télécharge une voix ; sans effet si elle est déjà là. Hors du thread principal. */
+    static void fetch(Context c, Story s) throws IOException {
+        File target = audio(c, s), part = new File(target.getPath() + ".part");
+        if (ready(c, s)) return;
+        HttpURLConnection h = (HttpURLConnection) new URL(VOICES + s.department + "/" + s.poi.id + ".ogg").openConnection();
+        h.setConnectTimeout(10_000);
+        h.setReadTimeout(20_000);
+        try {
+            if (h.getResponseCode() != 200) throw new IOException("Voix indisponible (HTTP " + h.getResponseCode() + ")");
+            long expected = h.getContentLengthLong(), total = 0;
+            try (InputStream in = h.getInputStream(); FileOutputStream out = new FileOutputStream(part)) {
+                byte[] buffer = new byte[16_384];
+                int n;
+                while ((n = in.read(buffer)) > 0) {
+                    if (Thread.currentThread().isInterrupted()) throw new IOException("Téléchargement annulé");
+                    out.write(buffer, 0, n);
+                    total += n;
+                    if (total > 5_000_000) throw new IOException("Voix trop volumineuse");
+                }
+            }
+            if (total < 10_000 || (expected > 0 && total != expected)) throw new IOException("Voix incomplète");
+            if (!part.renameTo(target)) throw new IOException("Écriture impossible");
+        } finally {
+            h.disconnect();
+            part.delete();
+        }
+        File[] old = folder(c).listFiles((d, n) -> n.startsWith(s.poi.id + "-") && !n.equals(target.getName()));
+        if (old != null) for (File f : old) f.delete();
+    }
+
+    /** Phrase « où regarder », parmi celles déjà enregistrées ; liste vide sans cap connu. */
+    static List<String> position(NarrationLogic.Choice choice, boolean knownHeading) {
+        if (!knownHeading) return Collections.emptyList();
+        double rel = choice.relativeBearing;
+        boolean behind = Math.abs(rel) > 100;
+        StoryCue.Mode mode = Math.abs(rel) < 25 ? StoryCue.Mode.TRAVERSE : StoryCue.Mode.COTE;
+        return Collections.singletonList(StoryCue.position(mode, rel > 0, behind ? -choice.distance : choice.distance));
+    }
+}
