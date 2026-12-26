@@ -30,7 +30,9 @@ prompt = modele.create_voice_clone_prompt(ref_audio="refs/conteur.wav", ref_text
 for n, (tete, corps) in enumerate(blocs):
     if n % lots != lot: continue
     ident, titre = [x.strip() for x in tete.split(" | ")]; parties, notes = [], []
-    for i, m in enumerate(decouper(" ".join(corps.split()))):
+    # Une ligne vide dans le texte = un silence plus long.
+    morceaux = [(m, .8 if k == len(d) - 1 else .35) for p in re.split(r"\n\s*\n", corps.strip()) for d in [decouper(" ".join(p.split()))] for k, m in enumerate(d)]
+    for i, (m, silence) in enumerate(morceaux):
         meilleur = None
         for essai in range(4):
             torch.manual_seed(42 + 100 * essai + i)
@@ -41,7 +43,7 @@ for n, (tete, corps) in enumerate(blocs):
             if meilleur is None or note > meilleur[0]: meilleur = (note, score, rythme, onde, entendu, essai + 1)
             if note >= .95: break
         note, score, rythme, onde, entendu, essais = meilleur
-        notes.append(dict(score=round(score, 3), rythme=round(rythme, 1), essais=essais, texte=m, entendu=entendu)); parties += [onde, np.zeros(int(sr * .35), dtype=np.float32)]
+        notes.append(dict(score=round(score, 3), rythme=round(rythme, 1), essais=essais, texte=m, entendu=entendu)); parties += [onde, np.zeros(int(sr * silence), dtype=np.float32)]
     audio = np.concatenate(parties); sf.write(sortie / f"{ident}.wav", audio, sr)
     rapport.append(dict(id=int(ident), titre=titre, duree=round(len(audio) / sr, 1), parties=notes)); print(titre, [x["score"] for x in notes], flush=True)
 (sortie / f"rapport-{lot}.json").write_text(json.dumps(rapport, ensure_ascii=False), encoding="utf-8")

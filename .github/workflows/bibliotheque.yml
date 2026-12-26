@@ -2,6 +2,7 @@ name: Bibliothèque de voix
 on:
   push:
     branches: [essai-voix]
+    paths: ['bibliotheque/recits-[0-9]*.txt']
 permissions:
   contents: write
 concurrency: { group: bibliotheque, cancel-in-progress: true }

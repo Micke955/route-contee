@@ -1,0 +1,39 @@
+name: Essai d'un récit
+on:
+  push:
+    branches: [essai-voix]
+    paths: ['bibliotheque/recits-essai.txt']
+permissions:
+  contents: write
+concurrency: { group: essai-recit, cancel-in-progress: true }
+env: { DEP: 'essai', NOM: 'essai' }
+jobs:
+  voix:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    strategy:
+      fail-fast: false
+      matrix: { lot: [0] }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - run: git fetch -q --depth 1 origin essai-voix-reperes2 && git checkout FETCH_HEAD -- refs
+      - run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq sox libsox-fmt-all ffmpeg > /dev/null
+          pip install -q torch torchaudio --index-url https://download.pytorch.org/whl/cpu
+          pip install -q qwen-tts soundfile faster-whisper num2words
+      - run: mkdir -p deja audio; git fetch -q --depth 1 origin bibliotheque && git show FETCH_HEAD:$DEP.tsv > deja/$DEP.tsv || rm -f deja/$DEP.tsv
+      - run: python bibliotheque/generer.py $DEP ${{ matrix.lot }} 1
+      - run: |
+          shopt -s nullglob
+          for f in audio/*.wav; do
+            i=$(ffmpeg -hide_banner -nostats -i "$f" -af ebur128 -f null - 2>&1 | awk '/I:/{v=$2} END{print v}')
+            g=$(python3 -c "print(round(max(-12,min(12,-16-($i))),1))")
+            ffmpeg -loglevel error -i "$f" -af "volume=${g}dB,alimiter=limit=0.84:level=false" -ar 48000 -ac 1 -c:a libopus -b:a 40k "${f%.wav}.ogg" && rm "$f"
+          done
+      - uses: actions/upload-artifact@v4
+        with: { name: "audio-${{ matrix.lot }}", path: audio, if-no-files-found: ignore }
+      - run: |
+          cp -r audio /tmp/a; git checkout -q --orphan essai-recit-resultat; git rm -rfq . ; cp /tmp/a/* .; git add -f *.ogg *.json
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -qm "Récit d'essai" && git push -qf origin essai-recit-resultat
