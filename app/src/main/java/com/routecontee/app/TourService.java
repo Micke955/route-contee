@@ -116,6 +116,11 @@ public class TourService extends Service implements LocationListener {
     /** Suite d'enregistrements d'un même récit : annonces puis texte. */
     private final java.util.ArrayDeque<String> pendingRecordings=new java.util.ArrayDeque<>();
     private String nowWhere="";
+    /** Petite musique qui prévient qu'un récit commence. */
+    static final String MUSIC="musique.ogg";
+    /** Voix de synthèse à lancer quand la musique est finie. */
+    private Runnable afterMusic;
+    private boolean replaying;
     private Jokes jokes;
     private final java.util.Random random=new java.util.Random();
     /** Heure de la prochaine blague, 0 s'il n'y en a pas de prévue. */
@@ -609,8 +614,10 @@ public class TourService extends Service implements LocationListener {
             narrate(p,()->{
                 String id=newUtterance("poi-"+p.id);
                 pendingClips.addAll(clips);pendingQwen=pendingClips.removeFirst();
-                main.removeCallbacks(speechTimeout);main.postDelayed(speechTimeout,SPEECH_TIMEOUT);
-                startQwenAudio(id);
+                withMusic(id,()->{
+                    main.removeCallbacks(speechTimeout);main.postDelayed(speechTimeout,SPEECH_TIMEOUT);
+                    startQwenAudio(id);
+                });
             });
             return;
         }
@@ -622,8 +629,17 @@ public class TourService extends Service implements LocationListener {
             String id = newUtterance("poi-" + p.id);
             pendingQwen = useQwen ? preparedAudio : null;
             pendingBody = useQwen ? p.text : null;
-            speakNow(text, id);
+            withMusic(id, () -> speakNow(text, id));
         });
+    }
+    /** Pas de musique quand on a soi-même demandé le récit : il part tout de suite. */
+    private boolean music() {
+        return !replaying && !single && getSharedPreferences("tour-options",0).getBoolean("musique",true);
+    }
+    private void withMusic(String id,Runnable voice) {
+        if(!music()){voice.run();return;}
+        afterMusic=voice;
+        startRecording(id,MUSIC);
     }
 
     /** Pas de récit pendant un appel ou si un autre son prioritaire joue. */
@@ -746,7 +762,7 @@ public class TourService extends Service implements LocationListener {
             t.startRecording(t.currentUtterance,body);
         }
     }
-    private boolean inStory() { return qwenPlayer!=null && playerReady && pendingRecordings.isEmpty() && pendingClips.isEmpty(); }
+    private boolean inStory() { return qwenPlayer!=null && playerReady && afterMusic==null && pendingRecordings.isEmpty() && pendingClips.isEmpty(); }
     private StoryTrail outbound() {
         if(outbound==null)outbound=new StoryTrail(java.util.Arrays.asList(SimulationRoute.MORILLON_SAINTE_HERMINE),new ArrayList<>());
         return outbound;
@@ -764,7 +780,7 @@ public class TourService extends Service implements LocationListener {
     }
     /** Identifiant neuf à chaque lecture : un rappel tardif de la précédente est ignoré. */
     private String newUtterance(String base) {
-        pendingRecordings.clear();nowWhere="";seekWhenReady=0;
+        pendingRecordings.clear();nowWhere="";seekWhenReady=0;afterMusic=null;
         pendingClips.clear();pendingQwen=null;pendingBody=null;
         currentUtterance=base+"#"+(++serial);
         return currentUtterance;
@@ -821,7 +837,9 @@ public class TourService extends Service implements LocationListener {
         silence();
         userPaused=false;
         main.removeCallbacks(recheck);
+        replaying=true;
         narrate(nowPoi,replay);
+        replaying=false;
     }
     private void skipStory() {
         if(currentUtterance==null)return;
@@ -1019,11 +1037,12 @@ public class TourService extends Service implements LocationListener {
     }
     private void startStory(String id,NarrationLogic.Poi p,List<String> announce) {
         nowWhere=String.join(" ",announce);
+        if(!id.startsWith("blague") && !id.startsWith("choix") && music())pendingRecordings.add(MUSIC);
         for(String s:announce)pendingRecordings.add(SimulationStories.recording(s));
         pendingRecordings.add(SimulationStories.recording(p.text));
         startRecording(id,pendingRecordings.removeFirst());
     }
-    private void startRecording(String id,String file) {
+    private void startRecording(String id,String file) {android.util.Log.i("RC","joue "+file);
         releaseQwenPlayer();
         main.removeCallbacks(speechTimeout);main.postDelayed(speechTimeout,SPEECH_TIMEOUT);
         try(android.content.res.AssetFileDescriptor audio=getAssets().openFd(SimulationStories.RECORDINGS+"/"+file)) {
@@ -1043,6 +1062,7 @@ public class TourService extends Service implements LocationListener {
     /** La simulation s'arrête au lieu de sauter les récits en silence ; une vraie visite continue. */
     private void recordingFailed(String id) {
         if(!alive)return;
+        if(afterMusic!=null){speechFinished(id,true);return;} // sans musique, mais avec le récit
         if(!simulating){speechFinished(id,false);setStatus("Un enregistrement est illisible : récit passé.");return;}
         stopWithStatus("Un enregistrement est illisible : réinstallez l’application.");
     }
@@ -1056,6 +1076,14 @@ public class TourService extends Service implements LocationListener {
     }
     private void speechFinished(String id, boolean completed) {
         if (!alive || id == null || !id.equals(currentUtterance)) return; // rappel en double ou périmé
+        if(completed && afterMusic!=null) {
+            Runnable voice=afterMusic;
+            afterMusic=null;
+            releaseQwenPlayer();
+            voice.run();
+            return;
+        }
+        afterMusic=null;
         if(completed && !pendingRecordings.isEmpty()){startRecording(id,pendingRecordings.removeFirst());return;}
         pendingRecordings.clear();
         if(completed && !pendingClips.isEmpty()){pendingQwen=pendingClips.removeFirst();startQwenAudio(id);return;}
