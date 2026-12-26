@@ -1,5 +1,145 @@
 [
 {
+"id": 349529,
+"titre": "Abbaye de Noirlac",
+"duree": 81.0,
+"parties": [
+{
+"score": 0.966,
+"rythme": 13.8,
+"essais": 1,
+"texte": "Près de Bruère-Allichamps, il y a un endroit fait pour le silence. Et il en a vu passer, du bruit.",
+"entendu": "Près de Bruére à Lichan, il y a un endroit fait pour le silence.  Et il en a vu passer du bruit."
+},
+{
+"score": 0.977,
+"rythme": 15.9,
+"essais": 1,
+"texte": "En onze cent trente-six, des moines s'installent dans ce fond de vallée. Ce sont des cisterciens. Ils ne veulent rien de superflu. Pas de couleurs, pas d'or, pas de statues. Rien que la pierre blanche, et la lumière qui tourne avec les heures. Ils se lèvent la nuit pour chanter. Le reste du temps, c'est le silence.",
+"entendu": "En 1136, des moines s'installent dans ce fond de vallée.  Ce sont des cisterciens.  Ils ne veulent rien de superflu.  Pas de couleur, pas d'or, pas de statut.  Rien que la pierre blanche et la lumière qui tourne avec les heures.  Ils se lèvent la nuit pour chanter.  Le reste du temps, c'est le silence."
+},
+{
+"score": 0.985,
+"rythme": 14.9,
+"essais": 1,
+"texte": "Six siècles et demi plus tard, la Révolution vend l'abbaye. Et l'on y installe une usine de porcelaine. Des fours, de la fumée, des ouvriers, des piles d'assiettes, là où l'on priait à voix basse. L'église sert d'atelier.",
+"entendu": "Six siècles et demi plus tard, la Révolution vend l'ABI.  Et l'on y installe une usine de porcelaine.  Des fours, de la fumée, des ouvriers, des piles d'assiettes, là où l'on priait à  voix basse.  L'Église sert d'atelier."
+},
+{
+"score": 0.97,
+"rythme": 18.5,
+"essais": 1,
+"texte": "Au vingtième siècle, le département rachète l'ensemble et commence à soigner les murs. Mais l'histoire frappe encore à la porte. En mille neuf cent trente-neuf, des milliers d'Espagnols, qui fuient la guerre et Franco, arrivent dans le Cher. Certains trouvent refuge ici.",
+"entendu": "Au XXe siècle, le département rachète l'ensemble et commence à soigner les murs.  Mais l'histoire frappe encore à la porte.  En 1939, des milliers d'espagnols qui fuient la guerre et Franco arrivent dans le chair.  Certains trouvent refuge ici."
+},
+{
+"score": 1.0,
+"rythme": 15.2,
+"essais": 1,
+"texte": "Aujourd'hui, l'abbaye est l'une des mieux conservées de France. On y donne des concerts, parce que la pierre, ici, prolonge les voix. Un jardinier célèbre, Gilles Clément, a redessiné le cloître.",
+"entendu": "Aujourd'hui, l'abbaye est l'une des mieux conservées de France.  On y donne des concerts parce que la pierre ici prolonge les voix.  Un jardinier célèbre, Gilles Clément, a redessiné le cloître."
+},
+{
+"score": 1.0,
+"rythme": 15.5,
+"essais": 1,
+"texte": "Et si vous y entrez un matin, tout seul, vous entendrez exactement ce que les moines étaient venus chercher. Rien.",
+"entendu": "Et si vous y entrez un matin, tout seul, vous entendrez exactement ce que les moines  étaient venus chercher.  Rien."
+}
+]
+},
+{
+"id": 349594,
+"titre": "Épineuil-le-Fleuriel",
+"duree": 77.9,
+"parties": [
+{
+"score": 1.0,
+"rythme": 15.7,
+"essais": 1,
+"texte": "Dans ce village, il y a une salle de classe où l'on entre comme dans un livre.",
+"entendu": "Dans ce village, il y a une salle de classe où l'on entre comme dans un livre."
+},
+{
+"score": 0.964,
+"rythme": 16.0,
+"essais": 1,
+"texte": "En dix-huit cent quatre-vingt-onze, un petit garçon de cinq ans arrive ici avec ses parents. Ils sont instituteurs. L'école, c'est sa maison. En bas, les pupitres, l'encre, le poêle. En haut, le grenier où il dort, où le vent siffle, où les souris courent.",
+"entendu": "En 1891, un petit garçon de 5 ans arrive ici avec ses parents.  Ils sont instituteurs. L'école, c'est sa maison.  En bas, les pupitres, l'encre, le poil, en haut, le grenier où ils dorent,  ou le vent siffle, ou les souris court."
+},
+{
+"score": 1.0,
+"rythme": 16.3,
+"essais": 1,
+"texte": "Le soir, quand les autres enfants rentrent chez eux, lui, il reste. Il reste sept ans.",
+"entendu": "Le soir, quand les autres enfants rentrent chez eux,  lui, il reste. Il reste 7 ans."
+},
+{
+"score": 0.99,
+"rythme": 13.6,
+"essais": 1,
+"texte": "Il s'appelle Henri. Plus tard, il devient Alain-Fournier, et il met tout dans un roman : la cour, le grenier, les camarades, et ce grand élève qui arrive un jour et qui change tout. C'est le Grand Meaulnes.",
+"entendu": "Il s'appelle Henri. Plus tard, il devient à l'infournier et il met tout dans un roman.  La cour, le grenier, les camarades et ce grand élève qui arrive un jour et qui change tout.  C'est le grand maulness."
+},
+{
+"score": 1.0,
+"rythme": 20.4,
+"essais": 1,
+"texte": "Le livre paraît en mille neuf cent treize, et c'est un succès.",
+"entendu": "Le livre parait en 1913 et c'est un succès."
+},
+{
+"score": 1.0,
+"rythme": 17.8,
+"essais": 1,
+"texte": "Il n'en écrira pas d'autre. L'année suivante, la guerre éclate. Le vingt-deux septembre, le lieutenant Fournier disparaît dans un bois, près de Verdun. Il a vingt-sept ans. On ne retrouvera son corps que soixante-dix-sept ans plus tard, parmi ses camarades.",
+"entendu": "Il n'en écrira pas d'autre.  L'année suivante, la guerre éclate.  Le 22 septembre, le lieutenant fournier disparaît dans un bois, près de Verdun.  Il a 27 ans.  On ne retrouvera son corps que 77 ans plus tard, parmi ses camarades."
+},
+{
+"score": 0.973,
+"rythme": 17.1,
+"essais": 1,
+"texte": "L'école d'Épineuil, elle, a été remise comme il l'avait connue. On y voit les bancs, l'encre, le tableau. Des écoliers viennent s'y asseoir. Et chaque fois que quelqu'un ouvre le livre, la porte s'ouvre, et le grand Meaulnes entre dans la classe.",
+"entendu": "L'école d'épineuil, elle, a été remise comme il l'avait connu.  On y voit les bancs, l'ancre, le tableau.  Des écoliers viennent s'y asseoir.  Et chaque fois que quelqu'un ouvre le livre, la porte s'ouvre  et le grand mollene entre dans la classe."
+}
+]
+},
+{
+"id": 349729,
+"titre": "Sainte-Solange",
+"duree": 51.8,
+"parties": [
+{
+"score": 0.986,
+"rythme": 17.7,
+"essais": 1,
+"texte": "Ce village a changé de nom pour une bergère.",
+"entendu": "Ce village a changé de nom pour une bergerre."
+},
+{
+"score": 0.974,
+"rythme": 15.7,
+"essais": 1,
+"texte": "Nous sommes au neuvième siècle, il y a plus de mille cent ans. Solange garde ses moutons, tout près d'ici. Elle a promis sa vie à Dieu. Un jour, le fils d'un comte l'aperçoit. Il est puissant, et il n'a pas l'habitude qu'on lui dise non. Elle dit non. Alors, il la tue.",
+"entendu": "Nous sommes au IXe siècle. Il y a plus de mille cent ans. Solange garde ses moutons, tout près d'ici.  Elle a promis sa vie à Dieu. Un jour, le Fils d'un Conte la perçoit. Il est puissant, et il n'a pas l'habitude qu'on lui dise non. Elle dit non, alors il l'a tu."
+},
+{
+"score": 1.0,
+"rythme": 16.9,
+"essais": 1,
+"texte": "Il avait un nom, des terres, une armée. Presque plus personne ne sait qui il était. Elle, elle n'avait rien, et le village entier a pris son nom. La légende raconte même qu'elle a ramassé sa tête, et qu'elle a marché jusqu'à l'église.",
+"entendu": "Il avait un nom, des terres, une armée.  Presque plus personne ne sait qui il était.  Elle, elle n'avait rien et le village entier a pris son nom.  La légende raconte même qu'elle a ramassé sa tête et qu'elle a marché jusqu'à l'église."
+},
+{
+"score": 0.983,
+"rythme": 17.6,
+"essais": 1,
+"texte": "Solange est devenue la patronne de tout le Berry. Chaque année, le lundi de Pentecôte, on sort encore ses reliques, et l'on marche derrière elle à travers les champs. Avec, en tête, des jeunes filles habillées en bergères. Mille cent ans que l'on refuse de l'oublier.",
+"entendu": "Solange est devenue la patronne de Toulbéry.  Chaque année, le lundi de Pentecaute, on sort encore ses reliques  et l'on marche derrière elle à travers les champs,  avec en tête des jeunes filles habillées en bergère,  mille cent ans que l'on refuse de l'oublier."
+}
+]
+},
+{
 "id": 10304,
 "titre": "Bourges",
 "duree": 106.4,
@@ -1197,118 +1337,6 @@
 ]
 },
 {
-"id": 349529,
-"titre": "Abbaye de Noirlac",
-"duree": 79.8,
-"parties": [
-{
-"score": 0.966,
-"rythme": 13.8,
-"essais": 1,
-"texte": "Près de Bruère-Allichamps, il y a un endroit fait pour le silence. Et il en a vu passer, du bruit.",
-"entendu": "Près de Bruére à Lichan, il y a un endroit fait pour le silence.  Et il en a vu passer du bruit."
-},
-{
-"score": 0.974,
-"rythme": 17.1,
-"essais": 1,
-"texte": "En onze cent trente-six, des moines s'installent dans ce fond de vallée. Ce sont des cisterciens. Ils ne veulent rien de superflu. Pas de couleurs, pas d'or, pas de statues. Rien que la pierre blanche, et la lumière qui tourne avec les heures.",
-"entendu": "En 11136, des moines s'installent dans ce fonds de vallée, ce sont des cisterciens.  Ils ne veulent rien de superflu, pas de couleur, pas d'or, pas de statut.  Rien que la pierre blanche et la lumière qui tourne avec les heures."
-},
-{
-"score": 0.863,
-"rythme": 15.1,
-"essais": 1,
-"texte": "Ils se lèvent la nuit pour chanter. Le reste du temps, ils se taisent.",
-"entendu": "Il se lève la nuit pour chanter. Le reste du temps, il se thèse."
-},
-{
-"score": 0.985,
-"rythme": 16.2,
-"essais": 1,
-"texte": "Six siècles et demi plus tard, la Révolution vend l'abbaye. Et l'on y installe une usine de porcelaine. Des fours, de la fumée, des ouvriers, des piles d'assiettes, là où l'on priait à voix basse. L'église sert d'atelier.",
-"entendu": "Six siècles et demi plus tard, la Révolution vend l'ABI et l'on y installe une usine de porcelaine,  des fours, de la fumée, des ouvriers, des piles d'assiettes, là où l'on priait à voix basse.  L'Église sert d'atelier."
-},
-{
-"score": 0.966,
-"rythme": 16.3,
-"essais": 1,
-"texte": "Au vingtième siècle, le département rachète l'ensemble et commence à soigner les murs. Mais l'histoire frappe encore à la porte. En mille neuf cent trente-neuf, des milliers d'Espagnols, qui fuient la guerre et Franco, arrivent dans le Cher.",
-"entendu": "Au XXe siècle, le département rachète l'ensemble et commence à soigner les murs.  Mais l'histoire frappe encore à la porte.  En 1939, des milliers d'espagnols qui fuient la guerre et Franco arrivent dans le chair."
-},
-{
-"score": 1.0,
-"rythme": 18.1,
-"essais": 1,
-"texte": "Certains trouvent refuge ici.",
-"entendu": "Certains trouvent refuge ici."
-},
-{
-"score": 0.974,
-"rythme": 16.0,
-"essais": 1,
-"texte": "Aujourd'hui, l'abbaye est l'une des mieux conservées de France. On y donne des concerts, parce que la pierre, ici, prolonge les voix. Un jardinier célèbre, Gilles Clément, a redessiné le cloître.",
-"entendu": "Aujourd'hui, l'ABI est l'une des mieux conservées de France.  On y donne des concerts parce que la pierre, ici, prolonge les voies.  Un jardinier célèbre, Gilles Clément, a redessiné le cloître."
-},
-{
-"score": 1.0,
-"rythme": 17.4,
-"essais": 1,
-"texte": "Et si vous y entrez un matin, tout seul, vous entendrez exactement ce que les moines étaient venus chercher. Rien.",
-"entendu": "Et si vous y entrez un matin, tout seul, vous entendrez exactement ce que les moines étaient venus chercher. Rien."
-}
-]
-},
-{
-"id": 349729,
-"titre": "Sainte-Solange",
-"duree": 52.5,
-"parties": [
-{
-"score": 1.0,
-"rythme": 17.7,
-"essais": 1,
-"texte": "Ce village a changé de nom pour une bergère.",
-"entendu": "Ce village a changé de nom pour une bergère."
-},
-{
-"score": 0.976,
-"rythme": 15.2,
-"essais": 1,
-"texte": "Nous sommes au neuvième siècle, il y a plus de mille cent ans. Solange garde ses moutons, tout près d'ici. Elle a promis sa vie à Dieu. Un jour, le fils d'un comte l'aperçoit. Il est puissant, et il n'a pas l'habitude qu'on lui dise non. Elle dit non.",
-"entendu": "Nous sommes au IXe siècle, il y a plus de mille cent ans.  Solange garde ses moutons tout près d'ici.  Elle a promis sa vie à Dieu.  Un jour, le fils d'un conte l'aperçoit.  Il est puissant et il n'a pas l'habitude qu'on lui dise non.  Elle dit non."
-},
-{
-"score": 0.245,
-"rythme": 62.5,
-"essais": 1,
-"texte": "Il la tue.",
-"entendu": "Sous-titres réalisés par la communauté d'Amara.org"
-},
-{
-"score": 1.0,
-"rythme": 17.0,
-"essais": 1,
-"texte": "Il avait un nom, des terres, une armée. Presque plus personne ne sait qui il était. Elle, elle n'avait rien, et le village entier a pris son nom. La légende raconte même qu'elle a ramassé sa tête, et qu'elle a marché jusqu'à l'église.",
-"entendu": "Il avait un nom, des terres, une armée.  Presque plus personne ne sait qui il était, elle, elle n'avait rien.  Et le village entier a pris son nom.  La légende raconte même qu'elle a ramassé sa tête et qu'elle a marché jusqu'à l'église."
-},
-{
-"score": 0.983,
-"rythme": 16.5,
-"essais": 1,
-"texte": "Solange est devenue la patronne de tout le Berry. Chaque année, le lundi de Pentecôte, on sort encore ses reliques, et l'on marche derrière elle à travers les champs. Avec, en tête, des jeunes filles habillées en bergères.",
-"entendu": "Solange est devenue la patronne de Toulubéry.  Chaque année, le lundi de Pentecôte, on sort encore ses reliques  et l'on marche derrière elle à travers les champs.  Avec, en tête, des jeunes filles habillées en berger."
-},
-{
-"score": 1.0,
-"rythme": 20.4,
-"essais": 1,
-"texte": "Mille cent ans que l'on refuse de l'oublier.",
-"entendu": "mille cent ans que l'on refuse de l'oublier."
-}
-]
-},
-{
 "id": 119767,
 "titre": "Château de La Verrerie",
 "duree": 52.0,
@@ -1774,62 +1802,6 @@
 "essais": 1,
 "texte": "Alors, si vous vous perdez par ici, un soir, et que vous voyez de la lumière entre les arbres, ne cherchez pas trop à comprendre. Entrez.",
 "entendu": "Alors si vous vous perdez par ici un soir et que vous voyez de la lumière entre les arbres, ne cherchez pas trop à comprendre.  Entrez."
-}
-]
-},
-{
-"id": 349594,
-"titre": "Épineuil-le-Fleuriel",
-"duree": 75.8,
-"parties": [
-{
-"score": 1.0,
-"rythme": 15.7,
-"essais": 1,
-"texte": "Dans ce village, il y a une salle de classe où l'on entre comme dans un livre.",
-"entendu": "Dans ce village, il y a une salle de classe où l'on entre comme dans un livre."
-},
-{
-"score": 0.964,
-"rythme": 16.0,
-"essais": 1,
-"texte": "En dix-huit cent quatre-vingt-onze, un petit garçon de cinq ans arrive ici avec ses parents. Ils sont instituteurs. L'école, c'est sa maison. En bas, les pupitres, l'encre, le poêle. En haut, le grenier où il dort, où le vent siffle, où les souris courent.",
-"entendu": "En 1891, un petit garçon de 5 ans arrive ici avec ses parents.  Ils sont instituteurs. L'école, c'est sa maison.  En bas, les pupitres, l'encre, le poil, en haut, le grenier où ils dorent,  ou le vent siffle, ou les souris court."
-},
-{
-"score": 1.0,
-"rythme": 16.3,
-"essais": 1,
-"texte": "Le soir, quand les autres enfants rentrent chez eux, lui, il reste. Il reste sept ans.",
-"entendu": "Le soir, quand les autres enfants rentrent chez eux,  lui, il reste.  Il reste 7 ans."
-},
-{
-"score": 0.992,
-"rythme": 15.8,
-"essais": 1,
-"texte": "Il s'appelle Henri. Plus tard, il devient Alain-Fournier, et il met tout dans un roman : la cour, le grenier, les camarades, et ce grand élève qui arrive un jour et qui change tout. C'est le Grand Meaulnes. Le livre paraît en mille neuf cent treize.",
-"entendu": "Il s'appelle Henri. Plus tard, il devient à l'infournier et il met tout dans un roman.  La cour, le grenier, les camarades et ce grand élève qui arrive un jour et qui change tout.  C'est le grand maulness. Le livre paraît en 1913."
-},
-{
-"score": 0.222,
-"rythme": 50.0,
-"essais": 1,
-"texte": "C'est un succès.",
-"entendu": "Sous-titres réalisés par la communauté d'Amara.org"
-},
-{
-"score": 1.0,
-"rythme": 17.8,
-"essais": 1,
-"texte": "Il n'en écrira pas d'autre. L'année suivante, la guerre éclate. Le vingt-deux septembre, le lieutenant Fournier disparaît dans un bois, près de Verdun. Il a vingt-sept ans. On ne retrouvera son corps que soixante-dix-sept ans plus tard, parmi ses camarades.",
-"entendu": "Il n'en écrira pas d'autre.  L'année suivante, la guerre éclate.  Le 22 septembre, le lieutenant fournier disparaît dans un bois, près de Verdun.  Il a 27 ans.  On ne retrouvera son corps que 77 ans plus tard parmi ses camarades."
-},
-{
-"score": 0.973,
-"rythme": 17.1,
-"essais": 1,
-"texte": "L'école d'Épineuil, elle, a été remise comme il l'avait connue. On y voit les bancs, l'encre, le tableau. Des écoliers viennent s'y asseoir. Et chaque fois que quelqu'un ouvre le livre, la porte s'ouvre, et le grand Meaulnes entre dans la classe.",
-"entendu": "L'école d'épineuil, elle, a été remise comme il l'avait connu.  On y voit les bancs, l'ancre, le tableau.  Des écoliers viennent s'y asseoir.  Et chaque fois que quelqu'un ouvre le livre,  la porte s'ouvre et le grand mollene entre dans la classe."
 }
 ]
 },
