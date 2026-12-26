@@ -4,14 +4,55 @@ on:
     branches: [essai-voix]
 permissions:
   contents: write
+concurrency: { group: bibliotheque, cancel-in-progress: true }
+env: { DEP: '18', NOM: 'Cher' }
 jobs:
-  choisir:
+  voix:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    strategy:
+      fail-fast: false
+      matrix: { lot: [0,1,2,3,4,5,6,7,8,9,10,11,12,13] }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - run: git fetch -q --depth 1 origin essai-voix-reperes2 && git checkout FETCH_HEAD -- refs
+      - run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq sox libsox-fmt-all ffmpeg > /dev/null
+          pip install -q torch torchaudio --index-url https://download.pytorch.org/whl/cpu
+          pip install -q qwen-tts soundfile faster-whisper num2words
+      - run: python bibliotheque/generer.py $DEP ${{ matrix.lot }} 14
+      - run: |
+          for f in audio/*.wav; do
+            i=$(ffmpeg -hide_banner -nostats -i "$f" -af ebur128 -f null - 2>&1 | awk '/I:/{v=$2} END{print v}')
+            g=$(python3 -c "print(round(max(-12,min(12,-16-($i))),1))")
+            ffmpeg -loglevel error -i "$f" -af "volume=${g}dB,alimiter=limit=0.84:level=false" -ar 48000 -ac 1 -c:a libopus -b:a 40k "${f%.wav}.ogg" && rm "$f"
+          done
+      - uses: actions/upload-artifact@v4
+        with: { name: "audio-${{ matrix.lot }}", path: audio }
+  publier:
+    needs: voix
+    if: always()
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: mkdir -p classes && javac -encoding UTF-8 -d classes bibliotheque/NarrationLogic.java bibliotheque/Trier.java
-      - run: python3 bibliotheque/choisir.py 18 1000
-      - run: python3 bibliotheque/histoires.py 18
+      - uses: actions/download-artifact@v4
+        with: { pattern: 'audio-*', path: audio, merge-multiple: true }
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg > /dev/null
       - run: |
-          git checkout -q --orphan bibliotheque-choix && git rm -rfq --cached . && git add -f 18.json
-          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -qm "Choix" && git push -qf origin bibliotheque-choix
+          mkdir -p sortie; git fetch -q origin bibliotheque && git show FETCH_HEAD:departements.tsv > sortie/departements.tsv || rm -f sortie/departements.tsv
+          python3 bibliotheque/index.py $DEP $NOM
+      - env: { GH_TOKEN: '${{ github.token }}' }
+        run: |
+          gh release view voix-$DEP > /dev/null 2>&1 || gh release create voix-$DEP --prerelease --title "Voix : $NOM ($DEP)" --notes "Récits audio de Route Contée. Textes tirés de Wikipédia, CC BY-SA 4.0 : voir la branche bibliotheque."
+          gh release upload voix-$DEP audio/*.ogg --clobber
+      - run: |
+          cat audio/rapport-*.json | python3 -c "import sys,json;t=sys.stdin.read();d=json.JSONDecoder();o=[];i=0
+          while i<len(t.rstrip()):
+              v,i=d.raw_decode(t,i);o+=v
+          json.dump(o,open('sortie/rapport-'+'$DEP'+'.json','w'),ensure_ascii=False,indent=0)"
+          cp -r sortie /tmp/sortie
+          git fetch -q origin bibliotheque && git checkout -q -B bibliotheque FETCH_HEAD || { git checkout -q --orphan bibliotheque; git rm -rfq .; }
+          cp /tmp/sortie/* . && git add -f $(ls /tmp/sortie)
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -qm "Récits : $NOM" && git push -q origin bibliotheque
