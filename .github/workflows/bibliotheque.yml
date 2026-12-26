@@ -1,0 +1,16 @@
+name: Bibliothèque de voix
+on:
+  push:
+    branches: [essai-voix]
+permissions:
+  contents: write
+jobs:
+  choisir:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: mkdir -p classes && javac -encoding UTF-8 -d classes bibliotheque/NarrationLogic.java bibliotheque/Trier.java
+      - run: python3 bibliotheque/choisir.py 18 1000
+      - run: |
+          git checkout -q --orphan bibliotheque-choix && git rm -rfq --cached . && git add -f 18.json
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -qm "Choix" && git push -qf origin bibliotheque-choix
