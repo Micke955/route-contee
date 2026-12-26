@@ -96,25 +96,28 @@ final class Ui {
     /** Titre qui rétrécit plutôt que de couper un mot ou de déborder de sa case. */
     static final class Title extends TextView {
         private final float most;
-        Title(Context c, float sp) { super(c); most = sp; }
+        private float size;
+        Title(Context c, float sp) { super(c); most = size = sp; }
         @Override protected void onMeasure(int w, int h) {
             int width = View.MeasureSpec.getSize(w) - getPaddingLeft() - getPaddingRight();
-            boolean fixed = View.MeasureSpec.getMode(h) == View.MeasureSpec.EXACTLY;
             if (View.MeasureSpec.getMode(w) != View.MeasureSpec.UNSPECIFIED && width > 0) {
-                float sp = most;
-                setTextSize(sp);
-                while (sp > 20 && longestWord() > width) setTextSize(--sp);
-                super.onMeasure(w, h);
-                while (fixed && sp > 20 && getLayout() != null && getLayout().getHeight() > View.MeasureSpec.getSize(h)) {
-                    setTextSize(--sp);
-                    super.onMeasure(w, h);
-                }
-            } else super.onMeasure(w, h);
+                float best = fit(width, View.MeasureSpec.getMode(h) == View.MeasureSpec.EXACTLY ? View.MeasureSpec.getSize(h) : Integer.MAX_VALUE);
+                if (best != size) setTextSize(size = best); // seulement si elle change : sinon l'écran se redessinerait sans fin
+            }
+            super.onMeasure(w, h);
         }
-        private float longestWord() {
-            float max = 0;
-            for (String word : getText().toString().split("\\s+")) max = Math.max(max, getPaint().measureText(word));
-            return max;
+        /** Essais faits à part, sans toucher au texte affiché. */
+        private float fit(int width, int height) {
+            android.text.TextPaint p = new android.text.TextPaint(getPaint());
+            float unit = getResources().getDisplayMetrics().scaledDensity;
+            for (float sp = most; sp > 20; sp--) {
+                p.setTextSize(sp * unit);
+                float longest = 0;
+                for (String word : getText().toString().split("\\s+")) longest = Math.max(longest, p.measureText(word));
+                if (longest <= width && android.text.StaticLayout.Builder.obtain(getText(), 0, getText().length(), p, width)
+                        .setLineSpacing(0, getLineSpacingMultiplier()).setIncludePad(true).build().getHeight() <= height) return sp;
+            }
+            return 20;
         }
     }
 
