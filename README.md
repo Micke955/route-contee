@@ -25,6 +25,7 @@ Style « Horizon Automobile », en sombre (par défaut) ou « Plein soleil », e
 - **Réglages** : affichage, pause entre les récits, Wikipédia, autres trajets, voix Qwen, historique.
 
 `noms-recits.txt` donne le nom court et la durée (en secondes) de chaque récit, dans l'ordre de `recits-morillon-sainte-hermine.txt`.
+`blagues.txt` contient les blagues glissées au hasard entre deux récits (« mise en place | chute »), avec leurs enregistrements dans `voix/`. Une ligne modifiée doit être réenregistrée.
 Polices Barlow Condensed et Plus Jakarta Sans (SIL OFL 1.1, voir `licences-polices.txt`).
 
 ## Installation depuis le téléphone (Chrome sur Android)

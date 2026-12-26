@@ -116,6 +116,10 @@ public class TourService extends Service implements LocationListener {
     /** Suite d'enregistrements d'un même récit : annonces puis texte. */
     private final java.util.ArrayDeque<String> pendingRecordings=new java.util.ArrayDeque<>();
     private String nowWhere="";
+    private Jokes jokes;
+    private final java.util.Random random=new java.util.Random();
+    /** Heure de la prochaine blague, 0 s'il n'y en a pas de prévue. */
+    private long jokeAt;
     /** Visite réelle limitée aux récits du conteur : ni Wikipédia, ni voix de synthèse. */
     private boolean storiesOnly;
     private String qwenVoice;
@@ -275,6 +279,7 @@ public class TourService extends Service implements LocationListener {
             return START_NOT_STICKY;
         }
 
+        if(!simulate || (recordedVoices && chosen==0))jokes=loadJokes();
         gapBetweenStories = NarrationLogic.pauseMillis(getSharedPreferences("tour-options",0).getInt("pause",0));
         running = true;
         simulating = simulate;
@@ -543,6 +548,7 @@ public class TourService extends Service implements LocationListener {
         if (!alive || !running || loc == null || !freshPosition() || currentUtterance != null || userPaused) return;
         // Les récits enregistrés n'ont besoin d'aucun moteur vocal.
         if (trail == null && !qwenOnly && !recordedVoices && !ttsReady) return;
+        if (tellJoke()) return;
         long sinceLast = SystemClock.elapsedRealtime() - lastSpeechEnd;
         if (!simulating && sinceLast < gapBetweenStories) {
             scheduleRecheck(gapBetweenStories - sinceLast + 200);
@@ -639,6 +645,30 @@ public class TourService extends Service implements LocationListener {
         narrate(p,()->startStory(newUtterance("recit-"+p.id),p,trail.announce(p,cues.get(p.id),heading)));
     }
 
+    private Jokes loadJokes() {
+        try {
+            Jokes loaded=Jokes.parse(StoryBook.read(this,Jokes.ASSET))
+                    .recorded(new HashSet<>(java.util.Arrays.asList(getAssets().list(SimulationStories.RECORDINGS))));
+            return loaded.all.isEmpty() || loaded.intros.isEmpty()?null:loaded;
+        }catch(java.io.IOException e){return null;} // la visite reste complète sans elles
+    }
+    /** Glisse la blague prévue si le moment est bon. Renvoie vrai si elle a été lancée. */
+    private boolean tellJoke() {
+        if(jokes==null || jokeAt==0 || SystemClock.elapsedRealtime()<jokeAt)return false;
+        android.content.SharedPreferences options=getSharedPreferences("tour-options",0);
+        NarrationLogic.Poi next=nextStory();
+        // En vraie visite, un récit qui approche passe avant ; en simulation, pas de blague après le dernier.
+        boolean busy=simulating?next==null:next!=null && trail.ahead(next)<Jokes.CLEAR_ROAD;
+        if(!options.getBoolean("blagues",true) || busy || !obtainFocus()){jokeAt=0;return false;}
+        jokeAt=0;
+        Set<String> told=new HashSet<>(options.getStringSet("blagues-dites",new HashSet<>()));
+        String joke=jokes.pick(told,random),intro=jokes.intros.get(random.nextInt(jokes.intros.size()));
+        options.edit().putStringSet("blagues-dites",told).apply();
+        NarrationLogic.Poi p=new NarrationLogic.Poi(Jokes.ID,"Petite blague",0,0,joke,0);
+        narrate(p,()->startStory(newUtterance("blague"),p,java.util.Collections.singletonList(intro)));
+        return true;
+    }
+
     /** Sans « à droite » ni « à gauche » : le récit est écouté hors de son lieu. */
     private List<String> placeOnly(NarrationLogic.Poi p) { return java.util.Collections.singletonList(cues.get(p.id).place); }
 
@@ -670,6 +700,7 @@ public class TourService extends Service implements LocationListener {
     static StoryCue.Where where() {
         NarrationLogic.Poi p=story();
         if(p==null)return null;
+        if(p.id==Jokes.ID)return new StoryCue.Where("Entre deux récits",0);
         TourService t=current;
         StoryCue cue=t.cues.get(p.id);
         StoryCue.Mode mode=cue==null?StoryCue.Mode.COTE:cue.mode;
@@ -1032,14 +1063,19 @@ public class TourService extends Service implements LocationListener {
         pendingClips.clear();
         pendingQwen = null; pendingBody = null;
         releaseQwenPlayer();
-        boolean welcome = id.startsWith("bienvenue");
+        boolean welcome = id.startsWith("bienvenue"), joke = id.startsWith("blague");
         currentUtterance = null;
         focusHeld = false;
         main.removeCallbacks(speechTimeout);
-        lastSpeechEnd = welcome ? SystemClock.elapsedRealtime() - gapBetweenStories : SystemClock.elapsedRealtime();
+        long now = SystemClock.elapsedRealtime();
+        // Une blague ne rallonge pas la pause en cours : juste cinq secondes pour en rire.
+        if (joke) lastSpeechEnd = Math.max(lastSpeechEnd, now - gapBetweenStories + 5_000);
+        else lastSpeechEnd = welcome ? now - gapBetweenStories : now;
+        long wait = welcome || joke || !completed ? -1 : Jokes.delay(simulating, gapBetweenStories, random);
+        jokeAt = wait < 0 ? 0 : now + wait;
         abandonFocus();
         if (lastLocation != null) setStatus("En route… à l'écoute du prochain lieu.");
-        scheduleRecheck(simulating || welcome?1500:gapBetweenStories + 200);
+        scheduleRecheck(simulating || welcome ? 1500 : Math.max(0, gapBetweenStories - (now - lastSpeechEnd)) + 200);
     }
 
     /** Appel entrant, autre application qui prend le son… */
