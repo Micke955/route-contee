@@ -75,7 +75,7 @@ final class Ui {
     LinearLayout.LayoutParams wide(int top) { return box(-1, -2, 0, 0, top, 0, 0); }
 
     private TextView text(String s, float sp, int color, Typeface face) {
-        TextView t = new TextView(c);
+        TextView t = face == title ? new Title(c, sp) : new TextView(c);
         t.setText(s);
         t.setTextSize(sp);
         t.setTextColor(color);
@@ -92,6 +92,45 @@ final class Ui {
         if (android.os.Build.VERSION.SDK_INT >= 28) t.setAccessibilityHeading(true);
         return t;
     }
+
+    /** Titre qui rétrécit plutôt que de couper un mot ou de déborder de sa case. */
+    static final class Title extends TextView {
+        private final float most;
+        Title(Context c, float sp) { super(c); most = sp; }
+        @Override protected void onMeasure(int w, int h) {
+            int width = View.MeasureSpec.getSize(w) - getPaddingLeft() - getPaddingRight();
+            boolean fixed = View.MeasureSpec.getMode(h) == View.MeasureSpec.EXACTLY;
+            if (View.MeasureSpec.getMode(w) != View.MeasureSpec.UNSPECIFIED && width > 0) {
+                float sp = most;
+                setTextSize(sp);
+                while (sp > 20 && longestWord() > width) setTextSize(--sp);
+                super.onMeasure(w, h);
+                while (fixed && sp > 20 && getLayout() != null && getLayout().getHeight() > View.MeasureSpec.getSize(h)) {
+                    setTextSize(--sp);
+                    super.onMeasure(w, h);
+                }
+            } else super.onMeasure(w, h);
+        }
+        private float longestWord() {
+            float max = 0;
+            for (String word : getText().toString().split("\\s+")) max = Math.max(max, getPaint().measureText(word));
+            return max;
+        }
+    }
+
+    /** Barres du système de la couleur de l'écran. */
+    void bars(Activity a, int bottom) {
+        a.getWindow().setNavigationBarColor(bottom);
+        if (sun) a.getWindow().getDecorView().setSystemUiVisibility(View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR | View.SYSTEM_UI_FLAG_LIGHT_NAVIGATION_BAR);
+    }
+
+    static boolean hasPhoto(String name) { return photoOf(name) != 0; }
+    private static int photoOf(String name) {
+        return "Morillon".equals(name) ? R.drawable.photo_morillon : "La roche de Solutré".equals(name) ? R.drawable.photo_solutre
+                : "Cluny".equals(name) ? R.drawable.photo_cluny : 0;
+    }
+    /** Ne change que si besoin : évite de réveiller le lecteur d'écran à chaque passage. */
+    static void put(TextView v, String s) { if (!s.contentEquals(v.getText())) v.setText(s); }
 
     GradientDrawable shape(int fill, int radius, int stroke) {
         GradientDrawable g = new GradientDrawable();
@@ -163,8 +202,7 @@ final class Ui {
     static final class Photo extends ImageView {
         Photo(Context c) { super(c); setScaleType(ScaleType.CENTER_CROP); }
         void show(Ui ui, String name) {
-            int id = "Morillon".equals(name) ? R.drawable.photo_morillon : "La roche de Solutré".equals(name) ? R.drawable.photo_solutre
-                    : "Cluny".equals(name) ? R.drawable.photo_cluny : 0;
+            int id = photoOf(name);
             if (id != 0) setImageResource(id); else setImageDrawable(new Horizon(ui.green, ui.amber));
             setContentDescription(id == 0 ? null : name);
         }
@@ -222,6 +260,7 @@ final class Ui {
 
     /** Écrans secondaires (trajet à préparer, voix Qwen) : mêmes couleurs, mêmes boutons. */
     LinearLayout page(Activity a) {
+        bars(a, back);
         LinearLayout page = column();
         page.setPadding(dp(20), dp(20), dp(20), dp(28));
         android.widget.ScrollView scroll = new android.widget.ScrollView(c);

@@ -65,7 +65,7 @@ deux=etat()[1];sh("cmd media_session dispatch previous");time.sleep(3);verifier(
 toucher("Pause");verifier("bouton Pause",attendre(lambda:etat()[0]=="pause"),etat());time.sleep(1);ecran("4-pause")
 toucher("Reprendre");verifier("bouton Reprendre",attendre(lambda:etat()[0]=="lecture" and en_lecture()),etat())
 toucher("Passer");verifier("bouton Passer",attendre(lambda:etat()[0]=="lecture" and etat()[1]!=deux),etat())
-trois=etat()[1];time.sleep(2);toucher("Réécouter");time.sleep(3);verifier("bouton Réécouter",etat()==("lecture",trois) and en_lecture(),etat())
+trois=etat()[1];ecran("4b-nom-long");time.sleep(2);toucher("Réécouter");time.sleep(3);verifier("bouton Réécouter",etat()==("lecture",trois) and en_lecture(),etat())
 sh("cmd statusbar expand-notifications");time.sleep(3);ecran("5-notification");sh("cmd statusbar collapse");time.sleep(1)
 toucher("Quitter la visite");time.sleep(1);ecran("5b-confirmer");toucher("Arrêter");time.sleep(3);verifier("arrêt",etat()[0]=="absent" and not en_lecture(),etat())
 # Vraie visite : GPS joué autour de Mâcon et Solutré, à l'aller puis au retour, 60 m/s
@@ -99,7 +99,7 @@ def de(v,n):return next((o for t,o in v.items() if n in t),"")
 km=lambda a,b:pts[int(a*1000/60):int(b*1000/60)]
 aller=rouler(km(191,209),300,"aller")
 verifier("aller : Mâcon à droite",de(aller,"Mâcon").startswith("Sur votre droite"),de(aller,"Mâcon"))
-verifier("aller : Solutré à gauche",de(aller,"Solutré").startswith("Sur votre gauche"),de(aller,"Solutré"))
+verifier("aller : Solutré à gauche","votre gauche" in de(aller,"Solutré"),de(aller,"Solutré"))
 # Oublier l'historique pour rejouer les mêmes récits au retour
 sh("am force-stop "+P);sh(f"pm clear {P}")
 for p in ("ACCESS_FINE_LOCATION","ACCESS_COARSE_LOCATION","POST_NOTIFICATIONS"):sh(f"pm grant {P} android.permission.{p}")

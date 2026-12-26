@@ -529,7 +529,7 @@ public class TourService extends Service implements LocationListener {
         if (currentUtterance == null) {
             setStatus(candidates.isEmpty()
                     ? "En route… rien de notable juste devant pour l'instant."
-                    : "En route… " + candidates.size() + " lieu(x) repéré(s) devant vous.");
+                    : "En route… " + (candidates.size() == 1 ? "un lieu repéré" : candidates.size() + " lieux repérés") + " devant vous.");
         }
         maybePrepareQwen();
         tryNarrate(lastLocation);
