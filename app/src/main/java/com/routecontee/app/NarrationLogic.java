@@ -199,6 +199,18 @@ public final class NarrationLogic {
         return Math.max(MIN_TRIGGER, Math.min(MAX_TRIGGER, speedMs * ANTICIPATION_SECONDS));
     }
 
+    /** Secondes avant que ce lieu soit à portée ; 0 s'il l'est déjà, NaN à l'arrêt, infini s'il n'est pas sur le chemin. */
+    static double secondsTo(Poi p, double lat, double lon, double heading, double speedMs) {
+        double d = distance(lat, lon, p.lat, p.lon), trigger = triggerDistance(speedMs);
+        if (d <= trigger && (Double.isNaN(heading) || Math.abs(angleDiff(bearing(lat, lon, p.lat, p.lon), heading)) < 100)) return 0;
+        if (Double.isNaN(heading) || !(speedMs > 2)) return Double.NaN;
+        double rel = Math.toRadians(angleDiff(bearing(lat, lon, p.lat, p.lon), heading));
+        double forward = d * Math.cos(rel), side = Math.abs(d * Math.sin(rel));
+        // Trop sur le côté : le moindre virage changerait tout, on ne promet rien.
+        if (forward <= 0 || side >= trigger * .7) return Double.POSITIVE_INFINITY;
+        return Math.max(0, forward - Math.sqrt(trigger * trigger - side * side)) / speedMs;
+    }
+
     /**
      * Choisit le prochain lieu à raconter et retire de la collection ceux déjà dépassés.
      * @param heading cap en degrés, ou NaN s'il est inconnu (à l'arrêt).

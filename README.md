@@ -21,6 +21,7 @@ Style « Horizon Automobile », en sombre (par défaut) ou « Plein soleil », e
 - **Accueil** : le trajet du conteur, « Démarrer la visite » (GPS) et « Écouter sans rouler » (simulation).
 - **Trajet** : tracé dessiné sans fond de carte ni réseau, arrêts numérotés, liste des récits.
 - **Conduite** : flèche et distance mises à jour en roulant, nom du lieu, avancement, Réécouter / Pause / Passer. Entre deux récits, le prochain lieu et sa distance.
+- **Compte à rebours** avant le prochain récit : le plus long du trajet restant (à la vitesse actuelle), du calcul Qwen en cours et de la pause choisie. Masqué à l'arrêt.
 - **Fiche** : texte et position d'un récit, qu'on peut écouter seul.
 - **Réglages** : affichage, pause entre les récits, Wikipédia, autres trajets, voix Qwen, historique.
 

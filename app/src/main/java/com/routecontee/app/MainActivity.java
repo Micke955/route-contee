@@ -64,7 +64,8 @@ public class MainActivity extends Activity {
     private boolean receiverRegistered = false;
 
     // Vues mises à jour sans reconstruire l'écran ; nulles quand l'écran ne les a pas.
-    private TextView statusView, whereView, noteView, elapsed, total, nextView, tripSummary;
+    private TextView statusView, whereView, noteView, elapsed, total, nextView, countView, tripSummary;
+    private final Countdown countdown = new Countdown();
     private ImageView arrow, picture, pauseIcon;
     private TextView pauseLabel;
     private Button pauseButton, startButton, simButton, voiceButton, locationButton, tripButton, listenButton;
@@ -178,7 +179,7 @@ public class MainActivity extends Activity {
 
     private void draw() {
         shown = wanted();
-        statusView = whereView = noteView = elapsed = total = nextView = tripSummary = pauseLabel = null;
+        statusView = whereView = noteView = elapsed = total = nextView = countView = tripSummary = pauseLabel = null;
         arrow = picture = pauseIcon = null;
         pauseButton = startButton = simButton = voiceButton = locationButton = tripButton = listenButton = null;
         replayButton = skipButton = progressBox = null;
@@ -576,9 +577,14 @@ public class MainActivity extends Activity {
         nextView = ui.heading("", ui.landscape ? 36 : 42);
         nextView.setGravity(Gravity.CENTER);
         calm.addView(nextView, ui.wide(0));
+        countView = ui.heading("", ui.landscape ? 52 : 72);
+        countView.setTextColor(ui.sun ? ui.text : ui.amber);
+        countView.setGravity(Gravity.CENTER);
+        countView.setFontFeatureSettings("tnum");
+        calm.addView(countView, ui.wide(6));
         noteView = ui.note("", 16);
         noteView.setGravity(Gravity.CENTER);
-        calm.addView(noteView, ui.wide(8));
+        calm.addView(noteView, ui.wide(6));
         problems(calm);
         if (e != null) {
             LinearLayout pair = ui.landscape ? new LinearLayout(this) : ui.column();
@@ -850,9 +856,16 @@ public class MainActivity extends Activity {
             NarrationLogic.Poi p = TourService.nextStory();
             StoryBook.Entry e = p == null ? null : book.find(p.id);
             double m = p == null ? Double.NaN : TourService.metersTo(p);
-            Ui.put(nextView, e == null ? "À l’écoute du prochain lieu" : "Prochain récit :" + (ui.landscape ? " " : "\n") + e.name
+            Countdown.Next up = TourService.countdown();
+            String name = e != null ? e.name : p == null ? "" : p.title.replaceAll("\\s*\\(.*\\)$", "");
+            Ui.put(nextView, p == null ? "À l’écoute du prochain lieu" : "Prochain récit :" + (ui.landscape ? " " : "\n") + name
                     + (Double.isNaN(m) ? "" : m < 1500 ? ", tout près" : ", dans\u00a0" + Math.round(m / 1000) + "\u00a0km"));
-            String s = paused ? "En pause" : e == null || TourService.locationOff || TourService.voiceMissing ? TourService.lastStatus : "";
+            String count = countdown.show(up, android.os.SystemClock.elapsedRealtime());
+            Ui.put(countView, count);
+            countView.setVisibility(count.isEmpty() ? View.GONE : View.VISIBLE);
+            String s = paused ? "En pause" : TourService.locationOff || TourService.voiceMissing || up == null ? (e == null || TourService.locationOff || TourService.voiceMissing ? TourService.lastStatus : "")
+                    : up.preparing ? (count.isEmpty() ? "La voix est en préparation : durée encore inconnue." : "Temps estimé. La voix est en préparation.")
+                    : count.isEmpty() ? "À l’arrêt ou sans GPS : le compte à rebours reprendra en roulant." : "Temps estimé à votre vitesse actuelle.";
             Ui.put(noteView, s);
             noteView.setVisibility(s.isEmpty() ? View.GONE : View.VISIBLE);
         }

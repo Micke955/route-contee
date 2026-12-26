@@ -131,6 +131,10 @@ public class TourService extends Service implements LocationListener {
     private QwenPlan qwenPlan;
     private QwenLiveClient qwenLive;
     private int generatingCharacters;
+    private NarrationLogic.Poi generatingPoi;
+    private long generatingSince;
+    private Countdown.Next upNext;
+    private long upNextAt=-1000;
     /** Raison du repos de Qwen, vide quand elle calcule. */
     private String qwenPause="";
     private int qwenErrors;
@@ -661,7 +665,7 @@ public class TourService extends Service implements LocationListener {
     private boolean tellJoke() {
         if(jokes==null || jokeAt==0 || SystemClock.elapsedRealtime()<jokeAt)return false;
         android.content.SharedPreferences options=getSharedPreferences("tour-options",0);
-        NarrationLogic.Poi next=nextStory();
+        NarrationLogic.Poi next=simulating?nextStory():trail==null?null:trail.upcoming();
         // En vraie visite, un récit qui approche passe avant ; en simulation, pas de blague après le dernier.
         boolean busy=simulating?next==null:next!=null && trail.ahead(next)<Jokes.CLEAR_ROAD;
         if(!options.getBoolean("blagues",true) || busy || !obtainFocus()){jokeAt=0;return false;}
@@ -717,7 +721,49 @@ public class TourService extends Service implements LocationListener {
     static NarrationLogic.Poi nextStory() {
         TourService t=current;
         if(t==null)return null;
-        return t.simulating?(t.simulationPlaylist==null?null:t.simulationPlaylist.peek()):t.trail==null?null:t.trail.upcoming();
+        if(t.simulating)return t.simulationPlaylist==null?null:t.simulationPlaylist.peek();
+        Countdown.Next up=t.upNext();
+        return up!=null?up.poi:t.trail==null?null:t.trail.upcoming();
+    }
+    /** Prochain récit et attente estimée, ou null si rien n'est encore prévisible. */
+    static Countdown.Next countdown() {
+        TourService t=current;
+        return t==null || t.simulating || t.userPaused?null:t.upNext();
+    }
+    /** Le plus proche des récits prêts ou en préparation ; recalculé au plus une fois par seconde. */
+    private Countdown.Next upNext() {
+        long now=SystemClock.elapsedRealtime();
+        if(now-upNextAt<1000)return upNext;
+        upNextAt=now;upNext=null;
+        if(lastLocation==null)return null;
+        double lat=lastLocation.getLatitude(),lon=lastLocation.getLongitude();
+        double v=freshPosition()?speed:0; // plus de position : à l'arrêt ou dans un tunnel
+        double gap=lastSpeechEnd==0?0:Math.max(0,gapBetweenStories-(now-lastSpeechEnd))/1000.0;
+        NarrationLogic.Poi story=trail==null?null:trail.upcoming();
+        if(story!=null)upNext=new Countdown.Next(story,Math.max(gap,trail.secondsTo(story,v)),false);
+        if(storiesOnly || (!qwenOnly && !ttsReady))return upNext;
+        List<NarrationLogic.Poi> ready=new ArrayList<>();
+        boolean busy=generatingPoi!=null && generatingCharacters>0 && qwenLive!=null && !qwenLive.idle();
+        for(NarrationLogic.Poi p:candidates.values()) {
+            if(HistoryStore.isTold(this,p.id))continue;
+            double road=NarrationLogic.secondsTo(p,lat,lon,heading,v),work=0;
+            if(Double.isInfinite(road))continue;
+            boolean preparing=false;
+            if(qwenOnly && !QwenFiles.ready(QwenFiles.story(this,p,qwenVoice))) {
+                if(!busy || p.id!=generatingPoi.id)continue; // rien n'est encore prévu pour ce lieu
+                preparing=true;
+                // Premier calcul : rythme encore inconnu, donc pas de promesse.
+                work=qwenPlan.rate()<=0?Double.NaN:Math.max(5,(generatingCharacters*qwenPlan.rate()-(now-generatingSince))/1000);
+            }
+            if(!preparing)ready.add(p);
+            upNext=Countdown.Next.sooner(upNext,new Countdown.Next(p,Math.max(gap,Math.max(road,work)),preparing));
+        }
+        // Plusieurs lieux déjà à portée : même règle que pour la lecture, afin d'annoncer le bon.
+        if(upNext!=null && upNext.seconds<=gap && (story==null || trail.next(heading,v)==null)) {
+            NarrationLogic.Choice choice=NarrationLogic.choose(ready,lat,lon,heading,v);
+            if(choice!=null)upNext=new Countdown.Next(choice.poi,gap,false);
+        }
+        return upNext;
     }
     /** Mètres avant ce lieu, NaN si inconnus. */
     static double metersTo(NarrationLogic.Poi p) {
@@ -934,8 +980,8 @@ public class TourService extends Service implements LocationListener {
             File file=QwenFiles.story(this,p,qwenVoice);
             if(QwenFiles.ready(file)){if(++stock>=QwenPlan.STOCK)return;continue;}
             if(!qwenPlan.canPrepare(p,lastLocation.getLatitude(),lastLocation.getLongitude(),heading,speed,simulating))continue;
-            generatingCharacters=p.text.length();
-            if(currentUtterance==null)setStatus("Qwen prépare : "+p.title+" · avance visée "+Math.round(qwenPlan.secondsAhead()/60)+" min");
+            generatingCharacters=p.text.length();generatingPoi=p;generatingSince=SystemClock.elapsedRealtime();
+            if(currentUtterance==null)setStatus("Qwen prépare la voix : "+p.title);
             qwenLive.generate(file,p.text);return;
         }
     }

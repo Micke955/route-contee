@@ -142,6 +142,12 @@ public final class StoryTrail {
         return best == null ? null : best.poi;
     }
 
+    /** Secondes avant le prochain récit ; NaN à l'arrêt ou hors itinéraire. */
+    double secondsTo(NarrationLogic.Poi p, double speed) {
+        double left = ahead(p) - Math.max(MIN_LEAD, NarrationLogic.triggerDistance(speed));
+        return left <= 0 ? 0 : speed > 2 ? left / speed : Double.NaN;
+    }
+
     /** Où regarder maintenant ; null si la position ou le cap manquent. */
     public StoryCue.Where where(NarrationLogic.Poi p, StoryCue.Mode mode, double heading) {
         if (Double.isNaN(lat)) return null;
