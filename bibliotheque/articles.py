@@ -1,0 +1,12 @@
+"""Usage : articles.py <département> <nombre>. Texte complet des lieux les mieux classés."""
+import json, sys, time, urllib.parse, urllib.request
+dep, n = sys.argv[1], int(sys.argv[2]); d = json.load(open(f"{dep}.json"))[:n]; out = {}
+for p in d:
+    u = "https://fr.wikipedia.org/w/api.php?" + urllib.parse.urlencode(dict(action="query", format="json", prop="extracts", explaintext=1, pageids=p["id"]))
+    for i in range(6):
+        try:
+            r = urllib.request.Request(u, headers={"User-Agent": "RouteContee/1.0 (https://github.com/Micke955/route-contee)"})
+            out[p["id"]] = json.load(urllib.request.urlopen(r, timeout=60))["query"]["pages"][str(p["id"])].get("extract", ""); break
+        except Exception: time.sleep(4 * (i + 1))
+    time.sleep(.2)
+json.dump(out, open(f"{dep}-articles.json", "w"), ensure_ascii=False)

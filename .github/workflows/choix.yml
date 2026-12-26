@@ -1,0 +1,16 @@
+name: Choix des lieux
+on:
+  push:
+    branches: [essai-voix]
+    paths: ['bibliotheque/demande.txt']
+permissions: { contents: write }
+jobs:
+  choisir:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: mkdir -p classes && javac -encoding UTF-8 -d classes bibliotheque/NarrationLogic.java bibliotheque/Trier.java
+      - run: for d in $(cat bibliotheque/demande.txt); do python3 bibliotheque/choisir.py $d 1000 && python3 bibliotheque/articles.py $d 170; done
+      - run: |
+          mkdir /tmp/s && cp *.json /tmp/s; git checkout -q --orphan bibliotheque-choix && git rm -rfq . && cp /tmp/s/*.json . && git add -f *.json
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -qm "Choix" && git push -qf origin bibliotheque-choix
