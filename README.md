@@ -14,6 +14,19 @@ et la distance : « Sur votre droite, à environ 3 kilomètres : Senlis. »
 - **Historique** : conservé entre les sessions, un lieu n'est jamais raconté deux fois (même si le récit a été interrompu). Chaque lieu ouvre son article Wikipédia. Remise à zéro avec confirmation.
 - **Simulation** : Morillon → Sainte-Hermine en lecture continue : les récits s’enchaînent dans l’ordre du parcours, sans vitesse ni durée imposée. Ne touche pas au GPS du téléphone et marche sans autorisation de localisation ni Internet : ses récits sont inclus dans l’application.
 
+## Écrans
+
+Style « Horizon Automobile », en sombre (par défaut) ou « Plein soleil », en portrait et en paysage.
+
+- **Accueil** : le trajet du conteur, « Démarrer la visite » (GPS) et « Écouter sans rouler » (simulation).
+- **Trajet** : tracé dessiné sans fond de carte ni réseau, arrêts numérotés, liste des récits.
+- **Conduite** : flèche et distance mises à jour en roulant, nom du lieu, avancement, Réécouter / Pause / Passer. Entre deux récits, le prochain lieu et sa distance.
+- **Fiche** : texte et position d'un récit, qu'on peut écouter seul.
+- **Réglages** : affichage, pause entre les récits, Wikipédia, autres trajets, voix Qwen, historique.
+
+`noms-recits.txt` donne le nom court et la durée (en secondes) de chaque récit, dans l'ordre de `recits-morillon-sainte-hermine.txt`.
+Polices Barlow Condensed et Plus Jakarta Sans (SIL OFL 1.1, voir `licences-polices.txt`).
+
 ## Installation depuis le téléphone (Chrome sur Android)
 
 ### 1. Mettre le projet sur GitHub

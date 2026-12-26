@@ -1,6 +1,7 @@
 package com.routecontee.app;
 
 import android.Manifest;
+import android.annotation.SuppressLint;
 import android.app.Activity;
 import android.app.AlertDialog;
 import android.content.ActivityNotFoundException;
@@ -9,65 +10,72 @@ import android.content.Context;
 import android.content.Intent;
 import android.content.IntentFilter;
 import android.content.pm.PackageManager;
-import android.graphics.Color;
-import android.graphics.Typeface;
-import android.graphics.drawable.GradientDrawable;
-import android.net.Uri;
 import android.location.LocationManager;
+import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
+import android.os.Handler;
+import android.os.Looper;
 import android.provider.Settings;
 import android.speech.tts.TextToSpeech;
+import android.text.TextUtils;
 import android.view.Gravity;
+import android.view.MotionEvent;
 import android.view.View;
 import android.view.ViewGroup;
 import android.view.WindowManager;
+import android.widget.BaseAdapter;
 import android.widget.Button;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
 import android.widget.LinearLayout;
+import android.widget.ListView;
 import android.widget.ScrollView;
+import android.widget.SeekBar;
+import android.widget.Switch;
 import android.widget.TextView;
 import android.widget.Toast;
 
-import java.text.SimpleDateFormat;
+import java.io.IOException;
 import java.util.ArrayList;
-import java.util.Date;
 import java.util.List;
-import java.util.Locale;
 
 /**
- * Écran principal : gros boutons utilisables en voiture, état de la visite
- * et historique des lieux racontés (avec lien vers l'article Wikipédia).
+ * Tous les écrans de la visite : accueil, trajet, conduite, fiche d'un récit et réglages.
+ * En roulant, l'écran ne montre que le lieu, où regarder et trois gros boutons.
  */
 public class MainActivity extends Activity {
 
     private static final int REQ_LOCATION = 1;
     private static final int REQ_NOTIF_SIM = 2;
+    private static final String READY = "Prêt.";
 
-    private static final int GREEN = Color.rgb(46, 125, 90);
-    private static final int RED = Color.rgb(170, 60, 60);
-    private static final int BLUE = Color.rgb(60, 80, 120);
-    private static final int GREY = Color.rgb(170, 180, 190);
-    private static final int AMBER = Color.rgb(255, 200, 90);
+    private enum Screen { ACCUEIL, TRAJET, CONDUITE, FICHE, REGLAGES }
 
-    private TextView statusView;
-    private Button startButton;
-    private Button simButton;
-    private LinearLayout controls;
-    private Button pauseButton;
-    private Button replayButton;
-    private Button skipButton;
-    private Button tripButton;
-    private Button qwenButton;
-    private android.widget.Spinner storyPause;
-    private TextView tripSummary;
-    private Button voiceButton;
-    private Button locationButton;
-    private android.widget.CheckBox wikipediaBox;
-    private LinearLayout historyList;
-    private int shownHistorySize = -1;
+    private Ui ui;
+    private StoryBook book;
+    private FrameLayout content;
+    private LinearLayout nav;
+    private Screen screen = Screen.ACCUEIL;
+    private Screen before = Screen.TRAJET;
+    private int sheet = 1;      // récit ouvert dans la fiche
+    private String shown = "";  // état dessiné : l'écran n'est reconstruit que s'il change
+    private boolean wasRunning;
     private boolean receiverRegistered = false;
-    private final android.os.Handler qwenPoll = new android.os.Handler(android.os.Looper.getMainLooper());
-    private final Runnable qwenRefresh = new Runnable() { public void run() { refresh(); qwenPoll.postDelayed(this, 2000); } };
+
+    // Vues mises à jour sans reconstruire l'écran ; nulles quand l'écran ne les a pas.
+    private TextView statusView, whereView, noteView, elapsed, total, nextView, tripSummary;
+    private ImageView arrow, picture, pauseIcon;
+    private TextView pauseLabel;
+    private Button pauseButton, startButton, simButton, voiceButton, locationButton, tripButton, listenButton;
+    private View replayButton, skipButton, progressBox;
+    private SeekBar seek;
+    private boolean seeking;
+    private RouteMapView map;
+
+    private final Handler handler = new Handler(Looper.getMainLooper());
+    private final Runnable slow = new Runnable() { public void run() { refresh(); handler.postDelayed(this, 2000); } };
+    private final Runnable fast = new Runnable() { public void run() { tick(); handler.postDelayed(this, 500); } };
 
     private final BroadcastReceiver receiver = new BroadcastReceiver() {
         @Override
@@ -77,110 +85,41 @@ public class MainActivity extends Activity {
     };
 
     @Override
-    protected void onCreate(Bundle savedInstanceState) {
-        super.onCreate(savedInstanceState);
+    protected void onCreate(Bundle state) {
+        Ui.theme(this);
+        super.onCreate(state);
         getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
+        ui = new Ui(this);
+        book = StoryBook.get(this);
+        wasRunning = TourService.running;
+        if (state != null) {
+            screen = Screen.valueOf(state.getString("screen", Screen.ACCUEIL.name()));
+            before = Screen.valueOf(state.getString("before", Screen.TRAJET.name()));
+            sheet = state.getInt("sheet", 1);
+        } else if (TourService.running && !TourService.single) screen = Screen.CONDUITE;
 
-        int pad = dp(20);
-        LinearLayout root = new LinearLayout(this);
-        root.setOrientation(LinearLayout.VERTICAL);
-        root.setPadding(pad, dp(36), pad, dp(12));
-        root.setBackgroundColor(Color.rgb(18, 22, 28));
+        LinearLayout root = ui.landscape ? new LinearLayout(this) : ui.column();
+        root.setBackgroundColor(ui.back);
+        content = new FrameLayout(this);
+        nav = ui.landscape ? ui.column() : new LinearLayout(this);
+        nav.setBackgroundColor(ui.surface);
+        if (ui.landscape) {
+            root.addView(nav, ui.box(92, -1, 0, 0, 0, 0, 0));
+            root.addView(content, ui.box(0, -1, 1, 0, 0, 0, 0));
+        } else {
+            root.addView(content, ui.box(-1, 0, 1, 0, 0, 0, 0));
+            root.addView(nav, ui.box(-1, 76, 0, 0, 0, 0, 0));
+        }
+        setContentView(root);
+        show(screen);
+    }
 
-        root.addView(text("Route Contée", 32, Color.WHITE, true));
-        root.addView(text("Votre guide audio pour la route", 16, GREY, false));
-
-        statusView = text("", 17, AMBER, false);
-        statusView.setPadding(0, dp(16), 0, dp(12));
-        root.addView(statusView);
-
-        voiceButton = smallButton("Installer la voix française");
-        voiceButton.setOnClickListener(v -> openVoiceInstall());
-        root.addView(voiceButton);
-
-        locationButton = smallButton("Activer la localisation du téléphone");
-        locationButton.setOnClickListener(v -> openSettings(Settings.ACTION_LOCATION_SOURCE_SETTINGS));
-        root.addView(locationButton);
-
-        startButton = bigButton();
-        startButton.setOnClickListener(v -> {
-            if (TourService.running) {
-                stopService(new Intent(this, TourService.class));
-            } else {
-                startRealTour();
-            }
-        });
-        root.addView(startButton, buttonParams());
-
-        controls = new LinearLayout(this);
-        pauseButton = controlButton("Pause", () -> TourService.paused ? TourService.ACTION_RESUME : TourService.ACTION_PAUSE);
-        replayButton = controlButton("Réécouter", () -> TourService.ACTION_REPLAY);
-        skipButton = controlButton("Passer", () -> TourService.ACTION_SKIP);
-        root.addView(controls);
-
-        simButton = bigButton();
-        simButton.setText("Simulation Morillon → Sainte-Hermine");
-        setButtonColor(simButton, BLUE);
-        simButton.setOnClickListener(v -> startSimulation());
-        root.addView(simButton, buttonParams());
-
-        TextView simNote = text("Lecture continue des lieux Morillon → Sainte-Hermine, sans durée imposée. Sans GPS, "
-                + "Récits et voix inclus, sans Internet.", 13, GREY, false);
-        simNote.setPadding(0, dp(6), 0, 0);
-        root.addView(simNote);
-
-        tripButton = smallButton("Préparer / gérer mon trajet");
-        tripButton.setMinHeight(dp(56));
-        tripButton.setOnClickListener(v -> startActivity(new Intent(this, TripActivity.class)));
-        root.addView(tripButton);
-        tripSummary = text("", 14, GREY, false);
-        root.addView(tripSummary);
-        qwenButton = smallButton("Voix Qwen · préparer sur ce téléphone");
-        qwenButton.setMinHeight(dp(56));
-        qwenButton.setOnClickListener(v -> startActivity(new Intent(this, QwenActivity.class)));
-        root.addView(qwenButton);
-        root.addView(text("Pause minimale entre les récits (visite réelle)",14,GREY,false));
-        storyPause = new android.widget.Spinner(this);
-        storyPause.setAdapter(new android.widget.ArrayAdapter<>(this,android.R.layout.simple_spinner_dropdown_item,
-                new String[]{"Rapproché · 15 secondes","Équilibré · 1 minute","Tranquille · 3 minutes"}));
-        storyPause.setSelection(getSharedPreferences("tour-options",0).getInt("pause",0));
-        storyPause.setOnItemSelectedListener(new android.widget.AdapterView.OnItemSelectedListener(){
-            public void onNothingSelected(android.widget.AdapterView<?> a) { }
-            public void onItemSelected(android.widget.AdapterView<?> a,View view,int position,long id) {
-                getSharedPreferences("tour-options",0).edit().putInt("pause",position).apply();
-            }
-        });
-        root.addView(storyPause);
-        wikipediaBox = new android.widget.CheckBox(this);
-        wikipediaBox.setText("Ajouter des lieux Wikipédia entre les récits du conteur");
-        wikipediaBox.setTextColor(Color.WHITE);
-        wikipediaBox.setTextSize(15);
-        wikipediaBox.setMinHeight(dp(48));
-        wikipediaBox.setChecked(getSharedPreferences("tour-options",0).getBoolean("wikipedia",true));
-        wikipediaBox.setOnCheckedChangeListener((box,on)->getSharedPreferences("tour-options",0).edit().putBoolean("wikipedia",on).apply());
-        root.addView(wikipediaBox);
-        root.addView(text("Décoché : seulement les récits enregistrés du trajet Morillon ↔ Sainte-Hermine, sans Internet. Ailleurs, l’application reste silencieuse.",13,GREY,false));
-
-        TextView historyTitle = text("Déjà raconté", 19, Color.WHITE, true);
-        historyTitle.setPadding(0, dp(20), 0, dp(6));
-        root.addView(historyTitle);
-
-        historyList = new LinearLayout(this);
-        historyList.setOrientation(LinearLayout.VERTICAL);
-        root.addView(historyList);
-
-        TextView attribution = text("Hors récits du conteur, textes tirés de Wikipédia (licence CC BY-SA 4.0). "
-                + "Touchez un lieu pour en savoir plus.", 12, GREY, false);
-        attribution.setPadding(0, dp(8), 0, 0);
-        root.addView(attribution);
-
-        Button reset = smallButton("Oublier les lieux déjà racontés");
-        reset.setOnClickListener(v -> confirmReset());
-        root.addView(reset);
-
-        ScrollView page = new ScrollView(this);
-        page.addView(root);
-        setContentView(page);
+    @Override
+    protected void onSaveInstanceState(Bundle out) {
+        super.onSaveInstanceState(out);
+        out.putString("screen", screen.name());
+        out.putString("before", before.name());
+        out.putInt("sheet", sheet);
     }
 
     @Override
@@ -190,14 +129,14 @@ public class MainActivity extends Activity {
         // Méthode à drapeaux disponible dès Android 8 (minSdk 26) ; le drapeau est ignoré avant Android 13.
         registerReceiver(receiver, filter, Context.RECEIVER_NOT_EXPORTED);
         receiverRegistered = true;
-        qwenPoll.post(qwenRefresh);
-        shownHistorySize = -1; // force le rafraîchissement
-        refresh();
+        handler.post(slow);
+        handler.post(fast);
     }
 
     @Override
     protected void onPause() {
-        qwenPoll.removeCallbacks(qwenRefresh);
+        handler.removeCallbacks(slow);
+        handler.removeCallbacks(fast);
         if (receiverRegistered) {
             unregisterReceiver(receiver);
             receiverRegistered = false;
@@ -205,50 +144,729 @@ public class MainActivity extends Activity {
         super.onPause();
     }
 
-    private void refresh() {
-        statusView.setText(QwenFiles.running(this) ? QwenFiles.state(this) : PrepareService.running ? PrepareService.status : TourService.lastStatus);
-        TripStore.Trip trip = TripStore.load(this);
-        tripSummary.setText(trip == null ? "Aucun trajet téléchargé" : trip.summary()
-                + (TripStore.enabled(this) ? (TripStore.offlineOnly(this) ? " · hors ligne uniquement" : " · complément en ligne activé") : " · non utilisé"));
-        tripButton.setText(PrepareService.running ? "Voir / annuler le téléchargement" : "Préparer / gérer mon trajet");
-        boolean running = TourService.running;
-        storyPause.setEnabled(!running);
-        wikipediaBox.setEnabled(!running);
-        startButton.setText(running
-                ? (TourService.simulating ? "Arrêter la simulation" : "Arrêter la visite")
-                : "Démarrer la visite");
-        setButtonColor(startButton, running ? RED : GREEN);
-        simButton.setEnabled(!running && !PrepareService.running && !QwenFiles.running(this));
-        startButton.setEnabled(!PrepareService.running && !QwenFiles.running(this));
-        simButton.setAlpha(running ? 0.4f : 1f);
-        controls.setVisibility(running ? View.VISIBLE : View.GONE);
-        pauseButton.setText(TourService.paused ? "Reprendre" : "Pause");
-        enable(replayButton, TourService.canReplay);
-        enable(skipButton, TourService.narrating);
-        voiceButton.setVisibility(TourService.voiceMissing ? View.VISIBLE : View.GONE);
-        locationButton.setVisibility(running && TourService.locationOff ? View.VISIBLE : View.GONE);
-        refreshHistory();
+    @SuppressLint("GestureBackNavigation") // toujours appelé avec targetSdk 34
+    @Override
+    public void onBackPressed() {
+        if (screen == Screen.ACCUEIL) super.onBackPressed();
+        else show(screen == Screen.FICHE ? before : Screen.ACCUEIL);
     }
 
-    private void refreshHistory() {
-        List<HistoryStore.Entry> items = HistoryStore.entries(this);
-        if (items.size() == shownHistorySize) return; // évite de reconstruire la liste à chaque état
-        shownHistorySize = items.size();
-        historyList.removeAllViews();
-        if (items.isEmpty()) {
-            historyList.addView(text("Rien pour l'instant. Les lieux racontés apparaîtront ici.",
-                    15, GREY, false));
-            return;
+    // ---------- navigation ----------
+
+    private void show(Screen next) {
+        // Un récit écouté seul s'arrête quand on quitte sa fiche.
+        if (next != Screen.FICHE && TourService.single) stopService(new Intent(this, TourService.class));
+        if (next == Screen.FICHE && screen != Screen.FICHE) before = screen;
+        screen = next;
+        draw();
+        refresh();
+    }
+
+    private void open(StoryBook.Entry e) {
+        sheet = e.number;
+        show(Screen.FICHE);
+    }
+
+    private String wanted() {
+        if (screen != Screen.CONDUITE) return screen.name() + sheet;
+        if (!TourService.running || TourService.single) return "arret";
+        NarrationLogic.Poi p = TourService.story();
+        if (p != null) return "recit" + p.id;
+        p = TourService.nextStory();
+        return "entre" + (p == null ? "" : p.id);
+    }
+
+    private void draw() {
+        shown = wanted();
+        statusView = whereView = noteView = elapsed = total = nextView = tripSummary = pauseLabel = null;
+        arrow = picture = pauseIcon = null;
+        pauseButton = startButton = simButton = voiceButton = locationButton = tripButton = listenButton = null;
+        replayButton = skipButton = progressBox = null;
+        seek = null; seeking = false; map = null;
+        content.removeAllViews();
+        View view;
+        switch (screen) {
+            case TRAJET: view = trip(); break;
+            case CONDUITE: view = shown.startsWith("recit") ? drive(TourService.story()) : shown.startsWith("entre") ? between() : parked(); break;
+            case FICHE: view = sheet(book.entries.get(sheet - 1)); break;
+            case REGLAGES: view = settings(); break;
+            default: view = home();
         }
-        SimpleDateFormat fmt = new SimpleDateFormat("dd/MM HH:mm", Locale.FRANCE);
-        int shown = 0;
-        for (int i = items.size() - 1; i >= 0 && shown < 300; i--, shown++) {
-            HistoryStore.Entry e = items.get(i);
-            TextView row = text(fmt.format(new Date(e.time)) + "  " + e.title + "  ↗",
-                    16, Color.rgb(200, 215, 230), false);
-            row.setPadding(0, dp(10), 0, dp(10));
-            row.setOnClickListener(v -> openUrl(e.url()));
-            historyList.addView(row);
+        content.addView(view, new FrameLayout.LayoutParams(-1, -1));
+        drawNav();
+    }
+
+    private void drawNav() {
+        boolean driving = shown.startsWith("recit") || shown.startsWith("entre");
+        nav.setVisibility(driving ? View.GONE : View.VISIBLE); // rien de superflu en roulant
+        ui.bars(this, driving ? ui.back : ui.surface);
+        nav.removeAllViews();
+        navItem("Accueil", R.drawable.nav_accueil, Screen.ACCUEIL);
+        navItem("Trajet", R.drawable.nav_trajet, Screen.TRAJET);
+        navItem("Conduite", R.drawable.nav_conduite, Screen.CONDUITE);
+        navItem("Réglages", R.drawable.nav_reglages, Screen.REGLAGES);
+    }
+
+    private void navItem(String label, int icon, Screen target) {
+        boolean on = screen == target || (screen == Screen.FICHE && target == Screen.TRAJET);
+        LinearLayout item = ui.column();
+        item.setGravity(Gravity.CENTER);
+        item.addView(ui.icon(icon, 26, on ? ui.amber : ui.muted));
+        TextView t = on ? ui.strong(label, 13) : ui.note(label, 13);
+        t.setPadding(0, ui.dp(4), 0, 0);
+        item.addView(t, ui.box(-2, -2, 0, 0, 0, 0, 0));
+        item.setBackground(ui.press(null, 14));
+        item.setSelected(on);
+        item.setFocusable(true);
+        item.setOnClickListener(v -> show(target));
+        nav.addView(item, ui.landscape ? ui.box(-1, 0, 1, 0, 0, 0, 0) : ui.box(0, -1, 1, 0, 0, 0, 0));
+    }
+
+    // ---------- 1. accueil ----------
+
+    private View home() {
+        LinearLayout brand = ui.row();
+        int gap = ui.dp(ui.landscape ? 3 : 9);
+        brand.setPadding(ui.dp(20), gap, ui.dp(20), gap);
+        brand.addView(ui.icon(R.drawable.logo, 42, 0));
+        TextView name = ui.heading("Route Contée", 28);
+        name.setPadding(ui.dp(10), 0, 0, 0);
+        brand.addView(name);
+
+        ImageView photo = ui.photo("Morillon", 0, true);
+        photo.setMinimumHeight(ui.dp(130));
+
+        LinearLayout info = ui.column();
+        info.setPadding(ui.dp(20), ui.dp(ui.landscape ? 0 : 14), ui.dp(20), ui.dp(ui.landscape ? 8 : 16));
+        LinearLayout badge = ui.row();
+        badge.setBackground(ui.shape(ui.green, 17, 0));
+        badge.setPadding(ui.dp(6), ui.dp(5), ui.dp(14), ui.dp(5));
+        badge.addView(ui.icon(R.drawable.badge_ok, 24, 0));
+        TextView ready = ui.strong("Prêt hors ligne", 14);
+        ready.setTextColor(0xFFF8FAFC);
+        ready.setPadding(ui.dp(8), 0, 0, 0);
+        badge.addView(ready);
+        info.addView(badge, ui.box(-2, -2, 0, 0, 0, 0, 0));
+        info.addView(ui.heading("Morillon → Sainte-Hermine", ui.landscape ? 32 : 44), ui.wide(ui.landscape ? 6 : 10));
+        info.addView(ui.note(book.km + " km · " + book.entries.size() + " récits · " + book.minutes + " min d’écoute", 16), ui.wide(6));
+        tripSummary = ui.note("", 14);
+        info.addView(tripSummary, ui.wide(4));
+        if (!ui.landscape) info.addView(new RouteMapView.Line(ui), ui.box(-1, 44, 0, 0, 8, 0, 0));
+        statusView = ui.strong("", 15);
+        info.addView(statusView, ui.wide(6));
+        problems(info);
+
+        startButton = ui.primary("");
+        startButton.setOnClickListener(v -> { if (TourService.running) show(Screen.CONDUITE); else startRealTour(); });
+        simButton = ui.secondary("");
+        simButton.setOnClickListener(v -> { if (TourService.running) confirmStop(); else startSimulation(); });
+        if (ui.landscape) {
+            startButton.setTextSize(17);
+            simButton.setTextSize(15);
+            LinearLayout actions = ui.row();
+            actions.addView(startButton, ui.box(0, 64, 1.2f, 0, 0, 10, 0));
+            actions.addView(simButton, ui.box(0, 64, 1, 0, 0, 0, 0));
+            info.addView(actions, ui.wide(14));
+            LinearLayout right = ui.column();
+            right.addView(brand);
+            right.addView(info, ui.box(-1, 0, 1, 0, 0, 0, 0));
+            LinearLayout page = new LinearLayout(this);
+            page.addView(photo, ui.box(0, -1, 43, 0, 0, 0, 0));
+            page.addView(scroll(right), ui.box(0, -1, 57, 0, 0, 0, 0));
+            return page;
+        }
+        info.addView(startButton, ui.wide(12));
+        info.addView(simButton, ui.wide(10));
+        LinearLayout page = ui.column();
+        page.addView(brand);
+        page.addView(photo, ui.box(-1, 0, 1, 0, 0, 0, 0));
+        page.addView(info);
+        return scroll(page);
+    }
+
+    /** Boutons d'aide, visibles seulement quand il manque quelque chose. */
+    private void problems(LinearLayout page) {
+        voiceButton = ui.secondary("Installer la voix française");
+        voiceButton.setOnClickListener(v -> openVoiceInstall());
+        page.addView(voiceButton, ui.wide(8));
+        locationButton = ui.secondary("Activer la localisation du téléphone");
+        locationButton.setOnClickListener(v -> openSettings(Settings.ACTION_LOCATION_SOURCE_SETTINGS));
+        page.addView(locationButton, ui.wide(8));
+    }
+
+    private ScrollView scroll(View page) {
+        ScrollView s = new ScrollView(this);
+        s.setFillViewport(true);
+        s.addView(page);
+        return s;
+    }
+
+    // ---------- 2. trajet ----------
+
+    private int current() {
+        NarrationLogic.Poi p = TourService.story();
+        if (p == null) p = TourService.nextStory();
+        StoryBook.Entry e = p == null ? null : book.find(p.id);
+        return e == null ? 0 : e.number;
+    }
+
+    @SuppressLint("ClickableViewAccessibility") // la poignée s'ouvre aussi d'un simple appui
+    private View trip() {
+        FrameLayout page = new FrameLayout(this);
+        int now = current();
+        map = new RouteMapView(ui, book).interactive(now, this::open);
+        map.setCar(TourService.car());
+        page.addView(map, new FrameLayout.LayoutParams(-1, -1));
+
+        LinearLayout panel = ui.column();
+        int panelWidth = ui.dp(380);
+        LinearLayout handle = ui.column();
+        handle.setPadding(ui.dp(20), ui.dp(10), ui.dp(20), ui.dp(8));
+        LinearLayout titles = ui.row();
+        titles.addView(ui.heading(book.entries.size() + " récits", 26), ui.box(0, -2, 1, 0, 0, 0, 0));
+        int told = 0;
+        for (StoryBook.Entry e : book.entries) if (StoryBook.told(this, e)) told++;
+        titles.addView(ui.note(told == 0 ? "aucun écouté" : told == 1 ? "1 écouté" : told + " écoutés", 14));
+        ListView list = new ListView(this);
+        list.setDivider(null);
+        list.setPadding(ui.dp(8), 0, ui.dp(8), ui.dp(8));
+        list.setClipToPadding(false);
+        list.setAdapter(new Stories(now));
+        list.setOnItemClickListener((l, v, at, id) -> open(book.entries.get(at)));
+        if (now > 2) list.setSelection(now - 2);
+
+        if (ui.landscape) {
+            map.coveredRight = panelWidth;
+            handle.addView(titles, ui.wide(6));
+            panel.setBackgroundColor(ui.surface);
+            page.addView(panel, new FrameLayout.LayoutParams(panelWidth, -1, Gravity.END));
+        } else {
+            View grip = new View(this);
+            grip.setBackground(ui.shape(ui.muted, 3, 0));
+            LinearLayout.LayoutParams g = ui.box(44, 5, 0, 0, 0, 0, 0);
+            g.gravity = Gravity.CENTER_HORIZONTAL;
+            handle.addView(grip, g);
+            handle.addView(titles, ui.wide(8));
+            android.graphics.drawable.GradientDrawable top = ui.shape(ui.surface, 0, 0);
+            float r = ui.dp(24);
+            top.setCornerRadii(new float[]{r, r, r, r, 0, 0, 0, 0});
+            panel.setBackground(top);
+            FrameLayout.LayoutParams p = new FrameLayout.LayoutParams(-1, ui.dp(340), Gravity.BOTTOM);
+            map.coveredBottom = p.height;
+            page.addView(panel, p);
+            handle.setFocusable(true);
+            handle.setContentDescription("Liste des récits : agrandir ou réduire");
+            handle.setOnClickListener(v -> slide(page, panel, p.height > page.getHeight() * .65f ? 1 : 2));
+            float[] start = new float[3]; // position du doigt, hauteur, glissé
+            handle.setOnTouchListener((v, e) -> {
+                switch (e.getActionMasked()) {
+                    case MotionEvent.ACTION_DOWN: start[0] = e.getRawY(); start[1] = p.height; start[2] = 0; return true;
+                    case MotionEvent.ACTION_MOVE:
+                        float d = start[0] - e.getRawY();
+                        if (Math.abs(d) > ui.dp(6)) start[2] = 1;
+                        if (start[2] == 1) { p.height = (int) Math.max(snap(page, 0), Math.min(snap(page, 2), start[1] + d)); panel.setLayoutParams(p); }
+                        return true;
+                    case MotionEvent.ACTION_UP:
+                        if (start[2] == 0) { v.performClick(); return true; }
+                        int best = 0;
+                        for (int i = 1; i < 3; i++) if (Math.abs(snap(page, i) - p.height) < Math.abs(snap(page, best) - p.height)) best = i;
+                        slide(page, panel, best);
+                        return true;
+                    default: return true;
+                }
+            });
+        }
+        panel.addView(handle);
+        panel.addView(list, ui.box(-1, 0, 1, 0, 0, 0, 0));
+
+        Button whole = ui.secondary("Tout le trajet");
+        whole.setTextSize(15);
+        whole.setMinHeight(ui.dp(48));
+        whole.setOnClickListener(v -> whole.setText(map.toggleWhole() ? "Vue rapprochée" : "Tout le trajet"));
+        page.addView(whole, corner(-2, Gravity.START, 14, 0));
+        Button plus = ui.secondary("+"), minus = ui.secondary("−");
+        plus.setContentDescription("Agrandir la carte");
+        minus.setContentDescription("Réduire la carte");
+        plus.setOnClickListener(v -> map.zoom(1.7));
+        minus.setOnClickListener(v -> map.zoom(1 / 1.7));
+        int end = ui.landscape ? panelWidth : 0;
+        page.addView(plus, corner(ui.dp(48), Gravity.END, 14, end));
+        page.addView(minus, corner(ui.dp(48), Gravity.END, 70, end));
+        return page;
+    }
+
+    private FrameLayout.LayoutParams corner(int width, int side, int top, int end) {
+        FrameLayout.LayoutParams p = new FrameLayout.LayoutParams(width, ui.dp(48), Gravity.TOP | side);
+        p.setMargins(ui.dp(14), ui.dp(top), ui.dp(14) + end, 0);
+        return p;
+    }
+    private int snap(View page, int step) { return step == 0 ? ui.dp(76) : Math.round(page.getHeight() * (step == 1 ? .5f : .85f)); }
+    private void slide(View page, View panel, int step) {
+        FrameLayout.LayoutParams p = (FrameLayout.LayoutParams) panel.getLayoutParams();
+        android.animation.ValueAnimator a = android.animation.ValueAnimator.ofInt(p.height, snap(page, step));
+        a.addUpdateListener(x -> { p.height = (int) x.getAnimatedValue(); panel.setLayoutParams(p); });
+        a.setDuration(220).start();
+        if (map != null && step < 2) { map.coveredBottom = snap(page, step); map.invalidate(); }
+    }
+
+    private final class Stories extends BaseAdapter {
+        private final int now;
+        Stories(int now) { this.now = now; }
+        @Override public int getCount() { return book.entries.size(); }
+        @Override public Object getItem(int at) { return book.entries.get(at); }
+        @Override public long getItemId(int at) { return at; }
+        @Override public View getView(int at, View old, ViewGroup parent) {
+            LinearLayout row = (LinearLayout) old;
+            if (row == null) {
+                row = ui.row();
+                row.setPadding(ui.dp(4), ui.dp(9), ui.dp(12), ui.dp(9));
+                TextView number = ui.strong("", 15);
+                number.setGravity(Gravity.END);
+                row.addView(number, ui.box(28, -2, 0, 0, 0, 10, 0));
+                row.addView(ui.photo("", 10, true), ui.box(66, 52, 0, 0, 0, 12, 0));
+                LinearLayout middle = ui.column();
+                middle.addView(ui.strong("", 16));
+                middle.addView(ui.note("", 14));
+                row.addView(middle, ui.box(0, -2, 1, 0, 0, 8, 0));
+                row.addView(ui.strong("", 13));
+            }
+            StoryBook.Entry e = book.entries.get(at);
+            boolean told = StoryBook.told(MainActivity.this, e);
+            TextView number = (TextView) row.getChildAt(0), state = (TextView) row.getChildAt(3);
+            number.setText(String.valueOf(e.number));
+            number.setTextColor(ui.muted);
+            ((Ui.Photo) row.getChildAt(1)).show(ui, e.name);
+            LinearLayout middle = (LinearLayout) row.getChildAt(2);
+            ((TextView) middle.getChildAt(0)).setText(e.name);
+            ((TextView) middle.getChildAt(1)).setText(StoryBook.length(e.seconds));
+            state.setText(told ? "Écouté" : "À écouter");
+            state.setTextColor(told ? ui.heard : ui.muted);
+            row.setBackground(e.number == now ? ui.shape(ui.back, 14, ui.amber) : null);
+            return row;
+        }
+    }
+
+    // ---------- 3. conduite ----------
+
+    private LinearLayout driveTop() {
+        LinearLayout top = ui.row();
+        Button quit = ui.quiet("Quitter la visite");
+        quit.setOnClickListener(v -> confirmStop());
+        Button route = ui.quiet("Voir le trajet");
+        route.setOnClickListener(v -> show(Screen.TRAJET));
+        top.addView(quit);
+        top.addView(new View(this), ui.box(0, 1, 1, 0, 0, 0, 0));
+        top.addView(route);
+        return top;
+    }
+
+    private View drive(NarrationLogic.Poi p) {
+        StoryBook.Entry e = book.find(p.id);
+        String name = e == null ? p.title.replaceAll("\\s*\\(.*\\)$", "") : e.name;
+
+        LinearLayout look = ui.column();
+        look.setGravity(Gravity.CENTER);
+        arrow = ui.icon(R.drawable.ic_chevron, 0, ui.amber);
+        look.addView(arrow, ui.box(ui.landscape ? 170 : 200, 0, 1, 0, 0, 0, 0));
+        if (Ui.hasPhoto(name)) { // à la place de la flèche quand il n'y a pas de côté à montrer
+            picture = ui.photo(name, 20, true);
+            look.addView(picture, ui.box(-1, 0, 1, 0, 0, 0, 8));
+        }
+        whereView = ui.strong("", ui.landscape ? 30 : 32);
+        whereView.setTextColor(ui.sun ? ui.text : ui.amber);
+        whereView.setGravity(Gravity.CENTER);
+        look.addView(whereView, ui.wide(6));
+
+        TextView title = ui.heading(name, 60);
+        title.setGravity(ui.landscape ? Gravity.CENTER_VERTICAL | Gravity.START : Gravity.CENTER);
+        title.setMaxLines(3);
+        title.setEllipsize(TextUtils.TruncateAt.END);
+
+        LinearLayout what = ui.column();
+        what.addView(title, ui.box(-1, ui.landscape ? 0 : 138, ui.landscape ? 1 : 0, 0, 0, 0, 0));
+        what.addView(progress(e), ui.wide(8));
+        LinearLayout commands = ui.row();
+        replayButton = command("Réécouter", R.drawable.ic_relire, false, TourService.ACTION_REPLAY);
+        View pause = command("Pause", R.drawable.ic_pause, true, null);
+        pauseIcon = (ImageView) ((LinearLayout) pause).getChildAt(0);
+        pauseLabel = (TextView) ((LinearLayout) pause).getChildAt(1);
+        skipButton = command("Passer", R.drawable.ic_passer, false, TourService.ACTION_SKIP);
+        int height = ui.landscape ? 100 : 112;
+        commands.addView(replayButton, ui.box(0, height, 1, 0, 0, 14, 0));
+        commands.addView(pause, ui.box(0, height, 1.15f, 0, 0, 14, 0));
+        commands.addView(skipButton, ui.box(0, height, 1, 0, 0, 0, 0));
+        what.addView(commands, ui.wide(12));
+
+        LinearLayout page = ui.column();
+        page.setPadding(ui.dp(16), ui.dp(4), ui.dp(16), ui.dp(ui.landscape ? 14 : 22));
+        page.addView(driveTop());
+        if (ui.landscape) {
+            LinearLayout halves = new LinearLayout(this);
+            halves.addView(look, ui.box(0, -1, 45, 0, 0, 0, 0));
+            halves.addView(what, ui.box(0, -1, 55, 12, 0, 0, 0));
+            page.addView(halves, ui.box(-1, 0, 1, 0, 0, 0, 0));
+        } else {
+            page.addView(look, ui.box(-1, 0, 1, 0, 0, 0, 10));
+            page.addView(what);
+        }
+        return page;
+    }
+
+    private View command(String label, int icon, boolean main, String action) {
+        LinearLayout b = ui.column();
+        b.setGravity(Gravity.CENTER);
+        b.addView(ui.icon(icon, 40, main ? ui.onAmber : ui.amber));
+        TextView t = ui.strong(label, main ? 17 : 15);
+        t.setTextColor(main ? ui.onAmber : ui.text);
+        t.setMaxLines(1);
+        t.setGravity(Gravity.CENTER);
+        // Rétrécit si le téléphone est réglé sur un très gros texte.
+        t.setAutoSizeTextTypeUniformWithConfiguration(10, main ? 17 : 15, 1, android.util.TypedValue.COMPLEX_UNIT_SP);
+        b.addView(t, ui.box(-1, 30, 0, 4, 4, 4, 0));
+        b.setBackground(ui.press(main ? ui.shape(ui.amber, 22, 0) : ui.shape(ui.surface, 22, ui.line), 22));
+        b.setFocusable(true);
+        b.setOnClickListener(v -> command(action != null ? action : TourService.paused ? TourService.ACTION_RESUME : TourService.ACTION_PAUSE));
+        return b;
+    }
+
+    private void command(String action) {
+        if (TourService.running) startService(new Intent(this, TourService.class).setAction(action));
+    }
+
+    /** Barre d'avancement ; masquée quand la voix du téléphone ne donne pas de durée. */
+    private View progress(StoryBook.Entry e) {
+        LinearLayout box = ui.column();
+        progressBox = box;
+        seek = ui.seekBar();
+        seek.setMax(e == null ? 0 : e.seconds * 1000);
+        seek.setOnSeekBarChangeListener(new SeekBar.OnSeekBarChangeListener() {
+            @Override public void onStartTrackingTouch(SeekBar s) { seeking = true; }
+            @Override public void onStopTrackingTouch(SeekBar s) { seeking = false; TourService.seek(s.getProgress()); }
+            @Override public void onProgressChanged(SeekBar s, int at, boolean user) {
+                if (!user) return;
+                elapsed.setText(StoryBook.clock(at));
+                if (!seeking) TourService.seek(at); // clavier ou lecteur d'écran
+            }
+        });
+        box.addView(seek, ui.box(-1, 48, 0, 0, 0, 0, 0));
+        LinearLayout times = ui.row();
+        elapsed = ui.note("0:00", 15);
+        noteView = ui.strong("", 14);
+        noteView.setGravity(Gravity.CENTER);
+        noteView.setMaxLines(1);
+        total = ui.note("", 15);
+        times.addView(elapsed);
+        times.addView(noteView, ui.box(0, -2, 1, 8, 0, 8, 0));
+        times.addView(total);
+        times.setPadding(ui.dp(2), 0, ui.dp(2), 0);
+        box.addView(times);
+        return box;
+    }
+
+    // ---------- 4. entre deux récits ----------
+
+    private View between() {
+        NarrationLogic.Poi next = TourService.nextStory();
+        StoryBook.Entry e = next == null ? null : book.find(next.id);
+        LinearLayout page = ui.column();
+        page.setPadding(ui.dp(16), ui.dp(4), ui.dp(16), ui.dp(ui.landscape ? 14 : 22));
+        page.addView(driveTop());
+        LinearLayout calm = ui.column();
+        calm.setGravity(Gravity.CENTER);
+        nextView = ui.heading("", ui.landscape ? 36 : 42);
+        nextView.setGravity(Gravity.CENTER);
+        calm.addView(nextView, ui.wide(0));
+        noteView = ui.note("", 16);
+        noteView.setGravity(Gravity.CENTER);
+        calm.addView(noteView, ui.wide(8));
+        problems(calm);
+        if (e != null) {
+            LinearLayout pair = ui.landscape ? new LinearLayout(this) : ui.column();
+            RouteMapView mini = new RouteMapView(ui, book).around(e.number);
+            mini.setBackground(ui.shape(ui.surface, 20, 0));
+            if (ui.landscape) {
+                pair.addView(ui.photo(e.name, 20, true), ui.box(0, 120, 1.2f, 0, 0, 12, 0));
+                pair.addView(mini, ui.box(0, 120, 1, 0, 0, 0, 0));
+            } else {
+                pair.addView(ui.photo(e.name, 20, true), ui.box(-1, 190, 0, 0, 0, 0, 12));
+                pair.addView(mini, ui.box(-1, 130, 0, 0, 0, 0, 0));
+            }
+            calm.addView(pair, ui.wide(ui.landscape ? 12 : 20));
+        }
+        page.addView(scroll(calm), ui.box(-1, 0, 1, 0, 0, 0, 12));
+        LinearLayout actions = ui.row();
+        Button replay = ui.secondary("Réécouter");
+        replayButton = replay;
+        replay.setOnClickListener(v -> command(TourService.ACTION_REPLAY));
+        pauseButton = ui.primary("Pause");
+        pauseButton.setOnClickListener(v -> command(TourService.paused ? TourService.ACTION_RESUME : TourService.ACTION_PAUSE));
+        actions.addView(replay, ui.box(0, 80, 1, 0, 0, 14, 0));
+        actions.addView(pauseButton, ui.box(0, 80, 1.6f, 0, 0, 0, 0));
+        page.addView(actions);
+        return page;
+    }
+
+    private View parked() {
+        LinearLayout page = ui.column();
+        page.setGravity(Gravity.CENTER);
+        page.setPadding(ui.dp(20), ui.dp(20), ui.dp(20), ui.dp(20));
+        page.addView(ui.heading("Prêt à prendre la route ?", 40), ui.wide(0));
+        page.addView(ui.text("Pendant la visite, cet écran montre le lieu raconté, de quel côté regarder et trois gros boutons. "
+                + "Lancez-la avant de partir.", 17), ui.wide(12));
+        Button go = ui.primary("Démarrer la visite");
+        go.setOnClickListener(v -> startRealTour());
+        page.addView(go, ui.wide(24));
+        Button listen = ui.secondary("Écouter sans rouler");
+        listen.setOnClickListener(v -> startSimulation());
+        page.addView(listen, ui.wide(10));
+        return scroll(page);
+    }
+
+    private void confirmStop() {
+        new AlertDialog.Builder(this)
+                .setTitle("Arrêter la visite ?")
+                .setMessage("Les récits déjà écoutés restent mémorisés.")
+                .setPositiveButton("Arrêter", (d, w) -> { stopService(new Intent(this, TourService.class)); show(Screen.ACCUEIL); })
+                .setNegativeButton("Continuer", null)
+                .show();
+    }
+
+    // ---------- 5. fiche d'un récit ----------
+
+    private View sheet(StoryBook.Entry e) {
+        LinearLayout body = ui.column();
+        body.setPadding(ui.dp(20), ui.dp(18), ui.dp(20), ui.dp(26));
+        body.addView(ui.heading(e.poi.title, 34), ui.wide(0));
+        body.addView(ui.note("Récit " + e.number + " · " + StoryBook.length(e.seconds) + " · au kilomètre " + e.km, 15), ui.wide(8));
+        listenButton = ui.primary("Écouter");
+        listenButton.setOnClickListener(v -> listen(e));
+        body.addView(listenButton, ui.wide(16));
+        body.addView(progress(e), ui.wide(8));
+        TextView text = ui.text(e.poi.text, 17);
+        text.setLineSpacing(0, 1.35f);
+        text.setTextIsSelectable(true);
+        body.addView(text, ui.wide(16));
+        body.addView(ui.heading("Position sur la carte", 24), ui.wide(20));
+        RouteMapView mini = new RouteMapView(ui, book).around(e.number);
+        mini.setBackground(ui.shape(ui.surface, 18, ui.line));
+        body.addView(mini, ui.box(-1, 170, 0, 0, 10, 0, 0));
+        if (ui.landscape) {
+            LinearLayout page = new LinearLayout(this);
+            page.addView(ui.photo(e.name, 0, false), ui.box(0, -1, 40, 0, 0, 0, 0));
+            page.addView(scroll(body), ui.box(0, -1, 60, 0, 0, 0, 0));
+            return page;
+        }
+        LinearLayout page = ui.column();
+        page.addView(ui.photo(e.name, 0, false), ui.box(-1, 220, 0, 0, 0, 0, 0));
+        page.addView(body);
+        return scroll(page);
+    }
+
+    private boolean playing(StoryBook.Entry e) {
+        NarrationLogic.Poi p = TourService.story();
+        return p != null && p.id == e.poi.id;
+    }
+
+    private void listen(StoryBook.Entry e) {
+        if (playing(e)) command(TourService.paused ? TourService.ACTION_RESUME : TourService.ACTION_PAUSE);
+        else if (TourService.running)
+            startService(new Intent(this, TourService.class).setAction(TourService.ACTION_STORY).putExtra(TourService.EXTRA_STORY, e.poi.id));
+        else launch(true, e.poi.id);
+    }
+
+    // ---------- 6. réglages ----------
+
+    private View settings() {
+        android.content.SharedPreferences options = getSharedPreferences("tour-options", 0);
+        LinearLayout first = ui.column(), second = ui.column();
+        first.addView(ui.heading("Affichage", 24), ui.wide(16));
+        first.addView(choices(new String[]{"Sombre", "Plein soleil"}, ui.sun ? 1 : 0, true, at -> {
+            options.edit().putBoolean("soleil", at == 1).apply();
+            recreate();
+        }), ui.wide(10));
+
+        boolean free = !TourService.running;
+        first.addView(ui.heading("Pause entre les récits", 24), ui.wide(24));
+        first.addView(choices(new String[]{"15 s", "1 min", "3 min"}, options.getInt("pause", 0), free,
+                at -> { options.edit().putInt("pause", at).apply(); draw(); refresh(); }), ui.wide(10));
+        Switch wiki = new Switch(this);
+        wiki.setText("Ajout de lieux Wikipédia");
+        wiki.setTypeface(ui.bold);
+        wiki.setTextSize(16);
+        wiki.setTextColor(ui.text);
+        wiki.setMinHeight(ui.dp(56));
+        wiki.setChecked(options.getBoolean("wikipedia", true));
+        wiki.setOnCheckedChangeListener((b, on) -> options.edit().putBoolean("wikipedia", on).apply());
+        ui.enable(wiki, free);
+        first.addView(wiki, ui.wide(16));
+        first.addView(ui.note(free ? "Lus par la voix du téléphone, entre les récits du conteur. Désactivé : seulement les récits enregistrés du trajet Morillon ↔ Sainte-Hermine, sans Internet."
+                : "La pause et Wikipédia se changent quand la visite est arrêtée.", 14), ui.wide(0));
+
+        first.addView(ui.heading("Trajet et voix", 24), ui.wide(24));
+        tripSummary = ui.note("", 14);
+        first.addView(tripSummary, ui.wide(8));
+        tripButton = ui.secondary("Préparer un autre trajet");
+        tripButton.setOnClickListener(v -> startActivity(new Intent(this, TripActivity.class)));
+        first.addView(tripButton, ui.wide(10));
+        Button qwen = ui.secondary("Voix Qwen");
+        qwen.setOnClickListener(v -> startActivity(new Intent(this, QwenActivity.class)));
+        first.addView(qwen, ui.wide(10));
+
+        second.addView(ui.heading("Historique des récits écoutés", 24), ui.wide(ui.landscape ? 16 : 28));
+        List<HistoryStore.Entry> told = HistoryStore.entries(this);
+        if (told.isEmpty()) second.addView(ui.note("Aucun récit écouté pour le moment.", 15), ui.wide(8));
+        for (int i = told.size() - 1, n = 0; i >= 0 && n < 300; i--, n++) second.addView(history(told.get(i)));
+        if (!told.isEmpty()) {
+            Button reset = ui.secondary("Oublier les récits écoutés");
+            reset.setOnClickListener(v -> confirmReset());
+            second.addView(reset, ui.wide(16));
+        }
+        second.addView(ui.note("Hors récits du conteur, textes tirés de Wikipédia (licence CC BY-SA 4.0). Tracé : © contributeurs OpenStreetMap (ODbL).", 13), ui.wide(20));
+        Button fonts = ui.quiet("Licences des polices");
+        fonts.setOnClickListener(v -> {
+            try { new AlertDialog.Builder(this).setTitle("Licences des polices").setMessage(StoryBook.read(this, "licences-polices.txt")).setPositiveButton("Fermer", null).show(); }
+            catch (IOException ignored) { }
+        });
+        second.addView(fonts, ui.box(-2, -2, 0, 0, 0, 0, 0));
+
+        LinearLayout page = ui.column();
+        page.setPadding(ui.dp(20), ui.dp(12), ui.dp(20), ui.dp(26));
+        page.addView(ui.heading("Réglages", 34));
+        if (ui.landscape) {
+            LinearLayout halves = new LinearLayout(this);
+            halves.addView(first, ui.box(0, -2, 1, 0, 0, 16, 0));
+            halves.addView(second, ui.box(0, -2, 1, 16, 0, 0, 0));
+            page.addView(halves);
+        } else {
+            page.addView(first);
+            page.addView(second);
+        }
+        return scroll(page);
+    }
+
+    private View choices(String[] labels, int chosen, boolean enabled, java.util.function.IntConsumer pick) {
+        LinearLayout row = ui.row();
+        for (int i = 0; i < labels.length; i++) {
+            int at = i;
+            Button b = ui.secondary(labels[i]);
+            b.setTextSize(16);
+            if (i == chosen) {
+                b.setTextColor(ui.onAmber);
+                b.setBackground(ui.press(ui.shape(ui.amber, 14, 0), 14));
+                b.setContentDescription(labels[i] + ", choisi");
+            }
+            b.setOnClickListener(v -> { if (at != chosen) pick.accept(at); });
+            ui.enable(b, enabled);
+            row.addView(b, ui.box(0, 56, 1, i == 0 ? 0 : 8, 0, 0, 0));
+        }
+        return row;
+    }
+
+    private View history(HistoryStore.Entry h) {
+        StoryBook.Entry e = SimulationStories.isStory(h.id) ? book.find(h.id) : null;
+        LinearLayout row = ui.row();
+        row.setMinimumHeight(ui.dp(48));
+        row.addView(ui.text(e == null ? h.title : e.name, 16), ui.box(0, -2, 1, 0, 0, 12, 0));
+        row.addView(ui.note(new java.text.SimpleDateFormat("dd/MM HH:mm", java.util.Locale.FRANCE).format(new java.util.Date(h.time)), 14));
+        row.setBackground(ui.press(null, 8));
+        row.setFocusable(true);
+        row.setOnClickListener(v -> { if (e != null) open(e); else openUrl(h.url()); });
+        return row;
+    }
+
+    // ---------- mise à jour ----------
+
+    /** Message à lire sur l'accueil. */
+    private void say(String message) {
+        TourService.lastStatus = message;
+        if (screen != Screen.ACCUEIL) Toast.makeText(this, message, Toast.LENGTH_LONG).show();
+        refresh();
+    }
+
+    private void refresh() {
+        boolean running = TourService.running;
+        if (running != wasRunning) {
+            wasRunning = running;
+            if (running && !TourService.single) { show(Screen.CONDUITE); return; }
+            if (!running && screen == Screen.CONDUITE) { show(Screen.ACCUEIL); return; }
+        }
+        if (!wanted().equals(shown)) draw();
+
+        boolean qwen = QwenFiles.running(this), busy = PrepareService.running || qwen;
+        if (statusView != null) {
+            String s = qwen ? QwenFiles.state(this) : PrepareService.running ? PrepareService.status : TourService.lastStatus;
+            boolean useful = !running && !s.isEmpty() && !s.startsWith(READY);
+            statusView.setText(s);
+            statusView.setVisibility(useful ? View.VISIBLE : View.GONE);
+        }
+        if (startButton != null) {
+            startButton.setText(running ? "Revenir à la conduite" : "Démarrer la visite");
+            simButton.setText(running ? "Arrêter la visite" : "Écouter sans rouler");
+            ui.enable(startButton, !busy);
+            ui.enable(simButton, !busy);
+        }
+        if (voiceButton != null) voiceButton.setVisibility(TourService.voiceMissing ? View.VISIBLE : View.GONE);
+        if (locationButton != null) locationButton.setVisibility(running && TourService.locationOff ? View.VISIBLE : View.GONE);
+        if (tripSummary != null) {
+            TripStore.Trip trip = TripStore.load(this);
+            boolean used = trip != null && TripStore.enabled(this), home = screen == Screen.ACCUEIL;
+            tripSummary.setText(trip == null ? "Aucun autre trajet téléchargé." : home ? "Aussi prêt : " + trip.from + " → " + trip.to + " · " + trip.places.size() + " récits"
+                    : trip.summary() + (used ? (TripStore.offlineOnly(this) ? "\nHors ligne uniquement" : "\nComplété en ligne") : "\nNon utilisé"));
+            tripSummary.setVisibility(home && !used ? View.GONE : View.VISIBLE);
+        }
+        if (tripButton != null) tripButton.setText(PrepareService.running ? "Voir ou annuler le téléchargement" : "Préparer un autre trajet");
+        tick();
+    }
+
+    /** Ce qui bouge pendant la lecture : avancement, côté, distance. */
+    private void tick() {
+        if (screen == Screen.CONDUITE && !wanted().equals(shown)) { draw(); }
+        boolean paused = TourService.paused;
+        if (whereView != null) {
+            StoryCue.Where w = TourService.where();
+            Ui.put(whereView, w == null ? "" : w.label.replace("à ", "à\u00a0"));
+            int a = w == null ? 0 : w.arrow;
+            arrow.setVisibility(a == 0 ? View.GONE : View.VISIBLE);
+            if (picture != null) picture.setVisibility(a == 0 ? View.VISIBLE : View.GONE);
+            arrow.setScaleX(a == 1 ? -1 : 1);
+            arrow.setRotation(a == 2 ? 90 : 0);
+        }
+        if (pauseLabel != null && !(paused ? "Reprendre" : "Pause").contentEquals(pauseLabel.getText())) {
+            Ui.put(pauseLabel, paused ? "Reprendre" : "Pause");
+            pauseIcon.setImageResource(paused ? R.drawable.ic_lecture : R.drawable.ic_pause);
+        }
+        if (pauseButton != null) Ui.put(pauseButton, paused ? "Reprendre" : "Pause");
+        if (replayButton != null) ui.enable(replayButton, TourService.canReplay);
+        if (skipButton != null) ui.enable(skipButton, TourService.narrating);
+        if (nextView != null) {
+            NarrationLogic.Poi p = TourService.nextStory();
+            StoryBook.Entry e = p == null ? null : book.find(p.id);
+            double m = p == null ? Double.NaN : TourService.metersTo(p);
+            Ui.put(nextView, e == null ? "À l’écoute du prochain lieu" : "Prochain récit :" + (ui.landscape ? " " : "\n") + e.name
+                    + (Double.isNaN(m) ? "" : m < 1500 ? ", tout près" : ", dans\u00a0" + Math.round(m / 1000) + "\u00a0km"));
+            String s = paused ? "En pause" : e == null || TourService.locationOff || TourService.voiceMissing ? TourService.lastStatus : "";
+            Ui.put(noteView, s);
+            noteView.setVisibility(s.isEmpty() ? View.GONE : View.VISIBLE);
+        }
+        if (map != null) map.setCar(TourService.car());
+        if (seek == null) return;
+
+        StoryBook.Entry open = screen == Screen.FICHE ? book.entries.get(sheet - 1) : null;
+        boolean here = open == null || playing(open);
+        if (listenButton != null) {
+            Ui.put(listenButton, !here ? "Écouter" : paused ? "Reprendre" : "Pause");
+            ui.enable(listenButton, !PrepareService.running);
+        }
+        int length = TourService.duration();
+        if (length > 0 && here) seek.setMax(length);
+        if (screen == Screen.FICHE) progressBox.setVisibility(here ? View.VISIBLE : View.GONE);
+        else progressBox.setVisibility(seek.getMax() > 0 ? View.VISIBLE : View.INVISIBLE);
+        if (!here) return;
+        Ui.put(total, StoryBook.clock(seek.getMax()));
+        Ui.put(noteView, paused ? "En pause" : "");
+        if (!seeking) {
+            seek.setProgress(TourService.position() / 1000 * 1000);
+            Ui.put(elapsed, StoryBook.clock(TourService.position()));
         }
     }
 
@@ -266,7 +884,7 @@ public class MainActivity extends Activity {
             needed.add(Manifest.permission.POST_NOTIFICATIONS);
         }
         if (needed.isEmpty() || (coarse && !shouldAskAgain())) {
-            launch(false);
+            launch(false, 0);
         } else {
             requestPermissions(needed.toArray(new String[0]), REQ_LOCATION);
         }
@@ -281,7 +899,7 @@ public class MainActivity extends Activity {
         if (Build.VERSION.SDK_INT >= 33 && !granted(Manifest.permission.POST_NOTIFICATIONS)) {
             requestPermissions(new String[]{Manifest.permission.POST_NOTIFICATIONS}, REQ_NOTIF_SIM);
         } else {
-            launch(true);
+            launch(true, 0);
         }
     }
 
@@ -289,20 +907,20 @@ public class MainActivity extends Activity {
     public void onRequestPermissionsResult(int requestCode, String[] permissions, int[] results) {
         super.onRequestPermissionsResult(requestCode, permissions, results);
         if (requestCode == REQ_NOTIF_SIM) {
-            launch(true); // la notification est facultative
+            launch(true, 0); // la notification est facultative
             return;
         }
         if (requestCode != REQ_LOCATION) return;
         if (granted(Manifest.permission.ACCESS_FINE_LOCATION)) {
-            launch(false);
+            launch(false, 0);
         } else if (granted(Manifest.permission.ACCESS_COARSE_LOCATION)) {
             Toast.makeText(this, "Position approximative : les annonces seront moins précises.",
                     Toast.LENGTH_LONG).show();
-            launch(false);
+            launch(false, 0);
         } else {
-            statusView.setText("Sans localisation, seule la simulation est possible. "
-                    + "Vous pouvez autoriser la localisation dans les réglages de l'application.");
-            new AlertDialog.Builder(this, android.R.style.Theme_Material_Dialog_Alert)
+            say("Sans localisation, vous pouvez seulement écouter sans rouler. "
+                    + "Autorisez la localisation dans les réglages de l'application.");
+            new AlertDialog.Builder(this)
                     .setTitle("Localisation refusée")
                     .setMessage("Route Contée a besoin de votre position pour savoir quels lieux raconter.")
                     .setPositiveButton("Ouvrir les réglages", (d, w) -> openAppSettings())
@@ -311,9 +929,10 @@ public class MainActivity extends Activity {
         }
     }
 
-    private void launch(boolean simulate) {
+    /** @param story récit à écouter seul, ou 0 pour toute la visite */
+    private void launch(boolean simulate, long story) {
         if (PrepareService.running || QwenFiles.running(this)) {
-            statusView.setText("Attendez la fin de la préparation ou annulez-la.");
+            say("Attendez la fin de la préparation ou annulez-la.");
             return;
         }
         if (!simulate) {
@@ -321,19 +940,17 @@ public class MainActivity extends Activity {
             String provider = granted(Manifest.permission.ACCESS_FINE_LOCATION)
                     ? LocationManager.GPS_PROVIDER : LocationManager.NETWORK_PROVIDER;
             if (!lm.isProviderEnabled(provider)) {
-                TourService.lastStatus = "Activez la localisation puis relancez la visite.";
-                statusView.setText(TourService.lastStatus);
+                say("Activez la localisation puis relancez la visite.");
                 openSettings(Settings.ACTION_LOCATION_SOURCE_SETTINGS);
                 return;
             }
         }
         Intent intent = new Intent(this, TourService.class);
-        intent.putExtra(TourService.EXTRA_SIMULATE, simulate);
+        intent.putExtra(TourService.EXTRA_SIMULATE, simulate).putExtra(TourService.EXTRA_STORY, story);
         try {
             startForegroundService(intent); // appelé depuis l'écran visible
-            statusView.setText("Démarrage…");
         } catch (Exception e) {
-            statusView.setText("Impossible de démarrer la visite. Réessayez.");
+            say("Impossible de démarrer la visite. Réessayez.");
         }
     }
 
@@ -344,15 +961,14 @@ public class MainActivity extends Activity {
             Toast.makeText(this, "Arrêtez la visite avant d’effacer l’historique.", Toast.LENGTH_LONG).show();
             return;
         }
-        new AlertDialog.Builder(this, android.R.style.Theme_Material_Dialog_Alert)
+        new AlertDialog.Builder(this)
                 .setTitle("Oublier l'historique ?")
                 .setMessage("Tous les lieux déjà racontés pourront être racontés à nouveau. "
                         + "Cette action est définitive.")
                 .setPositiveButton("Oublier", (d, w) -> {
                     if (TourService.running) return;
                     HistoryStore.clear(this);
-                    shownHistorySize = -1;
-                    refresh();
+                    show(Screen.REGLAGES);
                     Toast.makeText(this, "Historique effacé", Toast.LENGTH_SHORT).show();
                 })
                 .setNegativeButton("Annuler", null)
@@ -390,77 +1006,7 @@ public class MainActivity extends Activity {
         }
     }
 
-    // ---------- petites aides d'interface ----------
-
     private boolean granted(String permission) {
         return checkSelfPermission(permission) == PackageManager.PERMISSION_GRANTED;
-    }
-
-    private TextView text(String s, int sp, int color, boolean bold) {
-        TextView t = new TextView(this);
-        t.setText(s);
-        t.setTextSize(sp);
-        t.setTextColor(color);
-        if (bold) t.setTypeface(Typeface.DEFAULT_BOLD);
-        return t;
-    }
-
-    private Button bigButton() {
-        Button b = new Button(this);
-        b.setTextSize(22);
-        b.setAllCaps(false);
-        b.setTextColor(Color.WHITE);
-        b.setGravity(Gravity.CENTER);
-        return b;
-    }
-
-    private Button controlButton(String label, java.util.function.Supplier<String> action) {
-        Button b = new Button(this);
-        b.setText(label);
-        b.setTextSize(16);
-        b.setAllCaps(false);
-        b.setMaxLines(1);
-        b.setPadding(0, 0, 0, 0);
-        b.setTextColor(Color.WHITE);
-        setButtonColor(b, BLUE);
-        b.setOnClickListener(v -> {
-            if (TourService.running) startService(new Intent(this, TourService.class).setAction(action.get()));
-        });
-        LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(0, dp(60), 1);
-        lp.setMargins(dp(3), dp(12), dp(3), 0);
-        controls.addView(b, lp);
-        return b;
-    }
-
-    private void enable(Button b, boolean on) {
-        b.setEnabled(on);
-        b.setAlpha(on ? 1f : 0.4f);
-    }
-
-    private Button smallButton(String label) {
-        Button b = new Button(this);
-        b.setText(label);
-        b.setAllCaps(false);
-        b.setTextColor(AMBER);
-        b.setBackgroundColor(Color.TRANSPARENT);
-        return b;
-    }
-
-    private void setButtonColor(Button b, int color) {
-        GradientDrawable bg = new GradientDrawable();
-        bg.setColor(color);
-        bg.setCornerRadius(dp(18));
-        b.setBackground(bg);
-    }
-
-    private LinearLayout.LayoutParams buttonParams() {
-        LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(
-                ViewGroup.LayoutParams.MATCH_PARENT, dp(92));
-        lp.topMargin = dp(12);
-        return lp;
-    }
-
-    private int dp(int v) {
-        return Math.round(v * getResources().getDisplayMetrics().density);
     }
 }

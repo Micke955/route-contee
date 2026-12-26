@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="nuit">#0A101D</color>
+    <color name="jour">#F8FAFC</color>
+    <color name="ambre_nuit">#FBBF24</color>
+    <color name="ambre_jour">#D97706</color>
+
+    <style name="RouteContee" parent="@android:style/Theme.Material.NoActionBar">
+        <item name="android:colorAccent">@color/ambre_nuit</item>
+        <item name="android:windowBackground">@color/nuit</item>
+        <item name="android:statusBarColor">@color/nuit</item>
+        <item name="android:navigationBarColor">@color/nuit</item>
+    </style>
+
+    <!-- Plein soleil -->
+    <style name="RouteContee.Soleil" parent="@android:style/Theme.Material.Light.NoActionBar">
+        <item name="android:colorAccent">@color/ambre_jour</item>
+        <item name="android:windowBackground">@color/jour</item>
+        <item name="android:statusBarColor">@color/jour</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:navigationBarColor">@color/nuit</item>
+    </style>
+</resources>
