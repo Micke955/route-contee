@@ -43,6 +43,16 @@ public final class QwenPlan {
                 .thenComparing(Comparator.comparingInt((NarrationLogic.Poi p)->p.length).reversed()));
         return out;
     }
+    /** Phrases « où regarder » calculées une seule fois par voix. */
+    static final String[] INTROS={"Droit devant.","Sur votre droite.","Sur votre gauche.","À environ un kilomètre.","À environ 2 kilomètres.","À environ 3 kilomètres.","À environ 4 kilomètres.","Tout près d'ici."};
+    /** Récits prêts d'avance : au-delà, on chaufferait le téléphone pour des lieux qu'on n'entendra pas. */
+    static final int STOCK=4;
+    /** Durée restante lisible, à partir des caractères à lire et du rythme mesuré. */
+    static String remaining(long characters,double millisPerCharacter) {
+        if(millisPerCharacter<=0)return "";
+        long minutes=Math.max(1,Math.round(characters*millisPerCharacter/60000));
+        return minutes<60?"environ "+minutes+" min":"environ "+minutes/60+" h"+(minutes%60==0?"":" "+(minutes%60<10?"0":"")+minutes%60);
+    }
     /** Reusable Qwen fragments; the place name follows in the narrative itself. */
     public static List<String> introParts(NarrationLogic.Choice c,boolean knownHeading) {
         List<String> parts=new ArrayList<>();

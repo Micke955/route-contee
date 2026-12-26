@@ -131,7 +131,10 @@ public class TourService extends Service implements LocationListener {
     private QwenPlan qwenPlan;
     private QwenLiveClient qwenLive;
     private int generatingCharacters;
-    private String qwenFailure="";
+    /** Raison du repos de Qwen, vide quand elle calcule. */
+    private String qwenPause="";
+    private int qwenErrors;
+    private final QwenCooling cooling=new QwenCooling();
     private final java.util.ArrayDeque<File> pendingClips=new java.util.ArrayDeque<>();
     private boolean offlineOnly;
     private TripStore.Trip preparedTrip;
@@ -172,10 +175,7 @@ public class TourService extends Service implements LocationListener {
             // Renouvelé à chaque passage, AVANT expiration : sinon le téléphone pourrait
             // s'endormir et ce contrôle ne tournerait plus pour le reprendre.
             if (wakeLock != null) wakeLock.acquire(10 * 60 * 1000L);
-            if(qwenOnly && qwenLive!=null && Build.VERSION.SDK_INT>=29 && ((PowerManager)getSystemService(POWER_SERVICE)).getCurrentThermalStatus()>=PowerManager.THERMAL_STATUS_SEVERE)
-                pauseQwen("Téléphone trop chaud. Laissez-le refroidir puis relancez la visite.");
-            if(qwenOnly && qwenLive!=null && QwenFiles.memoryPressure(TourService.this))
-                pauseQwen("Android signale une pression mémoire. "+QwenFiles.memoryStatus(TourService.this)+". Fermez d’autres applications puis relancez la visite.");
+            if(qwenOnly)coolQwen();
             if (lastLocation != null && freshPosition()) {
                 maybeFetch(lastLocation);
                 maybePrepareQwen();
@@ -309,18 +309,7 @@ public class TourService extends Service implements LocationListener {
         }
         if(qwenOnly) {
             qwenPlan=new QwenPlan(getSharedPreferences("qwen",0).getFloat("generation-rate-"+qwenVoice,0));
-            qwenLive=new QwenLiveClient(this,qwenVoice,new QwenLiveClient.Listener(){
-                public void connected(){if(alive)maybePrepareQwen();}
-                public void completed(File file,long millis,String error){
-                    if(!alive)return;
-                    if(!error.isEmpty()){pauseQwen(error);return;}
-                    if(generatingCharacters>0){qwenPlan.observe(generatingCharacters,millis);getSharedPreferences("qwen",0).edit().putFloat("generation-rate-"+qwenVoice,(float)qwenPlan.rate()).apply();}
-                    generatingCharacters=0;
-                    tryNarrate(lastLocation);maybePrepareQwen();
-                }
-                public void disconnected(){if(alive)pauseQwen("Le processus Qwen s’est arrêté. Arrêtez puis relancez la visite pour réessayer.");}
-            });
-            qwenLive.connect();
+            connectQwen();
         } else if(!recordedVoices && !storiesOnly) initTts();
 
         if (simulate) {
@@ -879,15 +868,49 @@ public class TourService extends Service implements LocationListener {
         if(session.isActive()!=active)session.setActive(active);
     }
 
-    private void pauseQwen(String problem) {
-        qwenFailure="Qwen automatique en pause : "+problem;
+    private void connectQwen() {
+        generatingCharacters=0;
+        qwenLive=new QwenLiveClient(this,qwenVoice,new QwenLiveClient.Listener(){
+            public void connected(){if(alive)maybePrepareQwen();}
+            public void completed(File file,long millis,String error){
+                if(!alive)return;
+                if(!error.isEmpty()){restQwen(error,QwenCooling.REST);return;}
+                qwenErrors=0;
+                if(generatingCharacters>0){qwenPlan.observe(generatingCharacters,millis);getSharedPreferences("qwen",0).edit().putFloat("generation-rate-"+qwenVoice,(float)qwenPlan.rate()).apply();}
+                generatingCharacters=0;
+                cooling.breathe(QwenCooling.status(TourService.this),SystemClock.elapsedRealtime());
+                tryNarrate(lastLocation);maybePrepareQwen();
+            }
+            public void disconnected(){if(alive)restQwen("Le calcul Qwen s’est interrompu.",QwenCooling.REST);}
+        });
+        qwenLive.connect();
+    }
+    /** Trop chaud : le calcul s'arrête, les récits déjà prêts continuent, puis Qwen repart toute seule. */
+    private void coolQwen() {
+        long now=SystemClock.elapsedRealtime();
+        int heat=QwenCooling.status(this);
+        boolean before=cooling.resting(),rest=cooling.rest(heat,now);
+        boolean said=!qwenPause.isEmpty();
+        if(heat>=QwenCooling.SEVERE) {
+            qwenPause="Le téléphone refroidit.";
+            if(qwenLive!=null){qwenLive.close();qwenLive=null;generatingCharacters=0;}
+        }
+        if(!rest && qwenLive!=null && QwenFiles.memoryPressure(this)){restQwen("Mémoire du téléphone presque pleine.",QwenCooling.REST);return;}
+        if(before && !rest){qwenPause="";if(qwenLive==null)connectQwen();}
+        if(said==qwenPause.isEmpty() && currentUtterance==null)setStatus("À l’écoute du prochain lieu.");
+    }
+    /** Le délai s'allonge si les échecs se répètent, pour ne pas chauffer pour rien. */
+    private void restQwen(String reason,long delay) {
+        qwenErrors=Math.min(5,qwenErrors+1);
+        qwenPause=reason;
+        cooling.pause(SystemClock.elapsedRealtime(),delay*qwenErrors);
         if(qwenLive!=null){qwenLive.close();qwenLive=null;}
-        if(currentUtterance==null)setStatus(qwenFailure);
+        generatingCharacters=0;
+        if(currentUtterance==null)setStatus("À l’écoute du prochain lieu.");
     }
     private void maybePrepareQwen() {
         if(!alive || !running || !qwenOnly || qwenLive==null || !qwenLive.idle() || !freshPosition())return;
-        PowerManager pm=(PowerManager)getSystemService(POWER_SERVICE);
-        if(Build.VERSION.SDK_INT>=29 && pm.getCurrentThermalStatus()>=PowerManager.THERMAL_STATUS_SEVERE){pauseQwen("Téléphone trop chaud. Laissez-le refroidir puis relancez la visite.");return;}
+        if(cooling.resting())return;
         if(simulating) {
             NarrationLogic.Poi next=simulationPlaylist==null?null:simulationPlaylist.peek();
             if(next==null)return;
@@ -902,15 +925,14 @@ public class TourService extends Service implements LocationListener {
         List<NarrationLogic.Poi> upcoming=qwenPlan.upcoming(candidates.values(),lastLocation.getLatitude(),lastLocation.getLongitude(),heading,speed,simulating);
         upcoming.removeIf(p->HistoryStore.isTold(this,p.id));
         if(upcoming.isEmpty())return;
-        // Eight reusable fragments are computed once per voice, then chosen at playback time.
-        String[] parts={"Droit devant.","Sur votre droite.","Sur votre gauche.","À environ un kilomètre.","À environ 2 kilomètres.","À environ 3 kilomètres.","À environ 4 kilomètres.","Tout près d'ici."};
-        for(String text:parts) {
+        for(String text:QwenPlan.INTROS) {
             File file=QwenFiles.fragment(this,text,qwenVoice);
             if(!QwenFiles.ready(file)){generatingCharacters=0;if(currentUtterance==null)setStatus("Qwen : préparation des introductions…");qwenLive.generate(file,text);return;}
         }
+        int stock=0;
         for(NarrationLogic.Poi p:upcoming) {
             File file=QwenFiles.story(this,p,qwenVoice);
-            if(QwenFiles.ready(file))continue;
+            if(QwenFiles.ready(file)){if(++stock>=QwenPlan.STOCK)return;continue;}
             if(!qwenPlan.canPrepare(p,lastLocation.getLatitude(),lastLocation.getLongitude(),heading,speed,simulating))continue;
             generatingCharacters=p.text.length();
             if(currentUtterance==null)setStatus("Qwen prépare : "+p.title+" · avance visée "+Math.round(qwenPlan.secondsAhead()/60)+" min");
@@ -1141,7 +1163,7 @@ public class TourService extends Service implements LocationListener {
     // ------------------------------------------------------------------
 
     private void setStatus(String s) {
-        lastStatus = voiceMissing ? voiceProblem : (!qwenFailure.isEmpty() && currentUtterance==null?qwenFailure:s);
+        lastStatus = voiceMissing ? voiceProblem : (!qwenPause.isEmpty() && currentUtterance==null && !held()?qwenPause+" La voix Qwen reprendra toute seule. Les récits déjà prêts continuent.":s);
         if (running && alive && (Build.VERSION.SDK_INT < 33 ||
                 checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) == PackageManager.PERMISSION_GRANTED)) {
             NotificationManager nm = (NotificationManager) getSystemService(NOTIFICATION_SERVICE);
