@@ -1042,7 +1042,7 @@ public class TourService extends Service implements LocationListener {
         pendingRecordings.add(SimulationStories.recording(p.text));
         startRecording(id,pendingRecordings.removeFirst());
     }
-    private void startRecording(String id,String file) {android.util.Log.i("RC","joue "+file);
+    private void startRecording(String id,String file) {android.util.Log.i("RC","joue "+file+" "+id+" "+nowTitle);
         releaseQwenPlayer();
         main.removeCallbacks(speechTimeout);main.postDelayed(speechTimeout,SPEECH_TIMEOUT);
         try(android.content.res.AssetFileDescriptor audio=getAssets().openFd(SimulationStories.RECORDINGS+"/"+file)) {

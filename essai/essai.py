@@ -33,7 +33,9 @@ sh("wm size 1080x2400;wm density 480;settings put secure location_mode 3");sh(f"
 def ecrans(suffixe):
     for e in ("Accueil","Trajet","Conduite","Réglages"):
         toucher(e);time.sleep(1.5);ecran("e-"+e.lower().replace("é","e")+suffixe)
-def sons():return re.findall(r"joue (\S+)",sh("logcat -d -s RC"))
+def sons():
+    d=sh("logcat -d -v time -s RC");print("    "+"\n    ".join(l[6:14]+" "+l.split("joue ")[1][:70] for l in d.split("\n") if "joue " in l),flush=True)
+    return re.findall(r"joue (\S+)",d)
 M="musique.ogg"
 toucher("Réglages");time.sleep(1.5);ecran("m-reglages");toucher("Accueil");time.sleep(1)
 sh("logcat -c");toucher("Écouter sans rouler");time.sleep(1.2);verifier("musique au départ",etat()[0]=="lecture" and en_lecture(),etat());time.sleep(8)
