@@ -689,7 +689,8 @@ public class MainActivity extends Activity {
         first.addView(ui.heading("Pause entre les récits", 24), ui.wide(24));
         first.addView(choices(new String[]{"15 s", "1 min", "3 min"}, options.getInt("pause", 0), free,
                 at -> { options.edit().putInt("pause", at).apply(); draw(); refresh(); }), ui.wide(10));
-        first.addView(toggle(options, "Blagues entre les récits", "blagues"), ui.wide(16));
+        first.addView(toggle(options, "Petite musique avant chaque récit", "musique"), ui.wide(16));
+        first.addView(toggle(options, "Blagues entre les récits", "blagues"), ui.wide(8));
         first.addView(ui.note("De temps en temps, au hasard, avec la voix du conteur. Jamais juste avant un lieu à voir.", 14), ui.wide(0));
         Switch wiki = toggle(options, "Ajout de lieux Wikipédia", "wikipedia");
         ui.enable(wiki, free);

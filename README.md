@@ -26,6 +26,7 @@ Style « Horizon Automobile », en sombre (par défaut) ou « Plein soleil », e
 
 `noms-recits.txt` donne le nom court et la durée (en secondes) de chaque récit, dans l'ordre de `recits-morillon-sainte-hermine.txt`.
 `blagues.txt` contient les blagues glissées au hasard entre deux récits (« mise en place | chute »), avec leurs enregistrements dans `voix/`. Une ligne modifiée doit être réenregistrée.
+`voix/musique.ogg` est la petite musique jouée avant chaque récit, composée par `outils/musique.py` (synthèse originale, sans enregistrement extérieur).
 Polices Barlow Condensed et Plus Jakarta Sans (SIL OFL 1.1, voir `licences-polices.txt`).
 
 ## Installation depuis le téléphone (Chrome sur Android)

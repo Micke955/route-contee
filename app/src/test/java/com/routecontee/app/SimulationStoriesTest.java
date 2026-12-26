@@ -37,6 +37,7 @@ public class SimulationStoriesTest {
     @Test public void everyStoryHasItsRecording() throws Exception {
         Path folder=Paths.get("src/main/assets",SimulationStories.RECORDINGS);
         if(!Files.exists(folder))folder=Paths.get("app").resolve(folder);
+        assertTrue(Files.size(folder.resolve(TourService.MUSIC))>5_000);
         for(NarrationLogic.Poi p:stories()) {
             Path file=folder.resolve(SimulationStories.recording(p.text));
             assertTrue("Voix manquante : "+p.title,Files.exists(file) && Files.size(file)>100_000);
