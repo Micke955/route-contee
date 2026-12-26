@@ -49,7 +49,8 @@ final class Library {
             String[] p = line.split("\t");
             this.department = department;
             seconds = Integer.parseInt(p[3]);
-            poi = new NarrationLogic.Poi(Long.parseLong(p[0]), p[4], Double.parseDouble(p[1]), Double.parseDouble(p[2]), p[5], 10_000);
+            poi = new NarrationLogic.Poi(Long.parseLong(p[0]), p[4], Double.parseDouble(p[1]), Double.parseDouble(p[2]), p[5],
+                    seconds * 400, seconds); // les grands lieux, aux récits plus longs, passent en premier
         }
         /** Le nom suit le texte : un récit corrigé est téléchargé de nouveau. */
         String fileName() { return poi.id + "-" + SimulationStories.recording(poi.text); }

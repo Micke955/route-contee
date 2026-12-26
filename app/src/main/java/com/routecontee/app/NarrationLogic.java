@@ -26,7 +26,11 @@ public final class NarrationLogic {
 
         public Poi() { }
 
-        public Poi(long id, String title, double lat, double lon, String text, int length) {
+        /** Durée du récit enregistré, en secondes ; 0 si elle est inconnue. */
+        int seconds;
+        public Poi(long id, String title, double lat, double lon, String text, int length) { this(id, title, lat, lon, text, length, 0); }
+        Poi(long id, String title, double lat, double lon, String text, int length, int seconds) {
+            this.seconds = seconds;
             this.id = id;
             this.title = title;
             this.lat = lat;
@@ -199,9 +203,15 @@ public final class NarrationLogic {
         return Math.max(MIN_TRIGGER, Math.min(MAX_TRIGGER, speedMs * ANTICIPATION_SECONDS));
     }
 
+    /** Un long récit part plus tôt, pour finir à peu près en arrivant ; jamais au-delà de 4,5 km. */
+    static double trigger(Poi p, double speedMs) {
+        double early = speedMs > 0 && p.seconds > 0 ? Math.min(4_500, speedMs * (p.seconds + 8)) : 0; // 8 s : musique et position
+        return Math.max(triggerDistance(speedMs), early);
+    }
+
     /** Secondes avant que ce lieu soit à portée ; 0 s'il l'est déjà, NaN à l'arrêt, infini s'il n'est pas sur le chemin. */
     static double secondsTo(Poi p, double lat, double lon, double heading, double speedMs) {
-        double d = distance(lat, lon, p.lat, p.lon), trigger = triggerDistance(speedMs);
+        double d = distance(lat, lon, p.lat, p.lon), trigger = trigger(p, speedMs);
         if (d <= trigger && (Double.isNaN(heading) || Math.abs(angleDiff(bearing(lat, lon, p.lat, p.lon), heading)) < 100)) return 0;
         if (Double.isNaN(heading) || !(speedMs > 2)) return Double.NaN;
         double rel = Math.toRadians(angleDiff(bearing(lat, lon, p.lat, p.lon), heading));
@@ -218,7 +228,6 @@ public final class NarrationLogic {
      */
     public static Choice choose(Collection<Poi> candidates, double lat, double lon,
                                 double heading, double speedMs) {
-        double trigger = triggerDistance(speedMs);
         boolean knownHeading = !Double.isNaN(heading);
         Choice best = null;
         double bestScore = 0;
@@ -234,7 +243,7 @@ public final class NarrationLogic {
                 it.remove();
                 continue;
             }
-            if (d > trigger) continue;          // trop loin pour l'instant
+            if (d > trigger(p, speedMs)) continue;          // trop loin pour l'instant
             if (!ahead && d > 1_500) continue;  // derrière : seulement s'il est tout proche
 
             // Importance (longueur d'article, plafonnée) pondérée par la proximité.

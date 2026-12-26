@@ -13,6 +13,16 @@ public class LibraryTest {
         assertTrue(s.fileName().matches("342301-[0-9a-f]{16}\\.ogg"));
         assertNotEquals(s.fileName(),Library.stories("18",LINE+" Bis.").get(0).fileName());
     }
+    @Test public void longStoriesStartEarlier() {
+        NarrationLogic.Poi small=new NarrationLogic.Poi(1,"A",47,2,"",1,50),big=new NarrationLogic.Poi(2,"B",47,2,"",1,95),huge=new NarrationLogic.Poi(3,"C",47,2,"",1,170);
+        assertEquals(NarrationLogic.triggerDistance(25),NarrationLogic.trigger(small,25),1);
+        assertEquals(25*103,NarrationLogic.trigger(big,25),1);
+        assertEquals(4500,NarrationLogic.trigger(huge,36),1);
+        assertEquals(1200,NarrationLogic.trigger(huge,0),1);
+        // À portée du long récit, pas encore du court.
+        assertNotNull(NarrationLogic.choose(new ArrayList<>(Arrays.asList(big)),46.9785,2,0,25));
+        assertNull(NarrationLogic.choose(new ArrayList<>(Arrays.asList(small)),46.9785,2,0,25));
+    }
     @Test public void coversOnlyItsSurroundings() {
         List<Library.Story> l=Library.stories("18",LINE);
         assertTrue(Library.covers(l,47.2,2.4));assertFalse(Library.covers(l,47.6,2.4));assertFalse(Library.covers(new ArrayList<>(),47.08,2.4));
