@@ -7,7 +7,7 @@ def toucher(texte):
     for _ in range(6):
         sh("uiautomator dump /sdcard/u.xml");x=sh("cat /sdcard/u.xml")
         for m in re.finditer(r'<node [^>]*?text="([^"]*)"[^>]*?bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"',x):
-            if m[1]==texte or (len(texte)>12 and texte in m[1]):
+            if m[1].lower()==texte.lower() or (len(texte)>12 and texte in m[1]):
                 a,b,c,d=map(int,m.groups()[1:]);sh(f"input tap {(a+c)//2} {(b+d)//2}");return True
         time.sleep(1)
     print("  introuvable :",texte);return False
@@ -29,8 +29,25 @@ def en_lecture():
     return bool(re.search(r"state:started",'\n'.join(l for l in sh("dumpsys audio").split("\n") if "AudioPlaybackConfiguration" in l and "SPEECH" in l)))
 adb("logcat","-G","8M")
 for p in ("ACCESS_FINE_LOCATION","ACCESS_COARSE_LOCATION","POST_NOTIFICATIONS"):sh(f"pm grant {P} android.permission.{p}")
-sh("settings put secure location_mode 3");sh(f"am start -W -n {P}/.MainActivity");time.sleep(4);ecran("1-accueil")
-toucher("Simulation Morillon");verifier("simulation : lecture",attendre(lambda:etat()[0]=="lecture" and en_lecture()),etat());time.sleep(4);ecran("2-simulation")
+sh("wm size 1080x2400;wm density 480;settings put secure location_mode 3");sh(f"am start -W -n {P}/.MainActivity");time.sleep(4);ecran("1-accueil")
+def ecrans(suffixe):
+    for e in ("Accueil","Trajet","Conduite","Réglages"):
+        toucher(e);time.sleep(1.5);ecran("e-"+e.lower().replace("é","e")+suffixe)
+ecrans("-sombre")
+toucher("Plein soleil");time.sleep(2);ecrans("-soleil")
+sh("settings put system accelerometer_rotation 0;settings put system user_rotation 1");time.sleep(3);ecrans("-soleil-paysage")
+toucher("Sombre");time.sleep(2);ecrans("-sombre-paysage")
+sh("settings put system user_rotation 0");time.sleep(3)
+# Fiche écoutée seule, puis quittée
+toucher("Trajet");time.sleep(1);toucher("Cluses");time.sleep(1.5);ecran("f-fiche")
+toucher("Écouter");verifier("fiche : lecture",attendre(lambda:etat()[0]=="lecture" and en_lecture()),etat());time.sleep(9);ecran("f-fiche-lecture")
+verifier("fiche : bon récit","Cluses" in etat()[1],etat())
+toucher("Pause");verifier("fiche : pause",attendre(lambda:etat()[0]=="pause" and not en_lecture()),etat())
+toucher("Accueil");verifier("fiche quittée : silence",attendre(lambda:etat()[0]=="absent" and not en_lecture()),etat())
+toucher("Écouter sans rouler");verifier("simulation : lecture",attendre(lambda:etat()[0]=="lecture" and en_lecture()),etat());time.sleep(9);ecran("2-simulation")
+sh("input tap 760 1840");time.sleep(1.5);ecran("2b-avance")
+sh("settings put system user_rotation 1");time.sleep(3);ecran("2c-paysage");verifier("rotation : le récit continue",etat()[0]=="lecture" and en_lecture(),etat());sh("settings put system user_rotation 0");time.sleep(3)
+toucher("Voir le trajet");time.sleep(1.5);ecran("2d-trajet");toucher("Conduite");time.sleep(1)
 un=etat()[1]
 sh(f"am broadcast -n {P}/.FauxMaps");time.sleep(2)
 verifier("annonce type Maps : pause",etat()[0]=="pause" and not en_lecture(),etat());ecran("3-annonce")
@@ -50,7 +67,7 @@ toucher("Reprendre");verifier("bouton Reprendre",attendre(lambda:etat()[0]=="lec
 toucher("Passer");verifier("bouton Passer",attendre(lambda:etat()[0]=="lecture" and etat()[1]!=deux),etat())
 trois=etat()[1];time.sleep(2);toucher("Réécouter");time.sleep(3);verifier("bouton Réécouter",etat()==("lecture",trois) and en_lecture(),etat())
 sh("cmd statusbar expand-notifications");time.sleep(3);ecran("5-notification");sh("cmd statusbar collapse");time.sleep(1)
-toucher("Arrêter la simulation");time.sleep(3);verifier("arrêt",etat()[0]=="absent" and not en_lecture(),etat())
+toucher("Quitter la visite");time.sleep(1);ecran("5b-confirmer");toucher("Arrêter");time.sleep(3);verifier("arrêt",etat()[0]=="absent" and not en_lecture(),etat())
 # Vraie visite : GPS joué autour de Mâcon et Solutré, à l'aller puis au retour, 60 m/s
 import math
 src=open("app/src/main/java/com/routecontee/app/SimulationRoute.java").read()
@@ -71,11 +88,12 @@ def rouler(route,duree,nom):
         k=int(time.time()-t0)
         if k<len(route):adb("emu","geo","fix",str(route[k][1]),str(route[k][0]))
         s=statut()
+        if k in (6,95,130,165,200):sh(f"am start -n {P}/.MainActivity");time.sleep(1.5);ecran(f"9-{nom}-{k}");sh("input keyevent KEYCODE_HOME")
         if "\U0001F449" in s:
             t,o=s.split("\U0001F449",1);t=t.strip()
             if t not in vus:vus[t]=o.strip();print("  "+nom,"|",t,"|",vus[t],flush=True);ecran("6-"+nom)
         time.sleep(1)
-    sh(f"am start -n {P}/.MainActivity");time.sleep(2);ecran("7-ecran-"+nom);toucher("Arrêter la visite");time.sleep(2)
+    sh(f"am start -n {P}/.MainActivity");time.sleep(2);ecran("7-ecran-"+nom);toucher("Voir le trajet");time.sleep(2);ecran("8-trajet-"+nom);toucher("Conduite");time.sleep(1);toucher("Quitter la visite");time.sleep(1);toucher("Arrêter");time.sleep(2)
     return vus
 def de(v,n):return next((o for t,o in v.items() if n in t),"")
 km=lambda a,b:pts[int(a*1000/60):int(b*1000/60)]
@@ -88,6 +106,7 @@ for p in ("ACCESS_FINE_LOCATION","ACCESS_COARSE_LOCATION","POST_NOTIFICATIONS"):
 retour=rouler(km(191,209)[::-1],300,"retour")
 verifier("retour : Solutré à droite",de(retour,"Solutré").startswith("Sur votre droite"),de(retour,"Solutré"))
 verifier("retour : Mâcon à gauche",de(retour,"Mâcon").startswith("Sur votre gauche"),de(retour,"Mâcon"))
+sh('settings put system font_scale 1.3');sh(f'am start -n {P}/.MainActivity');time.sleep(3);ecrans('-grand-texte');toucher('Accueil');toucher('Écouter sans rouler');time.sleep(8);ecran('2-grand-texte')
 log=adb("logcat","-d");open(out/"logcat.txt","a").write(log)
 verifier("aucun plantage","FATAL EXCEPTION" not in log or P not in log.split("FATAL EXCEPTION",1)[1][:600])
 print("ECHECS :",echecs or "aucun");sys.exit(bool(echecs))

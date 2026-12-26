@@ -120,6 +120,45 @@ public final class StoryTrail {
         return new double[]{a[0] + t * (b[0] - a[0]), a[1] + t * (b[1] - a[1])};
     }
 
+    /** Mètres depuis le départ de l'itinéraire. */
+    public double along(NarrationLogic.Poi p) { return locate(p.lat, p.lon)[0]; }
+
+    public double length() { return along[along.length - 1]; }
+
+    /** Mètres de route avant le lieu (négatif s'il est dépassé), NaN hors itinéraire ou sens inconnu. */
+    public double ahead(NarrationLogic.Poi p) {
+        return !onRoute() || direction == 0 ? Double.NaN : (along(p) - position) * direction;
+    }
+
+    /** Prochain récit sur l'itinéraire dans le sens de marche, ou null. */
+    public NarrationLogic.Poi upcoming() {
+        if (Double.isNaN(lat) || !onRoute() || direction == 0) return null;
+        Stop best = null;
+        for (Stop s : stops) {
+            double ahead = (s.at - position) * direction;
+            if (ahead < -LATE || (s.outboundOnly && direction < 0)) continue;
+            if (best == null || ahead < (best.at - position) * direction) best = s;
+        }
+        return best == null ? null : best.poi;
+    }
+
+    /** Où regarder maintenant ; null si la position ou le cap manquent. */
+    public StoryCue.Where where(NarrationLogic.Poi p, StoryCue.Mode mode, double heading) {
+        if (Double.isNaN(lat)) return null;
+        double ahead = ahead(p);
+        return Double.isNaN(ahead) ? around(p, mode, lat, lon, heading) : StoryCue.where(mode, onRight(p, direction), ahead);
+    }
+
+    /** Même chose loin de l'itinéraire : d'après le cap et la distance à vol d'oiseau. */
+    static StoryCue.Where around(NarrationLogic.Poi p, StoryCue.Mode mode, double lat, double lon, double heading) {
+        if (mode == StoryCue.Mode.LIBRE) return StoryCue.where(mode, false, 0);
+        if (Double.isNaN(heading)) return null;
+        double rel = NarrationLogic.angleDiff(NarrationLogic.bearing(lat, lon, p.lat, p.lon), heading);
+        double d = NarrationLogic.distance(lat, lon, p.lat, p.lon);
+        if (Math.abs(rel) < 25) mode = StoryCue.Mode.TRAVERSE;
+        return StoryCue.where(mode, rel > 0, Math.abs(rel) > 100 ? -d : d);
+    }
+
     /** Phrases à dire avant le récit, selon la position et le sens de marche actuels. */
     public List<String> announce(NarrationLogic.Poi p, StoryCue cue, double heading) {
         if (onRoute() && direction != 0) return cue.sentences(onRight(p, direction), (locate(p.lat, p.lon)[0] - position) * direction);

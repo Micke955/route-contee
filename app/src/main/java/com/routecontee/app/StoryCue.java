@@ -40,6 +40,24 @@ public final class StoryCue {
         return ahead < 0 ? "Derrière vous, sur la " + side + "." : "Sur votre " + side + ", " + distance;
     }
 
+    /** Où regarder, pour l'écran de conduite. */
+    public static final class Where {
+        /** Texte court, lisible d'un coup d'œil. */
+        public final String label;
+        /** Flèche : -1 à gauche, 1 à droite, 2 droit devant, 0 aucune. */
+        public final int arrow;
+        Where(String label, int arrow) { this.label = label; this.arrow = arrow; }
+    }
+
+    static Where where(Mode mode, boolean right, double ahead) {
+        boolean near = Math.abs(ahead) < NEAR;
+        if (mode == Mode.LIBRE || (mode == Mode.TRAVERSE && near)) return new Where("Autour de vous", 0);
+        String side = right ? "droite" : "gauche";
+        if (ahead < 0 && !near) return new Where(mode == Mode.TRAVERSE ? "Derrière vous" : "Derrière vous, à " + side, 0);
+        String distance = near ? "" : " · " + Math.max(1, Math.round(ahead / 1000)) + " km";
+        return mode == Mode.TRAVERSE ? new Where("Droit devant" + distance, 2) : new Where("À " + side + distance, right ? 1 : -1);
+    }
+
     /** Toutes les phrases de position possibles : chacune doit être enregistrée (les phrases de deux mots sortent muettes). */
     static List<String> allPositions() {
         List<String> out = new ArrayList<>();

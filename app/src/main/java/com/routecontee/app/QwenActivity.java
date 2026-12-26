@@ -4,7 +4,6 @@ import android.Manifest;
 import android.app.*;
 import android.content.*;
 import android.content.pm.PackageManager;
-import android.graphics.Color;
 import android.media.*;
 import android.os.*;
 import android.widget.*;
@@ -20,10 +19,12 @@ public final class QwenActivity extends Activity {
     private String pendingMode;
     private final Handler handler=new Handler(Looper.getMainLooper());
     private final Runnable refresh=new Runnable(){public void run(){render();handler.postDelayed(this,2000);}};
-    private TextView text(LinearLayout page,String value,int size){TextView v=new TextView(this);v.setText(value);v.setTextColor(Color.WHITE);v.setTextSize(size);v.setPadding(0,12,0,12);page.addView(v);return v;}
-    private Button button(LinearLayout page,String value){Button b=new Button(this);b.setText(value);b.setAllCaps(false);b.setTextSize(18);b.setMinHeight(120);page.addView(b,new LinearLayout.LayoutParams(-1,-2));return b;}
+    private Ui ui;
+    private TextView text(LinearLayout page,String value,int size){return ui.label(page,value,size);}
+    private Button button(LinearLayout page,String value){return ui.action(page,value);}
+    private void style(CheckBox box){box.setTypeface(ui.body);box.setTextSize(16);box.setTextColor(ui.text);box.setMinHeight(ui.dp(48));}
     @Override public void onCreate(Bundle state){
-        super.onCreate(state);LinearLayout page=new LinearLayout(this);page.setOrientation(LinearLayout.VERTICAL);page.setPadding(32,32,32,32);page.setBackgroundColor(Color.rgb(18,22,28));ScrollView scroll=new ScrollView(this);scroll.addView(page);setContentView(scroll);
+        Ui.theme(this);super.onCreate(state);ui=new Ui(this);LinearLayout page=ui.page(this);
         text(page,"Voix Qwen sur ce téléphone",27);
         text(page,"Gratuit, sans serveur. Téléchargez le modèle une fois. Vous pouvez préparer les voix avant de partir ou activer la génération automatique pendant la visite. Le calcul peut prendre longtemps, consommer la batterie et chauffer le téléphone. Commencez par un essai court.",16);
         download=button(page,"1. Télécharger / reprendre le modèle · 860 Mo");download.setOnClickListener(v->new AlertDialog.Builder(this).setTitle("Télécharger Qwen ?").setMessage("Environ 860 Mo depuis Hugging Face. Privilégiez le Wi-Fi et gardez au moins 1,5 Go libres. Une interruption permet de reprendre le téléchargement.").setNegativeButton("Annuler",null).setPositiveButton("Télécharger",(d,w)->launch("download")).show());
@@ -34,9 +35,9 @@ public final class QwenActivity extends Activity {
         listen=button(page,"Écouter l’essai");listen.setOnClickListener(v->playPreview());
         generate=button(page,"3. Générer / reprendre les voix du trajet");generate.setOnClickListener(v->new AlertDialog.Builder(this).setTitle("Préparer les voix Qwen ?").setMessage("Tous les récits du trajet téléchargé seront générés sur ce téléphone. Selon leur nombre, cela peut être très long. Les récits déjà terminés pour cette voix seront réutilisés. Vous pouvez arrêter puis reprendre.").setNegativeButton("Annuler",null).setPositiveButton("Générer",(d,w)->launch("trip")).show());
         button(page,"Arrêter le téléchargement ou le calcul").setOnClickListener(v->stopService(new Intent(this,QwenService.class)));
-        enabled=new CheckBox(this);enabled.setText("Utiliser les récits Qwen déjà prêts pendant la visite");enabled.setTextColor(Color.WHITE);enabled.setChecked(QwenFiles.enabled(this));page.addView(enabled);
+        enabled=new CheckBox(this);enabled.setText("Utiliser les récits Qwen déjà prêts pendant la visite");style(enabled);enabled.setChecked(QwenFiles.enabled(this));page.addView(enabled);
         enabled.setOnCheckedChangeListener((b,v)->getSharedPreferences("qwen",0).edit().putBoolean("enabled",v).apply());
-        automatic=new CheckBox(this);automatic.setText("Qwen automatique · préparer 5 min avant, sans voix Android");automatic.setTextColor(Color.WHITE);automatic.setChecked(QwenFiles.automatic(this));page.addView(automatic);
+        automatic=new CheckBox(this);automatic.setText("Qwen automatique · préparer 5 min avant, sans voix Android");style(automatic);automatic.setChecked(QwenFiles.automatic(this));page.addView(automatic);
         automatic.setOnCheckedChangeListener((b,v)->{getSharedPreferences("qwen",0).edit().putBoolean("automatic",v).apply();if(v)enabled.setChecked(true);});
         status=text(page,"",17);
         text(page,"En mode automatique, Qwen prépare les prochains récits et toutes les introductions sur ce téléphone. L’avance visée commence à 5 minutes et augmente selon le temps de calcul mesuré, jusqu’à 30 minutes. Les huit fragments d’introduction sont générés une fois par voix : le premier démarrage peut donc être long. Le côté et la distance sont choisis au moment de la lecture. Un seul calcul à la fois, sans bloquer le GPS. Un récit prêt trop tard est ignoré ; il n’y a pas de voix Android en secours dans ce mode. Sans mode automatique, les récits prêts peuvent encore être lus avec les introductions et le secours Android.",15);

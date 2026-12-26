@@ -30,6 +30,7 @@ public final class SimulationPlaylist {
     }
     public NarrationLogic.Poi peek(){return entries.isEmpty()?null:entries.get(0).place;}
     public void advance(){if(!entries.isEmpty()){playedProgress=entries.get(0).progress;entries.remove(0);}}
+    public void remove(long id){entries.removeIf(e->e.place.id==id);}
     public int size(){return entries.size();}
     private double progress(double lat,double lon) {
         double best=Double.POSITIVE_INFINITY,result=0,done=0;

@@ -5,7 +5,6 @@ import android.app.Activity;
 import android.app.AlertDialog;
 import android.content.Intent;
 import android.content.pm.PackageManager;
-import android.graphics.Color;
 import android.location.Address;
 import android.location.Geocoder;
 import android.net.Uri;
@@ -18,7 +17,6 @@ import android.widget.Button;
 import android.widget.CheckBox;
 import android.widget.EditText;
 import android.widget.LinearLayout;
-import android.widget.ScrollView;
 import android.widget.TextView;
 import java.io.IOException;
 import java.text.DateFormat;
@@ -39,26 +37,24 @@ public final class TripActivity extends Activity {
     private final Handler main=new Handler(Looper.getMainLooper());
     private final ExecutorService worker=Executors.newSingleThreadExecutor();
     private final Runnable tick=new Runnable(){public void run(){render();main.postDelayed(this,1000);}};
-    private int dp(int n){return Math.round(n*getResources().getDisplayMetrics().density);}
-    private TextView label(LinearLayout parent,String text,int size) {
-        TextView v=new TextView(this);v.setText(text);v.setTextColor(Color.WHITE);v.setTextSize(size);v.setPadding(0,dp(8),0,dp(8));parent.addView(v);return v;
-    }
-    private Button button(LinearLayout parent,String text){Button b=new Button(this);b.setText(text);b.setAllCaps(false);b.setTextSize(18);b.setMinHeight(dp(56));parent.addView(b,new LinearLayout.LayoutParams(-1,-2));return b;}
+    private Ui ui;
+    private TextView label(LinearLayout page,String text,int size) { return ui.label(page,text,size); }
+    private Button button(LinearLayout page,String text) { return ui.action(page,text); }
     private EditText field(LinearLayout parent,String hint,int id) {
-        EditText v=new EditText(this);v.setId(id);v.setHint(hint);v.setTextColor(Color.WHITE);v.setHintTextColor(Color.LTGRAY);
-        v.setTextSize(18);v.setSingleLine();v.setInputType(InputType.TYPE_CLASS_TEXT|InputType.TYPE_TEXT_FLAG_CAP_WORDS);parent.addView(v);return v;
+        EditText v=new EditText(this);v.setId(id);v.setHint(hint);v.setTypeface(ui.body);v.setTextColor(ui.text);v.setHintTextColor(ui.muted);v.setMinHeight(ui.dp(52));
+        v.setTextSize(18);v.setSingleLine();v.setInputType(InputType.TYPE_CLASS_TEXT|InputType.TYPE_TEXT_FLAG_CAP_WORDS);parent.addView(v,ui.wide(8));return v;
     }
+    private void style(CheckBox box) {box.setTypeface(ui.body);box.setTextSize(16);box.setTextColor(ui.text);box.setMinHeight(ui.dp(48));}
     @Override public void onCreate(Bundle state) {
-        super.onCreate(state);
-        LinearLayout page=new LinearLayout(this);page.setOrientation(LinearLayout.VERTICAL);page.setPadding(dp(20),dp(20),dp(20),dp(20));page.setBackgroundColor(Color.rgb(18,22,28));
-        ScrollView scroll=new ScrollView(this);scroll.addView(page);setContentView(scroll);
+        Ui.theme(this);super.onCreate(state);ui=new Ui(this);
+        LinearLayout page=ui.page(this);
         label(page,"Préparer mon trajet",28);
         label(page,"Téléchargez les récits avant de partir. Un trajet enregistré à la fois, jusqu’à 1 500 km.",16);
         from=field(page,"Départ : ville, pays",R.id.trip_from);to=field(page,"Destination : ville, pays",R.id.trip_to);
         if(state==null){from.setText("Paris, France");to.setText("Lille, France");}
         via=field(page,"Étapes facultatives, séparées par ;",R.id.trip_via);
         label(page,"Jusqu’à 6 étapes : villes ou coordonnées latitude,longitude. Une étape en ville peut imposer un détour dans son centre.",14);
-        pilot=new CheckBox(this);pilot.setId(R.id.trip_pilot);pilot.setText("Parcours pilote Morillon → Sainte-Hermine, par la N145 et la D942");pilot.setTextColor(Color.WHITE);page.addView(pilot);
+        pilot=new CheckBox(this);pilot.setId(R.id.trip_pilot);pilot.setText("Parcours pilote Morillon → Sainte-Hermine, par la N145 et la D942");style(pilot);page.addView(pilot);
         pilot.setOnCheckedChangeListener((b,v)->{if(v){from.setText("Morillon, France");to.setText("Sainte-Hermine, France");via.setText("");}render();});
         label(page,"Le parcours pilote impose deux passages sur des routes près de Guéret et du Dorat, sans imposer leurs centres-villes. Le calcul reste celui d’OSRM : ce n’est pas une importation du tracé ni du trafic Google Maps.",14);
         prepare=button(page,"Chercher et préparer le trajet");prepare.setOnClickListener(v->{
@@ -68,9 +64,9 @@ public final class TripActivity extends Activity {
             else resolve();
         });
         progress=label(page,"",16);summary=label(page,"",19);
-        enabled=new CheckBox(this);enabled.setText("Utiliser les récits de ce trajet pendant la visite");enabled.setTextColor(Color.WHITE);page.addView(enabled);
+        enabled=new CheckBox(this);enabled.setText("Utiliser les récits de ce trajet pendant la visite");style(enabled);page.addView(enabled);
         enabled.setOnCheckedChangeListener((b,v)->{if(!rendering)TripStore.setEnabled(this,v);});
-        offline=new CheckBox(this);offline.setText("Hors ligne uniquement : aucune recherche pendant la visite");offline.setTextColor(Color.WHITE);page.addView(offline);
+        offline=new CheckBox(this);offline.setText("Hors ligne uniquement : aucune recherche pendant la visite");style(offline);page.addView(offline);
         offline.setOnCheckedChangeListener((b,v)->{if(!rendering)TripStore.setOfflineOnly(this,v);});
         label(page,"Sans ce dernier choix, les récits téléchargés sont utilisés et la recherche en ligne complète les lieux. Pour écouter sans réseau, installez aussi une voix française hors ligne dans Android.",15);
         browse=button(page,"Voir les récits téléchargés");browse.setOnClickListener(v->showPlaces());
