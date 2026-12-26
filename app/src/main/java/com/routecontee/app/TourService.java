@@ -818,7 +818,7 @@ public class TourService extends Service implements LocationListener {
             default:return false;
         }
     }
-    private void pauseTour() {
+    private void pauseTour() {android.util.Log.i("RC","pauseTour "+" en cours "+currentUtterance);
         if(userPaused)return;
         boolean silent=held();
         userPaused=true;focusHeld=false;
@@ -826,7 +826,7 @@ public class TourService extends Service implements LocationListener {
         abandonFocus();
         setStatus("⏸ En pause. Appuyez sur « Reprendre » pour continuer.");
     }
-    private void resumeTour() {
+    private void resumeTour() {android.util.Log.i("RC","resumeTour "+" en cours "+currentUtterance);
         if(!held())return;
         if(currentUtterance==null){userPaused=false;setStatus("En route… à l'écoute du prochain lieu.");tryNarrate(lastLocation);return;}
         if(!obtainFocus())return;
@@ -841,7 +841,7 @@ public class TourService extends Service implements LocationListener {
         narrate(nowPoi,replay);
         replaying=false;
     }
-    private void skipStory() {
+    private void skipStory() {android.util.Log.i("RC","skipStory "+" en cours "+currentUtterance);
         if(currentUtterance==null)return;
         userPaused=false;
         String id=currentUtterance;
@@ -1074,7 +1074,7 @@ public class TourService extends Service implements LocationListener {
         pendingBody = null; pendingQwen = null;
         if (body != null) speakNow(body, id + "-android"); else speechFinished(id, false);
     }
-    private void speechFinished(String id, boolean completed) {
+    private void speechFinished(String id, boolean completed) {android.util.Log.i("RC","speechFinished "+id+completed+" en cours "+currentUtterance);
         if (!alive || id == null || !id.equals(currentUtterance)) return; // rappel en double ou périmé
         if(completed && afterMusic!=null) {
             Runnable voice=afterMusic;
@@ -1107,7 +1107,7 @@ public class TourService extends Service implements LocationListener {
     }
 
     /** Appel entrant, autre application qui prend le son… */
-    private void onAudioFocusChange(int change) {
+    private void onAudioFocusChange(int change) {android.util.Log.i("RC","onAudioFocusChange "+change+" en cours "+currentUtterance);
         if (!alive || currentUtterance == null) return;
         switch (change) {
             case AudioManager.AUDIOFOCUS_LOSS_TRANSIENT:
