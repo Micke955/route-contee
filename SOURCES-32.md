@@ -1,0 +1,26 @@
+# Sources, Gers
+
+Récits écrits à partir d'articles de Wikipédia (textes sous licence CC BY-SA 4.0, https://creativecommons.org/licenses/by-sa/4.0/deed.fr), partagés sous la même licence.
+
+- La forêt sculptée : https://fr.wikipedia.org/?curid=211392 (Cathédrale Sainte-Marie d'Auch)
+- Trois cent soixante-treize marches : https://fr.wikipedia.org/?curid=115958 (Auch)
+- Le vrai d'Artagnan : https://fr.wikipedia.org/?curid=46822 (D'Artagnan)
+- La ville qu'on photographie : https://fr.wikipedia.org/?curid=91251 (Condom (Gers))
+- Les quarante vertus : https://fr.wikipedia.org/?curid=128134 (Armagnac (eau-de-vie))
+- La ville de poche : https://fr.wikipedia.org/?curid=248004 (Larressingle)
+- Le village rond : https://fr.wikipedia.org/?curid=415440 (Fourcès)
+- Le teinturier et l'empereur : https://fr.wikipedia.org/?curid=45946 (Jean Lannes)
+- Les chats d'Angéline : https://fr.wikipedia.org/?curid=390151 (La Romieu)
+- La dame à la bêche : https://fr.wikipedia.org/?curid=1482094 (Villa gallo-romaine de Séviac)
+- Le cloître qui a failli prendre le bateau : https://fr.wikipedia.org/?curid=252684 (Abbaye de Flaran)
+- La trompette au milieu du maïs : https://fr.wikipedia.org/?curid=256174 (Jazz in Marciac)
+- Les sacs de Libo : https://fr.wikipedia.org/?curid=7594705 (Trésor d'Eauze)
+- La forteresse imaginaire : https://fr.wikipedia.org/?curid=416267 (Simorre)
+- Le château en attente : https://fr.wikipedia.org/?curid=415545 (Lavardens)
+- L'été de Pétrarque : https://fr.wikipedia.org/?curid=63569 (Lombez)
+- Le clocher qui se retourne : https://fr.wikipedia.org/?curid=415328 (Barran)
+- Le bois de Meilhan : https://fr.wikipedia.org/?curid=12112319 (Maquis de Meilhan)
+- Les cloches de la Bastille : https://fr.wikipedia.org/?curid=354697 (L'Isle-Jourdain (Gers))
+- La tour sans porte : https://fr.wikipedia.org/?curid=415356 (Biran (Gers))
+- Le pont des politesses : https://fr.wikipedia.org/?curid=416123 (Pavie (Gers))
+- Les fermiers des étoiles : https://fr.wikipedia.org/?curid=635772 (Fleurance)
