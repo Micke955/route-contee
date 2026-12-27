@@ -5,7 +5,7 @@ on:
     paths: ['bibliotheque/a-enregistrer.txt']
 permissions:
   contents: write
-concurrency: { group: bibliotheque, cancel-in-progress: false }
+# Plusieurs départements peuvent être en file : la limite de machines de GitHub les fait passer l'un après l'autre.
 # a-enregistrer.txt : « code nom » du département à enregistrer.
 jobs:
   voix:
@@ -61,7 +61,12 @@ jobs:
               v,i=d.raw_decode(t,i);o+=v
           import subprocess as sp;ids={x['id'] for x in o};v=sp.run(['git','show','FETCH_HEAD:rapport-$DEP.json'],capture_output=True,text=True).stdout;o+=[x for x in json.loads(v or '[]') if x['id'] not in ids]
           json.dump(o,open('sortie/rapport-'+'$DEP'+'.json','w'),ensure_ascii=False,indent=0)"
-          cp -r sortie /tmp/sortie
-          git fetch -q origin bibliotheque && git checkout -q -B bibliotheque FETCH_HEAD || { git checkout -q --orphan bibliotheque; git rm -rfq .; }
-          cp /tmp/sortie/* . && git add -f $(ls /tmp/sortie)
-          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -qm "Récits : $NOM" && git push -q origin bibliotheque
+          cp -r sortie /tmp/sortie; grep "^$DEP$(printf '\t')" sortie/departements.tsv > /tmp/ligne; rm /tmp/sortie/departements.tsv
+          # Deux départements peuvent finir en même temps : on repart de la dernière version à chaque essai.
+          for i in 1 2 3 4 5 6 7 8; do
+            git fetch -q origin bibliotheque && git checkout -q -f -B bibliotheque FETCH_HEAD
+            cp /tmp/sortie/* .; { grep -v "^$DEP$(printf '\t')" departements.tsv; cat /tmp/ligne; } | sort > /tmp/d && cp /tmp/d departements.tsv
+            git add -f $(ls /tmp/sortie) departements.tsv
+            git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -qm "Récits : $NOM" && git push -q origin bibliotheque && exit 0
+            sleep $((RANDOM % 20 + 5))
+          done; exit 1
