@@ -1,0 +1,26 @@
+# Sources, Orne
+
+Récits écrits à partir d'articles de Wikipédia (textes sous licence CC BY-SA 4.0, https://creativecommons.org/licenses/by-sa/4.0/deed.fr), partagés sous la même licence.
+
+- Sept heures pour un timbre : https://fr.wikipedia.org/?curid=383676 (Dentelle d'Alençon)
+- Le Versailles du cheval : https://fr.wikipedia.org/?curid=1358818 (Haras national du Pin)
+- Le fromage du docteur Knirim : https://fr.wikipedia.org/?curid=48778 (Marie Harel)
+- La colline en forme de massue : https://fr.wikipedia.org/?curid=3741609 (Mémorial de Coudehard-Montormel)
+- Une heure de malheur : https://fr.wikipedia.org/?curid=38275 (Domfront (Orne))
+- Le cheval qui rajeunit : https://fr.wikipedia.org/?curid=383184 (Bagnoles-de-l'Orne)
+- La biche de Carrouges : https://fr.wikipedia.org/?curid=2167129 (Château de Carrouges)
+- Les têtes sur le mur : https://fr.wikipedia.org/?curid=3695691 (Saint-Céneri-le-Gérei)
+- Le char dans le carrefour : https://fr.wikipedia.org/?curid=176676 (Forêt d'Écouves)
+- Une cathédrale qui a froid aux pieds : https://fr.wikipedia.org/?curid=32752 (Sées)
+- La confrérie du boudin : https://fr.wikipedia.org/?curid=493739 (Mortagne-au-Perche)
+- Les cousins du Québec : https://fr.wikipedia.org/?curid=99115 (Tourouvre)
+- Le géant qui a fait l'Amérique : https://fr.wikipedia.org/?curid=115133 (Percheron)
+- L'homme qui aimait trop : https://fr.wikipedia.org/?curid=2682339 (Abbaye Notre-Dame de la Trappe)
+- Le jour où il a plu des pierres : https://fr.wikipedia.org/?curid=6505750 (Météorite de L'Aigle)
+- La grand-mère qui venait du froid : https://fr.wikipedia.org/?curid=118142 (Comtesse de Ségur)
+- L'homme dans votre crayon : https://fr.wikipedia.org/?curid=371205 (Nicolas-Jacques Conté)
+- La dame aux camélias : https://fr.wikipedia.org/?curid=961667 (Marie Duplessis)
+- La revanche des Anglais : https://fr.wikipedia.org/?curid=22473 (Bataille de Tinchebray)
+- Le Tigre au bord de la route : https://fr.wikipedia.org/?curid=95725 (Vimoutiers)
+- Le profil dans la falaise : https://fr.wikipedia.org/?curid=1175382 (Roche d'Oëtre)
+- Le moine qui se souvenait de tout : https://fr.wikipedia.org/?curid=25413 (Orderic Vital)
