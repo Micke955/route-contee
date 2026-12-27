@@ -8,7 +8,7 @@ for b in pathlib.Path(f"bibliotheque/recits-{dep}.txt").read_text(encoding="utf-
     if not f.exists(): print("sans audio", titre); continue
     s = round(float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", str(f)], capture_output=True, text=True).stdout))
     l = lieux[ident]; lignes.append((l["lat"], l["lon"], "\t".join([ident, f"{l['lat']:.5f}", f"{l['lon']:.5f}", str(s), titre, " ".join(corps.split())])))
-    sources.append(f"- {titre} : https://fr.wikipedia.org/?curid={ident} ({l['article']})")
+    sources.append(f"- {titre} : {'https://fr.wikipedia.org/wiki/' + l['article'].replace(' ', '_') if ident.startswith('9000000') else 'https://fr.wikipedia.org/?curid=' + ident} ({l['article']})")
 out = pathlib.Path("sortie"); out.mkdir(exist_ok=True)
 (out / f"{dep}.tsv").write_text("\n".join(x[2] for x in lignes) + "\n", encoding="utf-8")
 (out / f"SOURCES-{dep}.md").write_text("\n".join(sources) + "\n", encoding="utf-8")
