@@ -1,0 +1,25 @@
+# Sources, Tarn-et-Garonne
+
+Récits écrits à partir d'articles de Wikipédia (textes sous licence CC BY-SA 4.0, https://creativecommons.org/licenses/by-sa/4.0/deed.fr), partagés sous la même licence.
+
+- Le violon d'Ingres : https://fr.wikipedia.org/?curid=18243 (Jean-Auguste-Dominique Ingres)
+- Madame est au premier étage : https://fr.wikipedia.org/?curid=18377 (Musée Ingres-Bourdelle)
+- La femme et l'échafaud : https://fr.wikipedia.org/?curid=125373 (Olympe de Gouges)
+- Les quatre cents coups : https://fr.wikipedia.org/?curid=899438 (Siège de Montauban)
+- La lettre à bicyclette : https://fr.wikipedia.org/?curid=15635446 (Marie-Rose Gineste)
+- Le président sans pays : https://fr.wikipedia.org/?curid=366620 (Manuel Azaña)
+- Le cloître et la locomotive : https://fr.wikipedia.org/?curid=176215 (Abbaye Saint-Pierre de Moissac)
+- La nuit de l'eau : https://fr.wikipedia.org/?curid=203679 (Moissac)
+- Le village des plumes : https://fr.wikipedia.org/?curid=196976 (Auvillar)
+- La plus vieille mairie : https://fr.wikipedia.org/?curid=427764 (Saint-Antonin-Noble-Val)
+- Le cercle de Néandertal : https://fr.wikipedia.org/?curid=981831 (Grotte de Bruniquel)
+- Le château du film : https://fr.wikipedia.org/?curid=145004 (Le Vieux Fusil)
+- La paille et la guinguette : https://fr.wikipedia.org/?curid=553781 (Septfonds)
+- Le camp de Judes : https://fr.wikipedia.org/?curid=2942814 (Camp de Septfonds)
+- Le peintre qui a dit non : https://fr.wikipedia.org/?curid=3965966 (Marcel-Lenoir)
+- Le menteur qui fonda Détroit : https://fr.wikipedia.org/?curid=29468 (Antoine de Lamothe-Cadillac)
+- La marge trop petite : https://fr.wikipedia.org/?curid=7067 (Pierre de Fermat)
+- L'ascenseur à bateaux : https://fr.wikipedia.org/?curid=235368 (Pente d'eau de Montech)
+- Les amoureux de l'abbaye : https://fr.wikipedia.org/?curid=3700524 (Abbaye de Beaulieu-en-Rouergue)
+- La marmite de Gandillonne : https://fr.wikipedia.org/?curid=387366 (Lauzerte)
+- L'ascenseur à poissons : https://fr.wikipedia.org/?curid=832200 (Centrale nucléaire de Golfech)
