@@ -13,7 +13,7 @@ jobs:
       # Une ligne par département : « 85 » recense, « 85 123 456 » ne lit que ces articles.
       - run: |
           while read -r d ids; do [ -n "$d" ] || continue
-            if [ -n "$ids" ]; then python3 bibliotheque/articles.py $d 0 $ids; else python3 bibliotheque/choisir.py $d 1000 && python3 bibliotheque/articles.py $d 170; fi
+            if [ -n "$ids" ]; then python3 bibliotheque/articles.py $d 0 $ids; else python3 bibliotheque/choisir.py $d 1000 && python3 bibliotheque/articles.py $d 60; fi
           done < bibliotheque/demande.txt
       - run: |
           mkdir /tmp/s && cp *.json /tmp/s; git checkout -q --orphan bibliotheque-choix && git rm -rfq . && cp /tmp/s/*.json . && git add -f *.json
