@@ -59,11 +59,6 @@
 "lon": 4.6469,
 "article": "Sainte-Croix-en-Jarez"
 },
-"372583": {
-"lat": 45.5364,
-"lon": 4.5589,
-"article": "Aqueduc du Gier"
-},
 "99330": {
 "lat": 45.63944444,
 "lon": 4.3925,
@@ -83,5 +78,10 @@
 "lat": 45.412242,
 "lon": 4.443185,
 "article": "Rochetaillée (Loire)"
+},
+"900000017": {
+"lat": 45.5364,
+"lon": 4.5589,
+"article": "Chagnon (Loire)"
 }
 }
