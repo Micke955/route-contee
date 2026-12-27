@@ -1,0 +1,28 @@
+# Sources, Seine-et-Marne
+
+Récits écrits à partir d'articles de Wikipédia (textes sous licence CC BY-SA 4.0, https://creativecommons.org/licenses/by-sa/4.0/deed.fr), partagés sous la même licence.
+
+- L'escalier des adieux : https://fr.wikipedia.org/?curid=706 (Château de Fontainebleau)
+- L'homme qui a donné un sens à la forêt : https://fr.wikipedia.org/?curid=1675643 (Claude-François Denecourt)
+- La soupe contre un tableau : https://fr.wikipedia.org/?curid=4125283 (Musée des Peintres de Barbizon)
+- La fête du dix-sept août : https://fr.wikipedia.org/?curid=117003 (Château de Vaux-le-Vicomte)
+- La rose et les marchands : https://fr.wikipedia.org/?curid=19490 (Provins)
+- Le roi des fromages : https://fr.wikipedia.org/?curid=19493 (Meaux)
+- Six cents taxis rouges : https://fr.wikipedia.org/?curid=827440 (Taxis de la Marne)
+- La souris et les betteraves : https://fr.wikipedia.org/?curid=19496 (Marne-la-Vallée)
+- L'Anglais qui n'était pas français : https://fr.wikipedia.org/?curid=2833693 (Moret-sur-Loing)
+- La religieuse inconnue : https://fr.wikipedia.org/?curid=2816857 (Louise Marie Thérèse)
+- L'usine en chocolat : https://fr.wikipedia.org/?curid=306071 (Menier (entreprise))
+- Bismarck chez Rothschild : https://fr.wikipedia.org/wiki/Château_de_Ferrières_(Seine-et-Marne) (Château de Ferrières (Seine-et-Marne))
+- Les deux doigts de Django : https://fr.wikipedia.org/?curid=188491 (Samois-sur-Seine)
+- Le prince des mots croisés : https://fr.wikipedia.org/?curid=2735 (Stéphane Mallarmé)
+- La dame aux lions : https://fr.wikipedia.org/?curid=321668 (Rosa Bonheur)
+- Du raisin frais en mai : https://fr.wikipedia.org/?curid=188529 (Thomery)
+- Le trou dans le crâne : https://fr.wikipedia.org/?curid=909203 (Assassinat de Jean sans Peur)
+- Les filles d'Agilbert : https://fr.wikipedia.org/?curid=9333325 (Cryptes de Jouarre)
+- L'église qui guérissait les fous : https://fr.wikipedia.org/?curid=188257 (Larchant)
+- Six points : https://fr.wikipedia.org/?curid=79470 (Louis Braille)
+- Le pont de tout le monde : https://fr.wikipedia.org/?curid=150152 (Grez-sur-Loing)
+- La maison des derniers actes : https://fr.wikipedia.org/?curid=189877 (Couilly-Pont-aux-Dames)
+- La noce et la nuit : https://fr.wikipedia.org/?curid=828538 (Château de Blandy-les-Tours)
+- L'homme du quai des brumes : https://fr.wikipedia.org/?curid=194089 (Saint-Cyr-sur-Morin)
