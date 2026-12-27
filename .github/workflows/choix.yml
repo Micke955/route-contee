@@ -12,7 +12,7 @@ jobs:
       - run: mkdir -p classes && javac -encoding UTF-8 -d classes bibliotheque/NarrationLogic.java bibliotheque/Trier.java
       # Une ligne par département : « 85 » recense, « 85 123 456 » ne lit que ces articles.
       - run: |
-          while read -r d ids; do
+          while read -r d ids; do [ -n "$d" ] || continue
             if [ -n "$ids" ]; then python3 bibliotheque/articles.py $d 0 $ids; else python3 bibliotheque/choisir.py $d 1000 && python3 bibliotheque/articles.py $d 170; fi
           done < bibliotheque/demande.txt
       - run: |

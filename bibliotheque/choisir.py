@@ -2,14 +2,14 @@
 import json, math, re, subprocess, sys, time, urllib.parse, urllib.request
 dep, maxi = sys.argv[1], int(sys.argv[2])
 def lire(url):
-    for i in range(6):
+    for i in range(25):
         try:
             r = urllib.request.Request(url, headers={"User-Agent": "RouteContee/1.0 (https://github.com/Micke955/route-contee)"})
             d = json.load(urllib.request.urlopen(r, timeout=60))
             if isinstance(d, dict) and "error" in d: raise IOError(d["error"].get("code"))
             return d
         except Exception as e:
-            print("nouvel essai", e, file=sys.stderr); time.sleep(4 * (i + 1))
+            print("nouvel essai", e, file=sys.stderr); time.sleep(min(30, 4 * (i + 1)))
     raise SystemExit("échec " + url)
 geo = lire(f"https://geo.api.gouv.fr/departements/{dep}/communes?fields=nom,contour&format=geojson&geometry=contour")
 polys = []
@@ -36,7 +36,7 @@ while lat < y1 + .1:
         for g in d["query"]["geosearch"]:
             c = dedans(g["lat"], g["lon"])
             if c: pages[g["pageid"]] = dict(id=g["pageid"], titre=g["title"], lat=g["lat"], lon=g["lon"], commune=c)
-        lon += pas / (111.2 * math.cos(math.radians(lat))); time.sleep(.1)
+        lon += pas / (111.2 * math.cos(math.radians(lat))); time.sleep(1)
     lat += pas / 111.2
 print(len(pages), "articles géolocalisés", file=sys.stderr)
 ids = list(pages)
@@ -51,7 +51,7 @@ for i in range(0, len(ids), 20):
             if "pageviews" in p: q["vues"] = sum(v or 0 for v in p["pageviews"].values())
         if "continue" not in d: break
         suite = "".join("&" + k + "=" + urllib.parse.quote(str(v)) for k, v in d["continue"].items())
-    time.sleep(.1)
+    time.sleep(1)
 liste = [p for p in pages.values() if p.get("texte") and p.get("longueur")]
 r = subprocess.run(["java", "-Dfile.encoding=UTF-8", "-cp", "classes", "com.routecontee.app.Trier"], input="".join(f"{p['titre']}\t{p['longueur']}\t{p['texte']}\n" for p in liste), capture_output=True, text=True, check=True).stdout.rstrip("\n").split("\n")
 garde = []
