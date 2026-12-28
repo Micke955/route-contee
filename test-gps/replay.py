@@ -31,6 +31,7 @@ def geo(lon,lat,speed):
     if "OK" not in x: raise RuntimeError(x)
 def meters(a,b):
     return math.hypot((a[0]-b[0])*111195*math.cos(math.radians((a[1]+b[1])/2)),(a[1]-b[1])*111195)
+# Route de test OSRM, données cartographiques © contributeurs OpenStreetMap (ODbL).
 coords=json.load(open("test-gps/route.json"))["routes"][0]["geometry"]["coordinates"]
 cum=[0.]
 for a,b in zip(coords,coords[1:]):cum.append(cum[-1]+meters(a,b))
@@ -82,12 +83,12 @@ for i in range(500):
     if i%10==0:
         print(f"GPS t={t}s distance={d/1000:.2f}km position={point(d)}",flush=True)
         session(t)
-    if i in (20,60,120,200,239):
+    if i in (20,60,160,200,239,280):
         if not sleeping:
             snap(f"route-{t:04d}");shot(f"route-{t:04d}")
-    if i==90:
+    if i==235:
         adb("shell","input","keyevent","KEYCODE_SLEEP");sleeping=True
-    if i==150:
+    if i==275:
         adb("shell","input","keyevent","KEYCODE_WAKEUP");adb("shell","wm","dismiss-keyguard");sleeping=False
     if d>=cum[-1]:
         geo(*coords[-1],0)
