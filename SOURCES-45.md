@@ -1,0 +1,26 @@
+# Sources, Loiret
+
+Récits écrits à partir d'articles de Wikipédia (textes sous licence CC BY-SA 4.0, https://creativecommons.org/licenses/by-sa/4.0/deed.fr), partagés sous la même licence.
+
+- Huit jours en mai : https://fr.wikipedia.org/?curid=7989 (Orléans)
+- La rumeur : https://fr.wikipedia.org/?curid=392292 (Rumeur d'Orléans)
+- Le saint que l'on a volé aux Italiens : https://fr.wikipedia.org/?curid=598593 (Abbaye de Saint-Benoît-sur-Loire)
+- La mosaïque sous le plâtre : https://fr.wikipedia.org/?curid=129920 (Germigny-des-Prés)
+- Le ministre qui comptait : https://fr.wikipedia.org/?curid=264928 (Château de Sully-sur-Loire)
+- Les murs de l'usine aux assiettes : https://fr.wikipedia.org/?curid=55529 (Gien)
+- Le pont où passent les bateaux : https://fr.wikipedia.org/?curid=214535 (Pont-canal de Briare)
+- La praline et les révolutionnaires : https://fr.wikipedia.org/?curid=55382 (Montargis)
+- Les lettres jetées du train : https://fr.wikipedia.org/?curid=916722 (Camp de Pithiviers)
+- Le gâteau qui venait du pâté : https://fr.wikipedia.org/?curid=55518 (Pithiviers)
+- Le poète dans le trou : https://fr.wikipedia.org/?curid=6233843 (Château de Meung-sur-Loire)
+- Le pont du diable et le chat : https://fr.wikipedia.org/?curid=56165 (Beaugency)
+- Le roi au petit chapeau : https://fr.wikipedia.org/?curid=4230033 (Basilique Notre-Dame de Cléry)
+- Les archers et le cerf : https://fr.wikipedia.org/?curid=583689 (Patay)
+- La ville de la rose : https://fr.wikipedia.org/?curid=55786 (Lorris)
+- L'amiral : https://fr.wikipedia.org/?curid=1502722 (Châtillon-Coligny)
+- L'homme de la forêt et de la guerre : https://fr.wikipedia.org/?curid=300566 (Saint-Denis-de-l'Hôtel)
+- Le train qui ne touchait pas terre : https://fr.wikipedia.org/?curid=67820 (Aérotrain)
+- Le fleuve qui sort du gazon : https://fr.wikipedia.org/?curid=995868 (Parc floral de la Source)
+- Les cuisines qui sentent le beurre : https://fr.wikipedia.org/?curid=3803769 (Château de La Ferté-Saint-Aubin)
+- Les parfums du roi : https://fr.wikipedia.org/?curid=1068232 (Château de Chamerolles)
+- Le poisson de la comtesse : https://fr.wikipedia.org/?curid=9925118 (Château de La Bussière)
