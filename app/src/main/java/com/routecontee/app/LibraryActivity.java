@@ -148,7 +148,11 @@ public final class LibraryActivity extends Activity {
         hero.addView(copy, ui.box(0, -2, 1, 0, 0, 12, 0)); hero.addView(ui.illustration(Illustration.forDepartment(c.code), 22), ui.box(120, 144, 0, 0, 0, 0, 0)); page.addView(hero, ui.wide(0));
         if (d == null) { page.addView(ui.note("Ce département figure dans le catalogue. Ses enregistrements ne sont pas encore annoncés dans la bibliothèque publiée.", 15), ui.wide(20)); return; }
         List<Library.Story> stories = contents.get(open);
-        if (stories == null) { page.addView(ui.note("Chargement des récits…", 15), ui.wide(16)); return; }
+        if (stories == null || stories.isEmpty()) {
+            page.addView(ui.note(stories == null ? "Chargement des récits…" : "La liste des récits n’est pas encore disponible sur ce téléphone. Connectez-vous pour la récupérer.", 15), ui.wide(16));
+            if (stories != null) { Button retry = ui.secondary("Réessayer"); retry.setOnClickListener(v -> load(true)); page.addView(retry, ui.wide(12)); }
+            return;
+        }
         int ready = counts.getOrDefault(open, 0);
         downloadButton = ui.primary(ready >= stories.size() ? "Département téléchargé" : busy && downloadCode.equals(open) ? "Téléchargement en cours…" : ready > 0 ? "Reprendre le téléchargement" : "Tout télécharger");
         downloadButton.setEnabled(!busy && ready < stories.size()); downloadButton.setOnClickListener(v -> download(stories)); page.addView(downloadButton, ui.wide(16));
@@ -191,13 +195,14 @@ public final class LibraryActivity extends Activity {
     }
     private void load(boolean fresh) {
         int request = ++loadGeneration;
+        final String requestedDepartment = open;
         worker.execute(() -> {
             try {
                 List<Library.Department> departments = Library.departments(this, fresh);
                 Map<String, Library.Department> next = new HashMap<>(); Map<String, List<Library.Story>> lists = new HashMap<>(); Map<String, Integer> totals = new HashMap<>();
                 for (Library.Department d : departments) {
                     if (Thread.currentThread().isInterrupted()) return;
-                    next.put(d.code, d); List<Library.Story> stories = Library.stories(this, d.code, false); lists.put(d.code, stories);
+                    next.put(d.code, d); List<Library.Story> stories = Library.stories(this, d.code, fresh && d.code.equals(requestedDepartment)); lists.put(d.code, stories);
                     int n = 0; for (Library.Story s : stories) if (Library.ready(this, s)) n++; totals.put(d.code, n);
                 }
                 main.post(() -> { if (isDestroyed() || request != loadGeneration) return; published.clear(); published.putAll(next); contents.putAll(lists); counts.putAll(totals); render(); });
