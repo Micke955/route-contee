@@ -1,0 +1,27 @@
+# Sources, Côte-d'Or
+
+Récits écrits à partir d'articles de Wikipédia (textes sous licence CC BY-SA 4.0, https://creativecommons.org/licenses/by-sa/4.0/deed.fr), partagés sous la même licence.
+
+- Les ducs plus riches que le roi : https://fr.wikipedia.org/?curid=998063 (Palais des ducs et des états de Bourgogne)
+- La chouette que l'on caresse : https://fr.wikipedia.org/?curid=1918775 (Église Notre-Dame de Dijon)
+- Le nez qui monte : https://fr.wikipedia.org/?curid=3686169 (Moutarde de Dijon)
+- Le puits sans eau : https://fr.wikipedia.org/?curid=1050480 (Chartreuse de Champmol)
+- L'hôtel-Dieu des pauvres : https://fr.wikipedia.org/?curid=354515 (Hospices de Beaune)
+- L'homme qui arrêtait les chevaux : https://fr.wikipedia.org/?curid=134025 (Beaune)
+- Les moines et le grand mur : https://fr.wikipedia.org/?curid=1055661 (Château du Clos de Vougeot)
+- Un hectare huit cents : https://fr.wikipedia.org/?curid=455801 (Romanée-conti)
+- Les moines qui dormaient peu : https://fr.wikipedia.org/?curid=149968 (Abbaye de Cîteaux)
+- Une église de lumière et rien d'autre : https://fr.wikipedia.org/?curid=402088 (Abbaye de Fontenay)
+- Le roi des collines : https://fr.wikipedia.org/?curid=372671 (Alise-Sainte-Reine)
+- Un grain dans le sucre : https://fr.wikipedia.org/?curid=387251 (Flavigny-sur-Ozerain)
+- La tour fendue : https://fr.wikipedia.org/?curid=89229 (Semur-en-Auxois)
+- Le fromage interdit de train : https://fr.wikipedia.org/?curid=390805 (Époisses)
+- La vengeance d'un bavard : https://fr.wikipedia.org/?curid=747889 (Château de Bussy-Rabutin)
+- Le naturaliste en dentelles : https://fr.wikipedia.org/?curid=160637 (Montbard)
+- La dame de Vix : https://fr.wikipedia.org/?curid=371635 (Châtillon-sur-Seine)
+- Le bout de Paris en Bourgogne : https://fr.wikipedia.org/?curid=9149988 (Sources de la Seine)
+- L'ours et l'étoile : https://fr.wikipedia.org/?curid=4233303 (Saulieu)
+- Le tunnel de Pouilly : https://fr.wikipedia.org/?curid=141261 (Canal de Bourgogne)
+- La dame du poison : https://fr.wikipedia.org/?curid=386652 (Châteauneuf (Côte-d'Or))
+- Le petit lieutenant : https://fr.wikipedia.org/?curid=160626 (Auxonne)
+- Le film et la Paulée : https://fr.wikipedia.org/?curid=387647 (Meursault)
