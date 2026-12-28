@@ -9,7 +9,7 @@ import java.util.List;
 import java.util.Locale;
 import java.util.Map;
 
-/** Récits originaux de la simulation, embarqués dans l'application et lus dans l'ordre du fichier. */
+/** Récits originaux inclus, accessibles dans la bibliothèque sans trajet imposé. */
 public final class SimulationStories {
     public static final String ASSET = "recits-morillon-sainte-hermine.txt";
     /** Hors de la plage des identifiants Wikipédia. */
@@ -31,7 +31,7 @@ public final class SimulationStories {
         }
     }
 
-    /** Historique séparé : écouter la simulation ne supprime pas les récits du vrai trajet. */
+    /** Ancien identifiant conservé pour retrouver les récits dans l’historique. */
     public static long visitId(long id) { return id + 10_000_000_000L; }
 
     public static boolean isStory(long id) { return id >= FIRST_ID; }

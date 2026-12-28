@@ -55,6 +55,8 @@ public final class LibraryActivity extends Activity {
         open = state == null ? getIntent().getStringExtra("department") : state.getString("open", "");
         if (open == null) open = "";
         if (state != null) { tab = state.getString("tab", "carte"); selected = state.getString("selected", "18"); storyId = state.getLong("story", 0); }
+        if (state == null) storyId = getIntent().getLongExtra("story",0);
+        contents.put(Library.INCLUDED, Library.included(this));
         try {
             String[] lines = StoryBook.read(this, "departements-design.tsv").split("\n");
             for (int i = 1; i < lines.length; i++) { String[] p = lines[i].split("\t"); if (p.length >= 2) catalog.add(new Catalog(p[1], p[0])); }
@@ -88,7 +90,7 @@ public final class LibraryActivity extends Activity {
         root = ui.column(); root.setBackgroundColor(ui.back); ui.bars(this, ui.surface);
         LinearLayout header = ui.row(); header.setPadding(ui.dp(12), 0, ui.dp(12), 0);
         Button back = ui.quiet("‹ Retour"); back.setOnClickListener(v -> back()); header.addView(back);
-        TextView title = ui.heading(storyId != 0 ? "Le récit" : open.isEmpty() ? "Explorer la France" : "Le département", 25);
+        TextView title = ui.heading(storyId != 0 ? "Le récit" : open.isEmpty() ? "Explorer la France" : Library.INCLUDED.equals(open) ? "Récits inclus" : "Le département", 25);
         header.addView(title, ui.box(0, -2, 1, 8, 0, 0, 0));
         root.addView(header, ui.box(-1, -2, 0, 0, 4, 0, 4));
         page = ui.column(); page.setPadding(ui.dp(20), ui.dp(16), ui.dp(20), ui.dp(24));
@@ -118,6 +120,9 @@ public final class LibraryActivity extends Activity {
             b.setOnClickListener(v -> { tab = value; render(); }); tabs.addView(b, ui.box(0, -2, 1, value.equals("carte") ? 0 : 6, 0, 0, 0));
         }
         page.addView(tabs, ui.wide(16));
+        Button included = ui.secondary(contents.get(Library.INCLUDED).size()+" récits inclus · hors ligne");
+        included.setOnClickListener(v -> { stop(); open=Library.INCLUDED; storyId=0; message=""; render(); });
+        page.addView(included,ui.wide(10));
         if (tab.equals("carte")) {
             page.addView(new DepartmentMap(ui, selected, counts, code -> { selected = code; render(); }), ui.box(-1, 300, 0, 0, 12, 0, 0));
             page.addView(ui.note("Touchez un département. La liste propose les mêmes lieux.", 12), ui.wide(6));
@@ -142,6 +147,12 @@ public final class LibraryActivity extends Activity {
         row.setOnClickListener(v -> { stop(); open = c.code; storyId = 0; message = ""; render(); load(true); }); return row;
     }
     private void department() {
+        if (Library.INCLUDED.equals(open)) {
+            page.addView(ui.heading("Récits inclus",36));
+            page.addView(ui.note("Les enregistrements originaux, à écouter librement, même sans réseau.",15),ui.wide(8));
+            for (Library.Story s:contents.get(Library.INCLUDED)) storyRow(s);
+            return;
+        }
         Catalog c = info(open); Library.Department d = published.get(open);
         LinearLayout hero = ui.row(); LinearLayout copy = ui.column(); copy.addView(ui.note("DÉPARTEMENT " + c.code, 11)); copy.addView(ui.heading(c.name, 36), ui.wide(6));
         copy.addView(ui.note(d == null ? "Enregistrements à venir" : d.count + " récits à découvrir", 13), ui.wide(8));
@@ -161,20 +172,24 @@ public final class LibraryActivity extends Activity {
         page.addView(downloadProgress, ui.box(-1, 8, 0, 0, 12, 0, 0));
         downloadLabel = ui.note(ready + " / " + stories.size() + " récits prêts sur ce téléphone", 12); page.addView(downloadLabel, ui.wide(8));
         page.addView(ui.heading("Les récits", 28), ui.wide(24));
-        for (Library.Story s : stories) {
-            LinearLayout row = ui.row(); row.setPadding(ui.dp(8), ui.dp(12), ui.dp(8), ui.dp(12)); row.setMinimumHeight(ui.dp(72)); row.setBackground(ui.press(ui.shape(ui.surface, 16, ui.line), 16));
+        for (Library.Story s : stories) storyRow(s);
+    }
+    private void storyRow(Library.Story s) {
+        LinearLayout row = ui.row(); row.setPadding(ui.dp(8), ui.dp(12), ui.dp(8), ui.dp(12)); row.setMinimumHeight(ui.dp(72)); row.setBackground(ui.press(ui.shape(ui.surface, 16, ui.line), 16));
             row.addView(ui.photo(s.poi.title, 12, true), ui.box(62, 62, 0, 0, 0, 12, 0));
             LinearLayout body = ui.column(); body.addView(ui.strong(s.poi.title, 15));
-            body.addView(ui.note(StoryBook.length(s.seconds) + (Library.ready(this, s) ? " · Prêt hors ligne" : " · À télécharger") + (HistoryStore.isTold(this, s.poi.id) ? " · Écouté" : ""), 12));
+            body.addView(ui.note(StoryBook.length(s.seconds) + (Library.ready(this, s) ? " · Prêt hors ligne" : " · À télécharger") + (heard(s) ? " · Écouté" : ""), 12));
             row.addView(body, ui.box(0, -2, 1, 0, 0, 0, 0)); row.setFocusable(true);
             row.setOnClickListener(v -> { stop(); storyId = s.poi.id; render(); }); page.addView(row, ui.wide(8));
-        }
+    }
+    private boolean heard(Library.Story s) {
+        return HistoryStore.isTold(this,s.poi.id) || (s.included() && HistoryStore.isTold(this,SimulationStories.visitId(s.poi.id)));
     }
     private Library.Story selectedStory() { List<Library.Story> stories = contents.get(open); if (stories != null) for (Library.Story s : stories) if (s.poi.id == storyId) return s; return null; }
     private void story() {
         Library.Story s = selectedStory(); if (s == null) { page.addView(ui.note("Chargement du récit…", 15)); return; }
         page.addView(ui.photo(s.poi.title, 22, true), ui.box(-1, ui.landscape ? 180 : 216, 0, 0, 0, 0, 0));
-        page.addView(ui.note(info(open).name + " · " + StoryBook.length(s.seconds), 13), ui.wide(14)); page.addView(ui.heading(s.poi.title, 36), ui.wide(8));
+        page.addView(ui.note((s.included() ? "Récit inclus · Hors ligne" : info(open).name) + " · " + StoryBook.length(s.seconds), 13), ui.wide(14)); page.addView(ui.heading(s.poi.title, 36), ui.wide(8));
         listen = ui.primary(preparing ? "Préparation du récit…" : playing == s.poi.id ? paused ? "Reprendre" : "Pause" : "Écouter");
         listen.setEnabled(!preparing);
         listen.setOnClickListener(v -> {
@@ -186,6 +201,7 @@ public final class LibraryActivity extends Activity {
             try { startActivity(new Intent(Intent.ACTION_VIEW, uri)); } catch (android.content.ActivityNotFoundException e) { new AlertDialog.Builder(this).setTitle(s.poi.title).setMessage("Latitude : " + s.poi.lat + "\nLongitude : " + s.poi.lon).setPositiveButton("Fermer", null).show(); }
         }); page.addView(locate, ui.wide(8));
         TextView text = ui.text(s.poi.text, 16); text.setTextIsSelectable(true); text.setLineSpacing(0, 1.35f); page.addView(text, ui.wide(24));
+        if (s.included()) return;
         Button source = ui.quiet("Article source et auteurs · Wikipédia");
         source.setOnClickListener(v -> { try { startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse("https://fr.wikipedia.org/?curid=" + s.poi.id))); } catch (android.content.ActivityNotFoundException ignored) { } });
         page.addView(source, ui.wide(12));
@@ -258,9 +274,14 @@ public final class LibraryActivity extends Activity {
                 .setOnAudioFocusChangeListener(change -> { if (change < 0) { stop(); render(); } }, main).build();
         if (((AudioManager) getSystemService(AUDIO_SERVICE)).requestAudioFocus(focus) != AudioManager.AUDIOFOCUS_REQUEST_GRANTED) { focus = null; playing = 0; preparing = false; render(); return; }
         try {
-            player = new MediaPlayer(); player.setAudioAttributes(speech); player.setDataSource(Library.audio(this, s).getPath());
+            player = new MediaPlayer(); player.setAudioAttributes(speech);
+            if (s.included()) {
+                try (android.content.res.AssetFileDescriptor fd=getAssets().openFd(s.asset())) {
+                    player.setDataSource(fd.getFileDescriptor(),fd.getStartOffset(),fd.getLength());
+                }
+            } else player.setDataSource(Library.audio(this, s).getPath());
             player.setOnPreparedListener(p -> { if (resumed && player == p && playing == s.poi.id) { p.start(); preparing = false; render(); } else stop(); });
-            player.setOnCompletionListener(p -> { stop(); render(); }); player.setOnErrorListener((p, a, b) -> { stop(); message = "L’enregistrement ne peut pas être lu. Réessayez."; render(); return true; }); player.prepareAsync();
+            player.setOnCompletionListener(p -> { if(s.included()) HistoryStore.markTold(this,s.poi.id,s.poi.title); stop(); render(); }); player.setOnErrorListener((p, a, b) -> { stop(); message = "L’enregistrement ne peut pas être lu. Réessayez."; render(); return true; }); player.prepareAsync();
         } catch (IOException e) { stop(); message = "L’enregistrement ne peut pas être lu."; }
         render();
     }

@@ -53,6 +53,6 @@ final class TripDownloader {
             }
         }
         if(places.isEmpty()) throw new IOException("Aucun récit trouvé pour ce trajet. Le précédent téléchargement est conservé.");
-        return new TripStore.Trip(from,to,meters,System.currentTimeMillis(),new ArrayList<>(places.values()),communes,catalog.entries.size(),catalog.fetchedAt,viaLabel,notice);
+        return new TripStore.Trip(from,to,meters,System.currentTimeMillis(),new ArrayList<>(places.values()),communes,catalog.entries.size(),catalog.fetchedAt,viaLabel,notice,points);
     }
 }

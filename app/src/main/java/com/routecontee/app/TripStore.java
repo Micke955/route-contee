@@ -22,12 +22,18 @@ final class TripStore {
         final int referenceCount;
         final long referenceDate;
         final String via,notice;
+        final List<double[]> route;
         Trip(String from,String to,double meters,long savedAt,List<NarrationLogic.Poi> places) {
             this(from,to,meters,savedAt,places,Collections.emptyList(),0,0,"","");
         }
         Trip(String from,String to,double meters,long savedAt,List<NarrationLogic.Poi> places,List<Municipality> communes,
              int referenceCount,long referenceDate,String via,String notice) {
+            this(from,to,meters,savedAt,places,communes,referenceCount,referenceDate,via,notice,Collections.emptyList());
+        }
+        Trip(String from,String to,double meters,long savedAt,List<NarrationLogic.Poi> places,List<Municipality> communes,
+             int referenceCount,long referenceDate,String via,String notice,List<double[]> route) {
             this.from=from;this.to=to;this.meters=meters;this.savedAt=savedAt;
+            this.route=Collections.unmodifiableList(new ArrayList<>(route));
             this.communes=Collections.unmodifiableList(new ArrayList<>(communes));
             this.referenceCount=referenceCount;this.referenceDate=referenceDate;this.via=via;this.notice=notice;
             this.places=Collections.unmodifiableList(new ArrayList<>(places));
@@ -54,8 +60,14 @@ final class TripStore {
                 Municipality town=new Municipality(entry.getString("code"),entry.getString("name"),entry.getString("department"),entry.getDouble("lat"),entry.getDouble("lon"));
                 town.articleId=entry.optLong("articleId");communes.add(town);
             }
+            List<double[]> route=new ArrayList<>();
+            JSONArray line=o.optJSONArray("route");
+            if(line!=null && line.length()<=100000)for(int i=0;i<line.length();i++){
+                JSONArray pt=line.getJSONArray(i);double lat=pt.getDouble(0),lon=pt.getDouble(1);
+                if(Double.isFinite(lat) && Double.isFinite(lon) && Math.abs(lat)<=90 && Math.abs(lon)<=180)route.add(new double[]{lat,lon});
+            }
             cached=new Trip(o.getString("from"),o.getString("to"),o.getDouble("meters"),o.getLong("savedAt"),places,communes,
-                    o.optInt("referenceCount"),o.optLong("referenceDate"),o.optString("via"),o.optString("notice"));
+                    o.optInt("referenceCount"),o.optLong("referenceDate"),o.optString("via"),o.optString("notice"),route);
         } catch(Exception e) {cached=null;}
         loaded=true;return cached;
     }
@@ -70,6 +82,9 @@ final class TripStore {
         for(Municipality town:trip.communes)towns.put(new JSONObject().put("code",town.code).put("name",town.name).put("department",town.department)
                 .put("lat",town.lat).put("lon",town.lon).put("articleId",town.articleId));
         o.put("communes",towns);
+        JSONArray route=new JSONArray();
+        for(double[] pt:trip.route)route.put(new JSONArray().put(pt[0]).put(pt[1]));
+        o.put("route",route);
         AtomicFile target=file(c);FileOutputStream stream=null;
         try {
             stream=target.startWrite();stream.write(o.toString().getBytes(StandardCharsets.UTF_8));

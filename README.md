@@ -1,4 +1,29 @@
-# Route Contée
+# Route Contée — visite libre
+
+**Aucun itinéraire imposé.** Démarrez une visite où vous vous trouvez, sans
+Google Maps ni destination obligatoire. La sélection des récits dépend du GPS,
+du cap et de la vitesse, et non d’un parcours de démonstration. La bibliothèque
+nationale reste disponible pour écouter ou télécharger des récits.
+
+Les 49 récits originaux et leurs enregistrements restent inclus dans l’APK :
+**Explorer → Récits inclus**, à écouter hors ligne, sans itinéraire prédéfini.
+Certains textes originaux décrivent un départ ou une arrivée : ils ne sont donc
+pas utilisés comme annonces automatiques d’une visite libre.
+
+L’écran Trajet représente les positions effectivement parcourues durant la
+visite en cours. Hors visite, il affiche seulement un trajet préparé par
+l’utilisateur, si disponible. La préparation ne préremplit aucune ville.
+
+[Installer l’APK signé](https://github.com/Micke955/route-contee/releases/latest).
+Le workflow Construire l’APK conserve les tests, Lint et la signature permanente.
+
+## Historique des versions précédentes
+
+Les notes ci-dessous décrivent des versions anciennes. Les mentions du parcours
+pilote, de la simulation intégrée et de leur tracé ne décrivent plus le
+fonctionnement actuel.
+
+### Route Contée — description initiale
 
 Guide audio automatique pour la voiture. L'application suit votre position, repère les lieux
 intéressants devant vous sur Wikipédia (en français) et les raconte à voix haute, avec le côté

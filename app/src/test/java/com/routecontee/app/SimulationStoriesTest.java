@@ -24,15 +24,18 @@ public class SimulationStoriesTest {
             assertEquals(p.title,p.text,String.join(" ",QwenText.chunks(p.text)));
         }
     }
-    @Test public void storiesStayNearTheRoute() throws Exception {
-        List<double[]> route=Arrays.asList(SimulationRoute.MORILLON_SAINTE_HERMINE);
-        for(NarrationLogic.Poi p:stories())assertTrue(p.title,RouteGeometry.distanceToRoute(p.lat,p.lon,route)<15500);
+    @Test public void everyStoryHasAValidLocation() throws Exception {
+        for(NarrationLogic.Poi p:stories()) {
+            assertTrue(p.title,Double.isFinite(p.lat) && Math.abs(p.lat)<=90);
+            assertTrue(p.title,Double.isFinite(p.lon) && Math.abs(p.lon)<=180);
+        }
     }
-    @Test public void playlistKeepsEveryStoryInFileOrder() throws Exception {
-        List<NarrationLogic.Poi> all=stories();
-        SimulationPlaylist list=SimulationPlaylist.ordered(all);
-        for(NarrationLogic.Poi p:all){assertEquals(p.id,list.peek().id);list.advance();}
-        assertNull(list.peek());
+    @Test public void archivePreservesOriginalIdentifiersAndAudioKeys() throws Exception {
+        for(NarrationLogic.Poi p:stories()) {
+            assertNotEquals(p.id,SimulationStories.visitId(p.id));
+            assertTrue(SimulationStories.isStory(SimulationStories.visitId(p.id)));
+            assertTrue(SimulationStories.recording(p.text).matches("[0-9a-f]{16}\\.ogg"));
+        }
     }
     @Test public void everyStoryHasItsRecording() throws Exception {
         Path folder=Paths.get("src/main/assets",SimulationStories.RECORDINGS);

@@ -123,21 +123,9 @@ public class NarrationLogicTest {
                 NarrationLogic.intro(new NarrationLogic.Choice(p, 400, 60), true));
     }
 
-    @Test
-    public void simulationRouteIsPlausible() {
-        double total = 0;
-        double[][] r = SimulationRoute.MORILLON_SAINTE_HERMINE;
-        for (int i = 0; i < r.length - 1; i++) {
-            total += NarrationLogic.distance(r[i][0], r[i][1], r[i + 1][0], r[i + 1][1]);
-        }
-        // Morillon → Sainte-Hermine par les passages du parcours pilote ≈ 754 km.
-        assertTrue("longueur " + total, total > 740_000 && total < 770_000);
-        assertTrue("départ Morillon", NarrationLogic.distance(r[0][0],r[0][1],46.062,6.6717)<1000);
-        double[] end=r[r.length-1];
-        assertTrue("arrivée Sainte-Hermine", NarrationLogic.distance(end[0],end[1],46.5519,-1.0881)<1000);
-        java.util.List<double[]> line=java.util.Arrays.asList(r);
-        assertTrue("passage N145 près de Guéret", RouteGeometry.distanceToRoute(46.183395,1.872810,line)<200);
-        assertTrue("passage D942 près du Dorat", RouteGeometry.distanceToRoute(46.213272,1.079346,line)<200);
+    @Test public void freeVisitDoesNotNeedARoute() {
+        NarrationLogic.Poi p=poi(2854258,"Sainte-Hermine",46.5552,-1.06067,39871);
+        assertNotNull(FreeVisit.choose(java.util.List.of(p),46.555681,-1.057989,Double.NaN,0));
     }
 
     @Test public void incompleteShortTextIsNotSpoken() {

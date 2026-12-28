@@ -20,6 +20,7 @@ import java.util.List;
  * Listes sur la branche « bibliotheque » du dépôt, voix dans les versions « voix-NN ».
  */
 final class Library {
+    static final String INCLUDED = "inclus";
     static final String LISTS = "https://raw.githubusercontent.com/Micke955/route-contee/bibliotheque/";
     static final String VOICES = "https://github.com/Micke955/route-contee/releases/download/voix-";
     private static final double MARGIN = 0.25; // environ 25 km autour du département
@@ -52,11 +53,21 @@ final class Library {
             poi = new NarrationLogic.Poi(Long.parseLong(p[0]), p[4], Double.parseDouble(p[1]), Double.parseDouble(p[2]), p[5],
                     seconds * 400, seconds); // les grands lieux, aux récits plus longs, passent en premier
         }
+        Story(StoryBook.Entry e) { department=INCLUDED; seconds=e.seconds; poi=e.poi; }
+        boolean included() { return INCLUDED.equals(department); }
+        String asset() { return SimulationStories.RECORDINGS + "/" + SimulationStories.recording(poi.text); }
         /** Le nom suit le texte : un récit corrigé est téléchargé de nouveau. */
         String fileName() { return poi.id + "-" + SimulationStories.recording(poi.text); }
     }
 
     private Library() { }
+    /** Collection originale, accessible hors ligne, jamais injectée dans les visites GPS. */
+    static List<Story> included(Context c) {
+        List<Story> out = new ArrayList<>();
+        for (StoryBook.Entry e : StoryBook.get(c).entries) out.add(new Story(e));
+        out.sort(Comparator.comparing(s -> s.poi.title, java.text.Collator.getInstance(java.util.Locale.FRANCE)));
+        return out;
+    }
 
     static List<Department> departments(String source) {
         List<Department> out = new ArrayList<>();
@@ -84,7 +95,14 @@ final class Library {
         return d;
     }
     static File audio(Context c, Story s) { return new File(folder(c), s.fileName()); }
-    static boolean ready(Context c, Story s) { return audio(c, s).length() > 10_000; }
+    static boolean ready(Context c, Story s) {
+        if (s.included()) {
+            try (android.content.res.AssetFileDescriptor fd=c.getAssets().openFd(s.asset())) {
+                return fd.getLength()>10_000;
+            } catch (IOException e) { return false; }
+        }
+        return audio(c, s).length() > 10_000;
+    }
 
     /** Liste enregistrée sur le téléphone, rafraîchie une fois par jour quand le réseau le permet. */
     private static String list(Context c, String name, boolean fresh) throws IOException {
@@ -122,6 +140,7 @@ final class Library {
 
     /** Télécharge une voix ; sans effet si elle est déjà là. Hors du thread principal. */
     static void fetch(Context c, Story s) throws IOException {
+        if (s.included()) { if (!ready(c,s)) throw new IOException("Enregistrement inclus illisible"); return; }
         File target = audio(c, s), part = new File(target.getPath() + ".part");
         if (ready(c, s)) return;
         HttpURLConnection h = (HttpURLConnection) new URL(VOICES + s.department + "/" + s.poi.id + ".ogg").openConnection();

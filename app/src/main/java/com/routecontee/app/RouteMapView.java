@@ -3,212 +3,80 @@ package com.routecontee.app;
 import android.graphics.Canvas;
 import android.graphics.Paint;
 import android.graphics.Path;
-import android.graphics.RectF;
 import android.view.GestureDetector;
 import android.view.MotionEvent;
 import android.view.ScaleGestureDetector;
 import android.view.View;
-
 import java.util.ArrayList;
 import java.util.List;
 import java.util.function.Consumer;
 
-/** Tracé du trajet et arrêts numérotés, dessinés sans fond de carte : aucun réseau nécessaire. */
+/** Tracé GPS parcouru ou tracé calculé pour un trajet réellement préparé. Aucun parcours par défaut. */
 final class RouteMapView extends View {
-    private static final double KY = 111.195, KX = KY * Math.cos(Math.toRadians(46.3));
-    private static final double[][] ROUTE = SimulationRoute.MORILLON_SAINTE_HERMINE;
-
     private final Ui ui;
-    private final StoryBook book;
     private final Paint paint = new Paint(Paint.ANTI_ALIAS_FLAG);
-    private final List<float[]> stops = new ArrayList<>(); // numéro, x, y
-    private GestureDetector drag;
-    private ScaleGestureDetector pinch;
-    private Consumer<StoryBook.Entry> open;
-    /** Centre de la vue en kilomètres et pixels par kilomètre ; 0 tant qu'elle n'est pas cadrée. */
-    private double cx, cy, scale;
-    private boolean whole;
-    private int focus;
+    private final GestureDetector drag;
+    private final ScaleGestureDetector pinch;
+    private final Consumer<NarrationLogic.Poi> open;
+    private List<double[]> route=new ArrayList<>();
+    private List<NarrationLogic.Poi> places=new ArrayList<>();
+    private final List<float[]> markers=new ArrayList<>();
     private double[] car;
-    int coveredRight, coveredBottom;
-
-    RouteMapView(Ui ui, StoryBook book) {
-        super(ui.c);
-        this.ui = ui;
-        this.book = book;
-    }
-
-    /** Petite carte fixe, centrée sur un lieu. */
-    RouteMapView around(int number) {
-        focus = number;
-        NarrationLogic.Poi p = book.entries.get(number - 1).poi;
-        cx = x(p.lon); cy = y(p.lat); scale = ui.dp(4.2f);
-        setContentDescription("Carte : " + book.entries.get(number - 1).name + ", au kilomètre " + book.entries.get(number - 1).km);
-        return this;
-    }
-
-    /** Carte à déplacer et à agrandir ; toucher un arrêt l'ouvre. */
-    RouteMapView interactive(int current, Consumer<StoryBook.Entry> open) {
-        focus = current;
-        this.open = open;
-        setContentDescription("Carte du trajet. La liste des récits donne les mêmes informations.");
-        drag = new GestureDetector(getContext(), new GestureDetector.SimpleOnGestureListener() {
-            @Override public boolean onDown(MotionEvent e) { return true; }
-            @Override public boolean onScroll(MotionEvent a, MotionEvent b, float dx, float dy) {
-                if (scale > 0) { cx += dx / scale; cy += dy / scale; invalidate(); }
-                return true;
-            }
-            @Override public boolean onSingleTapUp(MotionEvent e) {
-                for (float[] s : stops)
-                    if (Math.hypot(s[1] - e.getX(), s[2] - e.getY()) < ui.dp(26)) {
-                        performClick();
-                        RouteMapView.this.open.accept(RouteMapView.this.book.entries.get((int) s[0] - 1));
-                        return true;
-                    }
+    private double centerLat,centerLon,spanLat,spanLon,zoom=1,shiftX,shiftY;
+    RouteMapView(Ui ui, Consumer<NarrationLogic.Poi> open) {
+        super(ui.c);this.ui=ui;this.open=open;
+        setContentDescription("Tracé réel et lieux de la visite. La liste donne les mêmes informations.");
+        drag=new GestureDetector(getContext(),new GestureDetector.SimpleOnGestureListener(){
+            @Override public boolean onDown(MotionEvent e){return true;}
+            @Override public boolean onScroll(MotionEvent a,MotionEvent b,float dx,float dy){shiftX-=dx;shiftY-=dy;invalidate();return true;}
+            @Override public boolean onSingleTapUp(MotionEvent e){
+                for(float[] m:markers)if(Math.hypot(m[1]-e.getX(),m[2]-e.getY())<ui.dp(24)){
+                    performClick();RouteMapView.this.open.accept(places.get((int)m[0]));return true;
+                }
                 return false;
             }
         });
-        pinch = new ScaleGestureDetector(getContext(), new ScaleGestureDetector.SimpleOnScaleGestureListener() {
-            @Override public boolean onScale(ScaleGestureDetector d) { zoom(d.getScaleFactor()); return true; }
+        pinch=new ScaleGestureDetector(getContext(),new ScaleGestureDetector.SimpleOnScaleGestureListener(){
+            @Override public boolean onScale(ScaleGestureDetector d){zoom(d.getScaleFactor());return true;}
         });
-        return this;
     }
-
-    void zoom(double factor) {
-        scale = Math.max(ui.dp(1) * .25, Math.min(ui.dp(1) * 40, scale * factor));
-        invalidate();
+    void update(List<double[]> route,List<NarrationLogic.Poi> places,double[] car){
+        this.route=route;this.places=places;this.car=car;invalidate();
     }
-    boolean toggleWhole() { whole = !whole; scale = 0; invalidate(); return whole; }
-    void setCar(double[] position) {
-        if (car == null && position != null && !whole && open != null) scale = 0; // recadrée sur la voiture
-        car = position;
-        invalidate();
+    void zoom(double factor){zoom=Math.max(.5,Math.min(32,zoom*factor));invalidate();}
+    void recenter(){zoom=1;shiftX=shiftY=0;invalidate();}
+    @Override public boolean onTouchEvent(MotionEvent e){
+        pinch.onTouchEvent(e);drag.onTouchEvent(e);return true;
     }
-
-    @Override public boolean onTouchEvent(MotionEvent e) {
-        if (drag == null) return super.onTouchEvent(e);
-        pinch.onTouchEvent(e);
-        drag.onTouchEvent(e); // onSingleTapUp appelle performClick
-        return true;
-    }
-
-    private static double x(double lon) { return lon * KX; }
-    private static double y(double lat) { return -lat * KY; }
-
-    private void frame(float w, float h) {
-        if (car != null && !whole) { cx = x(car[1]); cy = y(car[0]); scale = w / 45; return; }
-        double x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9;
-        if (whole) for (double[] p : ROUTE) { x0 = Math.min(x0, x(p[1])); x1 = Math.max(x1, x(p[1])); y0 = Math.min(y0, y(p[0])); y1 = Math.max(y1, y(p[0])); }
-        else {
-            // Quelques arrêts autour du récit en cours, ou du départ.
-            int from = Math.max(0, Math.min(book.entries.size() - 5, focus - 3));
-            for (StoryBook.Entry e : book.entries.subList(from, from + 5)) {
-                x0 = Math.min(x0, x(e.poi.lon)); x1 = Math.max(x1, x(e.poi.lon)); y0 = Math.min(y0, y(e.poi.lat)); y1 = Math.max(y1, y(e.poi.lat));
-            }
+    @Override public boolean performClick(){super.performClick();return true;}
+    private double scale;
+    private float x(double lon){return (float)(getWidth()/2.0+(lon-centerLon)*scale*Math.cos(Math.toRadians(centerLat))+shiftX);}
+    private float y(double lat){return (float)(getHeight()/2.0-(lat-centerLat)*scale+shiftY);}
+    @Override protected void onDraw(Canvas c){
+        super.onDraw(c);markers.clear();
+        List<double[]> bounds=new ArrayList<>(route);
+        for(NarrationLogic.Poi p:places)bounds.add(new double[]{p.lat,p.lon});
+        if(car!=null)bounds.add(car);
+        if(bounds.isEmpty())return;
+        double minLat=90,maxLat=-90,minLon=180,maxLon=-180;
+        for(double[] p:bounds){minLat=Math.min(minLat,p[0]);maxLat=Math.max(maxLat,p[0]);minLon=Math.min(minLon,p[1]);maxLon=Math.max(maxLon,p[1]);}
+        centerLat=(minLat+maxLat)/2;centerLon=(minLon+maxLon)/2;
+        spanLat=Math.max(.012,maxLat-minLat);spanLon=Math.max(.012,maxLon-minLon)*Math.max(.15,Math.cos(Math.toRadians(centerLat)));
+        scale=Math.max(1,Math.min((getWidth()-ui.dp(42))/spanLon,(getHeight()-ui.dp(42))/spanLat))*zoom;
+        if(route.size()>1){
+            Path line=new Path();boolean first=true;
+            for(double[] p:route){if(first){line.moveTo(x(p[1]),y(p[0]));first=false;}else line.lineTo(x(p[1]),y(p[0]));}
+            paint.setStyle(Paint.Style.STROKE);paint.setStrokeJoin(Paint.Join.ROUND);paint.setStrokeCap(Paint.Cap.ROUND);paint.setStrokeWidth(ui.dp(4));paint.setColor(ui.amber);c.drawPath(line,paint);
         }
-        cx = (x0 + x1) / 2; cy = (y0 + y1) / 2;
-        int margin = ui.dp(whole ? 28 : 54);
-        scale = Math.max(ui.dp(1) * .25, Math.min((w - 2 * margin) / (x1 - x0), (h - 2 * margin) / (y1 - y0)));
-    }
-
-    @Override protected void onDraw(Canvas g) {
-        float w = getWidth() - coveredRight, h = getHeight() - coveredBottom;
-        if (w <= 0 || h <= 0) return;
-        if (scale <= 0) frame(w, h);
-        double left = w / 2 - cx * scale, top = h / 2 - cy * scale;
-        if (open != null) top += ui.dp(18); // place des boutons du haut
-
-        Path road = new Path();
-        List<float[]> along = new ArrayList<>();
-        float px = 0, py = 0, step = ui.dp(4);
-        for (int i = 0; i < ROUTE.length; i++) {
-            float x = (float) (left + x(ROUTE[i][1]) * scale), y = (float) (top + y(ROUTE[i][0]) * scale);
-            if (i == 0) road.moveTo(x, y); else road.lineTo(x, y);
-            if (i > 0 && Math.max(px, x) > 0 && Math.min(px, x) < w && Math.max(py, y) > 0 && Math.min(py, y) < h) {
-                int n = (int) Math.min(400, Math.ceil(Math.hypot(x - px, y - py) / step));
-                for (int k = 0; k <= n; k++) along.add(new float[]{px + (x - px) * k / Math.max(1, n), py + (y - py) * k / Math.max(1, n)});
-            }
-            px = x; py = y;
+        paint.setStyle(Paint.Style.FILL);paint.setTextAlign(Paint.Align.CENTER);paint.setTypeface(ui.bold);paint.setTextSize(ui.dp(13));
+        for(int i=0;i<places.size();i++){
+            NarrationLogic.Poi p=places.get(i);float px=x(p.lon),py=y(p.lat);
+            if(px<ui.dp(12)||px>getWidth()-ui.dp(12)||py<ui.dp(12)||py>getHeight()-ui.dp(12))continue;
+            boolean overlap=false;for(float[] m:markers)if(Math.hypot(m[1]-px,m[2]-py)<ui.dp(29)){overlap=true;break;}
+            if(overlap)continue;
+            markers.add(new float[]{i,px,py});paint.setColor(HistoryStore.isTold(getContext(),p.id)?ui.green:ui.amber);c.drawCircle(px,py,ui.dp(13),paint);
+            paint.setColor(HistoryStore.isTold(getContext(),p.id)?0xFFF8FAFC:ui.onAmber);c.drawText(String.valueOf(i+1),px,py+ui.dp(5),paint);
         }
-        paint.setStyle(Paint.Style.STROKE);
-        paint.setStrokeJoin(Paint.Join.ROUND);
-        paint.setStrokeCap(Paint.Cap.ROUND);
-        paint.setStrokeWidth(ui.dp(5));
-        paint.setColor(ui.amber);
-        g.drawPath(road, paint);
-
-        List<RectF> taken = new ArrayList<>();
-        if (car != null) {
-            float x = (float) (left + x(car[1]) * scale), y = (float) (top + y(car[0]) * scale);
-            paint.setStyle(Paint.Style.FILL); paint.setColor(0xFFF8FAFC); g.drawCircle(x, y, ui.dp(11), paint);
-            paint.setColor(0xFF1D4ED8); g.drawCircle(x, y, ui.dp(8), paint);
-            taken.add(new RectF(x - ui.dp(12), y - ui.dp(12), x + ui.dp(12), y + ui.dp(12)));
-        }
-
-        // Le récit en cours d'abord ; un arrêt qui en chevauche un autre attend le zoom.
-        stops.clear();
-        if (focus > 0) stop(book.entries.get(focus - 1), left, top, w, h);
-        for (StoryBook.Entry e : book.entries) if (e.number != focus) stop(e, left, top, w, h);
-        paint.setTextAlign(Paint.Align.CENTER);
-        for (float[] s : stops) {
-            StoryBook.Entry e = book.entries.get((int) s[0] - 1);
-            boolean now = e.number == focus, told = StoryBook.told(getContext(), e);
-            float r = ui.dp(now ? 17 : 14);
-            taken.add(new RectF(s[1] - r, s[2] - r, s[1] + r, s[2] + r));
-            paint.setStyle(Paint.Style.FILL); paint.setColor(now ? ui.amber : told ? ui.green : ui.surface); g.drawCircle(s[1], s[2], r, paint);
-            paint.setStyle(Paint.Style.STROKE); paint.setStrokeWidth(ui.dp(2.5f)); paint.setColor(now ? ui.text : told ? 0xFFF8FAFC : ui.amber); g.drawCircle(s[1], s[2], r, paint);
-            paint.setStyle(Paint.Style.FILL); paint.setTypeface(ui.bold); paint.setTextSize(ui.dp(14)); paint.setColor(now ? ui.onAmber : told ? 0xFFF8FAFC : ui.text);
-            g.drawText(String.valueOf(e.number), s[1], s[2] + ui.dp(5), paint);
-        }
-        paint.setTextAlign(Paint.Align.LEFT);
-        paint.setColor(ui.text);
-        for (float[] s : stops) name(g, book.entries.get((int) s[0] - 1).name, s[1], s[2], w, h, taken, along);
-    }
-
-    private void stop(StoryBook.Entry e, double left, double top, float w, float h) {
-        float x = (float) (left + x(e.poi.lon) * scale), y = (float) (top + y(e.poi.lat) * scale), m = ui.dp(17);
-        if (x < m || y < m || x > w - m || y > h - m) return;
-        for (float[] s : stops) if (Math.hypot(s[1] - x, s[2] - y) < ui.dp(33)) return;
-        stops.add(new float[]{e.number, x, y});
-    }
-
-    /** Écrit le nom à la première place libre : jamais sur la route, un arrêt ou un autre nom. */
-    private void name(Canvas g, String name, float x, float y, float w, float h, List<RectF> taken, List<float[]> along) {
-        float t = paint.measureText(name), side = ui.dp(21), up = ui.dp(27), in = ui.dp(16), pad = ui.dp(3), half = ui.dp(10);
-        float[][] places = {{x + side, y}, {x - side - t, y}, {x - t / 2, y + up}, {x - t / 2, y - up}, {x - in, y + up}, {x - in, y - up}, {x + in - t, y + up}, {x + in - t, y - up}};
-        next:
-        for (float[] p : places) {
-            RectF r = new RectF(p[0] - pad, p[1] - half, p[0] + t + pad, p[1] + half);
-            if (r.left < pad || r.right > w - pad || r.top < 0 || r.bottom > h) continue;
-            for (RectF o : taken) if (RectF.intersects(o, r)) continue next;
-            for (float[] a : along) if (r.contains(a[0], a[1])) continue next;
-            taken.add(r);
-            g.drawText(name, p[0], p[1] + ui.dp(5), paint);
-            return;
-        }
-    }
-
-    /** Fine ligne du trajet pour l'accueil, départ à gauche. */
-    static final class Line extends View {
-        private final Paint paint = new Paint(Paint.ANTI_ALIAS_FLAG);
-        private final Ui ui;
-        Line(Ui ui) { super(ui.c); this.ui = ui; setImportantForAccessibility(IMPORTANT_FOR_ACCESSIBILITY_NO); }
-        @Override protected void onDraw(Canvas g) {
-            double x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9;
-            for (double[] p : ROUTE) { x0 = Math.min(x0, p[1]); x1 = Math.max(x1, p[1]); y0 = Math.min(y0, p[0]); y1 = Math.max(y1, p[0]); }
-            float m = ui.dp(10), w = getWidth() - 2 * m, h = getHeight() - 2 * m;
-            Path path = new Path();
-            float sx = 0, sy = 0, x = 0, y = 0;
-            for (int i = 0; i < ROUTE.length; i++) {
-                x = (float) (m + (x1 - ROUTE[i][1]) / (x1 - x0) * w); y = (float) (m + (y1 - ROUTE[i][0]) / (y1 - y0) * h);
-                if (i == 0) { path.moveTo(x, y); sx = x; sy = y; } else path.lineTo(x, y);
-            }
-            paint.setColor(ui.amber);
-            paint.setStyle(Paint.Style.STROKE); paint.setStrokeWidth(ui.dp(4)); paint.setStrokeJoin(Paint.Join.ROUND);
-            g.drawPath(path, paint);
-            paint.setStyle(Paint.Style.FILL);
-            g.drawCircle(sx, sy, ui.dp(7), paint);
-            g.drawCircle(x, y, ui.dp(7), paint);
-        }
+        if(car!=null){paint.setColor(0xFFF8FAFC);c.drawCircle(x(car[1]),y(car[0]),ui.dp(10),paint);paint.setColor(0xFF1D4ED8);c.drawCircle(x(car[1]),y(car[0]),ui.dp(7),paint);}
     }
 }

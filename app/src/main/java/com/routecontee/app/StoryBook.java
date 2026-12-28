@@ -7,11 +7,10 @@ import java.io.IOException;
 import java.io.InputStream;
 import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
-import java.util.Arrays;
 import java.util.Collections;
 import java.util.List;
 
-/** Les récits du conteur tels que l'écran les montre : numéro, nom court, durée et kilomètre. */
+/** Les récits du conteur tels que l'écran les montre : nom court et durée des enregistrements inclus. */
 final class StoryBook {
     static final String NAMES = "noms-recits.txt";
 
@@ -20,20 +19,18 @@ final class StoryBook {
         final NarrationLogic.Poi poi;
         final String name;
         final int seconds;
-        final int km;
-        Entry(int number, NarrationLogic.Poi poi, String name, int seconds, int km) {
-            this.number = number; this.poi = poi; this.name = name; this.seconds = seconds; this.km = km;
+        Entry(int number, NarrationLogic.Poi poi, String name, int seconds) {
+            this.number = number; this.poi = poi; this.name = name; this.seconds = seconds;
         }
     }
 
     final List<Entry> entries;
-    final int km;
     final int minutes;
     private static StoryBook cached;
 
-    private StoryBook(List<Entry> entries, int km) {
+    private StoryBook(List<Entry> entries) {
         this.entries = Collections.unmodifiableList(entries);
-        this.km = km;
+
         int total = 0;
         for (Entry e : entries) total += e.seconds;
         minutes = Math.round(total / 60f);
@@ -44,14 +41,12 @@ final class StoryBook {
         List<NarrationLogic.Poi> all = SimulationStories.parse(stories);
         String[] lines = names.trim().replace("\r", "").split("\n");
         if (lines.length != all.size()) throw new IllegalArgumentException(lines.length + " noms pour " + all.size() + " récits");
-        StoryTrail trail = new StoryTrail(Arrays.asList(SimulationRoute.MORILLON_SAINTE_HERMINE), Collections.emptyList());
         List<Entry> out = new ArrayList<>();
         for (int i = 0; i < lines.length; i++) {
             String[] part = lines[i].split("\\|");
-            out.add(new Entry(i + 1, all.get(i), part[0].trim(), Integer.parseInt(part[1].trim()),
-                    (int) Math.round(trail.along(all.get(i)) / 1000)));
+            out.add(new Entry(i + 1, all.get(i), part[0].trim(), Integer.parseInt(part[1].trim())));
         }
-        return new StoryBook(out, (int) Math.round(trail.length() / 1000));
+        return new StoryBook(out);
     }
 
     static StoryBook get(Context c) {
@@ -72,7 +67,7 @@ final class StoryBook {
         }
     }
 
-    /** Accepte l'identifiant de la simulation comme celui d'une vraie visite. */
+    /** Accepte aussi les anciens identifiants de l’historique. */
     Entry find(long id) {
         for (Entry e : entries) if (e.poi.id == id || SimulationStories.visitId(e.poi.id) == id) return e;
         return null;

@@ -58,6 +58,16 @@ public final class StoryCue {
         return mode == Mode.TRAVERSE ? new Where("Droit devant" + distance, 2) : new Where("À " + side + distance, right ? 1 : -1);
     }
 
+    /** Indication uniquement géographique : aucun itinéraire préétabli. */
+    static Where around(NarrationLogic.Poi p, Mode mode, double lat, double lon, double heading) {
+        double d = NarrationLogic.distance(lat, lon, p.lat, p.lon);
+        if (mode == Mode.LIBRE || (Double.isNaN(heading) && d < 1200)) return where(Mode.LIBRE, false, 0);
+        if (Double.isNaN(heading)) return null;
+        double rel = NarrationLogic.angleDiff(NarrationLogic.bearing(lat, lon, p.lat, p.lon), heading);
+        if (Math.abs(rel) < 25) mode = Mode.TRAVERSE;
+        return where(mode, rel > 0, Math.abs(rel) > 100 ? -d : d);
+    }
+
     /** Toutes les phrases de position possibles : chacune doit être enregistrée (les phrases de deux mots sortent muettes). */
     static List<String> allPositions() {
         List<String> out = new ArrayList<>();

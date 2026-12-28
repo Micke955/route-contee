@@ -3,5 +3,4 @@
     <item name="trip_from" type="id" />
     <item name="trip_to" type="id" />
     <item name="trip_via" type="id" />
-    <item name="trip_pilot" type="id" />
 </resources>
