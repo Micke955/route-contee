@@ -32,6 +32,12 @@ rapproche, le glissement permet d'explorer librement. Le recentrage réactive le
 suivi et le zoom automatique. Le zoom de rue affiche les noms de voies fournis
 par les données cartographiques, sans inventer des détails absents.
 La carte ne calcule aucun itinéraire automatique.
+En attente du GPS, la carte affiche la dernière position connue, une position
+réseau approximative ou, à défaut, une vue générale de la France. Ces repères
+de secours sont distincts de la position réelle et ne déclenchent aucun récit.
+En cas de perte du signal, la caméra reste sur la dernière carte ; les récits
+automatiques attendent une position valide. Les mises à jour GPS restent
+demandées même quand la voiture est immobile.
 
 Fond vectoriel OpenFreeMap / OpenMapTiles, données © contributeurs
 [OpenStreetMap](https://www.openstreetmap.org/copyright). Les seules requêtes

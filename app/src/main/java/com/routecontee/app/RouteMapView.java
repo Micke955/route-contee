@@ -39,6 +39,7 @@ final class RouteMapView extends View {
     private final List<Marker> markers=new ArrayList<>();
     private final List<RectF> occupied=new ArrayList<>();
     private double[] car;
+    private AtlasLocation fallback;
     private double heading=Double.NaN,speed=Double.NaN,cx,cy,zoom=15.6,zoomGoal=15.6;
     private double bearing,desiredHeading,cos=1,sin=0;
     private double[] zoomAnchor;
@@ -68,6 +69,11 @@ final class RouteMapView extends View {
         }catch(Exception ignored){}
         mascot=carIcon;store=new AtlasTileStore(getContext(),this::invalidate);
         setBackgroundColor(AtlasArt.PAPER);
+        if(live){
+            // Le fond cartographique ne dépend jamais d'un signal GPS : vue générale par défaut.
+            cx=AtlasProjection.x(AtlasLocation.DEFAULT_LON);cy=AtlasProjection.y(AtlasLocation.DEFAULT_LAT);
+            zoom=zoomGoal=AtlasLocation.DEFAULT_ZOOM;centered=true;
+        }
         setContentDescription("Atlas des routes et lieux réels. Le trajet doré montre votre position et votre chemin. Les récits sont accessibles sous la carte.");
         fling=new OverScroller(getContext());
         drag=new GestureDetector(getContext(),new GestureDetector.SimpleOnGestureListener(){
@@ -159,8 +165,11 @@ final class RouteMapView extends View {
     @Override protected void onDetachedFromWindow(){
         detached=true;fling.forceFinished(true);store.close();super.onDetachedFromWindow();
     }
-    void update(List<double[]> route,List<NarrationLogic.Poi> places,double[] car,double heading,double speed){
+    void update(List<double[]> route,List<NarrationLogic.Poi> places,double[] car,double heading,double speed,AtlasLocation hint){
         this.route=route;this.places=places;this.heading=heading;this.speed=speed;
+        AtlasLocation previous=fallback;
+        boolean hadCar=this.car!=null;
+        fallback=hint;
         // A l'arrêt le cap GPS est peu fiable : garder le dernier cap de marche.
         if(Double.isFinite(heading)&&Double.isFinite(speed)&&speed>=2.7)desiredHeading=AtlasCamera.wrapAngle(heading);
         if(live&&follow&&autoZoom&&Double.isFinite(speed)){
@@ -169,18 +178,33 @@ final class RouteMapView extends View {
         }
         if(car!=null){
             double x=AtlasProjection.x(car[1]),y=AtlasProjection.y(car[0]);
-            if(!positionSeen){
-                targetX=shownX=startX=x;targetY=shownY=startY=y;positionSeen=true;motionAt=0;
-                if(live&&follow){
+            if(!positionSeen||!hadCar){
+                targetX=shownX=startX=x;targetY=shownY=startY=y;motionAt=0;
+                // Une estimation réseau n'est pas le début du trajet : ne pas interpoler depuis elle.
+                if(!positionSeen&&live&&follow){
                     zoom=zoomGoal=AtlasCamera.zoomForSpeed(speed);
                     bearing=northUp?0:desiredHeading;rotation();
                 }
+                positionSeen=true;
             }
             else if(Math.abs(x-targetX)>1e-10||Math.abs(y-targetY)>1e-10){
                 animatePosition(SystemClock.elapsedRealtime());
                 startX=shownX;startY=shownY;targetX=x;targetY=y;motionAt=SystemClock.elapsedRealtime();
             }
             if(!centered){cx=x;cy=y;centered=true;}
+        }else if(live){
+            if(hadCar){
+                // Fixer la dernière position vraiment reçue et conserver la caméra en place.
+                shownX=targetX;shownY=targetY;motionAt=0;
+                if(autoZoom)zoomGoal=zoom;
+            }
+            // Avant le premier GPS seulement : amorcer la vue sur le cache ou la position réseau.
+            if(!positionSeen&&follow&&hint!=null&&(previous==null||hint.lat!=previous.lat||hint.lon!=previous.lon)){
+                cx=AtlasProjection.x(hint.lon);cy=AtlasProjection.y(hint.lat);
+                bearing=0;rotation();
+                if(autoZoom)zoom=zoomGoal=hint.zoom();
+                centered=true;
+            }
         }
         this.car=car;
         if(!live&&!centered){needsFit=true;fit();}
@@ -205,8 +229,15 @@ final class RouteMapView extends View {
     void recenter(){
         fling.forceFinished(true);follow=true;autoZoom=true;zoomAnchor=null;
         if(live){
-            zoomGoal=AtlasCamera.zoomForSpeed(speed);
-            if(car!=null){cx=AtlasProjection.x(car[1]);cy=AtlasProjection.y(car[0]);centered=true;}
+            if(car!=null){
+                zoomGoal=AtlasCamera.zoomForSpeed(speed);
+                cx=AtlasProjection.x(car[1]);cy=AtlasProjection.y(car[0]);
+            }else if(fallback!=null){
+                zoomGoal=fallback.zoom();cx=AtlasProjection.x(fallback.lon);cy=AtlasProjection.y(fallback.lat);
+            }else{
+                zoomGoal=AtlasLocation.DEFAULT_ZOOM;cx=AtlasProjection.x(AtlasLocation.DEFAULT_LON);cy=AtlasProjection.y(AtlasLocation.DEFAULT_LAT);
+            }
+            centered=true;
         }else{needsFit=true;fit();}
         invalidate();
     }
@@ -296,6 +327,10 @@ final class RouteMapView extends View {
         if(car!=null){
             float x=screenX(shownX,shownY),y=screenY(shownX,shownY);
             occupied.add(new RectF(x-ui.dp(36),y-ui.dp(56),x+ui.dp(36),y+ui.dp(22)));
+        }else if(live&&fallback!=null){
+            double wx=AtlasProjection.x(fallback.lon),wy=AtlasProjection.y(fallback.lat);
+            float x=screenX(wx,wy),y=screenY(wx,wy);
+            occupied.add(new RectF(x-ui.dp(15),y-ui.dp(15),x+ui.dp(15),y+ui.dp(15)));
         }
         if(next!=null)for(Marker m:markers)if(m.poi.id==next.id){drawNextLabel(c,m);break;}
         labels.sort(Comparator.comparingInt(a->priority(a.label)));
@@ -303,9 +338,11 @@ final class RouteMapView extends View {
         for(Caption a:labels)drawLabel(c,a,names);
         for(Marker m:markers)drawStory(c,m);
         if(car!=null)drawCar(c,screenX(shownX,shownY),screenY(shownX,shownY));
+        else if(live&&fallback!=null)drawFallback(c,fallback);
         if(count>0)drawScale(c);
-        if(count==0)message(c,store.loading()?"Chargement de l’atlas…":"Fond de carte indisponible");
-        if(live&&car==null)message(c,"Position GPS en attente");
+        boolean waiting=live&&car==null;
+        if(waiting)message(c,TourService.locationOff?"GPS désactivé":fallback!=null?fallback.label():"Recherche du signal GPS…");
+        if(count==0)message(c,store.loading()?"Chargement de l’atlas…":"Fond de carte indisponible",waiting?59:29);
         if(moving)postInvalidateOnAnimation();
     }
     private int drawTiles(Canvas c,List<Caption> labels){
@@ -482,9 +519,28 @@ final class RouteMapView extends View {
             float size=ui.dp(60);c.drawBitmap(mascot,null,new RectF(x-size/2,y-size+ui.dp(6),x+size/2,y+ui.dp(6)),p);
         }else{fill(0xFF244360);c.drawCircle(x,y,ui.dp(8),p);}
     }
-    private void message(Canvas c,String message){
+    /** Un repère neutre, jamais la mascotte de position en temps réel, indique le point de secours. */
+    private void drawFallback(Canvas c,AtlasLocation point){
+        double wx=AtlasProjection.x(point.lon),wy=AtlasProjection.y(point.lat);
+        float x=screenX(wx,wy),y=screenY(wx,wy);
+        if(!visible(x,y,0))return;
+        double radius=point.accuracy/AtlasCamera.metersPerPixel(point.lat,world());
+        if(point.approximate&&Double.isFinite(radius)&&radius>ui.dp(12)&&radius<getWidth()+getHeight()){
+            fill(0x28577683);c.drawCircle(x,y,(float)radius,p);
+            stroke(0xA05D7481,ui.dp(1));c.drawCircle(x,y,(float)radius,p);
+        }
+        fill(0xFFF8EDCD);c.drawCircle(x,y,ui.dp(12),p);
+        stroke(0xFF586273,ui.dp(2));c.drawCircle(x,y,ui.dp(10),p);
+        fill(0xFF586273);c.drawCircle(x,y,ui.dp(5),p);
+    }
+    private void message(Canvas c,String message){message(c,message,29);}
+    private void message(Canvas c,String message,int top){
         p.setTypeface(ui.bold);p.setTextSize(ui.dp(13));p.setTextAlign(Paint.Align.CENTER);
-        float w=Math.min(getWidth()-ui.dp(14),p.measureText(message)+ui.dp(24)),x=getWidth()/2f,y=ui.dp(29);
+        float avail=Math.max(ui.dp(60),getWidth()-ui.dp(live?70:14));
+        String original=message;
+        while(message.length()>2&&p.measureText(message+"…")+ui.dp(24)>avail)message=message.substring(0,message.length()-1);
+        if(!message.equals(original))message+="…";
+        float w=Math.min(avail,p.measureText(message)+ui.dp(24)),x=live?Math.min(getWidth()/2f,(getWidth()-ui.dp(64))/2f):getWidth()/2f,y=ui.dp(top);
         RectF r=new RectF(x-w/2,y-ui.dp(15),x+w/2,y+ui.dp(10));fill(0xFFF8EDCD);c.drawRoundRect(r,ui.dp(8),ui.dp(8),p);
         fill(AtlasArt.INK);c.drawText(message,x,y+ui.dp(1),p);
     }

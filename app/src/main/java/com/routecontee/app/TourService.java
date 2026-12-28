@@ -90,6 +90,17 @@ public class TourService extends Service implements LocationListener {
 
     private LocationManager locationManager;
     private boolean listeningGps = false;
+    /** Le réseau et le cache Android servent seulement à amorcer la carte avant le premier GPS. */
+    private Location mapHint;
+    private boolean listeningMapHint;
+    private final LocationListener mapHintListener=new LocationListener(){
+        @Override public void onLocationChanged(Location location){
+            if(alive&&running&&lastLocation==null)rememberMapHint(location);
+        }
+        @Override public void onStatusChanged(String provider,int status,Bundle extras){}
+        @Override public void onProviderEnabled(String provider){}
+        @Override public void onProviderDisabled(String provider){}
+    };
     private TextToSpeech tts;
     private boolean ttsReady = false;
     private AudioManager audioManager;
@@ -344,11 +355,14 @@ public class TourService extends Service implements LocationListener {
     @SuppressLint("MissingPermission")
     private void startLocationUpdates() {
         locationManager = (LocationManager) getSystemService(LOCATION_SERVICE);
+        loadMapHint();
         try {
             if (hasFine()) {
                 locationManager.requestLocationUpdates(LocationManager.GPS_PROVIDER,
-                        1000L, 5f, this, Looper.getMainLooper());
+                        1000L, 0f, this, Looper.getMainLooper());
                 listeningGps = true;
+                // Un positionnement réseau moins précis aide à montrer la bonne région en intérieur.
+                startMapHint();
                 if (!locationManager.isProviderEnabled(LocationManager.GPS_PROVIDER)) {
                     locationOff = true;
                     setStatus("La localisation du téléphone est désactivée. Activez-la pour commencer.");
@@ -357,7 +371,7 @@ public class TourService extends Service implements LocationListener {
                 }
             } else if (hasCoarse()) {
                 locationManager.requestLocationUpdates(LocationManager.NETWORK_PROVIDER,
-                        5000L, 50f, this, Looper.getMainLooper());
+                        5000L, 0f, this, Looper.getMainLooper());
                 listeningGps = true;
                 setStatus("Localisation approximative seulement : les annonces seront moins précises. "
                         + "Autorisez la position exacte pour un meilleur résultat.");
@@ -367,7 +381,43 @@ public class TourService extends Service implements LocationListener {
         }
     }
 
+    private static long fixAge(Location location){
+        return SystemClock.elapsedRealtime()-location.getElapsedRealtimeNanos()/1_000_000L;
+    }
+    private void rememberMapHint(Location location){
+        if(location==null||!location.hasAccuracy())return;
+        long age=fixAge(location);
+        if(!AtlasLocation.usable(location.getLatitude(),location.getLongitude(),location.getAccuracy(),age))return;
+        if(mapHint==null||AtlasLocation.better(age,location.getAccuracy(),fixAge(mapHint),mapHint.getAccuracy()))
+            mapHint=new Location(location);
+    }
+    @SuppressLint("MissingPermission")
+    private void loadMapHint(){
+        if(locationManager==null||(!hasFine()&&!hasCoarse()))return;
+        for(String provider:locationManager.getAllProviders()){
+            try{rememberMapHint(locationManager.getLastKnownLocation(provider));}
+            catch(SecurityException|IllegalArgumentException ignored){}
+        }
+    }
+    @SuppressLint("MissingPermission")
+    private void startMapHint(){
+        if(locationManager==null||(!hasFine()&&!hasCoarse()))return;
+        try{
+            if(locationManager.isProviderEnabled(LocationManager.NETWORK_PROVIDER)){
+                locationManager.requestLocationUpdates(LocationManager.NETWORK_PROVIDER,5000L,0f,mapHintListener,Looper.getMainLooper());
+                listeningMapHint=true;
+            }
+        }catch(SecurityException|IllegalArgumentException ignored){}
+    }
+    private void stopMapHint(){
+        if(locationManager!=null&&listeningMapHint){
+            try{locationManager.removeUpdates(mapHintListener);}catch(Exception ignored){}
+        }
+        listeningMapHint=false;
+    }
+
     private void stopLocationUpdates() {
+        stopMapHint();
         if (locationManager != null && listeningGps) {
             try {
                 locationManager.removeUpdates(this);
@@ -380,6 +430,7 @@ public class TourService extends Service implements LocationListener {
     public void onLocationChanged(Location loc) {
         if (!alive || !running || loc == null) return;
         long now = SystemClock.elapsedRealtime();
+        if(lastLocation==null)rememberMapHint(loc); // une précision insuffisante peut néanmoins situer la carte
         if ((!loc.hasAccuracy() || loc.getAccuracy() > 250
                 || now - loc.getElapsedRealtimeNanos() / 1000000L > 20000)) return;
         if (lastLocation != null) {
@@ -392,8 +443,12 @@ public class TourService extends Service implements LocationListener {
         }
         if (loc.hasSpeed()) speed = loc.getSpeed();
         if (loc.hasBearing() && speed > 3) heading = loc.getBearing();
-        if (lastLocation == null) setStatus(storiesOnly?"Position trouvée. Les récits du conteur se lanceront en chemin.":"Position trouvée. Recherche des lieux autour de vous…");
+        if (lastLocation == null) {
+            stopMapHint();
+            setStatus(storiesOnly?"Position trouvée. Les récits du conteur se lanceront en chemin.":"Position trouvée. Recherche des lieux autour de vous…");
+        }
         lastLocation = new Location(loc);
+        locationOff = false;
         positionAt = now;
         upNextAt=-1000;
         // Seuls les points réellement reçus par le GPS figurent sur le tracé de la visite.
@@ -763,6 +818,19 @@ public class TourService extends Service implements LocationListener {
         out.sort(java.util.Comparator.comparingDouble(p->NarrationLogic.distance(lat,lon,p.lat,p.lon)));
         if(out.size()>12)return new ArrayList<>(out.subList(0,12));
         return out;
+    }
+    /** Carte de secours : dernier point réellement accepté ou estimation réseau/cache Android.
+     * En aucun cas cette méthode ne remplace car() ni freshPosition() pour les récits. */
+    static AtlasLocation mapFallback(){
+        TourService t=current;
+        if(t==null)return null;
+        if(t.lastLocation!=null){
+            Location l=t.lastLocation;
+            return new AtlasLocation(l.getLatitude(),l.getLongitude(),l.hasAccuracy()?l.getAccuracy():0,false);
+        }
+        Location l=t.mapHint;
+        if(l==null)return null;
+        return AtlasLocation.cached(l.getLatitude(),l.getLongitude(),l.getAccuracy(),fixAge(l),!LocationManager.GPS_PROVIDER.equals(l.getProvider()));
     }
     static double[] car() {
         TourService t=current;

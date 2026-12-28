@@ -371,7 +371,7 @@ public class MainActivity extends Activity {
         FrameLayout frame=new FrameLayout(this);
         map=new RouteMapView(ui,live,this::showPlace);
         frame.addView(map,new FrameLayout.LayoutParams(-1,-1));
-        map.update(line,places,TourService.car(),TourService.mapHeading(),TourService.mapSpeed());
+        map.update(line,places,TourService.car(),TourService.mapHeading(),TourService.mapSpeed(),TourService.mapFallback());
         LinearLayout controls=ui.landscape?ui.row():ui.column();controls.setGravity(Gravity.CENTER);
         Button plus=atlasControl("+","Zoom avant"),minus=atlasControl("−","Zoom arrière"),recenter=atlasControl("◎","Recentrer la carte");
         plus.setOnClickListener(v->map.zoom(1.6));minus.setOnClickListener(v->map.zoom(1/1.6));recenter.setOnClickListener(v->map.recenter());
@@ -438,7 +438,10 @@ public class MainActivity extends Activity {
         long id=p==null?0:p.id;
         if(id!=mapStoryId){mapStoryId=id;mapPhoto.show(ui,p==null?"":p.title);}
         double[] pos=TourService.car();
-        String distance=TourService.locationOff?"GPS désactivé":pos==null?"Recherche du signal GPS…":"La visite continue.";
+        AtlasLocation hint=pos==null?TourService.mapFallback():null;
+        String distance=TourService.locationOff?"GPS désactivé":pos==null?
+                (hint==null?"Recherche du signal GPS…":hint.approximate?"Recherche GPS · position approximative":"Recherche GPS · dernière position connue")
+                :"La visite continue.";
         if(p!=null&&pos!=null){
             double meters=NarrationLogic.distance(pos[0],pos[1],p.lat,p.lon);
             String dist=meters<1000?Math.max(10,Math.round(meters/10)*10)+" m":String.format(java.util.Locale.FRANCE,"%.1f km",meters/1000);
@@ -858,7 +861,7 @@ public class MainActivity extends Activity {
         }
         if (map != null && TourService.running) {
             List<NarrationLogic.Poi> places=itineraryPlaces();
-            map.update(TourService.driven(),places,TourService.car(),TourService.mapHeading(),TourService.mapSpeed());
+            map.update(TourService.driven(),places,TourService.car(),TourService.mapHeading(),TourService.mapSpeed(),TourService.mapFallback());
             updateAtlasPanel(places);
         }
         if (seek == null) return;
