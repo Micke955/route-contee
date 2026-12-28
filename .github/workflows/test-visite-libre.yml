@@ -1,0 +1,47 @@
+name: Test réel APK - visite libre Sainte-Hermine
+on:
+  push:
+    branches: [test/visite-libre-sainte-hermine]
+permissions:
+  contents: read
+jobs:
+  emulator:
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+    steps:
+      - uses: actions/checkout@v4
+      - name: Télécharger et contrôler l’APK publié
+        run: |
+          curl -fL --retry 3 https://github.com/Micke955/route-contee/releases/download/apk-latest/RouteContee.apk -o RouteContee.apk
+          echo '3cd36c718ac41404b97826aa1013b4151d476ddff4dafe1040c8eee269403226  RouteContee.apk' | sha256sum -c
+          APKSIGNER=$(find "$ANDROID_HOME/build-tools" -name apksigner -type f | sort -V | tail -1)
+          "$APKSIGNER" verify --print-certs RouteContee.apk
+      - name: Installer et démarrer un téléphone virtuel Android 14
+        run: |
+          test -e /dev/kvm
+          sudo chmod a+rw /dev/kvm
+          SDKM="$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager"
+          yes | "$SDKM" --licenses >/dev/null || true
+          "$SDKM" --install "platform-tools" "emulator" "system-images;android-34;google_apis;x86_64"
+          echo no | "$ANDROID_HOME/cmdline-tools/latest/bin/avdmanager" create avd -n route-test -k "system-images;android-34;google_apis;x86_64" --force
+          mkdir -p observations
+          nohup "$ANDROID_HOME/emulator/emulator" -avd route-test -no-window -no-snapshot -no-boot-anim -no-audio -gpu swiftshader_indirect -memory 3072 >observations/emulator.txt 2>&1 &
+          adb wait-for-device
+          timeout 300 bash -c 'until [ "$(adb shell getprop sys.boot_completed | tr -d "\r")" = 1 ]; do sleep 5; done'
+          adb install RouteContee.apk
+          adb logcat -c
+      - name: Démarrer une visite GPS sans trajet ni Maps
+        run: python3 -u test-gps/replay.py
+      - name: Collecter les journaux
+        if: always()
+        run: |
+          mkdir -p observations
+          adb logcat -d -t 20000 > observations/logcat.txt || true
+          adb shell dumpsys location > observations/location.txt || true
+          adb shell dumpsys media.audio_flinger > observations/audio.txt || true
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: observations-visite-libre
+          path: observations/
+          retention-days: 7
