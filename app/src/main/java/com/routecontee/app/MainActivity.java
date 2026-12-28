@@ -96,7 +96,7 @@ public class MainActivity extends Activity {
         if (state != null) {
             screen = Screen.valueOf(state.getString("screen", Screen.ACCUEIL.name()));
             if(screen==Screen.FICHE)screen=Screen.ACCUEIL; // état d’une version précédente
-        } else if (TourService.running) screen = Screen.CONDUITE;
+        } else if (TourService.running) screen = Screen.TRAJET;
 
         LinearLayout root = ui.landscape ? new LinearLayout(this) : ui.column();
         root.setBackgroundColor(ui.back);
@@ -256,7 +256,7 @@ public class MainActivity extends Activity {
         hero.addView(ui.illustration(0, 22), ui.box(0, ui.landscape ? 140 : 166, .85f, 0, 0, 0, 0));
         intro.addView(hero, ui.wide(16));
         startButton = ui.primary("");
-        startButton.setOnClickListener(v -> { if (TourService.running) show(Screen.CONDUITE); else startRealTour(); });
+        startButton.setOnClickListener(v -> { if (TourService.running) show(Screen.TRAJET); else startRealTour(); });
         listenHome = ui.secondary("");
         listenHome.setOnClickListener(v -> { if (TourService.running) confirmStop(); else explore(""); });
         intro.addView(startButton, ui.wide(12));
@@ -783,7 +783,7 @@ public class MainActivity extends Activity {
         boolean running = TourService.running;
         if (running != wasRunning) {
             wasRunning = running;
-            if (running) { show(Screen.CONDUITE); return; }
+            if (running) { show(Screen.TRAJET); return; }
             if (!running && screen == Screen.CONDUITE) { show(Screen.ACCUEIL); return; }
         }
         if (!wanted().equals(shown)) draw();
@@ -796,7 +796,7 @@ public class MainActivity extends Activity {
             statusView.setVisibility(useful ? View.VISIBLE : View.GONE);
         }
         if (startButton != null) {
-            startButton.setText(running ? "Revenir à la conduite" : "Démarrer la visite");
+            startButton.setText(running ? "Revenir à la carte" : "Démarrer la visite");
             listenHome.setText(running ? "Arrêter la visite" : "Écouter sans rouler");
             ui.enable(startButton, !busy);
             ui.enable(listenHome, !busy);
