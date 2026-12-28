@@ -1,0 +1,27 @@
+# Sources, Marne
+
+Récits écrits à partir d'articles de Wikipédia (textes sous licence CC BY-SA 4.0, https://creativecommons.org/licenses/by-sa/4.0/deed.fr), partagés sous la même licence.
+
+- Le sourire recousu : https://fr.wikipedia.org/?curid=67661 (Cathédrale Notre-Dame de Reims)
+- Courbe la tête : https://fr.wikipedia.org/?curid=1613153 (Baptême de Clovis)
+- Le sacre du dimanche : https://fr.wikipedia.org/?curid=4981127 (Palais du Tau)
+- Deux heures quarante et une : https://fr.wikipedia.org/?curid=4874070 (Musée de la Reddition)
+- La plus large du monde : https://fr.wikipedia.org/?curid=251290 (Porte de Mars)
+- Le Japonais de la chapelle : https://fr.wikipedia.org/?curid=639802 (Chapelle Foujita)
+- La grande dame : https://fr.wikipedia.org/?curid=225967 (Veuve Clicquot)
+- Cent seize marches : https://fr.wikipedia.org/?curid=3605580 (Maison Pommery & Associés)
+- Les Russes de Champagne : https://fr.wikipedia.org/?curid=1045623 (Fort de la Pompelle)
+- L'avenue la plus chère du monde : https://fr.wikipedia.org/?curid=19547 (Épernay)
+- Le moine et les bulles : https://fr.wikipedia.org/?curid=301768 (Hautvillers)
+- La colère des vignes : https://fr.wikipedia.org/?curid=301498 (Aÿ (Marne))
+- Les arbres qui ont peur du ciel : https://fr.wikipedia.org/?curid=477636 (Fau de Verzy)
+- Un phare dans les vignes : https://fr.wikipedia.org/?curid=14074215 (Phare de Verzenay)
+- Le temps en bocal : https://fr.wikipedia.org/?curid=3586166 (Châlons-en-Champagne)
+- La cathédrale dans les blés : https://fr.wikipedia.org/?curid=301708 (L'Épine (Marne))
+- Le chapeau au bout de l'épée : https://fr.wikipedia.org/?curid=47234 (Bataille de Valmy)
+- Le pied qui a perdu le roi : https://fr.wikipedia.org/?curid=143933 (Sainte-Menehould)
+- Les quatre caporaux : https://fr.wikipedia.org/?curid=2455080 (Caporaux de Souain)
+- Où Attila a eu peur : https://fr.wikipedia.org/?curid=140650 (Bataille des champs Catalauniques)
+- Les grues et le clocher : https://fr.wikipedia.org/?curid=324615 (Lac du Der-Chantecoq)
+- La carotte de Mondement : https://fr.wikipedia.org/?curid=432840 (Bataille de la Marne (1914))
+- Le pape vigneron : https://fr.wikipedia.org/?curid=301612 (Châtillon-sur-Marne)
