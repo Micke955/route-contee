@@ -1,0 +1,25 @@
+# Sources, Ardennes
+
+Récits écrits à partir d'articles de Wikipédia (textes sous licence CC BY-SA 4.0, https://creativecommons.org/licenses/by-sa/4.0/deed.fr), partagés sous la même licence.
+
+- Ma chère princesse : https://fr.wikipedia.org/wiki/Place_Ducale_(Charleville-Mézières) (Place Ducale (Charleville-Mézières))
+- Les semelles de vent : https://fr.wikipedia.org/?curid=9996 (Arthur Rimbaud)
+- Le géant de la place : https://fr.wikipedia.org/?curid=1777932 (Festival mondial des théâtres de marionnettes)
+- Sept étages de pierre : https://fr.wikipedia.org/?curid=161969 (Château de Sedan)
+- L'empereur cherche une balle : https://fr.wikipedia.org/?curid=53915 (Bataille de Sedan)
+- La dernière cartouche : https://fr.wikipedia.org/?curid=11692532 (Bazeilles)
+- Dix-sept fois : https://fr.wikipedia.org/?curid=326930 (Stonne)
+- Onze heures moins cinq : https://fr.wikipedia.org/?curid=326645 (Dom-le-Mesnil)
+- Le duc de vingt et un ans : https://fr.wikipedia.org/?curid=101386 (Bataille de Rocroi)
+- Les trois sœurs infidèles : https://fr.wikipedia.org/?curid=7993873 (Dames de Meuse)
+- Un cheval pour quatre : https://fr.wikipedia.org/?curid=7778910 (Quatre fils Aymon)
+- Le duelliste et la saucisse : https://fr.wikipedia.org/?curid=7625601 (Boudin blanc de Rethel)
+- Le poète à la charrue : https://fr.wikipedia.org/?curid=326747 (Juniville)
+- L'homme et le stade : https://fr.wikipedia.org/?curid=261244 (Vouziers)
+- Le parrain du Saxon : https://fr.wikipedia.org/?curid=326511 (Attigny (Ardennes))
+- Le plus gros sanglier du monde : https://fr.wikipedia.org/?curid=3174910 (Woinic)
+- L'église en violon : https://fr.wikipedia.org/?curid=5092579 (Église Saint-Didier d'Asfeld)
+- Le toit de la moitié du monde : https://fr.wikipedia.org/?curid=326694 (Fumay)
+- Les cent sept : https://fr.wikipedia.org/wiki/Ouvrage_de_La_Ferté (Ouvrage de La Ferté)
+- La pointe : https://fr.wikipedia.org/?curid=1384405 (Givet)
+- Le mouton et la cathédrale : https://fr.wikipedia.org/?curid=10579869 (Mouzon (Ardennes))
