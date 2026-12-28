@@ -1,0 +1,25 @@
+# Sources, Calvados
+
+Récits écrits à partir d'articles de Wikipédia (textes sous licence CC BY-SA 4.0, https://creativecommons.org/licenses/by-sa/4.0/deed.fr), partagés sous la même licence.
+
+- Le roi trop gros : https://fr.wikipedia.org/?curid=193067 (Abbaye aux Hommes)
+- Mathilde et la gifle : https://fr.wikipedia.org/?curid=193075 (Abbaye aux Dames de Caen)
+- L'été sous la terre : https://fr.wikipedia.org/?curid=88204 (Bataille de Caen)
+- La plus longue bande dessinée du monde : https://fr.wikipedia.org/?curid=19061 (Tapisserie de Bayeux)
+- Le port venu par la mer : https://fr.wikipedia.org/?curid=13468 (Arromanches-les-Bains)
+- Six heures trente-cinq : https://fr.wikipedia.org/?curid=59656 (Omaha Beach)
+- Les canons qui n'étaient pas là : https://fr.wikipedia.org/?curid=112255 (Pointe du Hoc)
+- Le premier café libre : https://fr.wikipedia.org/?curid=895022 (Pegasus Bridge)
+- Les cent soixante-dix-sept : https://fr.wikipedia.org/?curid=16240 (Ouistreham)
+- L'église des charpentiers : https://fr.wikipedia.org/?curid=5460377 (Église Sainte-Catherine de Honfleur)
+- Les deux farceurs de Honfleur : https://fr.wikipedia.org/?curid=24956 (Erik Satie)
+- Le roi des ciels : https://fr.wikipedia.org/?curid=90584 (Eugène Boudin)
+- Le marais du duc : https://fr.wikipedia.org/?curid=3576215 (Deauville)
+- La chambre quatre cent quatorze : https://fr.wikipedia.org/?curid=13493 (Cabourg)
+- Un pied dans chaque hémisphère : https://fr.wikipedia.org/?curid=16471 (Villers-sur-Mer)
+- La petite voie : https://fr.wikipedia.org/?curid=32897 (Thérèse de Lisieux)
+- Le trou normand : https://fr.wikipedia.org/?curid=251394 (Calvados (eau-de-vie))
+- La fille du tanneur : https://fr.wikipedia.org/?curid=1058911 (Château de Falaise)
+- Le grand-père de Mickey : https://fr.wikipedia.org/?curid=16054 (Isigny-sur-Mer)
+- Le premier qui a sauté : https://fr.wikipedia.org/?curid=1147105 (Viaduc de la Souleuvre)
+- Sept cents bateaux : https://fr.wikipedia.org/?curid=13640 (Dives-sur-Mer)
