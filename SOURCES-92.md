@@ -1,0 +1,25 @@
+# Sources, Hauts-de-Seine
+
+Récits écrits à partir d'articles de Wikipédia (textes sous licence CC BY-SA 4.0, https://creativecommons.org/licenses/by-sa/4.0/deed.fr), partagés sous la même licence.
+
+- Le cube du Danois : https://fr.wikipedia.org/?curid=55641 (Arche de la Défense)
+- La bergère de Paris : https://fr.wikipedia.org/?curid=3721234 (Nanterre)
+- La clairière : https://fr.wikipedia.org/?curid=1103531 (Mont Valérien)
+- Le palais envolé : https://fr.wikipedia.org/?curid=428328 (Château de Saint-Cloud)
+- Les roses de Joséphine : https://fr.wikipedia.org/?curid=216193 (Château de Malmaison)
+- La recette perdue : https://fr.wikipedia.org/?curid=560516 (Manufacture nationale de Sèvres)
+- Le poids du monde : https://fr.wikipedia.org/?curid=509288 (Pavillon de Breteuil)
+- Le Penseur chez lui : https://fr.wikipedia.org/?curid=133570 (Musée Rodin)
+- Vingt-trois minutes : https://fr.wikipedia.org/?curid=1907830 (Hangar Y)
+- Les nuits de la duchesse : https://fr.wikipedia.org/?curid=1245545 (Musée du Domaine départemental de Sceaux)
+- Les arbres de Chateaubriand : https://fr.wikipedia.org/?curid=1181750 (Vallée-aux-Loups)
+- Dîner dans un arbre : https://fr.wikipedia.org/?curid=3341163 (Le Plessis-Robinson)
+- La forteresse ouvrière : https://fr.wikipedia.org/?curid=131173 (Île Seguin)
+- L'homme qui voulait photographier la Terre : https://fr.wikipedia.org/wiki/Musée_départemental_Albert-Kahn (Musée départemental Albert-Kahn)
+- Le cimetière des compagnons : https://fr.wikipedia.org/?curid=31799 (Asnières-sur-Seine)
+- Les chariots de feu : https://fr.wikipedia.org/?curid=4014083 (Stade départemental Yves-du-Manoir)
+- Un kilomètre en rond : https://fr.wikipedia.org/?curid=54713 (Issy-les-Moulineaux)
+- Je n'ai pas le temps : https://fr.wikipedia.org/?curid=80897 (Bourg-la-Reine)
+- Des milliards de petits points : https://fr.wikipedia.org/?curid=135683 (Île de la Jatte)
+- Papa Corot : https://fr.wikipedia.org/?curid=1177710 (Étangs de Corot)
+- Le bain du roi Henri : https://fr.wikipedia.org/?curid=2911056 (Pont de Neuilly)
