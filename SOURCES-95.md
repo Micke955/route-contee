@@ -1,0 +1,26 @@
+# Sources, Val-d'Oise
+
+Récits écrits à partir d'articles de Wikipédia (textes sous licence CC BY-SA 4.0, https://creativecommons.org/licenses/by-sa/4.0/deed.fr), partagés sous la même licence.
+
+- Soixante-dix jours : https://fr.wikipedia.org/?curid=182040 (Auvers-sur-Oise)
+- Le Botin : https://fr.wikipedia.org/?curid=128396 (Charles-François Daubigny)
+- Le vieux et le jeune : https://fr.wikipedia.org/?curid=92913 (Pontoise)
+- La plus vieille plage de rivière : https://fr.wikipedia.org/?curid=392754 (L'Isle-Adam)
+- Le roi qui portait les pierres : https://fr.wikipedia.org/?curid=208054 (Abbaye de Royaumont)
+- L'odeur de la fortune : https://fr.wikipedia.org/?curid=132950 (Enghien-les-Bains)
+- Le fâché de Montmorency : https://fr.wikipedia.org/?curid=905193 (Musée Jean-Jacques-Rousseau)
+- L'ami d'enfance du roi : https://fr.wikipedia.org/?curid=250172 (Château d'Écouen)
+- Le monstre du champ : https://fr.wikipedia.org/?curid=140754 (Gonesse)
+- Le grand oiseau blanc : https://fr.wikipedia.org/?curid=100642 (Accident du Concorde)
+- Dix-sept ans dans un aéroport : https://fr.wikipedia.org/?curid=66296 (Roissy-en-France)
+- Le bureau du maréchal : https://fr.wikipedia.org/?curid=637939 (Château de La Roche-Guyon)
+- L'hiver de Monet : https://fr.wikipedia.org/?curid=218900 (Vétheuil)
+- L'église dans la falaise : https://fr.wikipedia.org/?curid=267606 (Haute-Isle)
+- Le compliment du roi : https://fr.wikipedia.org/?curid=95107 (Wy-dit-Joli-Village)
+- Ninon toute nue : https://fr.wikipedia.org/?curid=357460 (Domaine de Villarceaux)
+- Les ponts de Monet et la tunique : https://fr.wikipedia.org/wiki/Argenteuil_(Val-d'Oise) (Argenteuil (Val-d'Oise))
+- Douze colonnes et un rayon vert : https://fr.wikipedia.org/?curid=7058280 (Axe majeur)
+- La grange de la reine Blanche : https://fr.wikipedia.org/?curid=2366573 (Abbaye de Maubuisson)
+- Le village sous les avions : https://fr.wikipedia.org/?curid=437705 (Goussainville (Val-d'Oise))
+- La maison de Daumier : https://fr.wikipedia.org/?curid=851775 (Valmondois)
+- Le théâtre sans ville : https://fr.wikipedia.org/?curid=903183 (Genainville)
