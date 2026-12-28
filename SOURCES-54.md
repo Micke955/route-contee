@@ -1,0 +1,25 @@
+# Sources, Meurthe-et-Moselle
+
+Récits écrits à partir d'articles de Wikipédia (textes sous licence CC BY-SA 4.0, https://creativecommons.org/licenses/by-sa/4.0/deed.fr), partagés sous la même licence.
+
+- La place du roi sans royaume : https://fr.wikipedia.org/?curid=247295 (Place Stanislas)
+- Les plantes de monsieur Gallé : https://fr.wikipedia.org/wiki/Musée_de_l'École_de_Nancy (Musée de l'École de Nancy)
+- Le duc dans la glace : https://fr.wikipedia.org/?curid=579081 (Bataille de Nancy (1477))
+- Les bossus de Callot : https://fr.wikipedia.org/?curid=884019 (Palais des ducs de Lorraine)
+- Les sœurs Macarons : https://fr.wikipedia.org/?curid=10822368 (Macaron de Nancy)
+- Le petit homme du roi : https://fr.wikipedia.org/?curid=36622 (Lunéville)
+- Le verre des rois : https://fr.wikipedia.org/?curid=781844 (Baccarat (cristallerie))
+- Le clou et les remparts : https://fr.wikipedia.org/?curid=23751 (Toul)
+- Le doigt de saint Nicolas : https://fr.wikipedia.org/?curid=104871 (Saint-Nicolas-de-Port)
+- Le bleu de Longwy : https://fr.wikipedia.org/?curid=36539 (Longwy)
+- Le nom sur les trottoirs : https://fr.wikipedia.org/?curid=36623 (Pont-à-Mousson)
+- La colline : https://fr.wikipedia.org/?curid=1451873 (Colline de Sion)
+- Un an de château : https://fr.wikipedia.org/?curid=570522 (Château d'Haroué)
+- La maison qui pousse : https://fr.wikipedia.org/?curid=649017 (Villa Majorelle)
+- Sœur Julie : https://fr.wikipedia.org/?curid=310085 (Gerbéviller)
+- La chevauchée de la mort : https://fr.wikipedia.org/?curid=310216 (Mars-la-Tour)
+- Le paquebot dans la forêt : https://fr.wikipedia.org/?curid=3798055 (Unité d'habitation de Briey)
+- Le plus fort de France : https://fr.wikipedia.org/?curid=11959070 (Fort de Manonviller)
+- Le commissaire et le chancelier : https://fr.wikipedia.org/?curid=310286 (Pagny-sur-Moselle)
+- Le verrou de la Moselle : https://fr.wikipedia.org/?curid=102978 (Liverdun)
+- Le ballon de la rue Saint-Exupéry : https://fr.wikipedia.org/?curid=2904342 (Jœuf)
