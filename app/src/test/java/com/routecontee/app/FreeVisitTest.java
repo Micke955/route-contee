@@ -54,10 +54,10 @@ public class FreeVisitTest {
         assertNull(FreeVisit.choose(List.of(),LAT,LON,Double.NaN,0));
     }
     @Test public void historicRouteIsNotReferencedByLiveCode() throws Exception {
-        Path root=Path.of("src/main/java/com/routecontee/app");
-        if(!Files.exists(root))root=Path.of("app").resolve(root);
+        Path root=Paths.get("src/main/java/com/routecontee/app");
+        if(!Files.exists(root))root=Paths.get("app").resolve(root);
         for(String file:List.of("TourService.java","MainActivity.java","TripActivity.java","RouteMapView.java","StoryBook.java")) {
-            String s=Files.readString(root.resolve(file));
+            String s=new String(Files.readAllBytes(root.resolve(file)),java.nio.charset.StandardCharsets.UTF_8);
             assertFalse(file,s.contains("SimulationRoute"));
             assertFalse(file,s.contains("StoryTrail"));
             assertFalse(file,s.contains("MORILLON_SAINTE_HERMINE"));
