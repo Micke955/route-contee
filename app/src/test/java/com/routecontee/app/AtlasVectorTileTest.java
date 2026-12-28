@@ -53,6 +53,12 @@ public class AtlasVectorTileTest {
         AtlasVectorTile.Feature q=AtlasVectorTile.read(layer("transportation",4096,f,new byte[0])).features().get(0);
         assertArrayEquals(new int[]{10,20,14,16,12,21},q.paths.get(0));
     }
+    @Test public void retainsNamedRoadsForStreetZoom() throws IOException{
+        byte[] f=concat(field(2,ints(0,0,1,1)),number(3,2),field(4,ints(9,20,40,10,8,7)));
+        byte[] props=concat(string(3,"class"),string(3,"ref"),value("primary"),value("D 137"));
+        AtlasVectorTile.Feature q=AtlasVectorTile.read(layer("transportation_name",4096,f,props)).features().get(0);
+        assertEquals("D 137",q.name);assertEquals("primary",q.cls);
+    }
     @Test public void filtersNonTouristPoints() throws IOException{
         byte[] f=concat(field(2,ints(0,0)),number(3,1),field(4,ints(9,4,8)));
         assertTrue(AtlasVectorTile.read(layer("poi",4096,f,concat(string(3,"class"),value("shop")))).features().isEmpty());

@@ -27,7 +27,7 @@ final class AtlasVectorTile {
     private static boolean wanted(String n){
         switch(n){
             case "landcover": case "landuse": case "park": case "water": case "waterway":
-            case "transportation": case "building": case "place": case "poi": case "water_name":
+            case "transportation": case "transportation_name": case "building": case "place": case "poi": case "water_name":
                 return true;
             default:return false;
         }
@@ -90,7 +90,7 @@ final class AtlasVectorTile {
             else r.skip(tag&7);
         }
         if(type<POINT||type>POLYGON||geometry.size==0)return null;
-        String cls="",sub="",name="",local="",bridge="";int rank=99;
+        String cls="",sub="",name="",local="",bridge="",ref="";int rank=99;
         for(int i=0;i+1<tags.size;i+=2){
             int k=tags.a[i],v=tags.a[i+1];
             if(k<0||v<0||k>=keys.size()||v>=values.size())continue;
@@ -100,11 +100,13 @@ final class AtlasVectorTile {
                 case "subclass":sub=value;break;
                 case "name":name=value;break;
                 case "name:fr":local=value;break;
+                case "ref":ref=value;break;
                 case "brunnel":bridge=value;break;
                 case "rank":try{rank=Integer.parseInt(value);}catch(NumberFormatException ignored){}break;
             }
         }
         if(!local.isEmpty())name=local;
+        if(name.isEmpty()&&layer.equals("transportation_name"))name=ref;
         if(name.length()>160)name=name.substring(0,160);
         if("poi".equals(layer)){
             String category=cls+" "+sub;

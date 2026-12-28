@@ -347,7 +347,7 @@ public class TourService extends Service implements LocationListener {
         try {
             if (hasFine()) {
                 locationManager.requestLocationUpdates(LocationManager.GPS_PROVIDER,
-                        3000L, 25f, this, Looper.getMainLooper());
+                        1000L, 5f, this, Looper.getMainLooper());
                 listeningGps = true;
                 if (!locationManager.isProviderEnabled(LocationManager.GPS_PROVIDER)) {
                     locationOff = true;
@@ -742,6 +742,11 @@ public class TourService extends Service implements LocationListener {
     static double mapHeading() {
         TourService t=current;
         return t==null||!t.freshPosition()?Double.NaN:t.heading;
+    }
+    /** Vitesse GPS en m/s, uniquement si la position est fraîche. */
+    static double mapSpeed() {
+        TourService t=current;
+        return t==null||!t.freshPosition()||!Float.isFinite(t.speed)?Double.NaN:Math.max(0,t.speed);
     }
     static List<NarrationLogic.Poi> mapNearby() {
         TourService t=current;

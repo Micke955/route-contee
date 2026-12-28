@@ -48,8 +48,10 @@ final class AtlasArt {
         }
     }
     static Tile draw(AtlasVectorTile data,int z,int tileX,int tileY,Symbols symbols) {
-        Bitmap bitmap=Bitmap.createBitmap(SIZE,SIZE,Bitmap.Config.ARGB_8888);
-        Canvas c=new Canvas(bitmap);c.drawColor(PAPER);
+        // Les tuiles détaillées supportent mieux le zoom de rue, tout en gardant le style à la même échelle.
+        int resolution=z>=14?768:SIZE;
+        Bitmap bitmap=Bitmap.createBitmap(resolution,resolution,Bitmap.Config.ARGB_8888);
+        Canvas c=new Canvas(bitmap);c.drawColor(PAPER);c.scale(resolution/(float)SIZE,resolution/(float)SIZE);
         Paint p=new Paint(Paint.ANTI_ALIAS_FLAG);
         p.setStrokeJoin(Paint.Join.ROUND);p.setStrokeCap(Paint.Cap.ROUND);
         // Texture très discrète sans suggérer de fausses courbes de niveau.
@@ -121,6 +123,17 @@ final class AtlasArt {
         }
         List<Label> labels=new ArrayList<>();
         for(AtlasVectorTile.Feature f:fs){
+            if(z>=13&&f.layer.equals("transportation_name")&&f.type==AtlasVectorTile.LINE&&!f.name.isEmpty()&&roadClass(f)>=1){
+                // Nom au milieu du plus long tronçon, visible seulement à fort zoom.
+                double longest=0;float bestX=0,bestY=0;
+                for(int[] path:f.paths)for(int i=2;i+1<path.length;i+=2){
+                    double length=Math.hypot(path[i]-path[i-2],path[i+1]-path[i-1]);
+                    float lx=(path[i]+path[i-2])/(2f*f.extent),ly=(path[i+1]+path[i-1])/(2f*f.extent);
+                    if(length>longest&&lx>=0&&lx<1&&ly>=0&&ly<1){longest=length;bestX=lx;bestY=ly;}
+                }
+                if(longest>f.extent*.035)labels.add(new Label(bestX,bestY,f.name,f.cls,"road",5-roadClass(f)));
+                continue;
+            }
             if(f.type!=AtlasVectorTile.POINT||f.paths.isEmpty())continue;
             boolean place=f.layer.equals("place"),poi=f.layer.equals("poi")&&z>=13;
             if(!place&&!poi)continue;

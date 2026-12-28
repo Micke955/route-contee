@@ -34,7 +34,9 @@ final class AtlasTileStore {
     private final File cache;
     private final Handler main=new Handler(Looper.getMainLooper());
     private final ExecutorService worker=Executors.newFixedThreadPool(2);
-    private final LruCache<String,AtlasArt.Tile> memory=new LruCache<>(24);
+    private final LruCache<String,AtlasArt.Tile> memory=new LruCache<String,AtlasArt.Tile>(36*1024){
+        @Override protected int sizeOf(String key,AtlasArt.Tile tile){return Math.max(1,tile.image.getAllocationByteCount()/1024);}
+    };
     private final Set<String> pending=new HashSet<>();
     private final Map<String,Long> retry=new HashMap<>();
     private final Runnable changed;

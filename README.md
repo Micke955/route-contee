@@ -23,9 +23,15 @@ L’écran Trajet affiche les véritables routes, villes, eaux et zones boisées
 un fond illustré original. Les symboles de village, château et église sont
 génériques : ce ne sont pas des représentations exactes des bâtiments.
 La voiture suit le GPS et le trait ambre représente le parcours réellement
-effectué ; il ne s’agit pas d’un GPS de guidage routier. Zoom, déplacement de
-la carte et recentrage sont disponibles. La carte ne calcule aucun itinéraire
-automatique.
+effectué ; il ne s’agit pas d’un GPS de guidage routier. Le suivi GPS adapte
+progressivement le zoom à la vitesse (vue rapprochée en ville, plus large à
+vitesse élevée). Le nord fixe et l'orientation dans le sens
+de la marche sont interchangeables grâce à la boussole ; à l'arrêt, le dernier
+cap fiable est conservé. Le pincement zoome autour des doigts, le double-tap
+rapproche, le glissement permet d'explorer librement. Le recentrage réactive le
+suivi et le zoom automatique. Le zoom de rue affiche les noms de voies fournis
+par les données cartographiques, sans inventer des détails absents.
+La carte ne calcule aucun itinéraire automatique.
 
 Fond vectoriel OpenFreeMap / OpenMapTiles, données © contributeurs
 [OpenStreetMap](https://www.openstreetmap.org/copyright). Les seules requêtes

@@ -371,7 +371,7 @@ public class MainActivity extends Activity {
         FrameLayout frame=new FrameLayout(this);
         map=new RouteMapView(ui,live,this::showPlace);
         frame.addView(map,new FrameLayout.LayoutParams(-1,-1));
-        map.update(line,places,TourService.car(),TourService.mapHeading());
+        map.update(line,places,TourService.car(),TourService.mapHeading(),TourService.mapSpeed());
         LinearLayout controls=ui.landscape?ui.row():ui.column();controls.setGravity(Gravity.CENTER);
         Button plus=atlasControl("+","Zoom avant"),minus=atlasControl("−","Zoom arrière"),recenter=atlasControl("◎","Recentrer la carte");
         plus.setOnClickListener(v->map.zoom(1.6));minus.setOnClickListener(v->map.zoom(1/1.6));recenter.setOnClickListener(v->map.recenter());
@@ -380,6 +380,11 @@ public class MainActivity extends Activity {
         controls.addView(recenter,ui.box(50,50,0,0,0,0,0));
         FrameLayout.LayoutParams ctrl=new FrameLayout.LayoutParams(-2,-2,Gravity.END|Gravity.BOTTOM);
         ctrl.setMargins(0,0,ui.dp(10),ui.dp(ui.landscape?35:50));frame.addView(controls,ctrl);
+        if(live){
+            View compass=map.compass();
+            FrameLayout.LayoutParams cp=new FrameLayout.LayoutParams(ui.dp(50),ui.dp(50),Gravity.END|Gravity.TOP);
+            cp.setMargins(0,ui.dp(8),ui.dp(10),0);frame.addView(compass,cp);
+        }
         TextView credit=ui.note("OpenFreeMap · © OpenMapTiles · © OpenStreetMap",10);
         credit.setTextColor(0xFF493925);credit.setBackgroundColor(0xF5FFF4D6);credit.setPadding(ui.dp(5),ui.dp(4),ui.dp(5),ui.dp(4));
         credit.setOnClickListener(v->openUrl("https://www.openstreetmap.org/copyright"));
@@ -853,7 +858,7 @@ public class MainActivity extends Activity {
         }
         if (map != null && TourService.running) {
             List<NarrationLogic.Poi> places=itineraryPlaces();
-            map.update(TourService.driven(),places,TourService.car(),TourService.mapHeading());
+            map.update(TourService.driven(),places,TourService.car(),TourService.mapHeading(),TourService.mapSpeed());
             updateAtlasPanel(places);
         }
         if (seek == null) return;
