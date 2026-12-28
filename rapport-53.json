@@ -1,5 +1,82 @@
 [
 {
+"id": 14021,
+"titre": "Le père Ubu",
+"duree": 116.4,
+"parties": [
+{
+"score": 0.995,
+"rythme": 15.4,
+"essais": 1,
+"texte": "Un soir de théâtre, un gros bonhomme en carton s'est avancé, et il a dit un mot. Un seul. On s'est battu dans la salle pendant un quart d'heure.",
+"entendu": "Un soir de théâtre, un gros bonhomme en carton s'est avancé et il a dit un mot.  Un seul. On s'est battus dans la salle pendant un quart d'heure."
+},
+{
+"score": 0.983,
+"rythme": 16.1,
+"essais": 1,
+"texte": "Le mot commence comme le plus gros des gros mots, et il a un r de trop. L'auteur est de Laval. Alfred Jarry y est né en mille huit cent soixante-treize.",
+"entendu": "Le mot commence comme le plus gros des gros mots, et il a un re de trop.  L'auteur est de Laval. Alfred Jari y est né en 1873."
+},
+{
+"score": 0.97,
+"rythme": 14.9,
+"essais": 1,
+"texte": "Au lycée, à Rennes, il avait un professeur de physique, ventru, brave et ridicule. Les élèves lui avaient inventé des aventures, un royaume, une gidouille. Tout le monde les a oubliées, en grandissant. Pas Jarry.",
+"entendu": "Au lycée, à Rennes, il avait un professeur de physique, ventreux, brave et ridicule.  Les élèves lui avaient inventé des aventures, un royaume, une jidouille.  Tout le monde les a oubliés, en grandissant.  Pas de jari."
+},
+{
+"score": 1.0,
+"rythme": 15.6,
+"essais": 1,
+"texte": "Dix décembre mille huit cent quatre-vingt-seize, à Paris. Ubu devient roi de Pologne en tuant tout le monde. Il a un balai à la place du sceptre. Un acteur, le bras tendu, joue la porte.",
+"entendu": "10 décembre 1896, à Paris.  Ubu devient roi de Pologne, en tuant tout le monde.  Il a un balai à la place du Sceptre,  un acteur, le bras tendu, joue la porte."
+},
+{
+"score": 0.981,
+"rythme": 14.1,
+"essais": 1,
+"texte": "Un poète irlandais, Yeats, est rentré chez lui tout triste. Après nous, a-t-il écrit, le dieu sauvage. Il avait compris avant les autres. Au siècle suivant, des Ubu, il y en a eu beaucoup, et pas en carton.",
+"entendu": "Un poète irlandais, Yeitz, est rentré chez lui tout triste.  Après nous, a-t-il écrit « Le Dieu sauvage » ? Il avait compris avant les autres, au  siècle suivant, des hubus, il y en a eu beaucoup et pas en carton."
+},
+{
+"score": 0.99,
+"rythme": 16.9,
+"essais": 1,
+"texte": "Jarry est devenu son personnage. Il parlait comme lui, en détachant tout. Il habitait un demi-étage, trop bas pour les gens de taille normale. Il était minuscule, il était très bien.",
+"entendu": "Jari est devenu son personnage. Il parlait comme lui, en détachant tout.  Il habitait un demi-étage, trop bas pour les gens de taille normale.  Il était minuscule, il était très bien."
+},
+{
+"score": 0.997,
+"rythme": 17.2,
+"essais": 1,
+"texte": "Il roulait sur un vélo de course superbe, qu'il n'a jamais fini de payer, avec un pistolet à la ceinture. Une dame s'inquiétait qu'il tire si près de ses enfants. Rassurez-vous, madame, lui aurait-il répondu, nous vous en ferons d'autres.",
+"entendu": "Il roulait sur un vélo de course superbe qu'il n'a jamais fini de payer avec un pistolet à la ceinture.  Une dame s'inquiétait qu'il tire si près de ses enfants.  Rassurez-vous, madame, lui aurait-il répondu, nous vous en ferons d'autre."
+},
+{
+"score": 0.977,
+"rythme": 15.9,
+"essais": 1,
+"texte": "Il est mort à trente-quatre ans, usé, le verre à la main. Il aurait demandé un cure-dent.",
+"entendu": "Il est mort à 34 ans, usé, le verre à la main.  Il aurait demandé un cure d'an."
+},
+{
+"score": 1.0,
+"rythme": 15.9,
+"essais": 1,
+"texte": "À Laval, une sculpture de Zadkine lui rend hommage, au bord de la rivière. Elle non plus n'est pas sage.",
+"entendu": "A Laval, une sculpture de Zadkine lui rend hommage au bord de la rivière.  Elle non plus n'est pas sage."
+},
+{
+"score": 1.0,
+"rythme": 14.7,
+"essais": 1,
+"texte": "Au conseil municipal, on discute depuis trois heures. Un adjoint, ventru, tape sur la table, il veut tout, tout de suite. Une petite voix, dans le public, dit le mot. Avec le r.",
+"entendu": "Au Conseil municipal, on discute depuis trois heures.  Un adjoint, ventru, tape sur la table, il veut tout, tout de suite.  Une petite voix dans le public dit le mot, avec le R."
+}
+]
+},
+{
 "id": 104297,
 "titre": "Le tigre de Laval",
 "duree": 108.2,

@@ -3,6 +3,7 @@
 Récits écrits à partir d'articles de Wikipédia (textes sous licence CC BY-SA 4.0, https://creativecommons.org/licenses/by-sa/4.0/deed.fr), partagés sous la même licence.
 
 - Le tigre de Laval : https://fr.wikipedia.org/?curid=104297 (Henri Rousseau)
+- Le père Ubu : https://fr.wikipedia.org/?curid=14021 (Alfred Jarry)
 - Je le pansai, Dieu le guérit : https://fr.wikipedia.org/?curid=98327 (Ambroise Paré)
 - Cent un jours : https://fr.wikipedia.org/?curid=284434 (Alain Gerbault)
 - L'allée des géants : https://fr.wikipedia.org/?curid=5252916 (Musée Robert-Tatin)
