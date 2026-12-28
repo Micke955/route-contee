@@ -1,0 +1,26 @@
+# Sources, Sarthe
+
+Récits écrits à partir d'articles de Wikipédia (textes sous licence CC BY-SA 4.0, https://creativecommons.org/licenses/by-sa/4.0/deed.fr), partagés sous la même licence.
+
+- Une nuit à trois cents à l'heure : https://fr.wikipedia.org/?curid=24448 (24 Heures du Mans)
+- Un samedi de juin : https://fr.wikipedia.org/?curid=8037126 (Accident des 24 Heures du Mans 1955)
+- Le pouce dans la pierre : https://fr.wikipedia.org/?curid=1674263 (Cathédrale Saint-Julien du Mans)
+- La reine sans roi : https://fr.wikipedia.org/?curid=798839 (Abbaye de l'Épau)
+- L'Américain qui dormait sous son aile : https://fr.wikipedia.org/?curid=7581 (Wilbur Wright)
+- La brune confiture de cochon : https://fr.wikipedia.org/?curid=388675 (Rillettes)
+- L'homme en forme de Z : https://fr.wikipedia.org/?curid=140297 (Paul Scarron)
+- Le jeudi de décembre : https://fr.wikipedia.org/?curid=1278928 (Bataille du Mans (1793))
+- Le roi qui n'était plus là : https://fr.wikipedia.org/?curid=35320 (Charles VI (roi de France))
+- Le cœur d'Henri et le lit de Descartes : https://fr.wikipedia.org/?curid=261533 (Prytanée national militaire)
+- L'homme et le blaireau : https://fr.wikipedia.org/?curid=2819182 (Zoo de La Flèche)
+- Sept fois par jour : https://fr.wikipedia.org/?curid=916723 (Abbaye Saint-Pierre de Solesmes)
+- Le petit gâteau de la marquise : https://fr.wikipedia.org/?curid=5436765 (Sablé-sur-Sarthe)
+- La terre sous les ongles : https://fr.wikipedia.org/?curid=11383732 (Le Lude)
+- L'assiette à trous : https://fr.wikipedia.org/?curid=88489 (Malicorne-sur-Sarthe)
+- Le chausson de la peste : https://fr.wikipedia.org/?curid=189687 (Saint-Calais)
+- La prière sur le toit : https://fr.wikipedia.org/?curid=188207 (La Ferté-Bernard)
+- Les Alpes du Mans : https://fr.wikipedia.org/?curid=189709 (Saint-Léonard-des-Bois)
+- Ceux que l'on a plantés pour après : https://fr.wikipedia.org/?curid=1667712 (Forêt de Bercé)
+- L'enfer sous la chaux : https://fr.wikipedia.org/?curid=186825 (Asnières-sur-Vègre)
+- Le premier message : https://fr.wikipedia.org/?curid=66993 (Claude Chappe)
+- Soixante-quinze contraventions : https://fr.wikipedia.org/?curid=754160 (L'Obéissante)
