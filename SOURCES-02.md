@@ -1,0 +1,26 @@
+# Sources, Aisne
+
+Récits écrits à partir d'articles de Wikipédia (textes sous licence CC BY-SA 4.0, https://creativecommons.org/licenses/by-sa/4.0/deed.fr), partagés sous la même licence.
+
+- Les bœufs dans le ciel : https://fr.wikipedia.org/?curid=330522 (Cathédrale Notre-Dame de Laon)
+- Souviens-toi du vase : https://fr.wikipedia.org/?curid=15891 (Vase de Soissons)
+- Deux tours et du ciel : https://fr.wikipedia.org/wiki/Abbaye_Saint-Jean-des-Vignes_de_Soissons (Abbaye Saint-Jean-des-Vignes de Soissons)
+- La route des princesses : https://fr.wikipedia.org/?curid=393717 (Chemin des Dames)
+- Deux armées dans la même maison : https://fr.wikipedia.org/?curid=1919270 (Caverne du Dragon)
+- Le village qui a changé de place : https://fr.wikipedia.org/?curid=317636 (Craonne)
+- Ni roi, ni prince : https://fr.wikipedia.org/?curid=4375337 (Château de Coucy)
+- Le canon qui visait Paris : https://fr.wikipedia.org/?curid=97062 (Pariser Kanonen)
+- L'inspecteur distrait : https://fr.wikipedia.org/?curid=6556 (Château-Thierry)
+- Se replier ? On vient d'arriver : https://fr.wikipedia.org/?curid=1373780 (Bataille du bois Belleau)
+- En langage maternel françois : https://fr.wikipedia.org/?curid=5959296 (Château de Villers-Cotterêts)
+- Le premier mousquetaire : https://fr.wikipedia.org/?curid=232932 (Thomas Alexandre Dumas)
+- Le poète et l'inachevé : https://fr.wikipedia.org/?curid=252987 (La Ferté-Milon)
+- Le peintre des visages : https://fr.wikipedia.org/?curid=10413 (Saint-Quentin)
+- Le palais des poêles : https://fr.wikipedia.org/?curid=378518 (Familistère de Guise)
+- Le bateau dans la montagne : https://fr.wikipedia.org/?curid=1254743 (Souterrain de Riqueval)
+- Le clairon de la paix : https://fr.wikipedia.org/?curid=317514 (La Capelle)
+- Le miroir du roi : https://fr.wikipedia.org/?curid=10355114 (Forêt de Saint-Gobain)
+- Le pont pour rien : https://fr.wikipedia.org/?curid=5959223 (Château de Fère-en-Tardenois)
+- L'aviateur aux lunettes : https://fr.wikipedia.org/?curid=6072196 (Quentin Roosevelt)
+- Mademoiselle Morgan : https://fr.wikipedia.org/?curid=5032871 (Château de Blérancourt)
+- Le clocher à meurtrières : https://fr.wikipedia.org/?curid=378551 (Église fortifiée)
