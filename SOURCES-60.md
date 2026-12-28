@@ -1,0 +1,25 @@
+# Sources, Oise
+
+Récits écrits à partir d'articles de Wikipédia (textes sous licence CC BY-SA 4.0, https://creativecommons.org/licenses/by-sa/4.0/deed.fr), partagés sous la même licence.
+
+- Le palais des chevaux : https://fr.wikipedia.org/?curid=486645 (Château de Chantilly)
+- Le poisson était en route : https://fr.wikipedia.org/?curid=117722 (François Vatel)
+- Trop haut : https://fr.wikipedia.org/?curid=187618 (Cathédrale Saint-Pierre de Beauvais)
+- La hache de Jeanne : https://fr.wikipedia.org/?curid=117871 (Jeanne Hachette)
+- Le pont s'est levé trop tôt : https://fr.wikipedia.org/?curid=10322 (Compiègne)
+- Les invités de l'automne : https://fr.wikipedia.org/?curid=539459 (Château de Compiègne)
+- Le même wagon : https://fr.wikipedia.org/?curid=3303714 (Clairière de l'Armistice)
+- Le quai : https://fr.wikipedia.org/?curid=850787 (Camp de Royallieu)
+- Le Moyen Âge en mieux : https://fr.wikipedia.org/?curid=634 (Château de Pierrefonds)
+- Deux et deux font un roi : https://fr.wikipedia.org/?curid=47802 (Senlis)
+- Le noir et le secret : https://fr.wikipedia.org/?curid=1129697 (Séraphine de Senlis)
+- Le locataire de l'île : https://fr.wikipedia.org/?curid=213166 (Ermenonville)
+- La veuve aux deux palais : https://fr.wikipedia.org/?curid=848284 (Abbaye de Chaalis)
+- La ville la plus petite de France : https://fr.wikipedia.org/?curid=532730 (Gerberoy)
+- L'homme qui n'aimait pas les images : https://fr.wikipedia.org/?curid=98920 (Noyon)
+- Le Gaulois et la souris : https://fr.wikipedia.org/?curid=102193 (Parc Astérix)
+- La plus petite révolution : https://fr.wikipedia.org/?curid=508297 (Morienval)
+- Le paquebot de l'air : https://fr.wikipedia.org/?curid=531737 (Allonne (Oise))
+- La capitale du bouton : https://fr.wikipedia.org/?curid=2473807 (Musée de la Nacre et de la Tabletterie)
+- L'ours et la charrette : https://fr.wikipedia.org/?curid=2507699 (Abbaye Notre-Dame d'Ourscamp)
+- Le château de la Bête : https://fr.wikipedia.org/?curid=16161575 (Château de Raray)
