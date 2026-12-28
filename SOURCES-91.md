@@ -1,0 +1,25 @@
+# Sources, Essonne
+
+Récits écrits à partir d'articles de Wikipédia (textes sous licence CC BY-SA 4.0, https://creativecommons.org/licenses/by-sa/4.0/deed.fr), partagés sous la même licence.
+
+- La reine d'une seule nuit : https://fr.wikipedia.org/?curid=1551097 (Château d'Étampes)
+- Le duc et son geôlier : https://fr.wikipedia.org/?curid=2912477 (Château de Dourdan)
+- Le chat de Cocteau : https://fr.wikipedia.org/?curid=31944 (Chapelle Saint-Blaise-des-Simples de Milly-la-Forêt)
+- Le géant dans les bois : https://fr.wikipedia.org/?curid=682039 (Le Cyclop)
+- Rouler sur un mur : https://fr.wikipedia.org/?curid=1210104 (Autodrome de Linas-Montlhéry)
+- L'étourderie de Gabriel : https://fr.wikipedia.org/?curid=37837 (Arpajon)
+- Sous les bouleaux : https://fr.wikipedia.org/?curid=738329 (Cimetière russe de Sainte-Geneviève-des-Bois)
+- Le premier aéroport : https://fr.wikipedia.org/?curid=2668216 (Port-Aviation)
+- L'homme qui vendait les étoiles : https://fr.wikipedia.org/?curid=115994 (Camille Flammarion)
+- Les périssoires de Yerres : https://fr.wikipedia.org/?curid=5301379 (Propriété Caillebotte)
+- Le Japonais aux chats : https://fr.wikipedia.org/?curid=152214 (Villiers-le-Bâcle)
+- Le grenier des vieux avions : https://fr.wikipedia.org/?curid=252477 (La Ferté-Alais)
+- Le jardin qui a coûté une tête : https://fr.wikipedia.org/wiki/Domaine_de_Méréville (Domaine de Méréville)
+- Le miroir vert : https://fr.wikipedia.org/?curid=334336 (Château de Courances)
+- Le palais et la dot : https://fr.wikipedia.org/?curid=161553 (Château du Marais)
+- La plus belle église de village : https://fr.wikipedia.org/?curid=5153934 (Église Saint-Sulpice de Saint-Sulpice-de-Favières)
+- Un soleil dans un anneau : https://fr.wikipedia.org/?curid=264147 (SOLEIL)
+- Les arbres sur le toit : https://fr.wikipedia.org/?curid=612675 (Cathédrale de la Résurrection Saint-Corbinien d'Évry)
+- Le géant de Nadar : https://fr.wikipedia.org/?curid=100776 (Bièvres (Essonne))
+- La dame en rose : https://fr.wikipedia.org/?curid=340796 (Étiolles)
+- Les dimanches à Orly : https://fr.wikipedia.org/?curid=121482 (Aéroport de Paris-Orly)
