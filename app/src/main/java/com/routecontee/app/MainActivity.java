@@ -499,7 +499,7 @@ public class MainActivity extends Activity {
             halves.addView(look, ui.box(156, -1, 0, 0, 0, 16, 0));
             LinearLayout what = ui.column();
             what.addView(title, ui.box(-1, 0, 1, 0, 0, 0, 0));
-            what.addView(progress(e), ui.box(-1, 62, 0, 0, 0, 0, 4));
+            what.addView(progress(e), ui.box(-1, -2, 0, 0, 0, 0, 4));
             what.addView(drivingCommands(), ui.box(-1, 96, 0, 0, 0, 0, 0));
             halves.addView(what, ui.box(0, -1, 1, 0, 0, 0, 0));
             page.addView(halves, ui.box(-1, 0, 1, 0, 4, 0, 0));
@@ -509,7 +509,7 @@ public class MainActivity extends Activity {
             center.addView(look, ui.box(-1, 0, .45f, 0, 0, 0, 8));
             center.addView(title, ui.box(-1, 0, .55f, 0, 0, 0, 0));
             page.addView(center, ui.box(-1, 0, 1, 0, 8, 0, 0));
-            page.addView(progress(e), ui.box(-1, 62, 0, 0, 0, 0, 8));
+            page.addView(progress(e), ui.box(-1, -2, 0, 0, 0, 0, 8));
             page.addView(drivingCommands(), ui.box(-1, 96, 0, 0, 0, 0, 0));
         }
         return page;

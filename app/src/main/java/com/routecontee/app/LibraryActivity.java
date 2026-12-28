@@ -229,9 +229,20 @@ public final class LibraryActivity extends Activity {
         if (TourService.running) { message = "Arrêtez la visite pour écouter un récit ici."; render(); return; }
         message = Library.ready(this, s) ? "" : "Téléchargement du récit…"; playing = s.poi.id; preparing = true; render();
         final int request = playGeneration;
+        final List<Library.Story> departmentStories = contents.get(s.department);
         if (Library.ready(this, s)) { play(s); return; }
         worker.execute(() -> {
-            try { Library.fetch(this, s); main.post(() -> { if (request == playGeneration && resumed && playing == s.poi.id && storyId == s.poi.id && !isDestroyed()) play(s); }); }
+            try {
+                Library.fetch(this, s);
+                int n = 0;
+                if (departmentStories != null) for (Library.Story entry : departmentStories) if (Library.ready(this, entry)) n++;
+                final int readyCount = n;
+                main.post(() -> {
+                    if (isDestroyed()) return;
+                    counts.put(s.department, readyCount);
+                    if (request == playGeneration && resumed && playing == s.poi.id && storyId == s.poi.id) play(s);
+                });
+            }
             catch (IOException e) { main.post(() -> { if (!isDestroyed() && request == playGeneration && playing == s.poi.id) { stop(); message = "Récit indisponible sans réseau. Les enregistrements déjà téléchargés restent disponibles."; render(); } }); }
         });
     }
