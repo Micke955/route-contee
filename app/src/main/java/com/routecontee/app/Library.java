@@ -99,10 +99,15 @@ final class Library {
                 if (!part.renameTo(f)) throw new IOException("Écriture impossible");
                 return source;
             } catch (IOException | RuntimeException e) {
-                if (!f.exists()) throw e instanceof IOException ? (IOException) e : new IOException("Liste illisible", e);
+                if (!f.exists()) {
+                    try { return StoryBook.read(c, "bibliotheque/" + name); }
+                    catch (IOException absent) { throw e instanceof IOException ? (IOException) e : new IOException("Liste illisible", e); }
+                }
             }
         }
-        return f.exists() ? new String(Files.readAllBytes(f.toPath()), StandardCharsets.UTF_8) : "";
+        if (f.exists()) return new String(Files.readAllBytes(f.toPath()), StandardCharsets.UTF_8);
+        try { return StoryBook.read(c, "bibliotheque/" + name); }
+        catch (IOException absent) { return ""; }
     }
     static List<Department> departments(Context c, boolean fresh) throws IOException { return departments(list(c, "departements.tsv", fresh)); }
     static List<Story> stories(Context c, String department, boolean fresh) throws IOException {

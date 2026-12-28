@@ -268,3 +268,11 @@ Ces comportements sont vérifiés sur un émulateur Android par la branche `essa
 Avant chaque récit, le conteur annonce de quel côté se trouve le lieu et à combien de kilomètres (« Sur votre gauche, dans environ deux kilomètres. »), puis le nomme et décrit ce qu’il faut chercher. Le côté est calculé d’après l’itinéraire et le sens de marche : droite et gauche s’inversent au retour. Un lieu déjà dépassé est annoncé « Derrière vous ». Quand un lieu est trop éloigné pour être visible, l’annonce le dit.
 
 Dans le fichier des récits, l’en-tête devient `## titre | latitude | longitude | mode | annonce`, avec les modes `cote`, `traverse` (la route passe dans le lieu) et `libre` (annonce sans direction). Chaque phrase d’annonce a son enregistrement ; `voix/generer_reperes.py`, sur la branche `essai-voix`, les produit.
+
+## Interface « Le salon du conteur »
+
+L’accueil donne accès à la France entière, à la bibliothèque, à l’écoute sans rouler et à la préparation d’un trajet. Explorer propose une carte locale des 96 départements, une liste accessible et les téléchargements présents. Chaque département ouvre ses récits réels, leur fiche et la lecture de leur enregistrement. Les contrôles de conduite gardent trois emplacements de 96 dp, y compris entre deux récits, sans photo ni menu. Les détails Qwen sont rangés dans « Avancé ».
+
+La liste des enregistrements **publiés** fait foi : le catalogue de travail de 96 départements ne signifie pas que toutes les voix sont déjà en ligne. L’interface indique « Enregistrements à venir » pour les autres départements. Un instantané des 39 départements publiés (1 078 récits à la date d’intégration) et leurs crédits sont inclus pour consulter les textes hors ligne ; les listes peuvent se rafraîchir depuis la branche `bibliotheque`. Les enregistrements restent téléchargés depuis les releases existantes, sans changement de voix ni de texte.
+
+Les illustrations sont symboliques et originales. L’atlas raster est dessiné par Android Canvas, sans bibliothèque externe. Les contours départementaux simplifiés viennent d’IGN/INSEE 2018 via france-geojson, sous Licence ouverte Etalab. Crédits détaillés : `app/src/main/assets/design-credits.txt`. Les trois photos du projet restent inchangées.

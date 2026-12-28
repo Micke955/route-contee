@@ -18,7 +18,6 @@ import android.os.Handler;
 import android.os.Looper;
 import android.provider.Settings;
 import android.speech.tts.TextToSpeech;
-import android.text.TextUtils;
 import android.view.Gravity;
 import android.view.MotionEvent;
 import android.view.View;
@@ -50,7 +49,7 @@ public class MainActivity extends Activity {
     private static final int REQ_NOTIF_SIM = 2;
     private static final String READY = "Prêt.";
 
-    private enum Screen { ACCUEIL, TRAJET, CONDUITE, FICHE, REGLAGES }
+    private enum Screen { ACCUEIL, EXPLORER, TRAJET, CONDUITE, FICHE, REGLAGES }
 
     private Ui ui;
     private StoryBook book;
@@ -66,7 +65,7 @@ public class MainActivity extends Activity {
     // Vues mises à jour sans reconstruire l'écran ; nulles quand l'écran ne les a pas.
     private TextView statusView, whereView, noteView, elapsed, total, nextView, countView, tripSummary;
     private final Countdown countdown = new Countdown();
-    private ImageView arrow, picture, pauseIcon;
+    private ImageView arrow, pauseIcon;
     private TextView pauseLabel;
     private Button pauseButton, startButton, simButton, voiceButton, locationButton, tripButton, listenButton;
     private View replayButton, skipButton, progressBox;
@@ -105,14 +104,25 @@ public class MainActivity extends Activity {
         nav = ui.landscape ? ui.column() : new LinearLayout(this);
         nav.setBackgroundColor(ui.surface);
         if (ui.landscape) {
-            root.addView(nav, ui.box(92, -1, 0, 0, 0, 0, 0));
+            root.addView(nav, ui.box(76, -1, 0, 0, 0, 0, 0));
             root.addView(content, ui.box(0, -1, 1, 0, 0, 0, 0));
         } else {
             root.addView(content, ui.box(-1, 0, 1, 0, 0, 0, 0));
             root.addView(nav, ui.box(-1, 76, 0, 0, 0, 0, 0));
         }
         setContentView(root);
+        String requested = getIntent().getStringExtra("screen");
+        if (state == null && requested != null) {
+            try { screen = Screen.valueOf(requested); } catch (IllegalArgumentException ignored) { }
+        }
         show(screen);
+    }
+
+    @Override protected void onNewIntent(Intent intent) {
+        super.onNewIntent(intent);
+        setIntent(intent);
+        String requested = intent.getStringExtra("screen");
+        if (requested != null) try { show(Screen.valueOf(requested)); } catch (IllegalArgumentException ignored) { }
     }
 
     @Override
@@ -174,13 +184,13 @@ public class MainActivity extends Activity {
         NarrationLogic.Poi p = TourService.story();
         if (p != null) return "recit" + p.id;
         p = TourService.nextStory();
-        return "entre" + (p == null ? "" : p.id);
+        return "entre" + (p == null ? "" : p.id) + TourService.locationOff + TourService.voiceMissing;
     }
 
     private void draw() {
         shown = wanted();
         statusView = whereView = noteView = elapsed = total = nextView = countView = tripSummary = pauseLabel = null;
-        arrow = picture = pauseIcon = null;
+        arrow = pauseIcon = null;
         pauseButton = startButton = simButton = voiceButton = locationButton = tripButton = listenButton = null;
         replayButton = skipButton = progressBox = null;
         seek = null; seeking = false; map = null;
@@ -203,8 +213,8 @@ public class MainActivity extends Activity {
         ui.bars(this, driving ? ui.back : ui.surface);
         nav.removeAllViews();
         navItem("Accueil", R.drawable.nav_accueil, Screen.ACCUEIL);
+        navItem("Explorer", R.drawable.rc_explorer, Screen.EXPLORER);
         navItem("Trajet", R.drawable.nav_trajet, Screen.TRAJET);
-        navItem("Conduite", R.drawable.nav_conduite, Screen.CONDUITE);
         navItem("Réglages", R.drawable.nav_reglages, Screen.REGLAGES);
     }
 
@@ -213,75 +223,89 @@ public class MainActivity extends Activity {
         LinearLayout item = ui.column();
         item.setGravity(Gravity.CENTER);
         item.addView(ui.icon(icon, 26, on ? ui.amber : ui.muted));
-        TextView t = on ? ui.strong(label, 13) : ui.note(label, 13);
+        TextView t = on ? ui.strong(label, 11) : ui.note(label, 11);
         t.setPadding(0, ui.dp(4), 0, 0);
         item.addView(t, ui.box(-2, -2, 0, 0, 0, 0, 0));
         item.setBackground(ui.press(null, 14));
         item.setSelected(on);
         item.setFocusable(true);
-        item.setOnClickListener(v -> show(target));
+        item.setOnClickListener(v -> { if (target == Screen.EXPLORER) explore(""); else show(target); });
         nav.addView(item, ui.landscape ? ui.box(-1, 0, 1, 0, 0, 0, 0) : ui.box(0, -1, 1, 0, 0, 0, 0));
     }
 
     // ---------- 1. accueil ----------
 
+    private void explore(String department) {
+        startActivity(new Intent(this, LibraryActivity.class).putExtra("department", department));
+    }
+
     private View home() {
+        LinearLayout page = ui.column();
+        page.setPadding(ui.dp(20), ui.dp(12), ui.dp(20), ui.dp(24));
         LinearLayout brand = ui.row();
-        int gap = ui.dp(ui.landscape ? 3 : 9);
-        brand.setPadding(ui.dp(20), gap, ui.dp(20), gap);
-        brand.addView(ui.icon(R.drawable.logo, 42, 0));
-        TextView name = ui.heading("Route Contée", 28);
-        name.setPadding(ui.dp(10), 0, 0, 0);
-        brand.addView(name);
+        brand.addView(ui.icon(R.drawable.logo, 40, 0));
+        LinearLayout wordmark = ui.column();
+        wordmark.addView(ui.heading("Route Contée", 28));
+        wordmark.addView(ui.note("HORIZON AUTOMOBILE", 10));
+        brand.addView(wordmark, ui.box(0, -2, 1, 10, 0, 0, 0));
+        page.addView(brand);
 
-        ImageView photo = ui.photo("Morillon", 0, true);
-        photo.setMinimumHeight(ui.dp(130));
-
-        LinearLayout info = ui.column();
-        info.setPadding(ui.dp(20), ui.dp(ui.landscape ? 0 : 14), ui.dp(20), ui.dp(ui.landscape ? 8 : 16));
-        LinearLayout badge = ui.row();
-        badge.setBackground(ui.shape(ui.green, 17, 0));
-        badge.setPadding(ui.dp(6), ui.dp(5), ui.dp(14), ui.dp(5));
-        badge.addView(ui.icon(R.drawable.badge_ok, 24, 0));
-        TextView ready = ui.strong("Prêt hors ligne", 14);
-        ready.setTextColor(0xFFF8FAFC);
-        ready.setPadding(ui.dp(8), 0, 0, 0);
-        badge.addView(ready);
-        info.addView(badge, ui.box(-2, -2, 0, 0, 0, 0, 0));
-        info.addView(ui.heading("Morillon → Sainte-Hermine", ui.landscape ? 32 : 44), ui.wide(ui.landscape ? 6 : 10));
-        info.addView(ui.note(book.km + " km · " + book.entries.size() + " récits · " + book.minutes + " min d’écoute", 16), ui.wide(6));
-        tripSummary = ui.note("", 14);
-        info.addView(tripSummary, ui.wide(4));
-        if (!ui.landscape) info.addView(new RouteMapView.Line(ui), ui.box(-1, 44, 0, 0, 8, 0, 0));
-        statusView = ui.strong("", 15);
-        info.addView(statusView, ui.wide(6));
-        problems(info);
-
+        LinearLayout intro = ui.column();
+        LinearLayout hero = ui.row();
+        LinearLayout copy = ui.column();
+        copy.addView(ui.note("VOTRE COMPAGNON DE ROUTE", 11));
+        copy.addView(ui.heading("Installez-vous.\nOn vous raconte.", ui.landscape ? 30 : 32), ui.wide(8));
+        hero.addView(copy, ui.box(0, -2, 1.15f, 0, 0, 8, 0));
+        hero.addView(ui.illustration(0, 22), ui.box(0, ui.landscape ? 140 : 166, .85f, 0, 0, 0, 0));
+        intro.addView(hero, ui.wide(16));
         startButton = ui.primary("");
         startButton.setOnClickListener(v -> { if (TourService.running) show(Screen.CONDUITE); else startRealTour(); });
         simButton = ui.secondary("");
         simButton.setOnClickListener(v -> { if (TourService.running) confirmStop(); else startSimulation(); });
-        if (ui.landscape) {
-            startButton.setTextSize(17);
-            simButton.setTextSize(15);
-            LinearLayout actions = ui.row();
-            actions.addView(startButton, ui.box(0, 64, 1.2f, 0, 0, 10, 0));
-            actions.addView(simButton, ui.box(0, 64, 1, 0, 0, 0, 0));
-            info.addView(actions, ui.wide(14));
-            LinearLayout right = ui.column();
-            right.addView(brand);
-            right.addView(info, ui.box(-1, 0, 1, 0, 0, 0, 0));
-            LinearLayout page = new LinearLayout(this);
-            page.addView(photo, ui.box(0, -1, 43, 0, 0, 0, 0));
-            page.addView(scroll(right), ui.box(0, -1, 57, 0, 0, 0, 0));
-            return page;
+        intro.addView(startButton, ui.wide(12));
+        intro.addView(simButton, ui.wide(8));
+        intro.addView(ui.note("96 départements à explorer.\nDes récits gratuits, à emporter sans réseau.", 13), ui.wide(12));
+        statusView = ui.strong("", 14);
+        intro.addView(statusView, ui.wide(6));
+        problems(intro);
+
+        LinearLayout discovery = ui.column();
+        LinearLayout heading = ui.row();
+        heading.addView(ui.heading("Explorer la France", 26), ui.box(0, -2, 1, 0, 0, 0, 0));
+        Button all = ui.quiet("Tout voir");
+        all.setTextColor(ui.sun ? 0xFF7C4200 : ui.amber);
+        all.setOnClickListener(v -> explore(""));
+        heading.addView(all);
+        discovery.addView(heading, ui.wide(12));
+        LinearLayout departments = new LinearLayout(this);
+        String[] codes = {"18", "74", "85"}, names = {"Cher", "Haute-Savoie", "Vendée"};
+        for (int i = 0; i < codes.length; i++) {
+            final String code = codes[i];
+            LinearLayout card = ui.column();
+            card.setMinimumHeight(ui.dp(48));
+            card.addView(ui.illustration(Illustration.forDepartment(code), 18), ui.box(-1, ui.landscape ? 84 : 96, 0, 0, 0, 0, 0));
+            card.addView(ui.heading(names[i], 20), ui.wide(6));
+            card.addView(ui.note("Découvrir", 11), ui.wide(2));
+            card.setBackground(ui.press(null, 18));
+            card.setFocusable(true);
+            card.setContentDescription("Explorer " + names[i]);
+            card.setOnClickListener(v -> explore(code));
+            departments.addView(card, ui.box(0, -2, 1, i == 0 ? 0 : 8, 0, 0, 0));
         }
-        info.addView(startButton, ui.wide(12));
-        info.addView(simButton, ui.wide(10));
-        LinearLayout page = ui.column();
-        page.addView(brand);
-        page.addView(photo, ui.box(-1, 0, 1, 0, 0, 0, 0));
-        page.addView(info);
+        discovery.addView(departments, ui.wide(10));
+        Button prepare = ui.secondary("Préparer mon trajet");
+        prepare.setBackground(ui.press(ui.shape(0xFF1B4332, 16, 0), 16));
+        prepare.setTextColor(0xFFF8FAFC);
+        prepare.setOnClickListener(v -> startActivity(new Intent(this, TripActivity.class)));
+        discovery.addView(prepare, ui.wide(16));
+        tripSummary = ui.note("", 13);
+        discovery.addView(tripSummary, ui.wide(8));
+        if (ui.landscape) {
+            LinearLayout halves = new LinearLayout(this);
+            halves.addView(intro, ui.box(0, -2, 1.15f, 0, 0, 20, 0));
+            halves.addView(discovery, ui.box(0, -2, 1, 0, 0, 0, 0));
+            page.addView(halves);
+        } else { page.addView(intro); page.addView(discovery); }
         return scroll(page);
     }
 
@@ -464,67 +488,77 @@ public class MainActivity extends Activity {
     private View drive(NarrationLogic.Poi p) {
         StoryBook.Entry e = book.find(p.id);
         String name = e == null ? p.title.replaceAll("\\s*\\(.*\\)$", "") : e.name;
+        LinearLayout look = directionBlock();
+        TextView title = ui.heading(name, ui.landscape ? 34 : 44);
+        title.setGravity(Gravity.CENTER);
+        // Le nom entier reste accessible ; la vue adapte sa taille à l’espace, sans ellipses.
+        title.setContentDescription(name);
+        LinearLayout page = drivingPage();
+        if (ui.landscape) {
+            LinearLayout halves = new LinearLayout(this);
+            halves.addView(look, ui.box(156, -1, 0, 0, 0, 16, 0));
+            LinearLayout what = ui.column();
+            what.addView(title, ui.box(-1, 0, 1, 0, 0, 0, 0));
+            what.addView(progress(e), ui.box(-1, 62, 0, 0, 0, 0, 4));
+            what.addView(drivingCommands(), ui.box(-1, 96, 0, 0, 0, 0, 0));
+            halves.addView(what, ui.box(0, -1, 1, 0, 0, 0, 0));
+            page.addView(halves, ui.box(-1, 0, 1, 0, 4, 0, 0));
+        } else {
+            LinearLayout center = ui.column();
+            center.setGravity(Gravity.CENTER);
+            center.addView(look, ui.box(-1, 0, .45f, 0, 0, 0, 8));
+            center.addView(title, ui.box(-1, 0, .55f, 0, 0, 0, 0));
+            page.addView(center, ui.box(-1, 0, 1, 0, 8, 0, 0));
+            page.addView(progress(e), ui.box(-1, 62, 0, 0, 0, 0, 8));
+            page.addView(drivingCommands(), ui.box(-1, 96, 0, 0, 0, 0, 0));
+        }
+        return page;
+    }
 
+    private LinearLayout drivingPage() {
+        LinearLayout page = ui.column();
+        page.setPadding(ui.dp(16), ui.dp(4), ui.dp(16), ui.dp(8));
+        page.addView(driveTop(), ui.box(-1, 48, 0, 0, 0, 0, 0));
+        return page;
+    }
+
+    private LinearLayout directionBlock() {
         LinearLayout look = ui.column();
         look.setGravity(Gravity.CENTER);
-        arrow = ui.icon(R.drawable.ic_chevron, 0, ui.amber);
-        look.addView(arrow, ui.box(ui.landscape ? 170 : 200, 0, 1, 0, 0, 0, 0));
-        if (Ui.hasPhoto(name) || p.id == Jokes.ID) { // à la place de la flèche quand il n'y a pas de côté à montrer
-            picture = ui.photo(name, 20, true);
-            look.addView(picture, ui.box(-1, 0, 1, 0, 0, 0, 8));
-        }
-        whereView = ui.strong("", ui.landscape ? 30 : 32);
-        whereView.setTextColor(ui.sun ? ui.text : ui.amber);
+        arrow = ui.icon(R.drawable.rc_autour, 0, ui.sun ? ui.text : 0xFFFBBF24);
+        look.addView(arrow, ui.box(ui.landscape ? 92 : 104, 0, 1, 0, 0, 0, 8));
+        whereView = ui.strong("", ui.landscape ? 22 : 25);
+        whereView.setTextColor(ui.sun ? ui.text : 0xFFFBBF24);
         whereView.setGravity(Gravity.CENTER);
-        look.addView(whereView, ui.wide(6));
+        look.addView(whereView, ui.wide(0));
+        return look;
+    }
 
-        TextView title = ui.heading(name, 60);
-        title.setGravity(ui.landscape ? Gravity.CENTER_VERTICAL | Gravity.START : Gravity.CENTER);
-        title.setMaxLines(3);
-        title.setEllipsize(TextUtils.TruncateAt.END);
-
-        LinearLayout what = ui.column();
-        what.addView(title, ui.box(-1, ui.landscape ? 0 : 138, ui.landscape ? 1 : 0, 0, 0, 0, 0));
-        what.addView(progress(e), ui.wide(8));
+    private LinearLayout drivingCommands() {
         LinearLayout commands = ui.row();
         replayButton = command("Réécouter", R.drawable.ic_relire, false, TourService.ACTION_REPLAY);
         View pause = command("Pause", R.drawable.ic_pause, true, null);
         pauseIcon = (ImageView) ((LinearLayout) pause).getChildAt(0);
         pauseLabel = (TextView) ((LinearLayout) pause).getChildAt(1);
         skipButton = command("Passer", R.drawable.ic_passer, false, TourService.ACTION_SKIP);
-        int height = ui.landscape ? 100 : 112;
-        commands.addView(replayButton, ui.box(0, height, 1, 0, 0, 14, 0));
-        commands.addView(pause, ui.box(0, height, 1.15f, 0, 0, 14, 0));
-        commands.addView(skipButton, ui.box(0, height, 1, 0, 0, 0, 0));
-        what.addView(commands, ui.wide(12));
-
-        LinearLayout page = ui.column();
-        page.setPadding(ui.dp(16), ui.dp(4), ui.dp(16), ui.dp(ui.landscape ? 14 : 22));
-        page.addView(driveTop());
-        if (ui.landscape) {
-            LinearLayout halves = new LinearLayout(this);
-            halves.addView(look, ui.box(0, -1, 45, 0, 0, 0, 0));
-            halves.addView(what, ui.box(0, -1, 55, 12, 0, 0, 0));
-            page.addView(halves, ui.box(-1, 0, 1, 0, 0, 0, 0));
-        } else {
-            page.addView(look, ui.box(-1, 0, 1, 0, 0, 0, 10));
-            page.addView(what);
-        }
-        return page;
+        commands.addView(replayButton, ui.box(0, 96, 1, 0, 0, 8, 0));
+        commands.addView(pause, ui.box(0, 96, 1, 0, 0, 8, 0));
+        commands.addView(skipButton, ui.box(0, 96, 1, 0, 0, 0, 0));
+        return commands;
     }
 
     private View command(String label, int icon, boolean main, String action) {
         LinearLayout b = ui.column();
         b.setGravity(Gravity.CENTER);
-        b.addView(ui.icon(icon, 40, main ? ui.onAmber : ui.amber));
-        TextView t = ui.strong(label, main ? 17 : 15);
+        b.addView(ui.icon(icon, 30, main ? ui.onAmber : ui.text));
+        TextView t = ui.strong(label, 14);
         t.setTextColor(main ? ui.onAmber : ui.text);
         t.setMaxLines(1);
         t.setGravity(Gravity.CENTER);
         // Rétrécit si le téléphone est réglé sur un très gros texte.
-        t.setAutoSizeTextTypeUniformWithConfiguration(10, main ? 17 : 15, 1, android.util.TypedValue.COMPLEX_UNIT_SP);
-        b.addView(t, ui.box(-1, 30, 0, 4, 4, 4, 0));
-        b.setBackground(ui.press(main ? ui.shape(ui.amber, 22, 0) : ui.shape(ui.surface, 22, ui.line), 22));
+        t.setAutoSizeTextTypeUniformWithConfiguration(12, 14, 1, android.util.TypedValue.COMPLEX_UNIT_SP);
+        b.addView(t, ui.box(-1, 30, 0, 2, 4, 2, 0));
+        b.setBackground(ui.press(main ? ui.shape(0xFFFBBF24, 20, 0) : ui.shape(ui.surface, 20, ui.line), 22));
         b.setFocusable(true);
         b.setOnClickListener(v -> command(action != null ? action : TourService.paused ? TourService.ACTION_RESUME : TourService.ACTION_PAUSE));
         return b;
@@ -551,64 +585,57 @@ public class MainActivity extends Activity {
         });
         box.addView(seek, ui.box(-1, 48, 0, 0, 0, 0, 0));
         LinearLayout times = ui.row();
-        elapsed = ui.note("0:00", 15);
-        noteView = ui.strong("", 14);
+        elapsed = ui.note("0:00", 11);
+        noteView = ui.strong("", 11);
         noteView.setGravity(Gravity.CENTER);
         noteView.setMaxLines(1);
-        total = ui.note("", 15);
+        total = ui.note("", 11);
         times.addView(elapsed);
         times.addView(noteView, ui.box(0, -2, 1, 8, 0, 8, 0));
         times.addView(total);
         times.setPadding(ui.dp(2), 0, ui.dp(2), 0);
         box.addView(times);
+        if (screen == Screen.CONDUITE && ui.sun) {
+            elapsed.setTextColor(0xFF334155); total.setTextColor(0xFF334155);
+            noteView.setTextColor(0xFF334155);
+        }
         return box;
     }
 
     // ---------- 4. entre deux récits ----------
 
     private View between() {
-        NarrationLogic.Poi next = TourService.nextStory();
-        StoryBook.Entry e = next == null ? null : book.find(next.id);
-        LinearLayout page = ui.column();
-        page.setPadding(ui.dp(16), ui.dp(4), ui.dp(16), ui.dp(ui.landscape ? 14 : 22));
-        page.addView(driveTop());
-        LinearLayout calm = ui.column();
-        calm.setGravity(Gravity.CENTER);
-        nextView = ui.heading("", ui.landscape ? 36 : 42);
-        nextView.setGravity(Gravity.CENTER);
-        calm.addView(nextView, ui.wide(0));
-        countView = ui.heading("", ui.landscape ? 52 : 72);
-        countView.setTextColor(ui.sun ? ui.text : ui.amber);
-        countView.setGravity(Gravity.CENTER);
-        countView.setFontFeatureSettings("tnum");
-        calm.addView(countView, ui.wide(6));
-        noteView = ui.note("", 16);
-        noteView.setGravity(Gravity.CENTER);
-        calm.addView(noteView, ui.wide(6));
-        problems(calm);
-        if (e != null) {
-            LinearLayout pair = ui.landscape ? new LinearLayout(this) : ui.column();
-            RouteMapView mini = new RouteMapView(ui, book).around(e.number);
-            mini.setBackground(ui.shape(ui.surface, 20, 0));
-            if (ui.landscape) {
-                pair.addView(ui.photo(e.name, 20, true), ui.box(0, 120, 1.2f, 0, 0, 12, 0));
-                pair.addView(mini, ui.box(0, 120, 1, 0, 0, 0, 0));
-            } else {
-                pair.addView(ui.photo(e.name, 20, true), ui.box(-1, 190, 0, 0, 0, 0, 12));
-                pair.addView(mini, ui.box(-1, 130, 0, 0, 0, 0, 0));
-            }
-            calm.addView(pair, ui.wide(ui.landscape ? 12 : 20));
+        LinearLayout page = drivingPage();
+        boolean gps = TourService.locationOff;
+        NarrationLogic.Poi upcoming = TourService.nextStory();
+        LinearLayout symbol = ui.column(); symbol.setGravity(Gravity.CENTER);
+        if (gps || upcoming == null) {
+            ImageView mark = ui.icon(gps ? R.drawable.rc_gps_coupe : R.drawable.logo, 64, gps ? ui.text : 0);
+            symbol.addView(mark, ui.box(64, 72, 0, 0, 0, 0, 8));
+        } else {
+            TextView upcomingLabel = ui.note("Prochain récit", 13); upcomingLabel.setGravity(Gravity.CENTER);
+            symbol.addView(upcomingLabel, ui.wide(0));
         }
-        page.addView(scroll(calm), ui.box(-1, 0, 1, 0, 0, 0, 12));
-        LinearLayout actions = ui.row();
-        Button replay = ui.secondary("Réécouter");
-        replayButton = replay;
-        replay.setOnClickListener(v -> command(TourService.ACTION_REPLAY));
-        pauseButton = ui.primary("Pause");
-        pauseButton.setOnClickListener(v -> command(TourService.paused ? TourService.ACTION_RESUME : TourService.ACTION_PAUSE));
-        actions.addView(replay, ui.box(0, 80, 1, 0, 0, 14, 0));
-        actions.addView(pauseButton, ui.box(0, 80, 1.6f, 0, 0, 0, 0));
-        page.addView(actions);
+        countView = ui.heading("", ui.landscape ? 38 : 52);
+        countView.setTextColor(ui.sun ? 0xFF7C4200 : ui.amber); countView.setGravity(Gravity.CENTER);
+        symbol.addView(countView, ui.wide(6));
+        nextView = ui.heading("", ui.landscape ? 32 : 38); nextView.setGravity(Gravity.CENTER);
+        noteView = ui.note("", ui.landscape ? 12 : 14); noteView.setGravity(Gravity.CENTER);
+        if (ui.sun) noteView.setTextColor(0xFF334155);
+        if (ui.landscape) {
+            LinearLayout halves = new LinearLayout(this);
+            halves.addView(symbol, ui.box(156, -1, 0, 0, 0, 16, 0));
+            LinearLayout right = ui.column(); right.setGravity(Gravity.CENTER);
+            right.addView(nextView, ui.box(-1, 0, 1, 0, 0, 0, 0));
+            right.addView(noteView, ui.wide(4));
+            halves.addView(right, ui.box(0, -1, 1, 0, 0, 0, 0));
+            page.addView(halves, ui.box(-1, 0, 1, 0, 8, 0, 12));
+        } else {
+            LinearLayout calm = ui.column(); calm.setGravity(Gravity.CENTER);
+            calm.addView(symbol, ui.wide(0)); calm.addView(nextView, ui.wide(12)); calm.addView(noteView, ui.wide(12));
+            page.addView(calm, ui.box(-1, 0, 1, 0, 8, 0, 12));
+        }
+        page.addView(drivingCommands(), ui.box(-1, 96, 0, 0, 0, 0, 0));
         return page;
     }
 
@@ -713,7 +740,7 @@ public class MainActivity extends Activity {
         Button books = ui.secondary("Bibliothèque du conteur");
         books.setOnClickListener(v -> startActivity(new Intent(this, LibraryActivity.class)));
         first.addView(books, ui.wide(10));
-        Button qwen = ui.secondary("Voix Qwen");
+        Button qwen = ui.secondary("Avancé · Voix Qwen");
         qwen.setOnClickListener(v -> startActivity(new Intent(this, QwenActivity.class)));
         first.addView(qwen, ui.wide(10));
 
@@ -733,6 +760,12 @@ public class MainActivity extends Activity {
             catch (IOException ignored) { }
         });
         second.addView(fonts, ui.box(-2, -2, 0, 0, 0, 0, 0));
+        Button credits = ui.quiet("Crédits des images et de la carte");
+        credits.setOnClickListener(v -> {
+            try { new AlertDialog.Builder(this).setTitle("Crédits visuels").setMessage(StoryBook.read(this, "design-credits.txt")).setPositiveButton("Fermer", null).show(); }
+            catch (IOException ignored) { }
+        });
+        second.addView(credits, ui.wide(0));
 
         LinearLayout page = ui.column();
         page.setPadding(ui.dp(20), ui.dp(12), ui.dp(20), ui.dp(26));
@@ -774,7 +807,7 @@ public class MainActivity extends Activity {
             }
             b.setOnClickListener(v -> { if (at != chosen) pick.accept(at); });
             ui.enable(b, enabled);
-            row.addView(b, ui.box(0, 56, 1, i == 0 ? 0 : 8, 0, 0, 0));
+            row.addView(b, ui.box(0, -2, 1, i == 0 ? 0 : 8, 0, 0, 0));
         }
         return row;
     }
@@ -843,10 +876,10 @@ public class MainActivity extends Activity {
             StoryCue.Where w = TourService.where();
             Ui.put(whereView, w == null ? "" : w.label.replace("à ", "à\u00a0"));
             int a = w == null ? 0 : w.arrow;
-            arrow.setVisibility(a == 0 ? View.GONE : View.VISIBLE);
-            if (picture != null) picture.setVisibility(a == 0 ? View.VISIBLE : View.GONE);
-            arrow.setScaleX(a == 1 ? -1 : 1);
-            arrow.setRotation(a == 2 ? 90 : 0);
+            String label = w == null ? "" : w.label;
+            int icon = label.startsWith("Derrière") ? R.drawable.rc_derriere : a == -1 ? R.drawable.rc_gauche
+                    : a == 1 ? R.drawable.rc_droite : a == 2 ? R.drawable.rc_devant : R.drawable.rc_autour;
+            if (arrow.getTag() == null || !arrow.getTag().equals(icon)) { arrow.setImageResource(icon); arrow.setTag(icon); }
         }
         if (pauseLabel != null && !(paused ? "Reprendre" : "Pause").contentEquals(pauseLabel.getText())) {
             Ui.put(pauseLabel, paused ? "Reprendre" : "Pause");
@@ -858,17 +891,17 @@ public class MainActivity extends Activity {
         if (nextView != null) {
             NarrationLogic.Poi p = TourService.nextStory();
             StoryBook.Entry e = p == null ? null : book.find(p.id);
-            double m = p == null ? Double.NaN : TourService.metersTo(p);
             Countdown.Next up = TourService.countdown();
             String name = e != null ? e.name : p == null ? "" : p.title.replaceAll("\\s*\\(.*\\)$", "");
-            Ui.put(nextView, p == null ? "À l’écoute du prochain lieu" : "Prochain récit :" + (ui.landscape ? " " : "\n") + name
-                    + (Double.isNaN(m) ? "" : m < 1500 ? ", tout près" : ", dans\u00a0" + Math.round(m / 1000) + "\u00a0km"));
-            String count = countdown.show(up, android.os.SystemClock.elapsedRealtime());
+            Ui.put(nextView, TourService.locationOff ? "GPS désactivé" : p == null ? "Le conteur reste à l’écoute." : name);
+            String count = TourService.locationOff ? "" : countdown.show(up, android.os.SystemClock.elapsedRealtime());
             Ui.put(countView, count);
             countView.setVisibility(count.isEmpty() ? View.GONE : View.VISIBLE);
-            String s = paused ? "En pause" : TourService.locationOff || TourService.voiceMissing || up == null ? (e == null || TourService.locationOff || TourService.voiceMissing ? TourService.lastStatus : "")
-                    : up.preparing ? (count.isEmpty() ? "La voix est en préparation : durée encore inconnue." : "Temps estimé. La voix est en préparation.")
-                    : count.isEmpty() ? "À l’arrêt ou sans GPS : le compte à rebours reprendra en roulant." : "Temps estimé à votre vitesse actuelle.";
+            String s = paused ? "Visite en pause" : TourService.locationOff ? "À réactiver à l’arrêt."
+                    : TourService.voiceMissing ? "La voix française est à préparer à l’arrêt."
+                    : p == null ? "La visite continue. Le prochain lieu viendra à vous."
+                    : up != null && up.preparing ? "La voix se prépare."
+                    : count.isEmpty() ? "Le récit se déclenchera à l’approche du lieu." : "Temps estimé à votre vitesse actuelle.";
             Ui.put(noteView, s);
             noteView.setVisibility(s.isEmpty() ? View.GONE : View.VISIBLE);
         }

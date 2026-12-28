@@ -53,7 +53,7 @@ final class Ui {
         amber = Color.parseColor(sun ? "#D97706" : "#FBBF24");
         green = Color.parseColor(sun ? "#1B4332" : "#2D6A4F");
         text = Color.parseColor(sun ? "#0F172A" : "#F8FAFC");
-        muted = Color.parseColor(sun ? "#475569" : "#94A3B8");
+        muted = Color.parseColor(sun ? "#475569" : "#B8C6D9");
         onAmber = Color.parseColor(sun ? "#0F172A" : "#0A101D");
         heard = Color.parseColor(sun ? "#1B4332" : "#7FCBA4");
         title = c.getResources().getFont(R.font.barlow_condensed);
@@ -88,7 +88,7 @@ final class Ui {
     TextView note(String s, float sp) { return text(s, sp, muted, body); }
     TextView heading(String s, float sp) {
         TextView t = text(s, sp, text, title);
-        t.setLineSpacing(0, .92f);
+        t.setLineSpacing(0, 1.08f);
         if (android.os.Build.VERSION.SDK_INT >= 28) t.setAccessibilityHeading(true);
         return t;
     }
@@ -160,24 +160,45 @@ final class Ui {
         return b;
     }
     Button primary(String label) {
-        Button b = button(label, 20, 68, onAmber);
+        Button b = button(label, 16, 64, onAmber);
         b.setBackground(press(shape(amber, 18, 0), 18));
         return b;
     }
     Button secondary(String label) {
-        Button b = button(label, 17, 56, text);
+        Button b = button(label, 14, 56, text);
         b.setBackground(press(shape(surface, 18, line), 18));
         return b;
     }
     /** Bouton discret, sans cadre. */
     Button quiet(String label) {
-        Button b = button(label, 15, 48, muted);
+        Button b = button(label, 12, 48, muted);
         b.setMinWidth(0);
         b.setMinimumWidth(0);
         b.setBackground(press(null, 12));
         return b;
     }
-    void enable(View v, boolean on) { v.setEnabled(on); v.setAlpha(on ? 1f : .4f); }
+    void enable(View v, boolean on) {
+        v.setEnabled(on);
+        v.setAlpha(1f); // conserver le contraste, même pour une commande indisponible
+        if (v instanceof android.view.ViewGroup) {
+            android.view.ViewGroup group = (android.view.ViewGroup) v;
+            for (int i = 0; i < group.getChildCount(); i++) {
+                View child = group.getChildAt(i);
+                if (child instanceof TextView && !on) ((TextView) child).setTextColor(sun ? 0xFF334155 : muted);
+            }
+        }
+    }
+
+    ImageView illustration(int cell, int radius) {
+        ImageView v = new ImageView(c);
+        v.setImageDrawable(new Illustration(c, cell));
+        v.setScaleType(ImageView.ScaleType.FIT_CENTER);
+        v.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
+        v.setBackground(shape(back, radius, 0));
+        v.setOutlineProvider(ViewOutlineProvider.BACKGROUND);
+        v.setClipToOutline(true);
+        return v;
+    }
 
     ImageView icon(int id, int size, int tint) {
         ImageView v = new ImageView(c);
@@ -206,7 +227,7 @@ final class Ui {
         Photo(Context c) { super(c); setScaleType(ScaleType.CENTER_CROP); }
         void show(Ui ui, String name) {
             int id = photoOf(name);
-            if (id != 0) setImageResource(id); else setImageDrawable(new Horizon(ui.green, ui.amber));
+            if (id != 0) setImageResource(id); else setImageDrawable(new Illustration(ui.c, Illustration.forPlace(name)));
             setContentDescription(id == 0 ? null : name);
         }
         @Override protected void onMeasure(int w, int h) {
@@ -269,7 +290,13 @@ final class Ui {
         android.widget.ScrollView scroll = new android.widget.ScrollView(c);
         scroll.setBackground(new ColorDrawable(back));
         scroll.addView(page);
-        a.setContentView(scroll);
+        LinearLayout root = column();
+        root.setBackgroundColor(back);
+        Button backButton = quiet("‹ Retour");
+        backButton.setOnClickListener(v -> a.finish());
+        root.addView(backButton, box(-2, 48, 0, 12, 0, 0, 0));
+        root.addView(scroll, box(-1, 0, 1, 0, 0, 0, 0));
+        a.setContentView(root);
         return page;
     }
     TextView label(LinearLayout page, String s, int size) {

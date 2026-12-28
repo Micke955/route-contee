@@ -1,0 +1,8 @@
+# Sources et ressources
+
+- Identité Route Contée / Horizon Automobile, blason, polices, trois photos et contenus : dossier fourni par Mickaël. Les photos sont copiées sans modification. Les attributions existantes du projet Android doivent être conservées lors de l’intégration ; le dossier de design ne fournit pas de nouveaux droits sur ces clichés.
+- Barlow Condensed et Plus Jakarta Sans : fichiers fournis, licences dans `polices/licences-polices.txt`.
+- 96 départements et 2 248 récits : `donnees/departements.tsv`, copié du dossier fourni. Trois textes : `donnees/exemples-de-recits.md`, inchangés.
+- Illustrations : création originale pour cette direction, générée avec un outil d’image. Symboles d’ambiance, jamais des photos documentaires. Atlas à 12 cellules.
+- Pictogrammes : dessins géométriques propres au dossier, exportés en PNG transparent 512 × 512 ; aucune bibliothèque d’icônes.
+- Contours de France : dépôt https://github.com/gregoiredavid/france-geojson, fichier `departements-version-simplifiee.geojson`. Données issues d’IGN Admin Express COG et noms/codes INSEE 2018, contours simplifiés, Licence ouverte Etalab. Version récupérée le 28 décembre 2026. Les 96 départements métropolitains sont embarqués localement. Ce plan illustratif n’est pas une source de navigation ou une garantie de précision des frontières actuelles. Licence : https://www.etalab.gouv.fr/licence-ouverte-open-licence/.

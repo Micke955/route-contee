@@ -29,6 +29,9 @@ import java.util.concurrent.Executors;
 
 public final class TripActivity extends Activity {
     private EditText from,to,via;
+    private final List<EditText> stepFields=new ArrayList<>();
+    private LinearLayout stepsBox;
+    private Button addStep;
     private CheckBox pilot;
     private TextView progress,summary;
     private Button prepare,clear,browse,towns;
@@ -42,7 +45,7 @@ public final class TripActivity extends Activity {
     private Button button(LinearLayout page,String text) { return ui.action(page,text); }
     private EditText field(LinearLayout parent,String hint,int id) {
         EditText v=new EditText(this);v.setId(id);v.setHint(hint);v.setTypeface(ui.body);v.setTextColor(ui.text);v.setHintTextColor(ui.muted);v.setMinHeight(ui.dp(52));
-        v.setTextSize(18);v.setSingleLine();v.setInputType(InputType.TYPE_CLASS_TEXT|InputType.TYPE_TEXT_FLAG_CAP_WORDS);parent.addView(v,ui.wide(8));return v;
+        v.setTextSize(16);v.setSingleLine();v.setBackground(ui.shape(ui.surface,14,ui.line));v.setPadding(ui.dp(12),ui.dp(10),ui.dp(12),ui.dp(10));v.setInputType(InputType.TYPE_CLASS_TEXT|InputType.TYPE_TEXT_FLAG_CAP_WORDS);parent.addView(v,ui.wide(8));return v;
     }
     private void style(CheckBox box) {box.setTypeface(ui.body);box.setTextSize(16);box.setTextColor(ui.text);box.setMinHeight(ui.dp(48));}
     @Override public void onCreate(Bundle state) {
@@ -51,13 +54,17 @@ public final class TripActivity extends Activity {
         label(page,"Préparer mon trajet",28);
         label(page,"Téléchargez les récits avant de partir. Un trajet enregistré à la fois, jusqu’à 1 500 km.",16);
         from=field(page,"Départ : ville, pays",R.id.trip_from);to=field(page,"Destination : ville, pays",R.id.trip_to);
-        if(state==null){from.setText("Paris, France");to.setText("Lille, France");}
+        if(state==null){from.setText("Morillon, France");to.setText("Sainte-Hermine, France");}
         via=field(page,"Étapes facultatives, séparées par ;",R.id.trip_via);
-        label(page,"Jusqu’à 6 étapes : villes ou coordonnées latitude,longitude. Une étape en ville peut imposer un détour dans son centre.",14);
+        via.setVisibility(android.view.View.GONE);via.setSaveEnabled(false);
+        stepsBox=ui.column();page.addView(stepsBox,ui.wide(8));
+        addStep=button(page,"Ajouter une étape");addStep.setOnClickListener(v->addStep(""));
+        label(page,"Jusqu’à six étapes facultatives. Une étape en ville peut imposer un détour dans son centre.",14);
+        if(state!=null){ArrayList<String> saved=state.getStringArrayList("steps");if(saved!=null)for(String value:saved)addStep(value);}
         pilot=new CheckBox(this);pilot.setId(R.id.trip_pilot);pilot.setText("Parcours pilote Morillon → Sainte-Hermine, par la N145 et la D942");style(pilot);page.addView(pilot);
-        pilot.setOnCheckedChangeListener((b,v)->{if(v){from.setText("Morillon, France");to.setText("Sainte-Hermine, France");via.setText("");}render();});
+        pilot.setOnCheckedChangeListener((b,v)->{if(v){from.setText("Morillon, France");to.setText("Sainte-Hermine, France");via.setText("");stepFields.clear();stepsBox.removeAllViews();}render();});
         label(page,"Le parcours pilote impose deux passages sur des routes près de Guéret et du Dorat, sans imposer leurs centres-villes. Le calcul reste celui d’OSRM : ce n’est pas une importation du tracé ni du trafic Google Maps.",14);
-        prepare=button(page,"Chercher et préparer le trajet");prepare.setOnClickListener(v->{
+        prepare=ui.primary("Préparer le trajet");page.addView(prepare,ui.wide(16));prepare.setOnClickListener(v->{
             if(PrepareService.running){stopService(new Intent(this,PrepareService.class));return;}
             if(Build.VERSION.SDK_INT>=33 && checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS)!=PackageManager.PERMISSION_GRANTED)
                 requestPermissions(new String[]{Manifest.permission.POST_NOTIFICATIONS},20);
@@ -77,6 +84,18 @@ public final class TripActivity extends Activity {
         label(page,"Itinéraires OSRM / FOSSGIS · Données © contributeurs OpenStreetMap (ODbL). Référentiel administratif : API Géo (Insee / données géographiques ouvertes, dont OpenStreetMap). Correspondances Wikidata : CC0. Récits Wikipédia (CC BY-SA 4.0), abrégés pour l’oral. Le nombre téléchargé n’est pas le nombre garanti de récits entendus.",14);
         button(page,"OpenStreetMap · consulter / corriger la carte").setOnClickListener(v->open("https://www.openstreetmap.org"));
     }
+    private void syncSteps(){List<String> values=new ArrayList<>();for(EditText field:stepFields)if(!field.getText().toString().trim().isEmpty())values.add(field.getText().toString().trim());via.setText(String.join(";",values));}
+    private void addStep(String value){
+        if(stepFields.size()>=6)return;
+        LinearLayout row=ui.row();
+        EditText field=new EditText(this);field.setTypeface(ui.body);field.setTextSize(16);field.setTextColor(ui.text);field.setHintTextColor(ui.muted);field.setSingleLine();field.setMinHeight(ui.dp(52));field.setBackground(ui.shape(ui.surface,14,ui.line));field.setPadding(ui.dp(12),ui.dp(10),ui.dp(12),ui.dp(10));field.setText(value);
+        stepFields.add(field);field.setHint("Étape "+stepFields.size()+" : ville");row.addView(field,ui.box(0,-2,1,0,0,8,0));
+        Button remove=ui.quiet("Retirer");remove.setContentDescription("Retirer cette étape");row.addView(remove,ui.box(-2,52,0,0,0,0,0));
+        remove.setOnClickListener(v->{stepFields.remove(field);stepsBox.removeView(row);syncSteps();for(int i=0;i<stepFields.size();i++)stepFields.get(i).setHint("Étape "+(i+1)+" : ville");if(addStep!=null)addStep.setEnabled(stepFields.size()<6);});
+        field.addTextChangedListener(new android.text.TextWatcher(){public void beforeTextChanged(CharSequence t,int a,int c,int f){}public void onTextChanged(CharSequence t,int a,int b,int c){syncSteps();}public void afterTextChanged(android.text.Editable e){}});
+        stepsBox.addView(row,ui.wide(8));syncSteps();if(addStep!=null)addStep.setEnabled(stepFields.size()<6);
+    }
+    @Override protected void onSaveInstanceState(Bundle out){super.onSaveInstanceState(out);ArrayList<String> values=new ArrayList<>();for(EditText field:stepFields)values.add(field.getText().toString());out.putStringArrayList("steps",values);}
     @Override public void onRequestPermissionsResult(int code,String[] p,int[] result){super.onRequestPermissionsResult(code,p,result);if(code==20)resolve();}
     private void resolve() {
         if(resolving || TourService.running || PrepareService.running || QwenFiles.running(this))return;
@@ -151,12 +170,14 @@ public final class TripActivity extends Activity {
     }
     private void render() {
         boolean busy=resolving || PrepareService.running || TourService.running || QwenFiles.running(this);
-        prepare.setEnabled(!resolving && !TourService.running && !QwenFiles.running(this));prepare.setText(PrepareService.running?"Annuler le téléchargement":"Chercher et préparer le trajet");
+        prepare.setEnabled(!resolving && !TourService.running && !QwenFiles.running(this));prepare.setText(PrepareService.running?"Annuler le téléchargement":"Préparer le trajet");
         if(!resolving)progress.setText(PrepareService.status);
         TripStore.Trip trip=TripStore.load(this);
         summary.setText(trip==null?"Aucun trajet téléchargé.":trip.summary()+"\nEnregistré le "+DateFormat.getDateTimeInstance(DateFormat.SHORT,DateFormat.SHORT,Locale.FRANCE).format(new Date(trip.savedAt)));
         rendering=true;enabled.setChecked(trip!=null && TripStore.enabled(this));offline.setChecked(TripStore.offlineOnly(this));rendering=false;
         enabled.setEnabled(!busy && trip!=null);offline.setEnabled(!busy && trip!=null);clear.setEnabled(!busy && trip!=null);browse.setEnabled(trip!=null);
+        addStep.setEnabled(!busy && !pilot.isChecked() && stepFields.size()<6);for(EditText field:stepFields)field.setEnabled(!busy && !pilot.isChecked());
+        for(int i=0;i<stepsBox.getChildCount();i++){LinearLayout row=(LinearLayout)stepsBox.getChildAt(i);row.getChildAt(1).setEnabled(!busy && !pilot.isChecked());}
         from.setEnabled(!busy && !pilot.isChecked());to.setEnabled(!busy && !pilot.isChecked());via.setEnabled(!busy && !pilot.isChecked());pilot.setEnabled(!busy);towns.setEnabled(trip!=null && trip.referenceCount>0);
     }
     private void showPlaces() {
