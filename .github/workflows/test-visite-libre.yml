@@ -9,7 +9,6 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 50
     env:
-      ANDROID_AVD_HOME: ${{ runner.temp }}/route-contee-avds
       ANDROID_SERIAL: emulator-5554
     steps:
       - uses: actions/checkout@v4
@@ -22,6 +21,7 @@ jobs:
       - name: Installer et démarrer un téléphone virtuel Android 14
         timeout-minutes: 22
         run: |
+          export ANDROID_AVD_HOME="$RUNNER_TEMP/route-contee-avds"
           mkdir -p "$ANDROID_AVD_HOME" observations
           test -e /dev/kvm
           sudo chmod a+rw /dev/kvm
