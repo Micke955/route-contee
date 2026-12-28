@@ -1,0 +1,25 @@
+# Sources, Ariège
+
+Récits écrits à partir d'articles de Wikipédia (textes sous licence CC BY-SA 4.0, https://creativecommons.org/licenses/by-sa/4.0/deed.fr), partagés sous la même licence.
+
+- Le comte Soleil : https://fr.wikipedia.org/?curid=633851 (Château de Foix)
+- Quinze jours : https://fr.wikipedia.org/?curid=327141 (Château de Montségur)
+- Les têtes de la grand-place : https://fr.wikipedia.org/?curid=279129 (Mirepoix (Ariège))
+- Ils ont signé à côté : https://fr.wikipedia.org/?curid=315433 (Grotte de Niaux)
+- Le tombeau de Pyrène : https://fr.wikipedia.org/?curid=72330 (Grotte de Lombrives)
+- La route qui traverse la montagne : https://fr.wikipedia.org/?curid=315512 (Grotte du Mas-d'Azil)
+- L'avion dans la grotte : https://fr.wikipedia.org/?curid=365918 (Grotte de Bédeilhac)
+- Les pieds dans l'eau : https://fr.wikipedia.org/?curid=278969 (Ax-les-Thermes)
+- Le village qui a tout avoué : https://fr.wikipedia.org/?curid=279132 (Montaillou)
+- Des moustaches sous les dentelles : https://fr.wikipedia.org/?curid=366025 (Guerre des Demoiselles)
+- Les sabots pointus : https://fr.wikipedia.org/wiki/Bethmale_(Ariège) (Bethmale (Ariège))
+- L'école des ours : https://fr.wikipedia.org/?curid=279049 (Ercé (Ariège))
+- Le petit cheval noir : https://fr.wikipedia.org/?curid=148688 (Mérens (cheval))
+- Deux piliers au bord de la route : https://fr.wikipedia.org/?curid=1389543 (Camp du Vernet)
+- En barque sous la terre : https://fr.wikipedia.org/?curid=950762 (Rivière souterraine de Labouiche)
+- L'homme aux notes de bas de page : https://fr.wikipedia.org/?curid=279014 (Carla-Bayle)
+- L'église dans la fente : https://fr.wikipedia.org/?curid=11365 (Vals (Ariège))
+- Le faux mari d'Artigat : https://fr.wikipedia.org/?curid=3531191 (Martin Guerre)
+- La source qui respire : https://fr.wikipedia.org/wiki/Fontaine_de_Fontestorbes (Fontaine de Fontestorbes)
+- Le chemin de la Liberté : https://fr.wikipedia.org/?curid=103044 (Mont Valier)
+- Le vinaigre des quatre voleurs : https://fr.wikipedia.org/?curid=960866 (Saint-Lizier)
