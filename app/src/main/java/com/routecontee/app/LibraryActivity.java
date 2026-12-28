@@ -47,6 +47,7 @@ public final class LibraryActivity extends Activity {
     private long storyId, playing;
     private boolean busy, resumed, paused, preparing;
     private MediaPlayer player;
+    private final MascotAudio mascotAudio = new MascotAudio();
     private AudioFocusRequest focus;
     private int loadGeneration, playGeneration;
 
@@ -70,7 +71,7 @@ public final class LibraryActivity extends Activity {
     }
     @Override protected void onResume() { super.onResume(); resumed = true; if (ui != null) render(); }
     @Override protected void onPause() { resumed = false; stop(); super.onPause(); }
-    @Override protected void onDestroy() { loadGeneration++; worker.shutdownNow(); main.removeCallbacksAndMessages(null); super.onDestroy(); }
+    @Override protected void onDestroy() { loadGeneration++; mascotAudio.close(); worker.shutdownNow(); main.removeCallbacksAndMessages(null); super.onDestroy(); }
     @android.annotation.SuppressLint("GestureBackNavigation")
     @Override public void onBackPressed() { back(); }
     private void back() {
@@ -195,7 +196,15 @@ public final class LibraryActivity extends Activity {
         listen.setOnClickListener(v -> {
             if (player != null && playing == s.poi.id) { if (paused) player.start(); else player.pause(); paused = !paused; listen.setText(paused ? "Reprendre" : "Pause"); }
             else listen(s);
-        }); page.addView(listen, ui.wide(16));
+        });
+        if (MascotView.enabled(this)) {
+            LinearLayout controls = ui.row();
+            controls.setGravity(android.view.Gravity.CENTER_VERTICAL);
+            controls.addView(new MascotView(this, () -> mascotAudio.mouth(player, resumed && !paused && !preparing)),
+                    ui.box(88, 88, 0, 0, 0, 12, 0));
+            controls.addView(listen, ui.box(0, -2, 1, 0, 0, 0, 0));
+            page.addView(controls, ui.wide(16));
+        } else page.addView(listen, ui.wide(16));
         Button locate = ui.secondary("Situer le lieu"); locate.setOnClickListener(v -> {
             Uri uri = Uri.parse("geo:" + s.poi.lat + "," + s.poi.lon + "?q=" + s.poi.lat + "," + s.poi.lon + "(" + Uri.encode(s.poi.title) + ")");
             try { startActivity(new Intent(Intent.ACTION_VIEW, uri)); } catch (android.content.ActivityNotFoundException e) { new AlertDialog.Builder(this).setTitle(s.poi.title).setMessage("Latitude : " + s.poi.lat + "\nLongitude : " + s.poi.lon).setPositiveButton("Fermer", null).show(); }
@@ -280,12 +289,14 @@ public final class LibraryActivity extends Activity {
                     player.setDataSource(fd.getFileDescriptor(),fd.getStartOffset(),fd.getLength());
                 }
             } else player.setDataSource(Library.audio(this, s).getPath());
+            mascotAudio.source(this, s.included() ? s.asset() : Library.audio(this, s).getPath(), s.included());
             player.setOnPreparedListener(p -> { if (resumed && player == p && playing == s.poi.id) { p.start(); preparing = false; render(); } else stop(); });
             player.setOnCompletionListener(p -> { if(s.included()) HistoryStore.markTold(this,s.poi.id,s.poi.title); stop(); render(); }); player.setOnErrorListener((p, a, b) -> { stop(); message = "L’enregistrement ne peut pas être lu. Réessayez."; render(); return true; }); player.prepareAsync();
         } catch (IOException e) { stop(); message = "L’enregistrement ne peut pas être lu."; }
         render();
     }
     private void stop() {
+        mascotAudio.clear();
         playGeneration++; playing = 0; paused = false; preparing = false;
         if (player != null) { player.release(); player = null; }
         if (focus != null) { ((AudioManager) getSystemService(AUDIO_SERVICE)).abandonAudioFocusRequest(focus); focus = null; }

@@ -400,7 +400,7 @@ public class MainActivity extends Activity {
         LinearLayout page = drivingPage();
         if (ui.landscape) {
             LinearLayout halves = new LinearLayout(this);
-            halves.addView(look, ui.box(156, -1, 0, 0, 0, 16, 0));
+            halves.addView(look, ui.box(MascotView.enabled(this) ? 206 : 156, -1, 0, 0, 0, 16, 0));
             LinearLayout what = ui.column();
             what.addView(title, ui.box(-1, 0, 1, 0, 0, 0, 0));
             what.addView(progress(e), ui.box(-1, -2, 0, 0, 0, 0, 4));
@@ -430,7 +430,16 @@ public class MainActivity extends Activity {
         LinearLayout look = ui.column();
         look.setGravity(Gravity.CENTER);
         arrow = ui.icon(R.drawable.rc_autour, 0, ui.sun ? ui.text : 0xFFFBBF24);
-        look.addView(arrow, ui.box(ui.landscape ? 92 : 104, 0, 1, 0, 0, 0, 8));
+        if (MascotView.enabled(this)) {
+            LinearLayout visual = ui.row();
+            visual.setGravity(Gravity.CENTER);
+            visual.addView(arrow, ui.box(ui.landscape ? 92 : 104, -1, 0, 0, 0, 0, 0));
+            visual.addView(new MascotView(this, TourService::mascotMouth),
+                    ui.box(ui.landscape ? 102 : 140, -1, 0, 8, 0, 0, 0));
+            look.addView(visual, ui.box(-1, 0, 1, 0, 0, 0, 8));
+        } else {
+            look.addView(arrow, ui.box(ui.landscape ? 92 : 104, 0, 1, 0, 0, 0, 8));
+        }
         whereView = ui.strong("", ui.landscape ? 22 : 25);
         whereView.setTextColor(ui.sun ? ui.text : 0xFFFBBF24);
         whereView.setGravity(Gravity.CENTER);
@@ -578,6 +587,9 @@ public class MainActivity extends Activity {
             options.edit().putBoolean("soleil", at == 1).apply();
             recreate();
         }), ui.wide(10));
+
+        first.addView(toggle(options, "Mascotte du conteur", "mascotte"), ui.wide(8));
+        first.addView(ui.note("La voiture parle pendant les récits. Désactivez-la pour un écran fixe.", 13), ui.wide(4));
 
         boolean free = !TourService.running;
         first.addView(ui.heading("Pause entre les récits", 24), ui.wide(24));

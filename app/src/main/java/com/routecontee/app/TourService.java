@@ -149,6 +149,8 @@ public class TourService extends Service implements LocationListener {
     private File pendingQwen;
     private String pendingBody;
     private MediaPlayer qwenPlayer;
+    private final MascotAudio mascotAudio = new MascotAudio();
+    private long ttsStartedAt;
     private boolean playerReady;
     /** Son prêté quelques secondes à une autre application (Maps, appel) : reprise automatique. */
     private boolean focusHeld;
@@ -308,6 +310,7 @@ public class TourService extends Service implements LocationListener {
         pendingClips.clear();
         pendingQwen = null; pendingBody = null;
         releaseQwenPlayer();
+        mascotAudio.close();
         currentUtterance = null; focusHeld = false; userPaused = false; replay = null;
         if (session != null) { session.release(); session = null; }
         stopForeground(STOP_FOREGROUND_REMOVE);
@@ -745,6 +748,15 @@ public class TourService extends Service implements LocationListener {
     static List<NarrationLogic.Poi> visited() {
         return current==null?new ArrayList<>():new ArrayList<>(current.visited);
     }
+    /** La mascotte suit la piste effectivement entendue, pas les temps d'attente ni la musique. */
+    static int mascotMouth() {
+        TourService t = current;
+        if (t == null || !running || t.currentUtterance == null || t.held()) return -1;
+        if (t.qwenPlayer != null) return t.mascotAudio.mouth(t.qwenPlayer, t.playerReady);
+        if (t.ttsStartedAt > 0 && t.tts != null && t.tts.isSpeaking())
+            return MascotMotion.fallback(SystemClock.elapsedRealtime() - t.ttsStartedAt);
+        return -1;
+    }
     /** Avancement du récit en millisecondes ; 0 pendant l'annonce. */
     static int position() {
         TourService t=current;
@@ -784,6 +796,7 @@ public class TourService extends Service implements LocationListener {
     private String newUtterance(String base) {
         pendingRecordings.clear();nowWhere="";seekWhenReady=0;afterMusic=null;
         pendingClips.clear();pendingQwen=null;pendingBody=null;
+        ttsStartedAt=0;
         currentUtterance=base+"#"+(++serial);
         return currentUtterance;
     }
@@ -987,7 +1000,7 @@ public class TourService extends Service implements LocationListener {
         tts.setSpeechRate(0.95f);
         tts.setAudioAttributes(speechAttributes);
         tts.setOnUtteranceProgressListener(new UtteranceProgressListener() {
-            @Override public void onStart(String id) { }
+            @Override public void onStart(String id) { main.post(() -> { if (id.equals(currentUtterance)) ttsStartedAt=SystemClock.elapsedRealtime(); }); }
             @Override public void onRangeStart(String id, int start, int end, int frame) {
                 main.post(() -> { if (id.equals(currentUtterance)) spokenAt = start; });
             }
@@ -1014,6 +1027,7 @@ public class TourService extends Service implements LocationListener {
             return;
         }
         currentUtterance = id;
+        ttsStartedAt=0;
         spokenText = text;
         spokenAt = 0;
         main.removeCallbacks(speechTimeout);
@@ -1026,6 +1040,8 @@ public class TourService extends Service implements LocationListener {
     private void speechFinished(String id) { speechFinished(id, false); }
 
     private void releaseQwenPlayer() {
+        mascotAudio.clear();
+        ttsStartedAt=0;
         if (qwenPlayer != null) { qwenPlayer.setOnCompletionListener(null); qwenPlayer.setOnErrorListener(null); qwenPlayer.release(); qwenPlayer = null; }
         playerReady = false;
     }
@@ -1037,6 +1053,7 @@ public class TourService extends Service implements LocationListener {
             qwenPlayer = new MediaPlayer();
             qwenPlayer.setAudioAttributes(speechAttributes);
             qwenPlayer.setDataSource(audio.getAbsolutePath());
+            mascotAudio.source(this, audio.getAbsolutePath(), false);
             qwenPlayer.setOnPreparedListener(player -> {
                 if (!alive || !id.equals(currentUtterance)) return;
                 playerReady = true;
@@ -1065,6 +1082,10 @@ public class TourService extends Service implements LocationListener {
             if(file.startsWith("/"))qwenPlayer.setDataSource(file); // bibliothèque téléchargée
             else try(android.content.res.AssetFileDescriptor audio=getAssets().openFd(SimulationStories.RECORDINGS+"/"+file)) {
                 qwenPlayer.setDataSource(audio.getFileDescriptor(),audio.getStartOffset(),audio.getLength());
+            }
+            if (!MUSIC.equals(file)) {
+                boolean local=file.startsWith("/");
+                mascotAudio.source(this, local ? file : SimulationStories.RECORDINGS+"/"+file, !local);
             }
             qwenPlayer.setOnPreparedListener(player->{if(alive && id.equals(currentUtterance)){
                 playerReady=true;

@@ -17,6 +17,17 @@ l’utilisateur, si disponible. La préparation ne préremplit aucune ville.
 [Installer l’APK signé](https://github.com/Micke955/route-contee/releases/latest).
 Le workflow Construire l’APK conserve les tests, Lint et la signature permanente.
 
+## Mascotte du conteur
+
+La voiture au fond transparent apparaît à côté de la direction à regarder et de
+la commande d’écoute des fiches de récits. Le GIF original sert de planche de
+poses : un décodage PCM indépendant mesure l’énergie de la voix enregistrée et
+la position du lecteur choisit l’ouverture de la bouche. La musique, les pauses
+et l’attente ne déclenchent pas les mouvements. La synthèse Android ou un codec
+non exploitable utilise une animation approximative pendant la parole.
+Aucun accès au microphone, aucune voix modifiée. Le réglage « Mascotte du
+conteur » permet de revenir à l’affichage fixe.
+
 ## Historique des versions précédentes
 
 Les notes ci-dessous décrivent des versions anciennes. Les mentions du parcours
