@@ -1,0 +1,25 @@
+# Sources, Eure-et-Loir
+
+Récits écrits à partir d'articles de Wikipédia (textes sous licence CC BY-SA 4.0, https://creativecommons.org/licenses/by-sa/4.0/deed.fr), partagés sous la même licence.
+
+- Le voile dans les cendres : https://fr.wikipedia.org/?curid=636 (Cathédrale Notre-Dame de Chartres)
+- L'homme qui a sonné la cloche : https://fr.wikipedia.org/?curid=16013395 (Welborn Griffith)
+- Le balayeur du cimetière : https://fr.wikipedia.org/?curid=703581 (Maison Picassiette)
+- L'écharpe du préfet : https://fr.wikipedia.org/?curid=37999 (Jean Moulin)
+- Cent quarante-quatre kilomètres : https://fr.wikipedia.org/?curid=795 (Charles Péguy)
+- La photographie : https://fr.wikipedia.org/?curid=13237569 (La Tondue de Chartres)
+- Le goût d'un dimanche : https://fr.wikipedia.org/?curid=112287 (Illiers-Combray)
+- La ville qui n'a pas ouvert : https://fr.wikipedia.org/?curid=1160935 (Bataille de Châteaudun)
+- Le berger de Cloyes : https://fr.wikipedia.org/?curid=345074 (Croisade des enfants)
+- La main tendue : https://fr.wikipedia.org/?curid=395161 (Chapelle royale de Dreux)
+- La femme qui buvait de l'or : https://fr.wikipedia.org/?curid=925943 (Château d'Anet)
+- Le fleuve du roi : https://fr.wikipedia.org/?curid=4140683 (Aqueduc de Maintenon)
+- La poule au pot de Sully : https://fr.wikipedia.org/?curid=14342168 (Château Saint-Jean de Nogent-le-Rotrou)
+- La nuit de la neige : https://fr.wikipedia.org/?curid=580469 (Bataille de Loigny)
+- Le jour où il a plu des poissons : https://fr.wikipedia.org/?curid=910840 (Journée des Harengs)
+- L'aller-retour de Louis Blériot : https://fr.wikipedia.org/?curid=6362 (Louis Blériot)
+- Les chauffeurs de la Beauce : https://fr.wikipedia.org/?curid=1302774 (Chauffeurs d'Orgères)
+- Le petit duc qui écrivait tout : https://fr.wikipedia.org/?curid=408381 (La Ferté-Vidame)
+- La relique dont on ne parle pas : https://fr.wikipedia.org/?curid=1239774 (Saint Prépuce)
+- L'orage qui a fait la paix : https://fr.wikipedia.org/?curid=24263 (Traité de Brétigny)
+- L'ogre au bord de l'eau : https://fr.wikipedia.org/?curid=408568 (Rueil-la-Gadelière)
