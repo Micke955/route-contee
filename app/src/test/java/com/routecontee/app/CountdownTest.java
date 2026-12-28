@@ -30,4 +30,41 @@ public class CountdownTest {
         assertTrue(Double.isNaN(NarrationLogic.secondsTo(poi(1,47.1,2),47,2,0,0)));
         assertEquals(0,NarrationLogic.secondsTo(poi(1,47.001,2),47,2,0,0),0);
     }
+
+    @Test public void noirmoutierIsNotAnnouncedFromLaRocheAtStartup() {
+        double lat=46.66938,lon=-1.41872;
+        NarrationLogic.Poi island=poi(91122,46.99226,-2.25828);
+        assertNull(Countdown.Next.nearby(island,lat,lon,Double.NaN,0,0,false));
+        // Même si le téléphone garde un cap, l'arrêt ne prédit pas un trajet.
+        assertNull(Countdown.Next.nearby(island,lat,lon,300,0,0,false));
+        // Un cap vers l'île ne fait pas entrer un lieu à 73 km dans les environs.
+        double heading=NarrationLogic.bearing(lat,lon,island.lat,island.lon);
+        assertNull(Countdown.Next.nearby(island,lat,lon,heading,25,0,false));
+    }
+    @Test public void noArbitraryNextWhenOnlyDistantAudioIsReady() {
+        double lat=46.66938,lon=-1.41872;
+        NarrationLogic.Poi[] ready={poi(91122,46.99226,-2.25828),poi(969289,47.00048,-2.24214)};
+        Countdown.Next next=null;
+        for(NarrationLogic.Poi p:ready) next=Countdown.Next.sooner(next,Countdown.Next.nearby(p,lat,lon,Double.NaN,0,0,false));
+        assertNull(next);
+    }
+    @Test public void localStoryStillAppearsWithoutHeadingAtRest() {
+        NarrationLogic.Poi town=poi(23979,46.66938,-1.41872);
+        Countdown.Next next=Countdown.Next.nearby(town,46.670,-1.419,Double.NaN,0,15,false);
+        assertNotNull(next);assertSame(town,next.poi);assertEquals(15,next.seconds,0);
+    }
+    @Test public void nearbyStoryNeedsAnApproachBeforeItCanBePredicted() {
+        NarrationLogic.Poi ahead=poi(1,47.03,2);
+        assertNull(Countdown.Next.nearby(ahead,47,2,Double.NaN,0,0,false));
+        assertNull(Countdown.Next.nearby(ahead,47,2,0,0,0,false));
+        assertNull(Countdown.Next.nearby(ahead,47,2,180,20,0,false));
+        Countdown.Next next=Countdown.Next.nearby(ahead,47,2,0,20,0,false);
+        assertNotNull(next);assertTrue(next.seconds>0);
+    }
+    @Test public void localVoiceMayStillBePreparingWithoutAnEstimate() {
+        NarrationLogic.Poi town=poi(23979,46.66938,-1.41872);
+        Countdown.Next next=Countdown.Next.nearby(town,46.670,-1.419,Double.NaN,0,Double.NaN,true);
+        assertNotNull(next);assertTrue(next.preparing);assertTrue(Double.isNaN(next.seconds));
+        assertEquals("",new Countdown().show(next,0));
+    }
 }

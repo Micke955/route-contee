@@ -10,6 +10,17 @@ final class Countdown {
         /** La voix de ce lieu est encore en préparation. */
         final boolean preparing;
         Next(NarrationLogic.Poi poi, double seconds, boolean preparing) { this.poi = poi; this.seconds = seconds; this.preparing = preparing; }
+        /**
+         * Prévision géographique : un lieu dans le rayon de recherche (10 km),
+         * déjà à portée ou dont l'approche peut être estimée avec le cap et la vitesse.
+         * Un délai inconnu ne suffit jamais à annoncer un lieu éloigné.
+         */
+        static Next nearby(NarrationLogic.Poi poi, double lat, double lon, double heading, double speed, double wait, boolean preparing) {
+            if (NarrationLogic.distance(lat, lon, poi.lat, poi.lon) > 10_000) return null;
+            double road = NarrationLogic.secondsTo(poi, lat, lon, heading, speed);
+            if (!Double.isFinite(road)) return null;
+            return new Next(poi, Math.max(road, wait), preparing);
+        }
         /** Le plus tôt des deux ; un temps inconnu passe après. */
         static Next sooner(Next a, Next b) {
             if (a == null || b == null) return a == null ? b : a;

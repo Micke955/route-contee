@@ -814,8 +814,7 @@ public class TourService extends Service implements LocationListener {
         if(story!=null)upNext=new Countdown.Next(story,Math.max(gap,trail.secondsTo(story,v)),false);
         List<NarrationLogic.Poi> recorded=library.isEmpty()?new ArrayList<>():libraryReady(),ready=new ArrayList<>();
         for(NarrationLogic.Poi p:recorded) {
-            double road=NarrationLogic.secondsTo(p,lat,lon,heading,v);
-            if(!Double.isInfinite(road))upNext=Countdown.Next.sooner(upNext,new Countdown.Next(p,Math.max(gap,road),false));
+            upNext=Countdown.Next.sooner(upNext,Countdown.Next.nearby(p,lat,lon,heading,v,gap,false));
         }
         boolean storyFirst=story!=null && trail.next(heading,v)!=null;
         NarrationLogic.Choice book=storyFirst?null:NarrationLogic.choose(recorded,lat,lon,heading,v);
@@ -824,8 +823,9 @@ public class TourService extends Service implements LocationListener {
         boolean busy=generatingPoi!=null && generatingCharacters>0 && qwenLive!=null && !qwenLive.idle();
         for(NarrationLogic.Poi p:candidates.values()) {
             if(HistoryStore.isTold(this,p.id))continue;
-            double road=NarrationLogic.secondsTo(p,lat,lon,heading,v),work=0;
-            if(Double.isInfinite(road))continue;
+            Countdown.Next nearby=Countdown.Next.nearby(p,lat,lon,heading,v,gap,false);
+            if(nearby==null)continue;
+            double work=0;
             boolean preparing=false;
             if(qwenOnly && !QwenFiles.ready(QwenFiles.story(this,p,qwenVoice))) {
                 if(!busy || p.id!=generatingPoi.id)continue; // rien n'est encore prévu pour ce lieu
@@ -834,7 +834,7 @@ public class TourService extends Service implements LocationListener {
                 work=qwenPlan.rate()<=0?Double.NaN:Math.max(5,(generatingCharacters*qwenPlan.rate()-(now-generatingSince))/1000);
             }
             if(!preparing)ready.add(p);
-            upNext=Countdown.Next.sooner(upNext,new Countdown.Next(p,Math.max(gap,Math.max(road,work)),preparing));
+            upNext=Countdown.Next.sooner(upNext,new Countdown.Next(p,Math.max(nearby.seconds,work),preparing));
         }
         // Plusieurs lieux déjà à portée : même règle que pour la lecture, afin d'annoncer le bon.
         if(upNext!=null && upNext.seconds<=gap && !storyFirst) {
