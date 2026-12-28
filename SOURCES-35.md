@@ -1,0 +1,25 @@
+# Sources, Ille-et-Vilaine
+
+Récits écrits à partir d'articles de Wikipédia (textes sous licence CC BY-SA 4.0, https://creativecommons.org/licenses/by-sa/4.0/deed.fr), partagés sous la même licence.
+
+- Le menuisier de la rue Tristin : https://fr.wikipedia.org/?curid=3973375 (Rennes)
+- La nuit du quatre février : https://fr.wikipedia.org/?curid=541499 (Parlement de Bretagne)
+- Le capitaine dans la salle des fêtes : https://fr.wikipedia.org/wiki/Procès_de_Rennes_(affaire_Dreyfus) (Procès de Rennes (affaire Dreyfus))
+- La ville recommencée : https://fr.wikipedia.org/?curid=19224 (Saint-Malo)
+- Le corsaire et l'Anglais : https://fr.wikipedia.org/?curid=44239 (Robert Surcouf)
+- La dernière volonté de Chateaubriand : https://fr.wikipedia.org/?curid=499712 (Grand Bé)
+- Le pont qui travaille avec la lune : https://fr.wikipedia.org/?curid=135594 (Usine marémotrice de la Rance)
+- L'ermite aux trois cents visages : https://fr.wikipedia.org/?curid=2450654 (Rochers sculptés de Rothéneuf)
+- Les cailloux du roi : https://fr.wikipedia.org/?curid=2862643 (Cancale)
+- Le chat de la tour : https://fr.wikipedia.org/?curid=982319 (Château de Combourg)
+- Les griffes du diable : https://fr.wikipedia.org/?curid=375373 (Mont-Dol)
+- La pierre qui s'enfonce : https://fr.wikipedia.org/wiki/Menhir_du_Champ-Dolent (Menhir du Champ-Dolent)
+- La porte ouverte : https://fr.wikipedia.org/?curid=854842 (Château de Fougères)
+- La marquise et l'écho : https://fr.wikipedia.org/?curid=373030 (Château des Rochers-Sévigné)
+- Compter les pierres : https://fr.wikipedia.org/wiki/La_Roche-aux-Fées_(Essé) (La Roche-aux-Fées (Essé))
+- L'enchanteur enchanté : https://fr.wikipedia.org/?curid=544552 (Tombeau de Merlin)
+- L'eau qui fait pleuvoir : https://fr.wikipedia.org/?curid=1097160 (Fontaine de Barenton)
+- Le village aux livres : https://fr.wikipedia.org/?curid=108539 (Bécherel)
+- L'escalier des bateaux : https://fr.wikipedia.org/?curid=330403 (Hédé-Bazouges)
+- Le jour où la Bretagne a perdu : https://fr.wikipedia.org/?curid=69981 (Bataille de Saint-Aubin-du-Cormier (1488))
+- Le village sur quatre roues : https://fr.wikipedia.org/?curid=375317 (Lohéac)
