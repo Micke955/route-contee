@@ -738,6 +738,27 @@ public class TourService extends Service implements LocationListener {
         return upNext;
     }
     /** Position et tracé réels de la session en cours ; aucun point de démonstration. */
+    /** Cap et lieux réellement connus autour du GPS, sans télécharger de nouveaux récits pour la carte. */
+    static double mapHeading() {
+        TourService t=current;
+        return t==null||!t.freshPosition()?Double.NaN:t.heading;
+    }
+    static List<NarrationLogic.Poi> mapNearby() {
+        TourService t=current;
+        if(t==null||!t.freshPosition())return new ArrayList<>();
+        double lat=t.lastLocation.getLatitude(),lon=t.lastLocation.getLongitude();
+        Map<Long,NarrationLogic.Poi> nearby=new LinkedHashMap<>();
+        for(Library.Story story:t.library){
+            NarrationLogic.Poi p=story.poi;
+            if(NarrationLogic.distance(lat,lon,p.lat,p.lon)<=10_000)nearby.put(p.id,p);
+        }
+        for(NarrationLogic.Poi p:t.candidates.values())
+            if(NarrationLogic.distance(lat,lon,p.lat,p.lon)<=10_000)nearby.putIfAbsent(p.id,p);
+        List<NarrationLogic.Poi> out=new ArrayList<>(nearby.values());
+        out.sort(java.util.Comparator.comparingDouble(p->NarrationLogic.distance(lat,lon,p.lat,p.lon)));
+        if(out.size()>12)return new ArrayList<>(out.subList(0,12));
+        return out;
+    }
     static double[] car() {
         TourService t=current;
         return t==null || !t.freshPosition()?null:new double[]{t.lastLocation.getLatitude(),t.lastLocation.getLongitude()};

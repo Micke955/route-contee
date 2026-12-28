@@ -17,6 +17,23 @@ l’utilisateur, si disponible. La préparation ne préremplit aucune ville.
 [Installer l’APK signé](https://github.com/Micke955/route-contee/releases/latest).
 Le workflow Construire l’APK conserve les tests, Lint et la signature permanente.
 
+## Atlas du voyageur
+
+L’écran Trajet affiche les véritables routes, villes, eaux et zones boisées sur
+un fond illustré original. Les symboles de village, château et église sont
+génériques : ce ne sont pas des représentations exactes des bâtiments.
+La voiture suit le GPS et le trait ambre représente le parcours réellement
+effectué ; il ne s’agit pas d’un GPS de guidage routier. Zoom, déplacement de
+la carte et recentrage sont disponibles. La carte ne calcule aucun itinéraire
+automatique.
+
+Fond vectoriel OpenFreeMap / OpenMapTiles, données © contributeurs
+[OpenStreetMap](https://www.openstreetmap.org/copyright). Les seules requêtes
+cartographiques sont celles des tuiles visibles, sans compte ni clé API.
+Un cache temporaire de 64 Mo conserve les tuiles consultées : une carte jamais
+chargée n’est pas garantie hors connexion. Les récits hors ligne continuent
+à fonctionner indépendamment de la carte.
+
 ## Mascotte du conteur
 
 La voiture au fond transparent apparaît à côté de la direction à regarder et de
