@@ -1,0 +1,27 @@
+# Sources, Haute-Garonne
+
+Récits écrits à partir d'articles de Wikipédia (textes sous licence CC BY-SA 4.0, https://creativecommons.org/licenses/by-sa/4.0/deed.fr), partagés sous la même licence.
+
+- Le filleul du roi : https://fr.wikipedia.org/?curid=85838 (Capitole de Toulouse)
+- L'évêque et le taureau : https://fr.wikipedia.org/?curid=85781 (Basilique Saint-Sernin de Toulouse)
+- Cinq cents chevaux sous un palmier : https://fr.wikipedia.org/?curid=85783 (Couvent des Jacobins de Toulouse)
+- La famille de la rue des Filatiers : https://fr.wikipedia.org/?curid=85839 (Affaire Calas)
+- Le courrier doit passer : https://fr.wikipedia.org/?curid=1055149 (Montaudran)
+- La chambre du Grand Balcon : https://fr.wikipedia.org/?curid=97 (Antoine de Saint-Exupéry)
+- Le grand oiseau blanc : https://fr.wikipedia.org/?curid=14986 (Concorde (avion))
+- Le garçon des Minimes : https://fr.wikipedia.org/?curid=56538 (Claude Nougaro)
+- Un roi du tango né à Toulouse : https://fr.wikipedia.org/?curid=286925 (Carlos Gardel)
+- Dix heures dix-sept : https://fr.wikipedia.org/?curid=57076 (Explosion de l'usine AZF de Toulouse)
+- La maison bleue : https://fr.wikipedia.org/?curid=85794 (Hôtel d'Assézat)
+- Les premiers actionnaires : https://fr.wikipedia.org/?curid=294569 (Bazacle)
+- Le crocodile de la cathédrale : https://fr.wikipedia.org/?curid=99170 (Cathédrale Notre-Dame de Saint-Bertrand-de-Comminges)
+- L'homme que Luchon détestait : https://fr.wikipedia.org/?curid=277337 (Bagnères-de-Luchon)
+- Le lac Lac : https://fr.wikipedia.org/?curid=320213 (Lac d'Oô)
+- Dix-sept squelettes et un lapin : https://fr.wikipedia.org/?curid=414607 (Aurignac)
+- La montagne de marbre : https://fr.wikipedia.org/?curid=277465 (Saint-Béat)
+- La réunion des empereurs : https://fr.wikipedia.org/?curid=275001 (Martres-Tolosane)
+- Le roi qui avait prêté son armure : https://fr.wikipedia.org/?curid=100693 (Bataille de Muret)
+- L'homme qui a inventé le mot : https://fr.wikipedia.org/?curid=6191 (Clément Ader)
+- La nuit de l'Ascension : https://fr.wikipedia.org/?curid=414609 (Avignonet-Lauragais)
+- Le dernier coup de pioche : https://fr.wikipedia.org/?curid=343093 (Vénus de Lespugue)
+- Le roi du perroquet : https://fr.wikipedia.org/?curid=275009 (Rieux-Volvestre)
