@@ -1,0 +1,26 @@
+# Sources, Haut-Rhin
+
+Récits écrits à partir d'articles de Wikipédia (textes sous licence CC BY-SA 4.0, https://creativecommons.org/licenses/by-sa/4.0/deed.fr), partagés sous la même licence.
+
+- Le Christ des malades : https://fr.wikipedia.org/?curid=540778 (Retable d'Issenheim)
+- Le sculpteur de la Liberté : https://fr.wikipedia.org/?curid=10320 (Colmar)
+- Le docteur blanc : https://fr.wikipedia.org/?curid=288582 (Kaysersberg)
+- Le village que la guerre a oublié : https://fr.wikipedia.org/?curid=40198 (Riquewihr)
+- Le roi des ménétriers : https://fr.wikipedia.org/?curid=288698 (Ribeauvillé)
+- Le village en rond : https://fr.wikipedia.org/?curid=288462 (Eguisheim)
+- Le veilleur de nuit : https://fr.wikipedia.org/?curid=229091 (Turckheim)
+- La montagne mangeuse d'hommes : https://fr.wikipedia.org/?curid=144562 (Hartmannswillerkopf)
+- Les frères et les voitures : https://fr.wikipedia.org/?curid=3338790 (Mulhouse)
+- L'étoile parfaite : https://fr.wikipedia.org/?curid=288649 (Neuf-Brisach)
+- Les maisons qui voyagent : https://fr.wikipedia.org/?curid=853939 (Écomusée d'Alsace)
+- La pierre tombée du ciel : https://fr.wikipedia.org/?curid=288467 (Ensisheim)
+- L'anneau dans le sapin : https://fr.wikipedia.org/?curid=104592 (Thann)
+- Le val d'argent : https://fr.wikipedia.org/?curid=1998348 (Sainte-Marie-aux-Mines)
+- Les chanoines trop nobles : https://fr.wikipedia.org/?curid=288646 (Murbach)
+- La lavandière et le vin : https://fr.wikipedia.org/?curid=288567 (Hunawihr)
+- Le Linge : https://fr.wikipedia.org/wiki/Mémorial_du_Linge (Mémorial du Linge)
+- Les échelles de la Saint-Valentin : https://fr.wikipedia.org/?curid=101148 (Guebwiller)
+- Les jardins de la manufacture : https://fr.wikipedia.org/?curid=138591 (Husseren-Wesserling)
+- Le tilleul et les sorcières : https://fr.wikipedia.org/?curid=288405 (Bergheim)
+- Les femmes à droite : https://fr.wikipedia.org/?curid=288718 (Rouffach)
+- La plus vieille s'éteint : https://fr.wikipedia.org/?curid=288474 (Fessenheim)
