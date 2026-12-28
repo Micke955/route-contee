@@ -1,0 +1,28 @@
+# Sources, Aube
+
+Récits écrits à partir d'articles de Wikipédia (textes sous licence CC BY-SA 4.0, https://creativecommons.org/licenses/by-sa/4.0/deed.fr), partagés sous la même licence.
+
+- Le bouchon de champagne : https://fr.wikipedia.org/?curid=8924 (Troyes)
+- Le jour où la France était anglaise : https://fr.wikipedia.org/?curid=153810 (Traité de Troyes)
+- L'inventeur du Graal : https://fr.wikipedia.org/?curid=7062 (Chrétien de Troyes)
+- Le vigneron de la Bible : https://fr.wikipedia.org/?curid=209587 (Rachi)
+- Le fils du cordonnier : https://fr.wikipedia.org/?curid=4626307 (Basilique Saint-Urbain de Troyes)
+- L'armée s'est arrêtée au marché : https://fr.wikipedia.org/?curid=6332156 (Andouillette de Troyes)
+- Onze mille mains : https://fr.wikipedia.org/?curid=2495266 (Maison de l'outil et de la pensée ouvrière)
+- Neuf pauvres chevaliers : https://fr.wikipedia.org/?curid=328202 (Payns)
+- Le silence et les barreaux : https://fr.wikipedia.org/?curid=238000 (Abbaye de Clairvaux)
+- Le pain partagé : https://fr.wikipedia.org/?curid=244673 (Claude Gueux)
+- Le peintre des paysannes : https://fr.wikipedia.org/?curid=328045 (Essoyes)
+- Le rosé du Roi-Soleil : https://fr.wikipedia.org/?curid=328241 (Les Riceys)
+- L'écolier aux boules de neige : https://fr.wikipedia.org/?curid=237382 (Brienne-le-Château)
+- Le trésor de la forêt : https://fr.wikipedia.org/?curid=347143 (Lac d'Orient)
+- La petite aux mains de glaise : https://fr.wikipedia.org/?curid=243101 (Nogent-sur-Seine)
+- Héloïse et Abélard : https://fr.wikipedia.org/?curid=5561007 (Abbaye du Paraclet de Nogent-sur-Seine)
+- Le voyage du mort assis : https://fr.wikipedia.org/?curid=5349196 (Abbaye de Sellières)
+- Les deux frères forains : https://fr.wikipedia.org/?curid=415788 (Nigloland)
+- La grosse voix : https://fr.wikipedia.org/?curid=327880 (Arcis-sur-Aube)
+- L'église de bois : https://fr.wikipedia.org/?curid=328099 (Lentilles (Aube))
+- Le drap de Lirey : https://fr.wikipedia.org/?curid=328106 (Lirey)
+- Le cellier des moines : https://fr.wikipedia.org/?curid=327997 (Colombé-le-Sec)
+- Le verre de Venise : https://fr.wikipedia.org/?curid=327921 (Bayel)
+- Le vingt-quatre août : https://fr.wikipedia.org/?curid=109349 (Buchères)
