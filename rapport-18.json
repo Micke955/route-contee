@@ -1,5 +1,831 @@
 [
 {
+"id": 10171397,
+"titre": "Abbaye de Massay",
+"duree": 86.0,
+"parties": [
+{
+"score": 0.956,
+"rythme": 15.4,
+"essais": 1,
+"texte": "Le clocher de Massay a été bâti pour une église immense. Et dans ses fondations, il cache une prison.",
+"entendu": "Le clocher de Macet a été bâti pour une église immense.  Et dans ses fondations, il cache une prison."
+},
+{
+"score": 0.974,
+"rythme": 16.4,
+"essais": 1,
+"texte": "Tout commence en sept cent trente-huit. Un comte d'Aquitaine, nommé Egon, fonde ici une abbaye. On raconte que Charlemagne en personne y serait passé, et qu'il aurait laissé un trésor. Personne ne l'a jamais retrouvé.",
+"entendu": "Tout commence en 738. Un compte d'Aquitaine, nommé Egon, fonde ici une abeillie.  On raconte que Charlemagne en personne y serait passé et qu'il aurait laissé un trésor.  Personne ne l'a jamais retrouvé."
+},
+{
+"score": 0.975,
+"rythme": 16.0,
+"essais": 1,
+"texte": "Les moines, eux, ont surtout connu les ennuis. Les Normands pillent l'abbaye. Un incendie la ravage, puis un autre. Pendant la guerre de Cent Ans, les Anglais la détruisent en partie.",
+"entendu": "Les moines, eux, ont surtout connu les ennuis. Les Normands pient l'abbéi, un incendi  l'arravage, puis un autre. Pendant la guerre de cent ans, les Anglais la détruisent  en partie."
+},
+{
+"score": 0.97,
+"rythme": 17.3,
+"essais": 1,
+"texte": "Et chaque fois, têtus, les moines recommencent. En quatorze cent quatre-vingt-trois, ils élèvent même ce clocher de quarante-deux mètres. Sept cloches là-haut, et un cachot tout en bas.",
+"entendu": "Et chaque fois t'étus, les moines recommencent.  En 1483, ils élèvent même ce clochet de 42 mètres.  7 cloches là-haut et un cachot tout en bas."
+},
+{
+"score": 0.969,
+"rythme": 16.6,
+"essais": 1,
+"texte": "La fin vient sans bruit. En dix-sept cent trente-trois, un cardinal visite les lieux et les trouve délabrés. Deux ans plus tard, il ferme l'abbaye pour toujours. Ensuite, on fait passer une route en plein milieu du cloître.",
+"entendu": "La fin vient sans bruit.  En 1733, un cardinal visite les lieux et les trouve délabrés.  Deux ans plus tard, il ferme l'ABI pour toujours.  Ensuite, on fait passer une route en plein milieu du cloître."
+},
+{
+"score": 0.997,
+"rythme": 17.2,
+"essais": 1,
+"texte": "Aujourd'hui, il reste la salle où les moines se réunissaient, une chapelle ronde comme une coquille, et le logis de celui qui tenait les comptes. Pendant longtemps, la chapelle a servi de grange et d'écurie.",
+"entendu": "Aujourd'hui, il reste la salle où les moines se réunissaient,  une chapelle ronde comme une coquille,  et le logis de celui qui tenait les comptes.  Pendant longtemps, la chapelle a servi de granges et d'écurie."
+},
+{
+"score": 0.991,
+"rythme": 16.0,
+"essais": 1,
+"texte": "Un jour, peut-être, un enfant du village creusera un trou dans son jardin pour planter un arbre. Sa bêche heurtera quelque chose de dur. Et tout Massay, pendant une minute, repensera au trésor de Charlemagne.",
+"entendu": "Un jour, peut-être, un enfant du village creusera un trou dans son jardin pour planter un arbre.  Sa bêche heurtera quelque chose de dur.  Et tout m'assait pendant une minute, repensera au trésor de Charlemagne."
+}
+]
+},
+{
+"id": 349772,
+"titre": "Saulzais-le-Potier",
+"duree": 80.0,
+"parties": [
+{
+"score": 0.989,
+"rythme": 16.2,
+"essais": 1,
+"texte": "Vous approchez du milieu de la France. Enfin, de l'un de ses milieux. Car plusieurs villages se disputent le titre.",
+"entendu": "Vous approchez du milieu de la France, enfin de l'un de ces milieux,  car plusieurs villages se disputent le titre."
+},
+{
+"score": 1.0,
+"rythme": 18.2,
+"essais": 1,
+"texte": "L'affaire est moins simple qu'elle en a l'air. Où se trouve le centre d'un pays qui a la forme d'une étoile un peu tordue ? Faut-il compter les îles ? À chaque méthode, le point se déplace de quelques kilomètres, et change de commune.",
+"entendu": "L'affaire est moins simple qu'elle en a l'air.  Où se trouve le centre d'un pays qui a la forme d'une étoile un peu tordue ?  Faut-il compter les îles ?  À chaque méthode, le point se déplace de quelques kilomètres et change de commune."
+},
+{
+"score": 0.966,
+"rythme": 16.2,
+"essais": 1,
+"texte": "À Saulzais-le-Potier, on a fait confiance à un savant. L'abbé Moreux était un prêtre de Bourges, passionné par les étoiles et par les chiffres. Il a posé ses calculs, et le centre est tombé ici.",
+"entendu": "A solzé le potier, on a fait confiance à un savant.  L'abbé morue était un prêtre de bourges, passionné par les étoiles et par les chiffres.  Il a posé ses calculs et le centre est tombé ici."
+},
+{
+"score": 1.0,
+"rythme": 18.8,
+"essais": 1,
+"texte": "Vers mille neuf cent quarante-sept, le village a donc bâti un monument, pour marquer l'endroit.",
+"entendu": "Vers 1947, le village a donc bâti un monument pour marquer l'endroit."
+},
+{
+"score": 0.992,
+"rythme": 16.9,
+"essais": 1,
+"texte": "Mais Saulzais a une autre raison d'être fier, et celle-là ne se mesure pas. Pendant la guerre, des familles juives venues de Paris sont arrivées dans ce village. On leur a ouvert les portes. Elles ont trouvé ici un très bon accueil, et elles ont survécu.",
+"entendu": "Mais Saul Zay a une autre raison d'être fier et celle-là ne se mesure pas.  Pendant la guerre, des familles juives venues de Paris sont arrivées dans ce village.  On leur a ouvert les portes.  Elles ont trouvé ici un très bon accueil et elles ont survécu."
+},
+{
+"score": 0.972,
+"rythme": 17.3,
+"essais": 1,
+"texte": "Aujourd'hui, un peu moins de cinq cents personnes vivent à Saulzais-le-Potier. Les potiers qui lui ont donné son nom ont disparu depuis longtemps. Le monument, lui, est toujours là.",
+"entendu": "Aujourd'hui, un peu moins de 500 personnes vivent à Solzée-le-Potier.  Les Potiers qui lui ont donné son nom ont disparu depuis longtemps.  Le Monument, lui, est toujours là."
+},
+{
+"score": 0.977,
+"rythme": 17.8,
+"essais": 1,
+"texte": "Dans cent ans, un ordinateur très savant refera sans doute le calcul, et trouvera un autre point, dans un autre champ. Les habitants hausseront les épaules. Quand on a été un refuge, on n'a plus besoin d'être le centre.",
+"entendu": "Dans 100 ans, un ordinateur très savant refraçera sans doute le calcul  et trouvera un autre point dans un autre champ.  Les habitants oseront les épaules.  Quand on a été un refuge, on n'a plus besoin d'être le centre."
+}
+]
+},
+{
+"id": 349596,
+"titre": "Commanderie de Farges",
+"duree": 88.0,
+"parties": [
+{
+"score": 0.972,
+"rythme": 15.0,
+"essais": 1,
+"texte": "À Farges, un escalier de cent marches s'enroule autour du vide. Il paraît sorti d'un conte.",
+"entendu": "Afarge, un escalier de 100 marches s'enroule autour du vide.  Il paraît sorti d'un compte."
+},
+{
+"score": 1.0,
+"rythme": 15.5,
+"essais": 1,
+"texte": "Au Moyen Âge, ce domaine appartenait aux Templiers, les moines soldats. Ils y avaient une forteresse et une chapelle. Quand leur ordre a été supprimé, d'autres chevaliers ont pris leur place, les Hospitaliers.",
+"entendu": "Au Moyen-Âge, ce domaine appartenait aux Templiers, les moines soldats.  Ils y avaient une forteresse et une chapelle.  Quand leur ordre a été supprimé, d'autres chevaliers ont pris leur place, les hospitaliers."
+},
+{
+"score": 0.983,
+"rythme": 17.4,
+"essais": 1,
+"texte": "De ce château fort, il ne reste qu'une grosse butte, couverte de vieux arbres.",
+"entendu": "De ce château fort, il ne reste qu'une grosse but couverte de vieux arbres."
+},
+{
+"score": 0.943,
+"rythme": 16.6,
+"essais": 3,
+"texte": "Ensuite vient une famille, les Jouffroy, qui garde le domaine pendant des siècles. Et à la fin du dix-neuvième, un comte voit les choses en grand.",
+"entendu": "Ensuite vient une famille, les Joufrois, qui gardent le domaine pendant des siècles et à la fin du 19e, un conte voit les choses en grand."
+},
+{
+"score": 0.991,
+"rythme": 15.5,
+"essais": 1,
+"texte": "En trois ans, il fait élever un château tout neuf, qui imite le Moyen Âge. Dans l'escalier, il commande des animaux fabuleux, accrochés aux colonnes. On monte, on lève les yeux, et quelque chose vous regarde.",
+"entendu": "En trois ans, il fait élever un château tout neuf qui imite le moyennage.  Dans l'escalier, il commande des animaux fabuleux accrochés au colonne.  On monte, on lève les yeux et quelque chose vous regarde."
+},
+{
+"score": 0.984,
+"rythme": 16.7,
+"essais": 1,
+"texte": "En mille neuf cent trente-neuf, d'autres pas ont résonné dans la commune. Au château voisin de la Brosse, une colonie de vacances, on a logé des réfugiés espagnols. Des femmes et des enfants, surtout.",
+"entendu": "En 1939, d'autres pas ont raisonné dans la commune.  Au château voisin de la Brosse, une colonie de vacances ont allogé des réfugiés espagnols,  des femmes et des enfants, surtout."
+},
+{
+"score": 0.985,
+"rythme": 18.7,
+"essais": 1,
+"texte": "Puis la Commanderie est tombée dans l'oubli. La pluie passait par les toits. En deux mille seize, un couple l'a achetée, alors qu'elle était en grand péril. Il fallait un peu de courage, et sans doute un peu de folie.",
+"entendu": "Puis la commanderie est tombée dans l'oubli, la pluie passée par les toits.  En 2016, un couple l'a achetée alors qu'elle était en grand péril.  Il fallait un peu de courage et sans doute un peu de folie."
+},
+{
+"score": 1.0,
+"rythme": 17.0,
+"essais": 1,
+"texte": "Un soir, dans quelques années, toutes les fenêtres seront allumées. Un enfant voudra compter les marches. Arrivé à la centième, il se retournera, et il jurera que l'une des bêtes de pierre a changé de place.",
+"entendu": "Un soir, dans quelques années, toutes les fenêtres seront allumées.  Un enfant voudra compter les marches.  Arrivé à la centième, il se retournera,  et il jurera que l'une des bêtes de pierre a changé de place."
+}
+]
+},
+{
+"id": 349520,
+"titre": "Bengy-sur-Craon",
+"duree": 78.5,
+"parties": [
+{
+"score": 1.0,
+"rythme": 16.0,
+"essais": 1,
+"texte": "Il y a près de deux mille ans, un homme s'installe ici. Il ignore que, sans le vouloir, il vient de baptiser un village.",
+"entendu": "Il y a près de 2000 ans, un homme s'installe ici.  Il ignore que, sans le vouloir, il vient de baptiser un village."
+},
+{
+"score": 0.989,
+"rythme": 16.9,
+"essais": 1,
+"texte": "On pense qu'il s'appelait Bannius. C'était un propriétaire aisé, au temps des Romains. Il avait une villa, c'est-à-dire une grande ferme, avec de belles pièces et des sols décorés.",
+"entendu": "On pense qu'il s'appelait Bagnus, c'était un propriétaire aisé au temps des Romains.  Il avait une villa, c'est-à-dire une grande ferme avec de belles pièces et des sols décorés."
+},
+{
+"score": 0.98,
+"rythme": 15.7,
+"essais": 1,
+"texte": "Autour, jusqu'à deux cents hectares de terre, et une centaine de personnes au travail. Que cultivait-on ? Déjà des céréales.",
+"entendu": "Autour jusqu'à 200 hectares de terre et une centaine de personnes au travail.  Que cultiver-t-on ? Déjà des céréales."
+},
+{
+"score": 0.964,
+"rythme": 14.8,
+"essais": 2,
+"texte": "Les siècles ont passé. La villa s'est écroulée, on a oublié Bannius. Mais son nom est resté accroché au sol. Bannius est devenu Bangi. Et Bangi est devenu Bengy.",
+"entendu": "Les siècles ont passé.  La villa s'est écroulée, on a oublié Banus.  Mais son nom est resté accroché au sol.  Banus est devenu Bangui.  Et Bangui est devenu Bengui."
+},
+{
+"score": 0.981,
+"rythme": 17.6,
+"essais": 1,
+"texte": "En dix-huit cent quatre-vingt-quinze, un militaire, le capitaine Grandjean, se met à creuser. Il retrouve les murs. Et surtout, il met au jour une mosaïque. Imaginez la scène : on balaie la terre, et les couleurs apparaissent. Hélas, on ne peut plus la voir aujourd'hui.",
+"entendu": "En 1895, un militaire, le capitaine grand-jean, se met à creuser.  Il retrouve les murs.  Et surtout, il met au jour une mosaïque.  Imaginez la scène, on balait la terre et les couleurs apparaissent.  Hélas, on ne peut plus l'avoir aujourd'hui."
+},
+{
+"score": 0.948,
+"rythme": 15.2,
+"essais": 2,
+"texte": "Au bourg, il reste une église du douzième siècle. Et tout autour, il reste exactement ce que voyait Bannius de sa fenêtre : la plaine, le vent, et le blé.",
+"entendu": "Au bout, il reste une église du XIIe siècle, et tout autour, il reste exactement ce que  voyait Banius de sa fenêtre, la plaine, le vent et le blé."
+},
+{
+"score": 0.996,
+"rythme": 16.4,
+"essais": 1,
+"texte": "L'été prochain, une moissonneuse passera au-dessus de la villa. Le conducteur écoutera la radio, la fenêtre ouverte. Il ne saura pas qu'il travaille encore, un peu, pour Bannius.",
+"entendu": "L'été prochain, une moissonneuse passera au-dessus de la villa.  Le conducteur écoutera la radio, la fenêtre ouverte.  Il ne saura pas qu'il travaille encore un peu pour Bannus."
+}
+]
+},
+{
+"id": 349662,
+"titre": "Mornay-sur-Allier",
+"duree": 79.5,
+"parties": [
+{
+"score": 1.0,
+"rythme": 16.9,
+"essais": 1,
+"texte": "Le pont de Mornay a longtemps été un simple pont. Puis, un matin de mille neuf cent quarante, il est devenu une frontière.",
+"entendu": "Le pont de Mornay a longtemps été un simple pont.  Puis, un matin de 1940, il est devenu une frontière."
+},
+{
+"score": 0.984,
+"rythme": 16.4,
+"essais": 1,
+"texte": "La France vient de perdre la bataille. Les Allemands tracent une ligne à travers le pays, la ligne de démarcation. Ici, elle passe sur l'Allier, par le pont.",
+"entendu": "La France vient de perdre la bataille.  Les Allemands tracent une ligne à travers le pays, la ligne de démarcation.  Ici, elles passent sur l'allié, par le pont."
+},
+{
+"score": 1.0,
+"rythme": 15.6,
+"essais": 1,
+"texte": "D'un côté, l'occupation. De l'autre, la zone que l'on dit libre. Pour franchir quelques mètres d'eau, il faut désormais des papiers, un tampon, et la bonne humeur d'un soldat.",
+"entendu": "D'un côté, l'occupation. De l'autre, la zone que l'on dit libre.  Pour franchir quelques mètres d'eau, il faut désormais des papiers, un tampon et la bonne humeur d'un soldat."
+},
+{
+"score": 0.987,
+"rythme": 17.4,
+"essais": 1,
+"texte": "L'Allier, elle, n'en fait qu'à sa tête. C'est l'une des rares grandes rivières que l'on a presque laissées tranquilles. Elle bouge, elle ronge ses rives, elle dépose des îles de sable, puis elle les reprend.",
+"entendu": "L'allié, elle, n'en fait qu'à sa tête.  C'est l'une des rares grandes rivières que l'on a presque laissé tranquille.  Elle bouge, elle ronge ses rives,  elle dépose des îles de sable, puis elle les reprend."
+},
+{
+"score": 0.985,
+"rythme": 17.5,
+"essais": 1,
+"texte": "Cinq siècles plus tôt, une jeune fille serait passée par Mornay, à cheval. Elle allait trouver le roi à Chinon, pour lui demander une armée. Elle s'appelait Jeanne d'Arc. Elle aussi traversait un pays coupé en deux.",
+"entendu": "Cinq siècles plus tôt, une jeune fille serait passée par Mornay, à Cheval.  Elle allait trouver le roi à Chineau pour lui demander une armée.  Elle s'appelait Jeanne d'Arc, elle aussi traversait un pays coupé en deux."
+},
+{
+"score": 0.947,
+"rythme": 15.9,
+"essais": 1,
+"texte": "L'église du village était déjà là. Elle date du douzième siècle, et elle a vu passer tout le monde.",
+"entendu": "L'Église du village était déjà là. Elle date du XIIe siècle et elle a vu passer tout le monde."
+},
+{
+"score": 1.0,
+"rythme": 15.0,
+"essais": 1,
+"texte": "Aujourd'hui, le pont est redevenu un pont. On le franchit en quelques secondes, sans y penser. Demain matin, un pêcheur posera sa ligne sur une rive. Un autre, en face, lui fera signe de la main. Et ce sera la seule ligne entre eux.",
+"entendu": "Aujourd'hui, le pont est redevenu un pont.  On le franchit en quelques secondes, sans y penser.  Demain matin, un pêcheur posera sa ligne sur une rive.  Un autre, en face, lui fera signe de la main.  Et ce sera la seule ligne entre eux."
+}
+]
+},
+{
+"id": 349616,
+"titre": "Motte d'Humbligny",
+"duree": 83.5,
+"parties": [
+{
+"score": 0.966,
+"rythme": 15.1,
+"essais": 4,
+"texte": "Tout le nord du Cher est à vos pieds, ou presque. La Motte d'Humbligny en est le point le plus haut. Quatre cent trente et un mètres.",
+"entendu": "Tout le nord du chair est à vos pieds, ou presque.  La motte d'Humblinie en est le point le plus haut.  431 mètres."
+},
+{
+"score": 0.99,
+"rythme": 14.5,
+"essais": 1,
+"texte": "Un alpiniste sourirait. Mais ici, dans un pays de plaines, c'est une montagne. Et les hommes l'ont remarquée depuis très longtemps.",
+"entendu": "Un alpiniste sourirait, mais ici, dans un pays de plaine, c'est une montagne.  Et les hommes l'ont remarqué depuis très longtemps."
+},
+{
+"score": 0.997,
+"rythme": 17.0,
+"essais": 1,
+"texte": "Tout en haut, bien avant l'histoire écrite, ils ont élevé une butte de terre, un tumulus. Pour y coucher un mort, sans doute quelqu'un d'important. On lui a donné la plus belle vue de la région.",
+"entendu": "Tout en haut, bien avant l'histoire écrite, ils ont élevé une bute de terre.  Un tumulus. Pour y coucher un mort, sans doute quelqu'un d'important.  On lui a donné la plus belle vue de la région."
+},
+{
+"score": 0.973,
+"rythme": 16.5,
+"essais": 1,
+"texte": "De cette colline part aussi une histoire d'eau. Sur les terres d'Humbligny naît la Grande Sauldre. Un filet, au début. On l'enjambe sans mouiller ses chaussures.",
+"entendu": "De cette colline part aussi une histoire d'eau.  Sur les terres d'Humblinie, naît la grande sauldre.  Infilets, au début.  On l'enjambe sans mouiller ses chaussures."
+},
+{
+"score": 0.984,
+"rythme": 16.1,
+"essais": 1,
+"texte": "Puis elle descend vers la Sologne, traverse des bourgs et des forêts, rejoint le Cher, qui rejoint la Loire. Une goutte tombée ici finit dans l'océan Atlantique.",
+"entendu": "Puis elle descend vers la Sologne, traverse des bours et des forêts,  rejoint le chair qui rejoint la Loire.  Une goutte tombée ici finit dans l'océan Atlantique."
+},
+{
+"score": 0.99,
+"rythme": 16.0,
+"essais": 1,
+"texte": "Au village, il reste des maisons des quinzième et seizième siècles, et une église où saint Martin, à cheval, partage son manteau. Autour, il y a des vignes, des chèvres, des haies. Et souvent, quand la plaine est noyée dans le brouillard, il y a du soleil.",
+"entendu": "Au village, il reste des maisons des 15e et 16e siècles, et une église où Saint-Martin, à cheval, partage son manteau.  Autour, il y a des vignes, des chèvres, des haies.  Et souvent, quand la plaine est noyée dans le brouillard, il y a du soleil."
+},
+{
+"score": 0.997,
+"rythme": 18.4,
+"essais": 1,
+"texte": "Un matin d'hiver, vous repasserez peut-être par là. En bas, tout sera blanc. Vous monterez encore un peu, et d'un coup, le ciel s'ouvrira. Vous comprendrez alors pourquoi, il y a des milliers d'années, quelqu'un a voulu rester là pour toujours.",
+"entendu": "Un matin d'hiver, vous repasserez peut-être par là.  En bas, tout sera blanc.  Vous montrez encore un peu et d'un coup le ciel s'ouvrira.  Vous comprendrez alors pourquoi il y a des milliers d'années.  Quelqu'un a voulu rester là pour toujours."
+}
+]
+},
+{
+"id": 349796,
+"titre": "Trouy",
+"duree": 91.3,
+"parties": [
+{
+"score": 0.965,
+"rythme": 17.8,
+"essais": 1,
+"texte": "Pendant la guerre, à Trouy, il fallait un laissez-passer allemand pour aller à l'école.",
+"entendu": "Pendant la guerre à Trouilly, il fallait un laisser passer allemand pour aller à l'école."
+},
+{
+"score": 1.0,
+"rythme": 15.6,
+"essais": 1,
+"texte": "En mille neuf cent quarante, la France est coupée en deux par la ligne de démarcation. Au nord, la zone occupée. Au sud, la zone libre. Et cette ligne traverse le village.",
+"entendu": "En 1940, la France est coupée en deux par la ligne de démarcation.  Au Nord, la zone occupée.  Au Sud, la zone libre.  Et cette ligne traverse le village."
+},
+{
+"score": 0.996,
+"rythme": 14.5,
+"essais": 1,
+"texte": "La mairie et l'école sont d'un côté. Une partie des maisons est de l'autre. Alors, chaque matin, des enfants montrent leur papier pour rejoindre leur classe.",
+"entendu": "La mairie et l'école sont d'un côté, une partie des maisons et de l'autre.  Alors, chaque matin, des enfants montrent leur papier pour rejoindre leur classe."
+},
+{
+"score": 0.997,
+"rythme": 15.9,
+"essais": 1,
+"texte": "Le maire s'appelle Désiré Segril. Il a le droit de signer des certificats de travail, pour les ouvriers agricoles qui doivent passer la ligne. Il en signe. Il en signe beaucoup. De vrais, et surtout de faux, pour des gens qui veulent fuir.",
+"entendu": "Le maire s'appelle désiré Ségril, il a le droit de signer des certificats de travail pour les ouvriers agricoles qui doivent passer la ligne.  Il en signe, il en signe beaucoup, de vrai et surtout de faux pour des gens qui veulent fuir."
+},
+{
+"score": 1.0,
+"rythme": 16.0,
+"essais": 1,
+"texte": "Un jour, un soldat allemand s'étonne. Que d'ouvriers, dans ce petit village ! Et combien reviennent ? Le maire ne se trouble pas. Il répond, à peu près, que son métier est de faire les papiers. Vérifier que les gens reviennent, c'est le métier des soldats.",
+"entendu": "Un jour, un soldat allemand s'étonne. Que d'ouvriers dans ce petit village ? Et combien reviennent ?  Le maire ne se trouble pas. Il répond à peu près que son métier est de faire les papiers.  Vérifier que les gens reviennent, c'est le métier des soldats."
+},
+{
+"score": 0.969,
+"rythme": 15.6,
+"essais": 1,
+"texte": "D'autres passaient en cachette, à travers champs. Ici, pas de forêt, pas de rivière, rien pour se cacher. En octobre quarante et un, on a tiré sur un homme qui courait. Il a laissé derrière lui son pardessus, sa veste et sa valise. Il a atteint l'autre côté. On n'a jamais su son nom.",
+"entendu": "D'autres passaient en cachette à travers champs.  Ici, pas de forêt, pas de rivière, rien pour se cacher.  En octobre 1941, on a tiré sur un homme qui courait.  Il a laissé derrière lui son part dessus, sa veste et sa valise.  Il a atteint l'autre côté. On n'a jamais su son nom."
+},
+{
+"score": 0.964,
+"rythme": 17.4,
+"essais": 1,
+"texte": "Aujourd'hui, on traverse Trouy en deux minutes, sans rien montrer à personne. Et c'est peut-être cela, la victoire de Désiré Segril : une ligne que plus personne ne voit.",
+"entendu": "Aujourd'hui, on traverse Trouille en 2 minutes sans rien montrer à personne.  Et c'est peut-être cela la victoire de désirer ses grilles, une ligne que plus personne ne voit."
+}
+]
+},
+{
+"id": 9070147,
+"titre": "Les puits de Guerry",
+"duree": 83.3,
+"parties": [
+{
+"score": 0.994,
+"rythme": 15.4,
+"essais": 1,
+"texte": "Près d'ici, dans la campagne de Savigny-en-Septaine, une ferme porte un nom que Bourges n'a pas oublié. Guerry.",
+"entendu": "Près d'ici dans la campagne de Savigny-en-Septaine,  une ferme porte un nom que Bourges n'a pas oublié.  Guéry."
+},
+{
+"score": 0.992,
+"rythme": 17.1,
+"essais": 1,
+"texte": "En juillet mille neuf cent quarante-quatre, les Alliés ont débarqué en Normandie. La libération approche. À Saint-Amand-Montrond, des familles juives vivent réfugiées depuis le début de la guerre. Beaucoup viennent d'Alsace et de Lorraine.",
+"entendu": "En juillet 1944, les Alliés ont débarqué en Normandie, la libération approche.  A Saint-Aman Montron, des familles juives vivent réfugiés depuis le début de la guerre.  Beaucoup viennent d'Alsace et de Lorraine."
+},
+{
+"score": 1.0,
+"rythme": 18.7,
+"essais": 1,
+"texte": "Dans la nuit du vingt et un au vingt-deux juillet, la Milice française et la Gestapo les arrêtent. Soixante-dix personnes sont conduites à la prison de Bourges.",
+"entendu": "Dans la nuit du 21 au 22 juillet, la Milice française et la Gestapo les arrêtent.  70 personnes sont conduites à la prison de Bourges."
+},
+{
+"score": 0.996,
+"rythme": 15.3,
+"essais": 1,
+"texte": "Le vingt-quatre juillet, vingt-six hommes sont emmenés en camionnette jusqu'à la ferme de Guerry. Vingt-cinq y sont tués, et jetés dans un puits. Deux jours plus tard, trois autres hommes. Le huit août, huit femmes. Le plus jeune avait seize ans. Le plus âgé en avait quatre-vingt-cinq.",
+"entendu": "Le 24 juillet, 26 hommes sont emmenés en camionnettes jusqu'à la ferme de Guéry.  25 y sont tués et jetés dans un puits.  2 jours plus tard, 3 autres hommes.  Le 8 août, 8 femmes.  Le plus jeune avait 16 ans.  Le plus âgé en avait 85."
+},
+{
+"score": 0.957,
+"rythme": 17.3,
+"essais": 1,
+"texte": "Un homme a pu s'échapper. Il s'appelait Charles Krameisen. Il a couru jusqu'à une ferme voisine. La famille Guillaumin l'a caché trois jours dans sa grange, puis l'a aidé à partir.",
+"entendu": "Un homme a pu s'échapper. Il s'appelait Charles Cramazon.  Il a couru jusqu'à une ferme voisine.  La famille Guillaumant l'a caché trois jours dans sa grange, puis l'a aidé à partir."
+},
+{
+"score": 1.0,
+"rythme": 14.6,
+"essais": 1,
+"texte": "Après la Libération, c'est lui qui a parlé. Grâce à lui, on a retrouvé le lieu. En octobre, les victimes ont reçu à nouveau leur nom.",
+"entendu": "Après la libération, c'est lui qui a parlé.  Grâce à lui, on a retrouvé le lieu.  En octobre, les victimes ont reçu à nouveau leur nom."
+},
+{
+"score": 0.986,
+"rythme": 17.8,
+"essais": 1,
+"texte": "Des cérémonies rappellent encore leur mémoire. Tant que quelqu'un, en passant sur cette route, saura ce qui s'est produit ici, les puits de Guerry n'auront pas tout englouti.",
+"entendu": "des cérémonies rappellent encore leur mémoire.  Tant que quelqu'un, en passant sur cette route, saura ce qui s'est produit ici,  les puits de guéris n'auront pas tout englouti."
+}
+]
+},
+{
+"id": 751134,
+"titre": "Sancoins",
+"duree": 84.2,
+"parties": [
+{
+"score": 0.958,
+"rythme": 14.6,
+"essais": 1,
+"texte": "À Sancoins est née une bergère que personne n'attendait. Un jour, tout Paris a lu son livre.",
+"entendu": "À 100 coins est né une bergère que personne n'attendait.  Un jour, tout Paris a lu son livre."
+},
+{
+"score": 0.965,
+"rythme": 15.8,
+"essais": 1,
+"texte": "Elle s'appelle Marguerite Audoux. Elle naît ici en dix-huit cent soixante-trois. Toute petite, elle perd sa mère, puis son père s'en va. Elle grandit dans un orphelinat, à Bourges. Ensuite, on la place dans une ferme de Sologne, où elle garde les moutons.",
+"entendu": "Elle s'appelle Marguerite Odou. Elle n'est ici en 1863.  Toute petite, elle perd sa mère, puis son père s'en va.  Elle grandit dans un orphelinat à Bourges.  Ensuite, on la place dans une ferme de Sologne où elle garde les moutons."
+},
+{
+"score": 0.976,
+"rythme": 14.1,
+"essais": 1,
+"texte": "Plus tard, elle monte à Paris et devient couturière. Elle coud, elle coud, jusqu'à s'abîmer les yeux. Le soir, sur des bouts de papier, elle écrit son enfance.",
+"entendu": "Plus tard, elle monte à Paris et devient couturière.  Elle coups, elle coups jusqu'à s'abimer les yeux.  Le soir, sur des bouts de papier, elle écrit son enfance."
+},
+{
+"score": 0.988,
+"rythme": 15.1,
+"essais": 1,
+"texte": "Sans rien dire à personne, ou presque. Le livre paraît en mille neuf cent dix. Il s'appelle Marie-Claire. Il reçoit le prix Femina, et il se vend dans le monde entier.",
+"entendu": "Sans rien dire à personne ou presque.  Le livre paraît en 1910. Il s'appelle Marie-Claire.  Il reçoit le prix féminin et il se vend dans le monde entier."
+},
+{
+"score": 0.994,
+"rythme": 16.5,
+"essais": 1,
+"texte": "Sancoins aime les histoires fortes. Un autre enfant du bourg, Oscar Méténier, a fondé à Paris le théâtre du Grand-Guignol. On y jouait des pièces si effrayantes que son nom est entré dans la langue française.",
+"entendu": "Sans coin, aime les histoires fortes.  Un autre enfant du Bourg, Oscar Méténier,  a fondé à Paris le Théâtre du Grand Guignol.  On y jouait des pièces si effrayantes  que son nom est entré dans la langue française."
+},
+{
+"score": 0.99,
+"rythme": 15.9,
+"essais": 1,
+"texte": "Aujourd'hui, chaque mercredi, Sancoins retrouve ses bêtes. Son marché au bétail a longtemps été l'un des plus grands de France. On y vient tôt, on regarde, on discute, on se tope dans la main.",
+"entendu": "Aujourd'hui, chaque mercredi, sans coin, retrouve ses bêtes.  Son marché au bétail a longtemps été l'un des plus grands de France.  On y vient tôt, on regarde, on discute, on se toppe dans la main."
+},
+{
+"score": 1.0,
+"rythme": 19.2,
+"essais": 1,
+"texte": "Et peut-être qu'un mercredi prochain, entre deux barrières, une petite fille notera quelques mots au dos d'un ticket. On ne lui demandera pas ce qu'elle écrit. On aurait tort.",
+"entendu": "Et peut-être qu'un mercredi prochain, entre deux barrières,  une petite fille notera quelques mots au dos d'un ticket.  On ne lui demandera pas ce qu'elle écrit. On aurait tort."
+}
+]
+},
+{
+"id": 174794,
+"titre": "Lignières",
+"duree": 92.5,
+"parties": [
+{
+"score": 0.989,
+"rythme": 15.9,
+"essais": 1,
+"texte": "Une petite fille de cinq ans arrive au château de Lignières. C'est la fille du roi, et son père ne veut plus la voir.",
+"entendu": "Une petite fille de 5 ans arrive au château de Lignère.  C'est la fille du roi et son père ne veut plus l'avoir."
+},
+{
+"score": 0.955,
+"rythme": 15.1,
+"essais": 1,
+"texte": "Nous sommes vers quatorze cent soixante-dix. Elle s'appelle Jeanne de France. Son père est Louis onze, un roi rusé et dur. Jeanne est fragile, on la dit difforme. Alors il l'envoie loin de la cour, en plein Berry, chez le seigneur de Lignières et sa femme.",
+"entendu": "Nous sommes vers 1470. Elle s'appelle Jeanne de France.  Son père est Louis XI, un roi rusé et dur.  Jeanne est fragile, on l'a dit dix formes.  Alors il l'envoie loin de la cour, en plein béry, chez le Seigneur de lignères et sa femme."
+},
+{
+"score": 0.979,
+"rythme": 15.9,
+"essais": 1,
+"texte": "Eux n'ont pas d'enfant. Ils l'élèvent, et ils l'aiment. Mais à douze ans, le roi la marie de force avec son cousin, Louis d'Orléans. On prête à Louis onze un calcul cruel : avec une telle épouse, la branche rivale s'éteindrait.",
+"entendu": "Eux n'ont pas d'enfant, ils l'élèvent et ils l'aiment.  Mais à douze ans, le roi, la mari de force avec son cousin, Louis d'Orléans,  on prête à Louis XI un calcul cruel.  Avec une telle épouse, la branche rivale s'éteindrait."
+},
+{
+"score": 1.0,
+"rythme": 15.5,
+"essais": 1,
+"texte": "Le mari, lui, ne vient presque jamais la voir. Cela dure vingt-deux ans.",
+"entendu": "Le mari, lui, ne vient presque jamais l'avoir, cela dure 22 ans."
+},
+{
+"score": 0.966,
+"rythme": 16.6,
+"essais": 1,
+"texte": "Puis ce mari devient roi de France, sous le nom de Louis douze. Sa première idée est de faire annuler le mariage. Jeanne se défend, elle perd, et elle pardonne. On lui donne le duché de Berry. Elle y fonde un ordre de religieuses, qui existe encore.",
+"entendu": "Puis, ce mari devient roi de France sous le nom de Louis XII.  Sa première idée est de faire annuler le mariage.  Jeanne se défend, elle perd et elle pardonne.  On lui donne le duché de Béry.  Elles y font d'un ordre de religieuse qui existe encore."
+},
+{
+"score": 1.0,
+"rythme": 17.9,
+"essais": 1,
+"texte": "En mille neuf cent cinquante, l'Église en a fait une sainte.",
+"entendu": "En 1950, l'Église en a fait une sainte."
+},
+{
+"score": 0.956,
+"rythme": 18.2,
+"essais": 1,
+"texte": "Le château que l'on voit aujourd'hui est plus récent. Il a été bâti à partir de seize cent cinquante-quatre, par François Le Vau, entouré d'eau.",
+"entendu": "Le château que l'on voit aujourd'hui est plus récent.  Il a été bâti à partir de 1654 par François Leveau, entouré d'eau."
+},
+{
+"score": 0.985,
+"rythme": 16.7,
+"essais": 1,
+"texte": "Et tout près du bourg, d'autres oubliés ont trouvé refuge : les ânes grands noirs du Berry, qui ont ici leur domaine et leur musée.",
+"entendu": "Et tout près du Bourg, d'autres oubliés ont trouvé refuge,  les ânes Grand Noir du Béry, qui ont ici leur domaine et leur musée."
+},
+{
+"score": 0.986,
+"rythme": 15.6,
+"essais": 1,
+"texte": "Demain encore, un enfant leur tendra une poignée d'herbe. Il choisira sans doute le plus timide. À Lignières, c'est une vieille habitude.",
+"entendu": "Demain encore, un enfant leur tendra une poignée d'herbes.  Il choisira sans doute le plus timide.  À l'ignère, c'est une vieille habitude."
+}
+]
+},
+{
+"id": 349545,
+"titre": "Charenton-du-Cher",
+"duree": 86.9,
+"parties": [
+{
+"score": 0.958,
+"rythme": 17.9,
+"essais": 1,
+"texte": "En onze cent quatre-vingt-trois, une armée de brigands s'installe à Charenton. Elle n'en repartira pas.",
+"entendu": "En 1183, une armée de brigands s'installe à Charenton.  Elle n'en repartira pas."
+},
+{
+"score": 0.977,
+"rythme": 15.9,
+"essais": 1,
+"texte": "Ce sont des mercenaires, que l'on appelle les Brabançons. Quand un roi les paie, ils font la guerre. Quand plus personne ne les paie, ils la font quand même, pour leur compte. Ils pillent, ils brûlent, et ils prennent la ville.",
+"entendu": "Ce sont des mercenaires que l'on appelle les brabancons.  Quand un roi l'épais, ils font la guerre.  Quand plus personne ne l'épais, ils la font quand même pour leur compte.  Ils pille, ils brûlent et ils prennent la ville."
+},
+{
+"score": 0.96,
+"rythme": 14.5,
+"essais": 2,
+"texte": "À leur tête, deux chefs, Curbaran et Raymond Brun.",
+"entendu": "à leur tête de chef Curbaran et Raymond Brun."
+},
+{
+"score": 0.995,
+"rythme": 16.7,
+"essais": 1,
+"texte": "En face, il n'y a pas de grande armée. Il y a des gens qui en ont assez. Ils se sont juré d'agir ensemble, et ils portent un capuchon blanc. On les appelle les Capuchonnés. Le vingt et un juillet, ils livrent bataille, au nord-est de la ville. Les brigands sont écrasés.",
+"entendu": "En face, il n'y a pas de grande armée. Il y a des gens qui en ont assez.  Ils se sont jurés d'agir ensemble et ils portent un capuchon blanc.  On les appelle les capuchonés. Le 21 juillet, ils livrent bataille.  Au nord-est de la ville, les brigands sont écrasés."
+},
+{
+"score": 0.977,
+"rythme": 18.5,
+"essais": 2,
+"texte": "Charenton était alors une vraie petite capitale. Il y avait une abbaye de femmes, fondée vers six cent vingt. Et ses seigneurs avaient aidé à fonder l'abbaye de Noirlac, plus à l'ouest. On raconte que l'un d'eux s'est noyé dans l'étang voisin.",
+"entendu": "Charenton était alors une vraie petite capitale.  Il y avait une abbaye de femmes fondée vers 620  et ses seigneurs avaient aidé à fonder l'abbaye de Noirlac, plus à l'ouest.  On raconte que l'un d'eux s'est noyé dans les temps voisins."
+},
+{
+"score": 1.0,
+"rythme": 15.4,
+"essais": 1,
+"texte": "Depuis ce jour, l'eau aurait pris le nom de lac noir.",
+"entendu": "Depuis ce jour, l'eau aurait pris le nom de l'ac noir."
+},
+{
+"score": 0.972,
+"rythme": 16.2,
+"essais": 1,
+"texte": "Puis la ville s'est assoupie. L'abbaye a été démontée après la Révolution. Les forges ont fermé, puis la tuilerie, puis le canal. En mille neuf cent, Charenton comptait treize réverbères, et on ne les allumait que d'octobre à mars.",
+"entendu": "Puis la ville s'est assoupie.  L'ABI a été démonté après la révolution.  Les forges ont fermé, puis la tuilerie, puis le canal.  En 1900, Charenton comptait 13 réverbaires et on ne les allumait que d'octobre à mars."
+},
+{
+"score": 0.993,
+"rythme": 16.9,
+"essais": 1,
+"texte": "Un soir d'été, un orage coupera le courant dans tout le bourg. Les voisins sortiront sur le pas des portes. Et pendant une heure, dans le noir, on se parlera comme avant les réverbères.",
+"entendu": "Un soir d'été, un orage coupera le courant dans tout le bourg.  Les voisins sortiront sur le pas des portes, et pendant une heure dans le noir,  on se parlera comme avant les riverbères."
+}
+]
+},
+{
+"id": 349613,
+"titre": "La Guerche-sur-l'Aubois",
+"duree": 87.7,
+"parties": [
+{
+"score": 1.0,
+"rythme": 15.1,
+"essais": 1,
+"texte": "En plein hiver, une tuilerie abandonnée a servi d'abri à des familles qui avaient tout perdu.",
+"entendu": "En plein hiver, une tuilerie abandonnée a servi d'abri à des familles qui avaient tout perdu."
+},
+{
+"score": 0.99,
+"rythme": 16.8,
+"essais": 1,
+"texte": "Nous sommes au début de mille neuf cent trente-neuf. En Espagne, la République s'effondre. Des familles entières franchissent les Pyrénées à pied, dans la neige. En dix jours, trois mille réfugiés arrivent en train à Bourges. Ce sont surtout des femmes et des enfants. Les hommes, on les a retenus dans le Midi.",
+"entendu": "Nous sommes au début de 1939.  En Espagne, la République s'effondre.  Des familles entières franchissent les pirénées à pied,  dans la neige.  En 10 jours, 3 000 réfugiés arrivent d'entrains à Bourges.  Ce sont surtout des femmes et des enfants.  Les hommes ont les a retenus dans le midi."
+},
+{
+"score": 0.98,
+"rythme": 14.3,
+"essais": 1,
+"texte": "Il faut les loger, vite. À La Guerche, on ouvre une ancienne tuilerie. Les familles y restent d'abord en quarantaine, par peur des maladies. La cuisine est française, et peu variée. Mais on mange.",
+"entendu": "Il faut les loger vite.  À la guerre, on ouvre une ancienne tuilerie.  Les familles y restent d'abord en quarantaine,  par peur des maladies.  La cuisine est française et peut varier,  mais on mange."
+},
+{
+"score": 1.0,
+"rythme": 17.9,
+"essais": 1,
+"texte": "Au printemps, tout le monde sera regroupé dans un camp, un peu plus loin.",
+"entendu": "Au printemps, tout le monde sera regroupé dans un camp un peu plus loin."
+},
+{
+"score": 0.97,
+"rythme": 17.6,
+"essais": 1,
+"texte": "Ici, on savait ce que travailler veut dire. Le sol donnait du minerai de fer, de l'argile et de la chaux. Un marquis avait fait construire un haut fourneau en dix-sept cent quatre-vingts.",
+"entendu": "Ici, on savait ce que travailler veut dire. Le sol donnait du minerai de fer, de l'argile et de la chaude.  Un marquis avait fait construire un haut fourneau en 1780."
+},
+{
+"score": 0.961,
+"rythme": 18.2,
+"essais": 1,
+"texte": "Un maître de forges s'est même offert un château, dont la commune a fait sa mairie.",
+"entendu": "Un maître de forge sait même offert un château dont la commune a fait sa mairie."
+},
+{
+"score": 1.0,
+"rythme": 18.4,
+"essais": 1,
+"texte": "Les usines se sont tues, mais elles ont laissé un drôle de cadeau. Sur une butte de terre, près d'une ancienne carrière, un patron a planté des arbres rares, venus de très loin. Certains sont aujourd'hui menacés de disparition dans leur propre pays.",
+"entendu": "Les usines se sont tues, mais elles ont laissé un drôle de cadeau.  Sur une butte de terre, près d'une ancienne carrière,  un patron a planté des arbres rares, venus de très loin.  Certains sont aujourd'hui menacés de disparition dans leur propre pays."
+},
+{
+"score": 1.0,
+"rythme": 16.5,
+"essais": 1,
+"texte": "Alors, dans quelques années, une graine partira peut-être d'ici, dans une enveloppe, pour repeupler une montagne de l'autre côté du monde. Même les arbres, parfois, sont des réfugiés.",
+"entendu": "Alors, dans quelques années, une graine partira peut-être d'ici, dans une enveloppe,  pour repeupler une montagne de l'autre côté du monde.  Même les arbres, parfois, sont des réfugiés."
+}
+]
+},
+{
+"id": 349632,
+"titre": "Levet",
+"duree": 88.2,
+"parties": [
+{
+"score": 0.984,
+"rythme": 18.6,
+"essais": 1,
+"texte": "Un enfant qui jouait dans les champs de Levet a travaillé, un jour, sur certains des plus vieux manuscrits de la Bible.",
+"entendu": "un enfant qui jouait dans les champs de levée à travailler un jour sur certains des plus vieux manuscrits de la Bible."
+},
+{
+"score": 0.978,
+"rythme": 16.2,
+"essais": 1,
+"texte": "Il s'appelle Roland de Vaux. Il naît à Paris en mille neuf cent trois, mais il grandit ici, au domaine de Soulangy. Devenu moine dominicain, il part vivre à Jérusalem. Il y dirige une école où l'on étudie la Bible et l'archéologie.",
+"entendu": "Il s'appelle Roland de Vaux. Il n'est à Paris en 1903, mais il grandit ici, au domaine de Soulanger.  Devenue moine dominicain, il part vivre à Jérusalem. Il y dirige une école où l'on étudie la Bible et l'archéologie."
+},
+{
+"score": 1.0,
+"rythme": 15.8,
+"essais": 1,
+"texte": "Et puis, un peu après la guerre, la nouvelle tombe. Au bord de la mer Morte, des bergers ont trouvé une grotte. À l'intérieur, des jarres. Et dans les jarres, des rouleaux vieux de deux mille ans.",
+"entendu": "Et puis, un peu après la guerre, la nouvelle tombe.  Au bord de la mer morte, des bergers ont trouvé une grotte.  À l'intérieur, des jarres.  Et dans les jarres, des rouleaux vieux de 2000 ans."
+},
+{
+"score": 0.982,
+"rythme": 17.7,
+"essais": 1,
+"texte": "Le père de Vaux court là-bas. De mille neuf cent cinquante et un à mille neuf cent cinquante-six, sous un soleil de plomb, il fouille les ruines voisines, à Qumran. Avec son équipe, il explore d'autres grottes.",
+"entendu": "Le père de Vauxcourt là-bas. De 1951 à 1956, sous un soleil de plomb, il fouille les ruines voisines à Coombran.  Avec son équipe, il explore d'autres grottes."
+},
+{
+"score": 1.0,
+"rythme": 18.1,
+"essais": 1,
+"texte": "On y ramasse des milliers de fragments, certains pas plus grands qu'un ongle. Il faudra des dizaines d'années pour les remettre en ordre, comme le plus grand puzzle du monde.",
+"entendu": "On y ramasse des milliers de fragments, certains pas plus grands qu'un ongle.  Il faudra des dizaines d'années pour les remettre en ordre comme le plus grand puzzle du monde."
+},
+{
+"score": 1.0,
+"rythme": 16.5,
+"essais": 1,
+"texte": "Le garçon de Levet est mort à Jérusalem, en mille neuf cent soixante et onze. Au bourg, une place porte son nom. On y passe pour aller chercher son pain.",
+"entendu": "Le garçon de Levet est mort à Jérusalem en 1971.  Au Bourg, une place porte son nom.  On y passe pour aller chercher son pain."
+},
+{
+"score": 0.991,
+"rythme": 15.2,
+"essais": 1,
+"texte": "Autour, ce sont les grandes plaines du Berry, le blé, le ciel. Rien à voir avec un désert. Et pourtant, au prochain labour, une charrue retournera un éclat de poterie. Un gamin le ramassera, le frottera sur sa manche, et le glissera dans sa poche. C'est toujours ainsi que cela commence.",
+"entendu": "Autour, ce sont les grandes plaines du béri, le blé, le ciel, rien à voir avec un désert.  Et pourtant, au prochain labour, une charrue retournera un éclat de poterie.  Un gamin le ramassera, le frotera sur sa manche et le glissera dans sa poche.  C'est toujours ainsi que cela commence."
+}
+]
+},
+{
+"id": 349497,
+"titre": "Les Aix-d'Angillon",
+"duree": 84.7,
+"parties": [
+{
+"score": 1.0,
+"rythme": 13.3,
+"essais": 1,
+"texte": "Voici un village qui a déménagé. Pas en un jour, ni en un an. En plusieurs siècles, maison après maison.",
+"entendu": "Voici un village qui a déménagé, pas en un jour, ni en un an.  En plusieurs siècles, maison après maison."
+},
+{
+"score": 0.984,
+"rythme": 15.8,
+"essais": 1,
+"texte": "Au départ, les habitants vivaient à côté, dans un lieu nommé Valentigny. Ils avaient leur église, leurs champs, leur cimetière. Puis un seigneur, Gilon, fait bâtir une forteresse un peu plus loin.",
+"entendu": "Au départ, les habitants vivaient à côté, dans un lieu nommé Valentini.  Ils avaient leur église, leur champ, leur cimetière.  Puis un seigneur, Gilon, fait bâtir une forteresse un peu plus loin."
+},
+{
+"score": 1.0,
+"rythme": 18.4,
+"essais": 1,
+"texte": "En ce temps-là, vivre au pied d'un château, c'était dormir plus tranquille.",
+"entendu": "En ce temps-là, vivre au pied d'un château, c'était dormir plus tranquille."
+},
+{
+"score": 0.99,
+"rythme": 15.4,
+"essais": 1,
+"texte": "Alors une famille s'installe près des remparts. Puis une autre. Puis le forgeron, puis le marchand. Peu à peu, Valentigny se vide. Il n'en reste qu'un hameau. Mais l'Église, elle, refuse de bouger.",
+"entendu": "Alors une famille s'installe près des remparts, puis une autre, puis le forgeron, puis le marchand.  Peu à peu, Valentini se vide. Il n'en reste qu'un hameau. Mais l'Église, elle refuse de bouger."
+},
+{
+"score": 0.981,
+"rythme": 17.0,
+"essais": 1,
+"texte": "Pendant des siècles, la paroisse est restée là-bas, et on a continué à y enterrer les morts. Il a fallu attendre le dix-septième siècle pour qu'elle suive enfin les vivants.",
+"entendu": "Pendant des siècles, la paroi s'est restée là-bas et on a continué à y enterrer les morts.  Il a fallu attendre le 17e siècle pour qu'elle suive enfin les vivants."
+},
+{
+"score": 0.983,
+"rythme": 15.4,
+"essais": 1,
+"texte": "Le nom raconte la même histoire. On pense qu'il vient de la haie du seigneur Gilon. Une haie, c'était alors une défense, une forteresse. À force d'être répété, dam Gilon est devenu d'Angillon.",
+"entendu": "Le nom raconte la même histoire. On pense qu'il vient de la haie du Seigneur Gillon.  Une haie, c'était alors une défense, une forteresse.  À force d'être répétée, Dame Gillon est devenue d'Angillon."
+},
+{
+"score": 1.0,
+"rythme": 16.1,
+"essais": 1,
+"texte": "Vu du ciel, on devine encore le château disparu. Les rues tournent en rond, à l'endroit exact des anciennes défenses.",
+"entendu": "Vu du ciel, on devine encore le château disparu.  Les rues tournent en rond à l'endroit exact des anciennes défenses."
+},
+{
+"score": 0.971,
+"rythme": 16.7,
+"essais": 1,
+"texte": "Le cimetière, lui, est toujours à Valentigny. À la prochaine Toussaint, on verra donc encore les gens des Aix prendre la route avec leurs chrysanthèmes. Sans le savoir, ils rentreront au village.",
+"entendu": "Le cimetière, lui, est toujours à Valentini.  À la prochaine Toussaint, on verra donc encore les gens des Hex  prendre la route avec leur chrysanthème.  Sans le savoir, ils rentreront au village."
+}
+]
+},
+{
 "id": 349529,
 "titre": "Abbaye de Noirlac",
 "duree": 81.0,
