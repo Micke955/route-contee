@@ -1,5 +1,68 @@
 [
 {
+"id": 318550,
+"titre": "Couleuvre",
+"duree": 89.3,
+"parties": [
+{
+"score": 0.992,
+"rythme": 16.8,
+"essais": 1,
+"texte": "N'ayez pas peur du nom. À Couleuvre, ce qui brille et qui ondule, c'est la porcelaine.",
+"entendu": "N'ayez pas peur du nom, à coulœuvre, ce qui brille et qui ondule, c'est la porcelaine."
+},
+{
+"score": 0.966,
+"rythme": 18.8,
+"essais": 2,
+"texte": "Tout le monde a mangé un jour dans une assiette sans se demander d'où elle venait. Au dix-neuvième siècle, beaucoup sortaient d'ici.",
+"entendu": "Tout le monde a mangé un jour dans une assiette sans se demander d'où elle venait.  Au 19e siècle, beaucoup sortait d'ici."
+},
+{
+"score": 0.987,
+"rythme": 15.9,
+"essais": 1,
+"texte": "On pétrissait une pâte blanche, on la tournait, on la cuisait dans des fours brûlants. Un geste de trop, et tout était à recommencer. Le village s'est fait un nom, et quel nom, pour de la vaisselle !",
+"entendu": "On pétrissait une pâte blanche, on la tournait, on l'accusait dans des fours brûlants,  un geste de trou et tout était à recommencer.  Le village s'est fait un nom et quel nom pour de la vaisselle ?"
+},
+{
+"score": 0.966,
+"rythme": 17.7,
+"essais": 1,
+"texte": "La maison qui abrite le musée de la porcelaine a son propre souvenir. D'après la tradition, le vingt décembre quinze cent soixante-cinq, un garçon de quinze ans y a dormi. Il était en voyage avec sa mère.",
+"entendu": "La maison qui abrite le musée de la porcelaine à son propre souvenir.  D'après la tradition, le 20 décembre 1565, un garçon de 15 ans y a dormi.  Il était en voyage avec sa mère."
+},
+{
+"score": 0.98,
+"rythme": 16.5,
+"essais": 1,
+"texte": "Le garçon, c'était Charles neuf, roi de France. La mère, c'était Catherine de Médicis. Elle lui faisait faire le tour du royaume, pour qu'il connaisse son peuple. Le voyage a duré plus de deux ans.",
+"entendu": "Le garçon c'était Charles IX, roi de France.  La mère, c'était Catherine de Médicis.  Elle lui faisait faire le tour du royaume pour qu'il connaisse son peuple.  Le voyage a duré plus de deux ans."
+},
+{
+"score": 0.984,
+"rythme": 15.6,
+"essais": 1,
+"texte": "Quatre siècles plus tard, un autre enfant venait ici en vacances, chez sa grand-mère Louise. Il s'appelait Jean-Luc Petitrenaud. Dans cette cuisine, il a appris à aimer les bonnes choses. Il en a fait son métier, à la radio et à la télévision.",
+"entendu": "Quatre siècles plus tard, un autre enfant venait ici en vacances chez sa grand-mère Louise.  Il s'appelait Jean-Luc Petitrono. Dans cette cuisine, il a appris à aimer les bonnes choses.  Il en a fait son métier à la radio et à la télévision."
+},
+{
+"score": 0.958,
+"rythme": 14.2,
+"essais": 4,
+"texte": "De Couleuvre part aussi une rivière, l'Auron. Elle s'en va, tout doucement, arroser Bourges.",
+"entendu": "De coulevres part aussi une rivière, l'auron.  Elle s'en va, tout doucement, à Rose et Bourges."
+},
+{
+"score": 0.993,
+"rythme": 15.4,
+"essais": 1,
+"texte": "Ce soir, quelque part en France, quelqu'un mettra la table avec le service de sa grand-mère. Il retournera une assiette, par curiosité. Et dessous, en petites lettres, il lira le nom d'un serpent.",
+"entendu": "Ce soir, quelque part en France, quelqu'un mettra la table avec le service de sa grand-mère.  Il retournera une assiette par curiosité et, dessous, en petite lettre, il lira le nom d'un serpent."
+}
+]
+},
+{
 "id": 15794,
 "titre": "Vichy",
 "duree": 92.1,

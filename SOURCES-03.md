@@ -59,3 +59,4 @@ Récits écrits à partir d'articles de Wikipédia (textes sous licence CC BY-SA
 - Saint-Nicolas-des-Biefs : https://fr.wikipedia.org/?curid=227503 (Saint-Nicolas-des-Biefs)
 - Châtel-de-Neuvre : https://fr.wikipedia.org/?curid=318498 (Châtel-de-Neuvre)
 - La source de Charrier, à Laprugne : https://fr.wikipedia.org/?curid=14918523 (Charrier (eau minérale))
+- Couleuvre : https://fr.wikipedia.org/?curid=318550 (Couleuvre (Allier))
