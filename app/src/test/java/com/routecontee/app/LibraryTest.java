@@ -32,9 +32,7 @@ public class LibraryTest {
         assertFalse(Library.soon(l,47.2,2.3992,0,25,180));assertFalse(Library.soon(new ArrayList<>(),47.08,2.4,0,25,180));
     }
     @Test public void voicesAheadAreDownloadedFirst() {
-        List<Library.Story> l=Library.stories("18","1	47.3	2	60	Devant	A.
-2	46.9	2	60	Derrière	B.
-3	47.05	2	60	Tout près	C.");
+        List<Library.Story> l=Library.stories("18","1\t47.3\t2\t60\tDevant\tA.\n2\t46.9\t2\t60\tDerrière\tB.\n3\t47.05\t2\t60\tTout près\tC.");
         Library.aheadFirst(l,47,2,0);
         assertEquals(3,l.get(0).poi.id);assertEquals(1,l.get(1).poi.id);assertEquals(2,l.get(2).poi.id);
         Library.aheadFirst(l,47,2,Double.NaN);
