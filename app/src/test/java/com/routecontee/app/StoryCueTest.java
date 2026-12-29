@@ -22,4 +22,11 @@ public class StoryCueTest {
         assertEquals(Collections.singletonList("X."),new StoryCue(StoryCue.Mode.LIBRE,"X.").sentences(true,0));
         assertEquals(18,StoryCue.allPositions().size());
     }
+    @Test public void everyAfarPhraseIsRecorded() {
+        java.util.Set<String> all=new java.util.TreeSet<>();
+        for(int rel=-99;rel<100;rel++)for(int d=1200;d<=15000;d+=100)all.add(StoryCue.afar(rel,d));
+        assertEquals(15,all.size());
+        assertTrue(all.contains("Plus loin, sur votre droite, à une dizaine de kilomètres."));
+        for(String s:all)assertTrue(s,java.nio.file.Files.exists(java.nio.file.Paths.get("src/main/assets/voix",SimulationStories.recording(s))));
+    }
 }

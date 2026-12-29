@@ -1,3 +1,4 @@
+import math
 import re,subprocess,sys,time,pathlib
 P="com.routecontee.app";out=pathlib.Path("resultats");out.mkdir(exist_ok=True);echecs=[]
 def adb(*a):return subprocess.run(["adb",*a],capture_output=True,text=True).stdout
@@ -43,28 +44,26 @@ def texte(x):return re.findall(r'text="([^"]+)"',x)
 def devant():return sh("dumpsys activity activities | grep -m1 -E 'topResumedActivity|mResumedActivity'").strip()
 def carte_info():
     return [t for t in texte(vue()) if re.search(r"(min|h \d\d) · .*km · \d\d:\d\d",t)]
-print("Maps :",sh("pm path com.google.android.apps.maps").strip()[:60])
-sh("settings put global window_animation_scale 0")
-A=(47.0810,2.4000);gps();sh("logcat -c");sh(f"am start -W -n {P}/.MainActivity");time.sleep(8);ecran("1-accueil")
-verifier("bouton sur l'accueil",toucher("Où allez-vous ?"));time.sleep(3);gps()
-toucher("Ville, adresse ou lieu") or bouton("");sh("input text Vierzon");time.sleep(1);sh("input keyevent 111");toucher("Chercher")
-ok=attendre(lambda:"Choisissez votre destination" in vue(),40);ecran("2-resultats");print(texte(vue()))
-verifier("recherche par nom",ok)
-x=vue();c=[t for t in texte(x) if "Vierzon" in t and t!="Vierzon"]
-if c:toucher(c[0])
-def pret():
-    gps();return "même sans réseau" in vue()
-t0=time.time();verifier("récits de la route prêts",attendre(pret,150),f"{time.time()-t0:.0f} s");ecran("3-destination");print(texte(vue()))
-toucher("Y aller avec Maps");time.sleep(8);d=devant();print(d);ecran("4-maps")
-verifier("Maps s'ouvre","com.google.android.apps.maps" in d)
-verifier("la visite tourne derrière","TourService" in sh(f"dumpsys activity services {P}"))
-for k in range(6):gps(k);time.sleep(1)
-sh(f"am start -W -n {P}/.MainActivity");time.sleep(3)
-for k in range(6,14):gps(k);time.sleep(1)
-i1=carte_info();ecran("5-carte");print(i1);verifier("durée sur la carte",bool(i1))
-for k in range(150):adb("emu","geo","fix",str(2.4000-.00022*k),str(47.0831+.00022*k),"60","9","58");time.sleep(.75)
-i2=carte_info();ecran("6-carte-plus-loin");print(i1,i2);verifier("la durée diminue",bool(i2) and int(re.search(r"(\d+) min",i2[0])[1])<int(re.search(r"(\d+) min",i1[0])[1]))
-if i2:toucher(i2[0]);time.sleep(2);ecran("7-choix")
+import json
+W=json.load(open("essai/route.json"));sh("settings put global window_animation_scale 0")
+def fix(k):
+    a,b=W[min(k,len(W)-1)],W[min(k+1,len(W)-1)];d=math.hypot((b[0]-a[0])*111195,(b[1]-a[1])*79000)
+    adb("emu","geo","fix",str(a[1]),str(a[0]),"60","9",str(round(d*1.944)))
+fix(0);sh("logcat -c");sh(f"am start -W -n {P}/.MainActivity")
+for k in range(25):fix(0);time.sleep(1)
+toucher("Démarrer la visite");time.sleep(2);t0=time.time();vu=None;avant=None
+while time.time()-t0<450:
+    k=int(time.time()-t0);fix(k);time.sleep(.6)
+    if k%12<2 or 250<k<350:
+        x=texte(vue());l=[t for t in x if t not in("Accueil","Explorer","Trajet","Réglages")]
+        if k%60<2 or 285<k<330:print(k,l,flush=True)
+        if any("Tallard" in t for t in l):
+            if k<295 and avant is None:avant=k;ecran("1-annonce")
+            if any(re.search(r"(droite|gauche|devant).*km",t) for t in l) and vu is None:vu=k;time.sleep(1);ecran("2-au-loin")
+        if vu and k>vu+20:break
+print("annoncé",avant,"raconté",vu)
+verifier("récit au loin raconté",vu is not None and vu>=290,str(vu))
+a=sh("dumpsys audio | grep -iE 'state:started' | head -3");print(a);verifier("le son joue","started" in a)
 l=sh("logcat -d");open(out/"logcat.txt","w").write(l)
 verifier("aucun plantage","FATAL EXCEPTION" not in l)
 if "FATAL EXCEPTION" in l:print(l[l.index("FATAL EXCEPTION"):][:3000])

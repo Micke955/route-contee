@@ -181,6 +181,7 @@ public class TourService extends Service implements LocationListener {
     private int serial;
     private MediaSession session;
     private long lastSpeechEnd = 0;
+    private final long bornAt = SystemClock.elapsedRealtime();
     private double distanceSinceQuery = 0;
     private long positionAt = 0;
     private boolean preserveStatus = false;
@@ -569,7 +570,7 @@ public class TourService extends Service implements LocationListener {
             if(!HistoryStore.isTold(this,s.poi.id) && Library.ready(this,s))out.add(s.poi);
         return out;
     }
-    private void tellLibrary(NarrationLogic.Choice choice) {
+    private void tellLibrary(NarrationLogic.Choice choice,boolean afar) {
         NarrationLogic.Poi p=choice.poi;
         if(!obtainFocus())return;
         if(!HistoryStore.markTold(this,p.id,p.title)) {
@@ -578,7 +579,7 @@ public class TourService extends Service implements LocationListener {
         String file=null;
         for(Library.Story s:library)if(s.poi.id==p.id)file=Library.audio(this,s).getPath();
         final String voice=file;
-        final List<String> where=Library.position(choice,!Float.isNaN(heading));
+        final List<String> where=afar?java.util.Collections.singletonList(StoryCue.afar(choice.relativeBearing,choice.distance)):Library.position(choice,!Float.isNaN(heading));
         narrate(p,()->{
             String id=newUtterance("livre-"+p.id);
             if(music())pendingRecordings.add(MUSIC);
@@ -629,8 +630,25 @@ public class TourService extends Service implements LocationListener {
         }
         // La bibliothèque nationale est prioritaire, même si aucune voix de synthèse n'est installée.
         NarrationLogic.Choice recorded=FreeVisit.choose(libraryReady(),loc.getLatitude(),loc.getLongitude(),heading,speed);
-        if(recorded!=null){tellLibrary(recorded);return;}
-        if(storiesOnly || (!qwenOnly && !ttsReady))return;
+        if(recorded!=null){tellLibrary(recorded,false);return;}
+        if(tellArticle(loc))return;
+        // Rien à portée depuis cinq minutes : un lieu à l'écart de la route vaut mieux que le silence.
+        if(afarWait(SystemClock.elapsedRealtime())>0)return;
+        NarrationLogic.Choice afar=afar(libraryReady());
+        if(afar!=null)tellLibrary(afar,true);
+    }
+    /** Millisecondes avant qu'un récit au loin soit permis. */
+    private long afarWait(long now) {
+        if(!getSharedPreferences("tour-options",0).getBoolean("loin",true))return Long.MAX_VALUE;
+        return Math.max(0,Math.max(lastSpeechEnd,bornAt)+Math.max(Afar.AFTER,gapBetweenStories)-now);
+    }
+    private NarrationLogic.Choice afar(List<NarrationLogic.Poi> recorded) {
+        Destination.Goal goal=Destination.get(this);
+        return Afar.choose(recorded,lastLocation.getLatitude(),lastLocation.getLongitude(),heading,speed,goal==null?null:goal.path);
+    }
+    /** Lieu Wikipédia à portée, avec la voix de synthèse. Vrai si son récit est lancé ou tenté. */
+    private boolean tellArticle(Location loc) {
+        if(storiesOnly || (!qwenOnly && !ttsReady))return false;
 
         candidates.values().removeIf(p -> HistoryStore.isTold(this,p.id));
         java.util.Collection<NarrationLogic.Poi> eligible=new ArrayList<>(candidates.values());
@@ -648,16 +666,16 @@ public class TourService extends Service implements LocationListener {
             eligible=ready;
         }
         NarrationLogic.Choice choice=FreeVisit.choose(eligible,loc.getLatitude(),loc.getLongitude(),heading,speed);
-        if (choice == null) return;
+        if (choice == null) return false;
 
-        if (!obtainFocus()) return;
+        if (!obtainFocus()) return true;
 
         NarrationLogic.Poi p = choice.poi;
         candidates.remove(p.id);
         if (!HistoryStore.markTold(this, p.id, p.title)) {
             abandonFocus();
             setStatus("Impossible d’enregistrer l’historique : récit annulé.");
-            return;
+            return true;
         }
         if(qwenOnly) {
             List<File> clips=new ArrayList<>();
@@ -671,7 +689,7 @@ public class TourService extends Service implements LocationListener {
                     startQwenAudio(id);
                 });
             });
-            return;
+            return true;
         }
         String intro = NarrationLogic.intro(choice, !Float.isNaN(heading));
         File preparedAudio = QwenFiles.story(this, p, QwenFiles.voice(this));
@@ -683,6 +701,7 @@ public class TourService extends Service implements LocationListener {
             pendingBody = useQwen ? p.text : null;
             withMusic(id, () -> speakNow(text, id));
         });
+        return true;
     }
     /** Pas de musique quand on a soi-même demandé le récit : il part tout de suite. */
     private boolean music() {
@@ -771,6 +790,12 @@ public class TourService extends Service implements LocationListener {
         }
         NarrationLogic.Choice book=FreeVisit.choose(recorded,lat,lon,heading,v);
         if(book!=null)return upNext=new Countdown.Next(book.poi,gap,false); // déjà à portée : c'est lui le prochain
+        // Un récit au loin ne s'annonce que dans la dernière minute : d'ici là, un autre lieu peut mieux convenir.
+        long afarWait=afarWait(now);
+        if(afarWait<=60_000) {
+            NarrationLogic.Choice afar=afar(recorded);
+            if(afar!=null)upNext=Countdown.Next.sooner(upNext,new Countdown.Next(afar.poi,Math.max(gap,afarWait/1000.0),false));
+        }
         if(storiesOnly || (!qwenOnly && !ttsReady))return upNext;
         boolean busy=generatingPoi!=null && generatingCharacters>0 && qwenLive!=null && !qwenLive.idle();
         for(NarrationLogic.Poi p:candidates.values()) {

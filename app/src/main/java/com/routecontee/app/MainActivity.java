@@ -704,6 +704,8 @@ public class MainActivity extends Activity {
         first.addView(toggle(options, "Petite musique avant chaque récit", "musique"), ui.wide(16));
         first.addView(toggle(options, "Blagues entre les récits", "blagues"), ui.wide(8));
         first.addView(ui.note("De temps en temps, au hasard, avec la voix du conteur. Jamais juste avant un lieu à voir.", 14), ui.wide(0));
+        first.addView(toggle(options, "Récits au loin après 5 minutes de silence", "loin"), ui.wide(16));
+        first.addView(ui.note("Un lieu à l’écart de votre route, jusqu’à 15 km. Vous ne le verrez pas toujours.", 14), ui.wide(0));
         Switch wiki = toggle(options, "Ajout de lieux Wikipédia", "wikipedia");
         ui.enable(wiki, free);
         first.addView(wiki, ui.wide(16));
