@@ -164,6 +164,15 @@ Limite connue : les écritures synchrones de l’historique peuvent ralentir l�
 
 Correctifs complémentaires (relecture Claude) : le verrou de veille est renouvelé à chaque contrôle, avant son expiration, pour que la visite ne s'arrête pas écran éteint ; le récepteur de l'écran est déclaré avec le drapeau « non exporté » sur toutes les versions d'Android, pour éviter une erreur Lint bloquante.
 
+## Où allez-vous ? — destination et GPS
+
+**Où allez-vous ?**, sur l’accueil : écrire ou dicter une destination, puis **Y aller avec Maps** ou **Y aller avec Waze**. La visite démarre et le GPS s’ouvre sur la même destination. Un lieu peut aussi être envoyé depuis Maps ou Waze avec **Partager → Route Contée**.
+
+- Les récits du conteur à moins de 15 km de la route et de 25 km de l’arrivée sont téléchargés d’avance, dans l’ordre du voyage. La marge couvre une route voisine choisie par Maps ou Waze. Le téléchargement continue pendant la visite et reprend après une coupure.
+- La carte affiche la durée, la distance et l’heure d’arrivée estimées, sans les bouchons (OSRM / FOSSGIS). À plus de 3 km de la route prévue, elle est recalculée.
+- Android ne permet pas de lire la destination dans Maps ou Waze : rien n’est lu dans ces applications. Seuls les liens de Google et de Waze sont ouverts pour retrouver un lieu partagé.
+- La destination s’efface à l’arrivée, à l’arrêt de la visite ou après 24 heures.
+
 ## v0.3 — préparer les récits d’un trajet
 
 Depuis l’accueil, **Préparer / gérer mon trajet** permet de saisir une ville de départ et une destination (préciser le pays). Choisir les résultats de localisation, puis confirmer le téléchargement. Il est également possible de saisir des coordonnées `latitude,longitude`, notamment si le téléphone n’a pas de service de recherche de villes. La préparation ne demande pas la permission GPS.

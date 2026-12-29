@@ -78,6 +78,36 @@ final class Nearby {
         if (waiting) main.postDelayed(stop, WAIT_FIX);
     }
 
+    /** Position assez récente pour calculer une route ; null si elle reste introuvable. Thread principal. */
+    @SuppressLint("MissingPermission")
+    static void locate(Context activity, java.util.function.Consumer<Location> found) {
+        Context c = activity.getApplicationContext();
+        if (c.checkSelfPermission(Manifest.permission.ACCESS_FINE_LOCATION) != PackageManager.PERMISSION_GRANTED
+                && c.checkSelfPermission(Manifest.permission.ACCESS_COARSE_LOCATION) != PackageManager.PERMISSION_GRANTED) { found.accept(null); return; }
+        LocationManager manager = (LocationManager) c.getSystemService(Context.LOCATION_SERVICE);
+        Location known = known(manager);
+        if (known != null && age(known) < 5 * 60_000L) { found.accept(known); return; }
+        Handler main = new Handler(Looper.getMainLooper());
+        LocationListener[] listener = new LocationListener[1];
+        Runnable late = () -> { manager.removeUpdates(listener[0]); found.accept(known); };
+        listener[0] = new LocationListener() {
+            private boolean done;
+            @Override public void onLocationChanged(Location l) {
+                if (done) return;
+                done = true;
+                main.removeCallbacks(late); manager.removeUpdates(this); found.accept(l);
+            }
+            @Override public void onStatusChanged(String provider, int status, Bundle extras) { }
+            @Override public void onProviderEnabled(String provider) { }
+            @Override public void onProviderDisabled(String provider) { }
+        };
+        for (String provider : new String[]{LocationManager.NETWORK_PROVIDER, LocationManager.GPS_PROVIDER}) {
+            try { if (manager.isProviderEnabled(provider)) manager.requestLocationUpdates(provider, 1000L, 0f, listener[0], Looper.getMainLooper()); }
+            catch (SecurityException | IllegalArgumentException ignored) { }
+        }
+        main.postDelayed(late, 20_000);
+    }
+
     private static void prepare(Context c, Location at) {
         if (busy) { next = at; return; } // position plus fraîche : traitée juste après
         if (TourService.running || (done != null && done.distanceTo(at) < Library.STEP)) return;
