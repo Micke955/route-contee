@@ -1,0 +1,25 @@
+name: Annonces au loin
+on: { push: { branches: [essai-loin] } }
+permissions: { contents: write }
+jobs:
+  voix:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - run: git fetch -q --depth 1 origin essai-voix-reperes2 && git checkout FETCH_HEAD -- refs
+      - run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq sox libsox-fmt-all ffmpeg > /dev/null
+          pip install -q torch torchaudio --index-url https://download.pytorch.org/whl/cpu
+          pip install -q qwen-tts soundfile faster-whisper
+      - run: python loin.py
+      - run: |
+          for f in audio/*.wav; do
+            i=$(ffmpeg -hide_banner -nostats -i "$f" -af ebur128 -f null - 2>&1 | awk '/I:/{v=$2} END{print v}')
+            g=$(python3 -c "print(round(max(-12,min(12,-16-($i))),1))")
+            ffmpeg -loglevel error -i "$f" -af "volume=${g}dB,alimiter=limit=0.84:level=false" -ar 48000 -ac 1 -c:a libopus -b:a 40k "${f%.wav}.ogg" && rm "$f"
+          done
+          git checkout -q --orphan essai-loin-resultat && git rm -rfq --cached . && git add -f audio
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -qm "Annonces au loin" && git push -qf origin essai-loin-resultat
