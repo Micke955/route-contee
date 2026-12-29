@@ -69,6 +69,7 @@ public class MainActivity extends Activity {
     private SeekBar seek;
     private boolean seeking;
     private RouteMapView map;
+    private DownloadBar downloads;
 
     private final Handler handler = new Handler(Looper.getMainLooper());
     private final Runnable slow = new Runnable() { public void run() { refresh(); handler.postDelayed(this, 2000); } };
@@ -97,13 +98,17 @@ public class MainActivity extends Activity {
         LinearLayout root = ui.landscape ? new LinearLayout(this) : ui.column();
         root.setBackgroundColor(ui.back);
         content = new FrameLayout(this);
+        downloads = new DownloadBar(ui);
+        LinearLayout body = ui.column();
+        body.addView(content, ui.box(-1, 0, 1, 0, 0, 0, 0));
+        body.addView(downloads, ui.box(-1, -2, 0, 0, 0, 0, 0));
         nav = ui.landscape ? ui.column() : new LinearLayout(this);
         nav.setBackgroundColor(ui.surface);
         if (ui.landscape) {
             root.addView(nav, ui.box(76, -1, 0, 0, 0, 0, 0));
-            root.addView(content, ui.box(0, -1, 1, 0, 0, 0, 0));
+            root.addView(body, ui.box(0, -1, 1, 0, 0, 0, 0));
         } else {
-            root.addView(content, ui.box(-1, 0, 1, 0, 0, 0, 0));
+            root.addView(body, ui.box(-1, 0, 1, 0, 0, 0, 0));
             root.addView(nav, ui.box(-1, 76, 0, 0, 0, 0, 0));
         }
         setContentView(root);
@@ -212,6 +217,7 @@ public class MainActivity extends Activity {
 
     private void drawNav() {
         boolean driving = shown.startsWith("recit") || shown.startsWith("entre");
+        downloads.quiet(driving);
         nav.setVisibility(driving ? View.GONE : View.VISIBLE); // rien de superflu en roulant
         ui.bars(this, driving ? ui.back : ui.surface);
         nav.removeAllViews();

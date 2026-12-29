@@ -160,19 +160,28 @@ final class Library {
     static boolean prepare(Context c, double lat, double lon, double heading, Consumer<List<Story>> found, BooleanSupplier stale) throws IOException {
         List<Story> list = around(c, lat, lon);
         aheadFirst(list, lat, lon, heading);
-        found.accept(list);
-        int failures = 0;
-        for (Story s : list) {
-            if (Thread.currentThread().isInterrupted() || stale.getAsBoolean()) return false;
-            try { fetch(c, s); }
-            catch (IOException e) { if (++failures >= 3) return false; }
-        }
-        return failures == 0;
+        found.accept(new ArrayList<>(list));
+        list.removeIf(s -> ready(c, s));
+        final int total = list.size();
+        int failures = 0, done = 0;
+        final Downloads.Step[] step = {null};
+        try {
+            for (Story s : list) {
+                if (Thread.currentThread().isInterrupted() || stale.getAsBoolean()) return false;
+                final int before = done;
+                // La barre n'apparaît qu'une fois le serveur joint : rien ne clignote en zone blanche.
+                try { fetch(c, s, () -> step[0] = Downloads.stories(before, total)); done++; }
+                catch (IOException e) { if (++failures >= 3) return false; }
+            }
+            return failures == 0;
+        } finally { Downloads.finished(step[0]); }
     }
 
     /** Télécharge une voix ; sans effet si elle est déjà là. Hors du thread principal. */
-    static void fetch(Context c, Story s) throws IOException { synchronized (DOWNLOAD) { download(c, s); } }
-    private static void download(Context c, Story s) throws IOException {
+    static void fetch(Context c, Story s) throws IOException { fetch(c, s, () -> { }); }
+    /** @param started appelé quand la voix commence vraiment à arriver. */
+    private static void fetch(Context c, Story s, Runnable started) throws IOException { synchronized (DOWNLOAD) { download(c, s, started); } }
+    private static void download(Context c, Story s, Runnable started) throws IOException {
         if (s.included()) { if (!ready(c,s)) throw new IOException("Enregistrement inclus illisible"); return; }
         File target = audio(c, s), part = new File(target.getPath() + ".part");
         if (ready(c, s)) return;
@@ -181,6 +190,7 @@ final class Library {
         h.setReadTimeout(20_000);
         try {
             if (h.getResponseCode() != 200) throw new IOException("Voix indisponible (HTTP " + h.getResponseCode() + ")");
+            started.run();
             long expected = h.getContentLengthLong(), total = 0;
             try (InputStream in = h.getInputStream(); FileOutputStream out = new FileOutputStream(part)) {
                 byte[] buffer = new byte[16_384];
