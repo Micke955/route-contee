@@ -263,5 +263,75 @@
 "lat": 46.7197222222,
 "lon": 2.30916666667,
 "article": "Morlac"
+},
+"10171397": {
+"lat": 47.152,
+"lon": 1.994,
+"article": "Abbaye Saint-Martin de Massay"
+},
+"349772": {
+"lat": 46.6,
+"lon": 2.497,
+"article": "Saulzais-le-Potier"
+},
+"349796": {
+"lat": 47.011,
+"lon": 2.358,
+"article": "Trouy (Cher)"
+},
+"9070147": {
+"lat": 47.045,
+"lon": 2.561,
+"article": "Massacre des puits de Guerry"
+},
+"751134": {
+"lat": 46.833,
+"lon": 2.92,
+"article": "Sancoins"
+},
+"174794": {
+"lat": 46.752,
+"lon": 2.178,
+"article": "Lignières (Cher)"
+},
+"349545": {
+"lat": 46.731,
+"lon": 2.643,
+"article": "Charenton-du-Cher"
+},
+"349613": {
+"lat": 46.952,
+"lon": 2.948,
+"article": "La Guerche-sur-l'Aubois"
+},
+"349632": {
+"lat": 46.927,
+"lon": 2.409,
+"article": "Levet (Cher)"
+},
+"349497": {
+"lat": 47.199,
+"lon": 2.572,
+"article": "Les Aix-d'Angillon"
+},
+"349596": {
+"lat": 46.759,
+"lon": 2.401,
+"article": "Farges-Allichamps"
+},
+"349520": {
+"lat": 47.001,
+"lon": 2.749,
+"article": "Bengy-sur-Craon"
+},
+"349662": {
+"lat": 46.82,
+"lon": 3.03,
+"article": "Mornay-sur-Allier"
+},
+"349616": {
+"lat": 47.255,
+"lon": 2.663,
+"article": "Humbligny"
 }
 }
