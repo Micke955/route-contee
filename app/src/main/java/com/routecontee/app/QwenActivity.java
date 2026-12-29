@@ -37,8 +37,8 @@ public final class QwenActivity extends Activity {
         button(page,"Arrêter le téléchargement ou le calcul").setOnClickListener(v->stopService(new Intent(this,QwenService.class)));
         enabled=new CheckBox(this);enabled.setText("Utiliser les récits Qwen déjà prêts pendant la visite");style(enabled);enabled.setChecked(QwenFiles.enabled(this));page.addView(enabled);
         enabled.setOnCheckedChangeListener((b,v)->getSharedPreferences("qwen",0).edit().putBoolean("enabled",v).apply());
-        automatic=new CheckBox(this);automatic.setText("Qwen automatique · calculer en route ce qui manque, sans voix Android");style(automatic);automatic.setChecked(QwenFiles.automatic(this));page.addView(automatic);
-        automatic.setOnCheckedChangeListener((b,v)->{getSharedPreferences("qwen",0).edit().putBoolean("automatic",v).apply();if(v)enabled.setChecked(true);});
+        automatic=new CheckBox(this);automatic.setText("Qwen à la place de la voix Android · calculer en route ce qui manque");style(automatic);automatic.setChecked(QwenFiles.automatic(this));page.addView(automatic);
+        automatic.setOnCheckedChangeListener((b,v)->{getSharedPreferences("qwen",0).edit().putBoolean(QwenFiles.AUTOMATIC,v).apply();if(v)enabled.setChecked(true);});
         summary=text(page,"",16);
         LinearLayout details=ui.column();
         Button detailToggle=button(page,"Afficher les détails techniques");

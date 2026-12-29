@@ -491,13 +491,18 @@ final class RouteMapView extends View {
     }
     private void drawStory(Canvas c,Marker m){
         boolean heard=HistoryStore.isTold(getContext(),m.poi.id);
-        int color=heard?0xFF285A3D:0xFFAF650E;
+        boolean waiting=!heard&&live&&!TourService.audible(m.poi.id); // voix en cours de téléchargement
+        int color=heard?0xFF285A3D:waiting?0xFF7C8790:0xFFAF650E;
         float x=m.x,y=m.y,r=ui.dp(14);
         Path pin=new Path();pin.moveTo(x-r*.8f,y-r);pin.lineTo(x,y+ui.dp(2));pin.lineTo(x+r*.8f,y-r);pin.close();
         fill(0xFFFFF3D0);c.drawCircle(x,y-r-ui.dp(2),r+ui.dp(2),p);c.drawPath(pin,p);
         fill(color);c.drawCircle(x,y-r-ui.dp(2),r,p);c.drawPath(pin,p);
         stroke(0xFFFFF8E8,ui.dp(2));float cy=y-r-ui.dp(2);
         if(heard){Path check=new Path();check.moveTo(x-ui.dp(6),cy);check.lineTo(x-ui.dp(1),cy+ui.dp(5));check.lineTo(x+ui.dp(6),cy-ui.dp(5));c.drawPath(check,p);}
+        else if(waiting){
+            fill(0xFFFFF8E8);
+            for(int i=-1;i<=1;i++)c.drawCircle(x+i*ui.dp(6),cy,ui.dp(2),p);
+        }
         else{
             c.drawArc(new RectF(x-ui.dp(6),cy-ui.dp(7),x+ui.dp(6),cy+ui.dp(5)),180,180,false,p);
             fill(0xFFFFF8E8);c.drawRoundRect(new RectF(x-ui.dp(8),cy-1,x-ui.dp(4),cy+ui.dp(6)),ui.dp(2),ui.dp(2),p);

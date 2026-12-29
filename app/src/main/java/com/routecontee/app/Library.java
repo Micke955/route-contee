@@ -14,6 +14,8 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.Comparator;
 import java.util.List;
+import java.util.function.BooleanSupplier;
+import java.util.function.Consumer;
 
 /**
  * Récits enregistrés d'avance avec la voix du conteur, rangés par département.
@@ -23,8 +25,12 @@ final class Library {
     static final String INCLUDED = "inclus";
     static final String LISTS = "https://raw.githubusercontent.com/Micke955/route-contee/bibliotheque/";
     static final String VOICES = "https://github.com/Micke955/route-contee/releases/download/voix-";
-    private static final double MARGIN = 0.25; // environ 25 km autour du département
+    private static final double MARGIN = 0.45; // environ 50 km autour du département
     private static final long DAY = 24 * 3600_000L;
+    /** Récits gardés prêts autour de la voiture, et distance parcourue avant de compléter. */
+    static final double RADIUS = 50_000, STEP = 5_000;
+    /** Un seul téléchargement à la fois, que la demande vienne de la visite, de l'accueil ou de la bibliothèque. */
+    private static final Object DOWNLOAD = new Object();
 
     static final class Department {
         final String code, name;
@@ -38,7 +44,7 @@ final class Library {
             if (!code.matches("[0-9AB]{2,3}")) throw new IllegalArgumentException("Département illisible");
         }
         boolean near(double lat, double lon) {
-            return lat > south - MARGIN && lat < north + MARGIN && lon > west - MARGIN * 1.4 && lon < east + MARGIN * 1.4;
+            return lat > south - MARGIN && lat < north + MARGIN && lon > west - MARGIN * 1.55 && lon < east + MARGIN * 1.55;
         }
     }
 
@@ -79,13 +85,19 @@ final class Library {
         for (String l : source.split("\n")) if (!l.trim().isEmpty()) out.add(new Story(department, l.trim()));
         return out;
     }
-    static void nearestFirst(List<Story> list, double lat, double lon) {
-        list.sort(Comparator.comparingDouble(s -> NarrationLogic.distance(lat, lon, s.poi.lat, s.poi.lon)));
+    /** Les plus proches d'abord, mais ce qui est derrière la voiture après tout ce qui l'attend devant. */
+    static void aheadFirst(List<Story> list, double lat, double lon, double heading) {
+        list.sort(Comparator.comparingDouble(s -> {
+            double d = NarrationLogic.distance(lat, lon, s.poi.lat, s.poi.lon);
+            boolean behind = !Double.isNaN(heading) && d > 3_000
+                    && Math.abs(NarrationLogic.angleDiff(NarrationLogic.bearing(lat, lon, s.poi.lat, s.poi.lon), heading)) > 100;
+            return behind ? d + RADIUS : d;
+        }));
     }
 
-    /** Vrai si un récit enregistré existe à moins de 25 km, écouté ou non. */
-    static boolean covers(List<Story> list, double lat, double lon) {
-        for (Story s : list) if (NarrationLogic.distance(lat, lon, s.poi.lat, s.poi.lon) < 25_000) return true;
+    /** Vrai si un récit du conteur pas encore entendu arrive dans ce délai : inutile de calculer une autre voix. */
+    static boolean soon(java.util.Collection<NarrationLogic.Poi> unheard, double lat, double lon, double heading, double speed, double seconds) {
+        for (NarrationLogic.Poi p : unheard) if (NarrationLogic.secondsTo(p, lat, lon, heading, speed) < seconds) return true;
         return false;
     }
 
@@ -131,15 +143,36 @@ final class Library {
     static List<Story> stories(Context c, String department, boolean fresh) throws IOException {
         return stories(department, list(c, department + ".tsv", fresh));
     }
-    /** Récits des départements autour de ce point. */
+    /** Récits à moins de 50 km de ce point. */
     static List<Story> around(Context c, double lat, double lon) throws IOException {
         List<Story> out = new ArrayList<>();
         for (Department d : departments(c, true)) if (d.near(lat, lon)) out.addAll(stories(c, d.code, true));
+        out.removeIf(s -> NarrationLogic.distance(lat, lon, s.poi.lat, s.poi.lon) > RADIUS);
         return out;
     }
 
+    /**
+     * Télécharge tout ce qui manque à moins de 50 km, ce qui est devant d'abord. Hors du thread principal.
+     * @param found reçoit la liste avant les téléchargements : chaque récit devient audible dès que sa voix arrive.
+     * @param stale vrai quand la voiture s'est assez éloignée pour refaire la liste.
+     * @return vrai si toutes les voix sont sur le téléphone.
+     */
+    static boolean prepare(Context c, double lat, double lon, double heading, Consumer<List<Story>> found, BooleanSupplier stale) throws IOException {
+        List<Story> list = around(c, lat, lon);
+        aheadFirst(list, lat, lon, heading);
+        found.accept(list);
+        int failures = 0;
+        for (Story s : list) {
+            if (Thread.currentThread().isInterrupted() || stale.getAsBoolean()) return false;
+            try { fetch(c, s); }
+            catch (IOException e) { if (++failures >= 3) return false; }
+        }
+        return failures == 0;
+    }
+
     /** Télécharge une voix ; sans effet si elle est déjà là. Hors du thread principal. */
-    static void fetch(Context c, Story s) throws IOException {
+    static void fetch(Context c, Story s) throws IOException { synchronized (DOWNLOAD) { download(c, s); } }
+    private static void download(Context c, Story s) throws IOException {
         if (s.included()) { if (!ready(c,s)) throw new IOException("Enregistrement inclus illisible"); return; }
         File target = audio(c, s), part = new File(target.getPath() + ".part");
         if (ready(c, s)) return;
