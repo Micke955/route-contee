@@ -1,0 +1,37 @@
+package com.routecontee.app;
+
+import static org.junit.Assert.*;
+import java.util.Arrays;
+import java.util.Collections;
+import org.junit.Test;
+
+/** Voiture en 47, 2, cap au nord, 25 m/s. */
+public class AfarTest {
+    private static NarrationLogic.Poi at(long id, double north, double east) {
+        return new NarrationLogic.Poi(id, "Lieu " + id, 47 + north / 111.195, 2 + east / (111.195 * Math.cos(Math.toRadians(47))), "Texte.", 1000);
+    }
+    private static NarrationLogic.Choice choose(double speed, NarrationLogic.Poi... p) { return Afar.choose(Arrays.asList(p), 47, 2, 0, speed, null); }
+
+    @Test public void nearestPlaceBesideTheRoad() {
+        NarrationLogic.Choice c = choose(25, at(1, 6, 12), at(2, 5, -8), at(3, 2, 20));
+        assertEquals(2, c.poi.id);
+        assertTrue(c.relativeBearing < 0);
+        assertNull("trop loin", choose(25, at(3, 2, 20)));
+    }
+    @Test public void whatLiesAheadIsKeptForLater() {
+        assertNull(choose(25, at(1, 12, .5)));
+        assertEquals(2, choose(25, at(1, 12, .5), at(2, 5, 9)).poi.id);
+        assertNull("un récit arrive dans la minute", choose(25, at(1, 4.2, 0), at(2, 5, 9)));
+    }
+    @Test public void neverBehindNorWhenStopped() {
+        assertNull(choose(25, at(1, -6, 3)));
+        assertNull(choose(0, at(2, 5, 9)));
+        assertNull(Afar.choose(Collections.singletonList(at(2, 5, 9)), 47, 2, Double.NaN, 25, null));
+    }
+    @Test public void placesOnTheChosenRouteAreKept() {
+        // La route tourne vers l'est et longera le lieu.
+        NarrationLogic.Poi p = at(2, 5, 9), end = at(9, 5, 14), turn = at(8, 5, 0);
+        RoutePath route = RoutePath.of(Arrays.asList(new double[]{47, 2}, new double[]{turn.lat, turn.lon}, new double[]{end.lat, end.lon}), null, 19_000, 900);
+        assertNull(Afar.choose(Collections.singletonList(p), 47, 2, 0, 25, route));
+    }
+}

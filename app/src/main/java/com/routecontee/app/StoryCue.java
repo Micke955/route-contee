@@ -40,6 +40,14 @@ public final class StoryCue {
         return ahead < 0 ? "Derrière vous, sur la " + side + "." : "Sur votre " + side + ", " + distance;
     }
 
+    private static final String[] AFAR = {"à quelques kilomètres", "à sept kilomètres environ", "à une dizaine de kilomètres",
+            "à une douzaine de kilomètres", "à une quinzaine de kilomètres"};
+    /** Annonce d'un lieu à l'écart de la route : on ne le verra sans doute pas. */
+    static String afar(double relativeBearing, double meters) {
+        String side = Math.abs(relativeBearing) < 25 ? "droit devant vous" : relativeBearing > 0 ? "sur votre droite" : "sur votre gauche";
+        return "Plus loin, " + side + ", " + AFAR[meters < 5_500 ? 0 : meters < 8_500 ? 1 : meters < 11_000 ? 2 : meters < 13_500 ? 3 : 4] + ".";
+    }
+
     /** Où regarder, pour l'écran de conduite. */
     public static final class Where {
         /** Texte court, lisible d'un coup d'œil. */

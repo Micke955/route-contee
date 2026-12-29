@@ -173,6 +173,10 @@ Correctifs complémentaires (relecture Claude) : le verrou de veille est renouve
 - Android ne permet pas de lire la destination dans Maps ou Waze : rien n’est lu dans ces applications. Seuls les liens de Google et de Waze sont ouverts pour retrouver un lieu partagé.
 - La destination s’efface à l’arrivée, à l’arrêt de la visite ou après 24 heures.
 
+## Récits au loin
+
+Après cinq minutes sans récit, le conteur choisit le lieu enregistré le plus proche à l’écart de la route, jusqu’à 15 km, et l’annonce : « Plus loin, sur votre droite, à une dizaine de kilomètres. » Jamais derrière la voiture, jamais à l’arrêt ou en dessous de 20 km/h, jamais si un lieu tout proche arrive dans les deux minutes. Un lieu situé sur le chemin est gardé pour le bon moment. Réglages → Récits au loin.
+
 ## v0.3 — préparer les récits d’un trajet
 
 Depuis l’accueil, **Préparer / gérer mon trajet** permet de saisir une ville de départ et une destination (préciser le pays). Choisir les résultats de localisation, puis confirmer le téléchargement. Il est également possible de saisir des coordonnées `latitude,longitude`, notamment si le téléphone n’a pas de service de recherche de villes. La préparation ne demande pas la permission GPS.
