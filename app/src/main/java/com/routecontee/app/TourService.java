@@ -134,6 +134,10 @@ public class TourService extends Service implements LocationListener {
     private List<Library.Story> library=new ArrayList<>();
     private final Set<Long> libraryIds=new HashSet<>();
     private Location libraryAt;
+    /** Dernière position, lue aussi par le téléchargement. */
+    private volatile Location latest;
+    /** Lieux dont la voix est prête : eux seuls portent un casque sur la carte. */
+    private Set<Long> audible=new HashSet<>();
     private boolean libraryBusy;
     private long libraryRetry;
     private Countdown.Next upNext;
@@ -241,14 +245,14 @@ public class TourService extends Service implements LocationListener {
             if (!running) stopSelf();
             return START_NOT_STICKY;
         }
-        if (PrepareService.running || QwenFiles.running(this)) {stopSelf();return START_NOT_STICKY;}
+        if (PrepareService.running) {stopSelf();return START_NOT_STICKY;}
         if (running) return START_NOT_STICKY; // déjà en cours : on ignore le doublon
-        storiesOnly = !getSharedPreferences("tour-options",0).getBoolean("wikipedia",true);
-        qwenOnly = !storiesOnly && QwenFiles.automatic(this);
+        // Qwen par défaut. Sans son modèle, ou pendant qu'il s'installe, le conteur enregistré suffit : jamais de voix Android imposée.
+        boolean wikipedia=getSharedPreferences("tour-options",0).getBoolean("wikipedia",true),automatic=QwenFiles.automatic(this);
+        boolean engine=automatic && QwenFiles.modelsReady(this) && !QwenFiles.running(this);
+        qwenOnly = wikipedia && engine;
+        storiesOnly = !wikipedia || (automatic && !engine);
         qwenVoice=QwenFiles.voice(this);
-        if(qwenOnly && !QwenFiles.modelsReady(this)) {
-            stopWithStatus("Téléchargez le modèle dans Voix Qwen avant de lancer le mode automatique.");return START_NOT_STICKY;
-        }
 
         boolean hasLocation = hasFine() || hasCoarse();
         if (!hasLocation) {
@@ -448,6 +452,7 @@ public class TourService extends Service implements LocationListener {
             setStatus(storiesOnly?"Position trouvée. Les récits du conteur se lanceront en chemin.":"Position trouvée. Recherche des lieux autour de vous…");
         }
         lastLocation = new Location(loc);
+        latest = lastLocation;
         locationOff = false;
         positionAt = now;
         upNextAt=-1000;
@@ -527,26 +532,21 @@ public class TourService extends Service implements LocationListener {
     /** Listes puis voix des environs, les plus proches d'abord ; tout reste sur le téléphone. */
     private void loadLibrary(Location loc) {
         long now=SystemClock.elapsedRealtime();
-        if(libraryBusy || now<libraryRetry || (libraryAt!=null && libraryAt.distanceTo(loc)<10_000))return;
+        if(libraryBusy || now<libraryRetry || (libraryAt!=null && libraryAt.distanceTo(loc)<Library.STEP))return;
         libraryBusy=true;
         final Location at=new Location(loc);
+        final double toward=heading;
         libraryLoader.execute(()->{
-            boolean complete=true;
+            boolean complete=false;
             try {
-                List<Library.Story> found=Library.around(this,at.getLatitude(),at.getLongitude());
-                Library.nearestFirst(found,at.getLatitude(),at.getLongitude());
-                main.post(()->setLibrary(found));
-                int failures=0;
-                for(Library.Story s:found) {
-                    if(Thread.currentThread().isInterrupted())return;
-                    try{Library.fetch(this,s);}
-                    catch(java.io.IOException e){complete=false;if(++failures>=3)break;}
-                }
-            }catch(java.io.IOException e){complete=false;}
+                complete=Library.prepare(this,at.getLatitude(),at.getLongitude(),toward,
+                        found->main.post(()->setLibrary(found)),()->{Location l=latest;return l!=null && l.distanceTo(at)>=Library.STEP;});
+            }catch(java.io.IOException ignored){} // zone blanche : on réessaie
             final boolean done=complete;
             main.post(()->{
                 libraryBusy=false;
-                if(done)libraryAt=at;else libraryRetry=SystemClock.elapsedRealtime()+60_000; // zone blanche : on réessaie
+                if(done)libraryAt=at;
+                else if(latest!=null && latest.distanceTo(at)<Library.STEP)libraryRetry=SystemClock.elapsedRealtime()+20_000;
             });
         });
     }
@@ -803,17 +803,30 @@ public class TourService extends Service implements LocationListener {
         TourService t=current;
         return t==null||!t.freshPosition()||!Float.isFinite(t.speed)?Double.NaN:Math.max(0,t.speed);
     }
+    /** Vrai si le récit de ce lieu peut partir tout de suite. */
+    static boolean audible(long id) {
+        TourService t=current;
+        return t!=null && t.audible.contains(id);
+    }
     static List<NarrationLogic.Poi> mapNearby() {
         TourService t=current;
         if(t==null||!t.freshPosition())return new ArrayList<>();
         double lat=t.lastLocation.getLatitude(),lon=t.lastLocation.getLongitude();
         Map<Long,NarrationLogic.Poi> nearby=new LinkedHashMap<>();
+        Set<Long> audible=new HashSet<>();
         for(Library.Story story:t.library){
             NarrationLogic.Poi p=story.poi;
-            if(NarrationLogic.distance(lat,lon,p.lat,p.lon)<=10_000)nearby.put(p.id,p);
+            if(NarrationLogic.distance(lat,lon,p.lat,p.lon)>10_000)continue;
+            nearby.put(p.id,p);
+            if(Library.ready(t,story))audible.add(p.id);
         }
-        for(NarrationLogic.Poi p:t.candidates.values())
-            if(NarrationLogic.distance(lat,lon,p.lat,p.lon)<=10_000)nearby.putIfAbsent(p.id,p);
+        // Un lieu Wikipédia n'apparaît que lorsque sa voix existe : jamais de repère muet.
+        if(!t.storiesOnly)for(NarrationLogic.Poi p:t.candidates.values()) {
+            if(NarrationLogic.distance(lat,lon,p.lat,p.lon)>10_000)continue;
+            if(t.qwenOnly?!QwenFiles.ready(QwenFiles.story(t,p,t.qwenVoice)):!t.ttsReady)continue;
+            nearby.putIfAbsent(p.id,p);audible.add(p.id);
+        }
+        t.audible=audible;
         List<NarrationLogic.Poi> out=new ArrayList<>(nearby.values());
         out.sort(java.util.Comparator.comparingDouble(p->NarrationLogic.distance(lat,lon,p.lat,p.lon)));
         if(out.size()>12)return new ArrayList<>(out.subList(0,12));
@@ -1028,11 +1041,15 @@ public class TourService extends Service implements LocationListener {
         generatingCharacters=0;
         if(currentUtterance==null)setStatus("À l’écoute du prochain lieu.");
     }
+    /** Secondes : en dessous, le conteur enregistré occupe déjà la route. */
+    private static final double RECORDED_SOON=180;
     private void maybePrepareQwen() {
         if(!alive || !running || !qwenOnly || qwenLive==null || !qwenLive.idle() || !freshPosition())return;
         if(cooling.resting())return;
-        // Département déjà enregistré : aucun calcul, le téléphone reste froid.
-        if(Library.covers(library,lastLocation.getLatitude(),lastLocation.getLongitude()))return;
+        // Un récit du conteur arrive : aucun calcul, le téléphone reste froid.
+        List<NarrationLogic.Poi> recorded=new ArrayList<>();
+        for(Library.Story s:library)if(!HistoryStore.isTold(this,s.poi.id))recorded.add(s.poi);
+        if(Library.soon(recorded,lastLocation.getLatitude(),lastLocation.getLongitude(),heading,speed,RECORDED_SOON))return;
         List<NarrationLogic.Poi> upcoming=qwenPlan.upcoming(candidates.values(),lastLocation.getLatitude(),lastLocation.getLongitude(),heading,speed,false);
         upcoming.removeIf(p->HistoryStore.isTold(this,p.id));
         if(upcoming.isEmpty())return;

@@ -45,7 +45,7 @@ import java.util.List;
  */
 public class MainActivity extends Activity {
 
-    private static final int REQ_LOCATION = 1;
+    private static final int REQ_LOCATION = 1, REQ_NEARBY = 2;
     private static final String READY = "Prêt.";
 
     private enum Screen { ACCUEIL, EXPLORER, TRAJET, CONDUITE, FICHE, REGLAGES }
@@ -116,6 +116,16 @@ public class MainActivity extends Activity {
             try { screen = Screen.valueOf(requested); } catch (IllegalArgumentException ignored) { }
         }
         show(screen);
+        if (state == null) askLocationOnce();
+    }
+
+    /** Première ouverture : la position sert à télécharger les récits des environs avant même de démarrer. */
+    private void askLocationOnce() {
+        android.content.SharedPreferences options = getSharedPreferences("tour-options", 0);
+        if (options.getBoolean("position-demandee", false)) return;
+        options.edit().putBoolean("position-demandee", true).apply();
+        if (!granted(Manifest.permission.ACCESS_FINE_LOCATION)) requestPermissions(new String[]{
+                Manifest.permission.ACCESS_FINE_LOCATION, Manifest.permission.ACCESS_COARSE_LOCATION}, REQ_NEARBY);
     }
 
     @Override protected void onNewIntent(Intent intent) {
@@ -140,6 +150,7 @@ public class MainActivity extends Activity {
         receiverRegistered = true;
         handler.post(slow);
         handler.post(fast);
+        Nearby.refresh(this);
     }
 
     @Override
@@ -682,7 +693,7 @@ public class MainActivity extends Activity {
         Switch wiki = toggle(options, "Ajout de lieux Wikipédia", "wikipedia");
         ui.enable(wiki, free);
         first.addView(wiki, ui.wide(16));
-        first.addView(ui.note(free ? "Pour les lieux que le conteur n’a pas encore enregistrés. Désactivé : seulement les récits du conteur, et le silence ailleurs."
+        first.addView(ui.note(free ? "Pour les lieux que le conteur n’a pas enregistrés, avec Qwen une fois son modèle installé. Désactivé : seulement les récits du conteur."
                 : "La pause et Wikipédia se changent quand la visite est arrêtée.", 14), ui.wide(0));
 
         first.addView(ui.heading("Trajet et voix", 24), ui.wide(24));
@@ -806,7 +817,7 @@ public class MainActivity extends Activity {
         if (startButton != null) {
             startButton.setText(running ? "Revenir à la carte" : "Démarrer la visite");
             listenHome.setText(running ? "Arrêter la visite" : "Écouter sans rouler");
-            ui.enable(startButton, !busy);
+            ui.enable(startButton, !PrepareService.running); // le conteur n'attend pas l'installation de Qwen
             ui.enable(listenHome, !busy);
         }
         if (voiceButton != null) voiceButton.setVisibility(TourService.voiceMissing ? View.VISIBLE : View.GONE);
@@ -905,6 +916,7 @@ public class MainActivity extends Activity {
     @Override
     public void onRequestPermissionsResult(int requestCode, String[] permissions, int[] results) {
         super.onRequestPermissionsResult(requestCode, permissions, results);
+        if (requestCode == REQ_NEARBY) { Nearby.refresh(this); return; }
         if (requestCode != REQ_LOCATION) return;
         if (granted(Manifest.permission.ACCESS_FINE_LOCATION)) {
             launch();
@@ -925,7 +937,7 @@ public class MainActivity extends Activity {
     }
 
     private void launch() {
-        if (PrepareService.running || QwenFiles.running(this)) {
+        if (PrepareService.running) {
             say("Attendez la fin de la préparation ou annulez-la.");
             return;
         }

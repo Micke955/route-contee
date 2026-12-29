@@ -23,9 +23,20 @@ public class LibraryTest {
         assertNotNull(NarrationLogic.choose(new ArrayList<>(Arrays.asList(big)),46.9785,2,0,25));
         assertNull(NarrationLogic.choose(new ArrayList<>(Arrays.asList(small)),46.9785,2,0,25));
     }
-    @Test public void coversOnlyItsSurroundings() {
-        List<Library.Story> l=Library.stories("18",LINE);
-        assertTrue(Library.covers(l,47.2,2.4));assertFalse(Library.covers(l,47.6,2.4));assertFalse(Library.covers(new ArrayList<>(),47.08,2.4));
+    @Test public void qwenWaitsOnlyForAStoryAhead() {
+        List<NarrationLogic.Poi> l=Collections.singletonList(Library.stories("18",LINE).get(0).poi);
+        // 10 km avant, vers le nord à 90 km/h : cinq minutes environ avant de l'entendre.
+        assertFalse(Library.soon(l,46.992,2.3992,0,25,180));assertTrue(Library.soon(l,46.992,2.3992,0,25,400));
+        assertTrue(Library.soon(l,47.05,2.3992,0,25,180));
+        // Déjà dépassé, même à quelques kilomètres : Qwen peut travailler.
+        assertFalse(Library.soon(l,47.2,2.3992,0,25,180));assertFalse(Library.soon(new ArrayList<>(),47.08,2.4,0,25,180));
+    }
+    @Test public void voicesAheadAreDownloadedFirst() {
+        List<Library.Story> l=Library.stories("18","1\t47.3\t2\t60\tDevant\tA.\n2\t46.9\t2\t60\tDerrière\tB.\n3\t47.05\t2\t60\tTout près\tC.");
+        Library.aheadFirst(l,47,2,0);
+        assertEquals(3,l.get(0).poi.id);assertEquals(1,l.get(1).poi.id);assertEquals(2,l.get(2).poi.id);
+        Library.aheadFirst(l,47,2,Double.NaN);
+        assertEquals(2,l.get(1).poi.id);
     }
     @Test(expected=IllegalArgumentException.class) public void pathsAreRefused() { Library.departments("../x\tX\t1\t2\t3\t4\t5"); }
     @Test public void everyPositionPhraseIsRecorded() {
