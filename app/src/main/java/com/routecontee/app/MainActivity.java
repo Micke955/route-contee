@@ -70,6 +70,8 @@ public class MainActivity extends Activity {
     private boolean seeking;
     private RouteMapView map;
     private DownloadBar downloads;
+    private View goalBox;
+    private TextView goalTime, goalName;
 
     private final Handler handler = new Handler(Looper.getMainLooper());
     private final Runnable slow = new Runnable() { public void run() { refresh(); handler.postDelayed(this, 2000); } };
@@ -202,7 +204,7 @@ public class MainActivity extends Activity {
         arrow = pauseIcon = null;
         pauseButton = startButton = listenHome = voiceButton = locationButton = tripButton = null;
         replayButton = skipButton = progressBox = null;
-        seek = null; seeking = false; map = null;
+        seek = null; seeking = false; map = null; goalBox = null;
         content.removeAllViews();
         View view;
         switch (screen) {
@@ -272,6 +274,9 @@ public class MainActivity extends Activity {
         listenHome = ui.secondary("");
         listenHome.setOnClickListener(v -> { if (TourService.running) confirmStop(); else explore(""); });
         intro.addView(startButton, ui.wide(12));
+        Button where = ui.secondary("Où allez-vous ?");
+        where.setOnClickListener(v -> startActivity(new Intent(this, DestinationActivity.class)));
+        intro.addView(where, ui.wide(8));
         intro.addView(listenHome, ui.wide(8));
         intro.addView(ui.note("96 départements à explorer.\nDes récits gratuits, à emporter sans réseau.", 13), ui.wide(12));
         statusView = ui.strong("", 14);
@@ -302,11 +307,6 @@ public class MainActivity extends Activity {
             departments.addView(card, ui.box(0, -2, 1, i == 0 ? 0 : 8, 0, 0, 0));
         }
         discovery.addView(departments, ui.wide(10));
-        Button prepare = ui.secondary("Préparer mon trajet");
-        prepare.setBackground(ui.press(ui.shape(0xFF1B4332, 16, 0), 16));
-        prepare.setTextColor(0xFFF8FAFC);
-        prepare.setOnClickListener(v -> startActivity(new Intent(this, TripActivity.class)));
-        discovery.addView(prepare, ui.wide(16));
         tripSummary = ui.note("", 13);
         discovery.addView(tripSummary, ui.wide(8));
         if (ui.landscape) {
@@ -368,7 +368,7 @@ public class MainActivity extends Activity {
             body.addView(ui.heading("Visite libre",34));
             body.addView(ui.note("Démarrez une visite pour afficher votre position sur l’atlas, sans renseigner de destination.",16),ui.wide(12));
             Button visit=ui.primary("Démarrer la visite");visit.setOnClickListener(v->startRealTour());body.addView(visit,ui.wide(16));
-            Button prepare=ui.secondary("Préparer mon trajet");prepare.setOnClickListener(v->startActivity(new Intent(this,TripActivity.class)));body.addView(prepare,ui.wide(8));
+            Button where=ui.secondary("Où allez-vous ?");where.setOnClickListener(v->startActivity(new Intent(this,DestinationActivity.class)));body.addView(where,ui.wide(8));
             page.addView(body);return scroll(page);
         }
         List<NarrationLogic.Poi> places=itineraryPlaces();
@@ -415,6 +415,9 @@ public class MainActivity extends Activity {
             // Au-dessus de l'échelle et des crédits de la carte.
             FrameLayout.LayoutParams at=new FrameLayout.LayoutParams(ui.dp(56),ui.dp(56),Gravity.START|Gravity.BOTTOM);
             at.setMargins(ui.dp(10),0,0,ui.dp(72));frame.addView(back,at);
+            goalBox=goalBox();
+            FrameLayout.LayoutParams top2=new FrameLayout.LayoutParams(-2,-2,Gravity.START|Gravity.TOP);
+            top2.setMargins(ui.dp(10),ui.dp(8),ui.dp(70),0);frame.addView(goalBox,top2);updateGoal();
             page.addView(frame,ui.box(-1,0,1,0,0,0,0));
             return page;
         }
@@ -430,6 +433,36 @@ public class MainActivity extends Activity {
             page.addView(frame,ui.box(-1,0,1,0,0,0,0));page.addView(panel,ui.wide(0));
         }
         return page;
+    }
+    /** Durée, distance et arrivée vers la destination choisie ; rien sans destination. */
+    private View goalBox(){
+        LinearLayout box=ui.column();box.setPadding(ui.dp(14),ui.dp(8),ui.dp(14),ui.dp(8));
+        box.setBackground(ui.press(ui.shape(0xFF131C31,16,0),16));
+        goalTime=ui.strong("",15);goalTime.setTextColor(0xFFFBBF24);box.addView(goalTime);
+        goalName=ui.note("",11);goalName.setTextColor(0xFFB8C6D9);goalName.setSingleLine();
+        goalName.setEllipsize(android.text.TextUtils.TruncateAt.END);box.addView(goalName);
+        box.setMinimumHeight(ui.dp(48));box.setFocusable(true);
+        box.setOnClickListener(v->{
+            Destination.Goal g=Destination.get(this);if(g==null)return;
+            String[] choices={"Ouvrir dans Maps","Ouvrir dans Waze","Changer de destination","Retirer la destination"};
+            new AlertDialog.Builder(this).setTitle(g.name).setItems(choices,(d,i)->{
+                if(i<2){if(!DestinationActivity.navigate(this,g,i==1))Toast.makeText(this,(i==1?"Waze":"Maps")+" n’est pas installé.",Toast.LENGTH_LONG).show();}
+                else if(i==2)startActivity(new Intent(this,DestinationActivity.class));
+                else{Destination.clear(this);updateGoal();}
+            }).setNegativeButton("Fermer",null).show();
+        });
+        return box;
+    }
+    private void updateGoal(){
+        if(goalBox==null)return;
+        Destination.Goal g=Destination.get(this);
+        double[] car=TourService.car();
+        // Sans GPS, la carte affiche déjà un message à cet endroit.
+        goalBox.setVisibility(g==null||car==null?View.GONE:View.VISIBLE);
+        if(g==null||car==null)return;
+        String label=Destination.label(g,car);
+        Ui.put(goalTime,label==null?"Calcul de la route…":label);
+        Ui.put(goalName,g.name);
     }
     private Button atlasControl(String label,String description){
         Button b=ui.secondary(label);b.setTextSize(27);b.setPadding(0,0,0,0);b.setMinWidth(0);
@@ -645,7 +678,7 @@ public class MainActivity extends Activity {
         new AlertDialog.Builder(this)
                 .setTitle("Arrêter la visite ?")
                 .setMessage("Les récits déjà écoutés restent mémorisés.")
-                .setPositiveButton("Arrêter", (d, w) -> { stopService(new Intent(this, TourService.class)); show(Screen.ACCUEIL); })
+                .setPositiveButton("Arrêter", (d, w) -> { Destination.clear(this); stopService(new Intent(this, TourService.class)); show(Screen.ACCUEIL); })
                 .setNegativeButton("Continuer", null)
                 .show();
     }
@@ -810,7 +843,7 @@ public class MainActivity extends Activity {
                     : trip.summary() + (used ? (TripStore.offlineOnly(this) ? "\nHors ligne uniquement" : "\nComplété en ligne") : "\nNon utilisé"));
             tripSummary.setVisibility(home && !used ? View.GONE : View.VISIBLE);
         }
-        if (tripButton != null) tripButton.setText(PrepareService.running ? "Voir ou annuler le téléchargement" : "Préparer un autre trajet");
+        if (tripButton != null) tripButton.setText(PrepareService.running ? "Voir ou annuler le téléchargement" : "Préparation avancée d’un trajet");
         tick();
     }
 
@@ -851,6 +884,7 @@ public class MainActivity extends Activity {
             Ui.put(noteView, s);
             noteView.setVisibility(s.isEmpty() ? View.GONE : View.VISIBLE);
         }
+        updateGoal();
         if (map != null && TourService.running) {
             List<NarrationLogic.Poi> places=itineraryPlaces();
             map.update(TourService.driven(),places,TourService.car(),TourService.mapHeading(),TourService.mapSpeed(),TourService.mapFallback());

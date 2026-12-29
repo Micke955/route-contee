@@ -39,26 +39,38 @@ def bouton(d):
     m=re.search(r'content-desc="'+d+r'"[^>]*?bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"',vue())
     if not m:return False
     a,b,c,e=map(int,m.groups());print("  bouton",d,m.groups());sh(f"input tap {(a+c)//2} {(b+e)//2}");return True
-vues=[]
-def barre(n):
-    x=vue();m=re.search(r'text="Récits des environs"',x);d=re.search(r'text="(\d+) / (\d+)"',x)
-    ok=bool(m and d);print("  barre",n,ok,d[0] if d else "",flush=True)
-    if ok:vues.append(n);ecran(n)
-    return ok
-gps();sh("logcat -c");sh(f"am start -W -n {P}/.MainActivity")
-def cherche(n,s=25):
-    for k in range(s):
-        gps(k)
-        if barre(n):return True
-    return False
-verifier("barre à l'accueil",cherche("1-accueil-barre"))
-sh("am force-stop "+P);sh(f"run-as {P} sh -c 'rm files/bibliotheque/*.ogg'");sh(f"am start -W -n {P}/.MainActivity")
-toucher("Démarrer la visite")
-verifier("barre sur la carte",cherche("2-carte-barre"))
-if bouton("Revenir à la conduite"):
-    time.sleep(1);verifier("rien sur l'écran de conduite","Récits des environs" not in vue());ecran("3-conduite");toucher("Voir le trajet")
-def finie():return "Récits des environs" not in vue()
-verifier("la barre disparaît à la fin",attendre(finie,180));time.sleep(2);ecran("4-carte-finie")
+def texte(x):return re.findall(r'text="([^"]+)"',x)
+def devant():return sh("dumpsys activity activities | grep -m1 -E 'topResumedActivity|mResumedActivity'").strip()
+def carte_info():
+    return [t for t in texte(vue()) if re.search(r"(min|h \d\d) · .*km · \d\d:\d\d",t)]
+print("Maps :",sh("pm path com.google.android.apps.maps").strip()[:60])
+sh("settings put global window_animation_scale 0")
+A=(47.0810,2.4000);gps();sh("logcat -c");sh(f"am start -W -n {P}/.MainActivity");time.sleep(8);ecran("1-accueil")
+verifier("bouton sur l'accueil",toucher("Où allez-vous ?"));time.sleep(3);gps()
+toucher("Ville, adresse ou lieu") or bouton("");sh("input text Vierzon");time.sleep(1);sh("input keyevent 111");toucher("Chercher")
+ok=attendre(lambda:"Choisissez votre destination" in vue(),40);ecran("2-resultats");print(texte(vue()))
+verifier("recherche par nom",ok)
+x=vue();c=[t for t in texte(x) if "Vierzon" in t]
+if c:toucher(c[0])
+def pret():
+    gps();return "même sans réseau" in vue()
+t0=time.time();verifier("récits de la route prêts",attendre(pret,150),f"{time.time()-t0:.0f} s");ecran("3-destination");print(texte(vue()))
+toucher("Y aller avec Maps");time.sleep(8);d=devant();print(d);ecran("4-maps")
+verifier("Maps s'ouvre","com.google.android.apps.maps" in d)
+verifier("la visite tourne derrière","TourService" in sh(f"dumpsys activity services {P}"))
+for k in range(6):gps(k);time.sleep(1)
+sh(f"am start -W -n {P}/.MainActivity");time.sleep(3)
+for k in range(6,14):gps(k);time.sleep(1)
+i1=carte_info();ecran("5-carte");print(i1);verifier("durée sur la carte",bool(i1))
+for k in range(8):A=(47.0810+.0117*(k+1),2.4000-.02*(k+1));adb("emu","geo","fix",str(A[1]),str(A[0]),"60","9","50");time.sleep(12)
+i2=carte_info();ecran("6-carte-plus-loin");print(i2);verifier("la durée diminue ou change",bool(i2) and i2!=i1)
+# partage d'un lieu lointain, avec un lien aux coordonnées exactes
+A=(47.0810,2.4000);sh("am force-stop "+P);gps()
+sh(f"am start -W -a android.intent.action.SEND -t text/plain -n {P}/.DestinationActivity --es android.intent.extra.TEXT 'Place_de_Jaude https://maps.google.com/?q=45.7766,3.0823'")
+t0=time.time();verifier("partage : récits prêts",attendre(pret,240),f"{time.time()-t0:.0f} s");ecran("7-partage");print(texte(vue()))
+sh(f"am start -W -a android.intent.action.SEND -t text/plain -n {P}/.DestinationActivity --es android.intent.extra.TEXT 'Zoo-de-Beauval,41110,Saint-Aignan'");time.sleep(12);ecran("8-partage-adresse");print(texte(vue()))
+toucher("Y aller avec Waze");time.sleep(4);ecran("9-waze-absent");verifier("Waze absent signalé",any("Waze n" in t for t in texte(vue())))
 l=sh("logcat -d");open(out/"logcat.txt","w").write(l)
 verifier("aucun plantage","FATAL EXCEPTION" not in l)
+if "FATAL EXCEPTION" in l:print(l[l.index("FATAL EXCEPTION"):][:3000])
 (out/"bilan.txt").write_text("\n".join(echecs) or "tout va bien");sys.exit(bool(echecs))

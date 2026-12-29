@@ -238,6 +238,7 @@ public class TourService extends Service implements LocationListener {
     @Override
     public int onStartCommand(Intent intent, int flags, int startId) {
         if (intent == null || ACTION_STOP.equals(intent.getAction())) {
+            if (intent != null) Destination.clear(this);
             stopSelf();
             return START_NOT_STICKY;
         }
@@ -464,6 +465,8 @@ public class TourService extends Service implements LocationListener {
         }
 
         loadLibrary(loc);
+        Destination.Goal goal = Destination.get(this);
+        if (goal != null) { if (Destination.arrived(goal, loc)) Destination.clear(this); else Destination.refresh(this, loc); }
         maybeFetch(loc);
         maybePrepareQwen();
         tryNarrate(loc);

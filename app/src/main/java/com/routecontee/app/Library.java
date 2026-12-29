@@ -29,6 +29,8 @@ final class Library {
     private static final long DAY = 24 * 3600_000L;
     /** Récits gardés prêts autour de la voiture, et distance parcourue avant de compléter. */
     static final double RADIUS = 50_000, STEP = 5_000;
+    /** Largeur emportée de chaque côté d'une route choisie, et rayon autour de l'arrivée. */
+    static final double ROADSIDE = 15_000, ARRIVAL = 25_000;
     /** Un seul téléchargement à la fois, que la demande vienne de la visite, de l'accueil ou de la bibliothèque. */
     private static final Object DOWNLOAD = new Object();
 
@@ -161,6 +163,13 @@ final class Library {
         List<Story> list = around(c, lat, lon);
         aheadFirst(list, lat, lon, heading);
         found.accept(new ArrayList<>(list));
+        return fetchAll(c, list, stale, Downloads::stories);
+    }
+
+    interface Progress { Downloads.Step at(int done, int total); }
+    /** Télécharge les voix manquantes, dans l'ordre de la liste. Vrai si elles sont toutes là à la fin. */
+    static boolean fetchAll(Context c, List<Story> wanted, BooleanSupplier stale, Progress progress) {
+        List<Story> list = new ArrayList<>(wanted);
         list.removeIf(s -> ready(c, s));
         final int total = list.size();
         int failures = 0, done = 0;
@@ -170,11 +179,25 @@ final class Library {
                 if (Thread.currentThread().isInterrupted() || stale.getAsBoolean()) return false;
                 final int before = done;
                 // La barre n'apparaît qu'une fois le serveur joint : rien ne clignote en zone blanche.
-                try { fetch(c, s, () -> step[0] = Downloads.stories(before, total)); done++; }
+                try { fetch(c, s, () -> step[0] = progress.at(before, total)); done++; }
                 catch (IOException e) { if (++failures >= 3) return false; }
             }
             return failures == 0;
         } finally { Downloads.finished(step[0]); }
+    }
+
+    /** Récits le long d'une route et autour de l'arrivée. Large, car Maps ou Waze peut choisir une route voisine. */
+    static List<Story> along(Context c, List<double[]> route, double lat, double lon) throws IOException {
+        List<double[]> fine = RouteGeometry.sample(route, 400), coarse = RouteGeometry.sample(route, 15_000);
+        List<Story> out = new ArrayList<>();
+        for (Department d : departments(c, true)) {
+            boolean near = d.near(lat, lon);
+            for (double[] p : coarse) if (near) break; else near = d.near(p[0], p[1]);
+            if (!near) continue;
+            for (Story s : stories(c, d.code, true))
+                if (NarrationLogic.distance(lat, lon, s.poi.lat, s.poi.lon) <= ARRIVAL || RouteGeometry.distanceToRoute(s.poi.lat, s.poi.lon, fine) <= ROADSIDE) out.add(s);
+        }
+        return out;
     }
 
     /** Télécharge une voix ; sans effet si elle est déjà là. Hors du thread principal. */
