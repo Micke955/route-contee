@@ -9,8 +9,7 @@ jobs:
     timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
-      - run: git clone -q --depth 1 -b bibliotheque https://github.com/Micke955/route-contee /tmp/bib
-      - run: python3 axes.py /tmp/bib
+      - run: python3 lieux.py
       - if: always()
         run: |
           mkdir /tmp/s && cp *.json /tmp/s; git checkout -q --orphan essai-axes-resultat && git rm -rfq . && cp /tmp/s/*.json . && git add -f *.json
