@@ -74,7 +74,7 @@ final class RouteMapView extends View {
             cx=AtlasProjection.x(AtlasLocation.DEFAULT_LON);cy=AtlasProjection.y(AtlasLocation.DEFAULT_LAT);
             zoom=zoomGoal=AtlasLocation.DEFAULT_ZOOM;centered=true;
         }
-        setContentDescription("Atlas des routes et lieux réels. Le trajet doré montre votre position et votre chemin. Les récits sont accessibles sous la carte.");
+        setContentDescription("Atlas des routes et lieux réels. Le trajet doré montre votre position et votre chemin. Touchez un repère pour lire son récit.");
         fling=new OverScroller(getContext());
         drag=new GestureDetector(getContext(),new GestureDetector.SimpleOnGestureListener(){
             @Override public boolean onDown(MotionEvent e){fling.forceFinished(true);return true;}
