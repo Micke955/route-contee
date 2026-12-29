@@ -1,5 +1,131 @@
 [
 {
+"id": 10805557,
+"titre": "Château de La Ferté-Imbault",
+"duree": 84.6,
+"parties": [
+{
+"score": 0.983,
+"rythme": 15.6,
+"essais": 1,
+"texte": "Le plus grand château de briques de Sologne porte le nom d'un seigneur au surnom peu flatteur. Humbold le Tortu.",
+"entendu": "Le plus grand château de briques de Sologne porte le nom d'un seigneur au surnom Peuflateur.  Humboldt, le tortue."
+},
+{
+"score": 0.969,
+"rythme": 16.1,
+"essais": 1,
+"texte": "Vers l'an neuf cent quatre-vingts, cet homme bâtit une forteresse au bord de la Sauldre. Une ferté, dans la langue d'autrefois, c'est une place forte. La ferté d'Humbold est donc devenue La Ferté-Imbault.",
+"entendu": "Vers l'an 980, cet homme bâti une forteresse au bord de la soldre.  Une ferté dans la langue d'autrefois, c'est une place forte.  La ferté d'Humboldt est donc devenue la ferté hambaule."
+},
+{
+"score": 1.0,
+"rythme": 20.1,
+"essais": 1,
+"texte": "Il en reste les pieds de deux grosses tours, et une salle d'armes.",
+"entendu": "Il en reste les pieds de deux grosses tours et une salle d'armes."
+},
+{
+"score": 1.0,
+"rythme": 16.3,
+"essais": 1,
+"texte": "Par ici, la pierre est rare. Mais il y a de l'argile, à ne savoir qu'en faire. Alors, à la Renaissance, quand on reconstruit, on fait cuire la terre. Des briques, des milliers de briques. Au soleil du soir, tout le château devient rouge.",
+"entendu": "Par ici, la pierre est rare, mais il y a de l'argile à ne savoir qu'en faire.  Alors, à la Renaissance, quand on reconstruit, on fait cuire la terre.  Des briques, des milliers de briques.  Au soleil du soir, tout le château devient rouge."
+},
+{
+"score": 0.986,
+"rythme": 18.9,
+"essais": 1,
+"texte": "Une même famille l'a gardé pendant quatre siècles, les d'Estampes. La dernière marquise était la fille de Madame Geoffrin, qui recevait à Paris les plus grands esprits de son temps.",
+"entendu": "Une même famille l'a gardée pendant quatre siècles, les Destampes.  La dernière marquise était la fille de Madame Joffrin, qui recevait à Paris les plus grands esprits de son temps."
+},
+{
+"score": 0.952,
+"rythme": 18.3,
+"essais": 2,
+"texte": "Veuve à vingt-deux ans, elle aimait venir ici, pour l'ombre des marronniers. Mais Louis quinze la réclamait à Versailles. Il voulait qu'elle enseigne la philosophie à ses petites-filles.",
+"entendu": "Veuve à 22 ans, elle aimait venir ici pour l'ombre des maronniers.  Mais Louis XV l'a réclamée à Versailles.  Il voulait qu'elle enseigne la philosophie à ses petites filles."
+},
+{
+"score": 0.991,
+"rythme": 16.9,
+"essais": 1,
+"texte": "Des philosophes, des princesses, et la forêt. Aujourd'hui, le village vit encore au pied des murs de briques, entre les étangs et les pins.",
+"entendu": "des philosophes, des princesse et la forêt.  Aujourd'hui, le village vit encore au pied des murs de briques  entre les étangs et les pains."
+},
+{
+"score": 0.994,
+"rythme": 16.2,
+"essais": 1,
+"texte": "En octobre prochain, à la nuit tombée, le brame du cerf montera des bois. Quelqu'un ouvrira une fenêtre pour l'écouter. C'est une leçon de philosophie, là aussi. La plus courte de toutes : se taire, et écouter.",
+"entendu": "En octobre prochain, à la nuit tombée, le bramme du cerf montra des bois.  Quelqu'un ouvrira une fenêtre pour l'écouter.  C'est une leçon de philosophie, là aussi.  La plus courte de toutes, se taire et écouter."
+}
+]
+},
+{
+"id": 186582,
+"titre": "Salbris",
+"duree": 85.5,
+"parties": [
+{
+"score": 1.0,
+"rythme": 13.8,
+"essais": 1,
+"texte": "Une ville a dit non au train. Sa voisine a dit oui. Et cela a tout changé.",
+"entendu": "Une ville a dit non au train. Sa voisine a dit oui et cela a tout changé."
+},
+{
+"score": 0.977,
+"rythme": 18.2,
+"essais": 1,
+"texte": "Vers dix-huit cent quarante, une machine bizarre arrive en France. Elle crache de la fumée, elle fait du bruit, et on raconte qu'elle fera tourner le lait des vaches.",
+"entendu": "Vers 1840, une machine bizarre arrive en France.  Elle crache de la fumée, elle fait du bruit et on raconte qu'elle fera tourner le lait des vaches."
+},
+{
+"score": 0.963,
+"rythme": 16.1,
+"essais": 1,
+"texte": "À Romorantin, dit-on ici, les habitants n'en ont pas voulu. Salbris, elle, l'a laissée passer. En dix-huit cent quarante-sept, le premier train s'arrête. La gare de Salbris est l'une des plus anciennes de France.",
+"entendu": "À Romorentin, dit-on ici, les habitants n'en ont pas voulu.  Salbrie, elle, l'a laissée passer.  En 1847, le premier train s'arrête.  La gare de Salbrie est l'une des plus anciennes de France."
+},
+{
+"score": 0.99,
+"rythme": 15.3,
+"essais": 1,
+"texte": "Avant cela, la Sologne était un pays pauvre, plein de marais et de fièvres. On y élevait des moutons, on y mourait jeune. Avec le chemin de fer arrivent les forges, les briqueteries, le coton, la laine.",
+"entendu": "Avant cela, la Sologne était un pays pauvre, plein de marais et de fièvres.  On y élevait des moutons, on y mourait jeunes.  Avec le chemin de fer arrivent les forges, les briques-tries, le coton, la laine."
+},
+{
+"score": 1.0,
+"rythme": 18.8,
+"essais": 1,
+"texte": "Le petit bourg d'un peu plus de mille habitants se met à grandir. Un siècle plus tard, il en compte plusieurs milliers.",
+"entendu": "Le petit bourg d'un peu plus de 1000 habitants se met à grandir.  Un siècle plus tard, il en compte plusieurs milliers."
+},
+{
+"score": 0.992,
+"rythme": 16.6,
+"essais": 1,
+"texte": "Mais Salbris a aussi son côté secret. Dans une chapelle, les gens venaient prier une Vierge de pitié. Les femmes qui attendaient un enfant, les parents d'un petit malade. On a continué ces visites jusqu'à la Seconde Guerre mondiale.",
+"entendu": "Mais Salbrice a aussi son côté secret.  Dans une chapelle, les gens venaient prier une vierge de pitié.  Les femmes qui attendaient un enfant, les parents d'un petit malade.  On a continué ces visites jusqu'à la Seconde Guerre mondiale."
+},
+{
+"score": 0.995,
+"rythme": 16.5,
+"essais": 1,
+"texte": "Aujourd'hui, les grands trains filent sans ralentir. Autour de la ville, il y a les pins, la bruyère, et des étangs partout.",
+"entendu": "Aujourd'hui, les grands trains filent sans ralentir.  Autour de la ville, il y a les pains, la bruyère et des étangs partout."
+},
+{
+"score": 0.996,
+"rythme": 14.6,
+"essais": 1,
+"texte": "Un matin, un voyageur descendra ici par erreur, une gare trop tôt. Il pestera un peu. Puis il sentira l'odeur des pins. Et il laissera partir le train suivant.",
+"entendu": "Un matin, un voyageur descendra ici par erreur, une gare trop tôt, il pestra un peu, puis  il sentira l'odeur des pins et il laissera partir le train suivant."
+}
+]
+},
+{
 "id": 10434,
 "titre": "Chambord",
 "duree": 108.9,

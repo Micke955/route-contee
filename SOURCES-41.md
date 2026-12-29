@@ -16,3 +16,5 @@ Récits écrits à partir d'articles de Wikipédia (textes sous licence CC BY-SA
 - Romorantin, la ville rêvée de Léonard : https://fr.wikipedia.org/?curid=109414 (Romorantin-Lanthenay)
 - Lamotte-Beuvron, la tarte Tatin : https://fr.wikipedia.org/?curid=407334 (Lamotte-Beuvron)
 - Saint-Aignan, le zoo de Beauval : https://fr.wikipedia.org/?curid=357081 (ZooParc de Beauval)
+- Château de La Ferté-Imbault : https://fr.wikipedia.org/?curid=10805557 (Château de La Ferté-Imbault)
+- Salbris : https://fr.wikipedia.org/?curid=186582 (Salbris)
