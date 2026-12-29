@@ -18,3 +18,7 @@ Récits écrits à partir d'articles de Wikipédia (textes sous licence CC BY-SA
 - Poil de Carotte : https://fr.wikipedia.org/?curid=489754 (Chitry-les-Mines)
 - L'armée invisible : https://fr.wikipedia.org/?curid=134231 (Saint-Pierre-le-Moûtier)
 - L'odeur de pierre à fusil : https://fr.wikipedia.org/?curid=489880 (Pouilly-sur-Loire)
+- Cosne-Cours-sur-Loire : https://fr.wikipedia.org/?curid=383284 (Cosne-Cours-sur-Loire)
+- Pougues-les-Eaux : https://fr.wikipedia.org/?curid=489878 (Pougues-les-Eaux)
+- Varennes-Vauzelles : https://fr.wikipedia.org/?curid=489970 (Varennes-Vauzelles)
+- La Marche : https://fr.wikipedia.org/?curid=489833 (La Marche (Nièvre))
