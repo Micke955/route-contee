@@ -296,6 +296,7 @@ final class Ui {
         backButton.setOnClickListener(v -> a.finish());
         root.addView(backButton, box(-2, 48, 0, 12, 0, 0, 0));
         root.addView(scroll, box(-1, 0, 1, 0, 0, 0, 0));
+        root.addView(new DownloadBar(this), box(-1, -2, 0, 0, 0, 0, 0));
         a.setContentView(root);
         return page;
     }

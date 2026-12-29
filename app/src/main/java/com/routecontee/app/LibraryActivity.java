@@ -108,7 +108,7 @@ public final class LibraryActivity extends Activity {
             b.setOnClickListener(v -> { if (target.isEmpty()) { stop(); open = ""; storyId = 0; render(); } else navigateMain(target); });
             nav.addView(b, ui.box(0, 56, 1, 0, 0, 0, 0));
         }
-        root.addView(nav); setContentView(root);
+        root.addView(new DownloadBar(ui)); root.addView(nav); setContentView(root);
     }
     private void explorer() {
         page.addView(ui.heading("La France à l’oreille", 36), ui.wide(0));

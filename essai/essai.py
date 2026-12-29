@@ -39,17 +39,26 @@ def bouton(d):
     m=re.search(r'content-desc="'+d+r'"[^>]*?bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"',vue())
     if not m:return False
     a,b,c,e=map(int,m.groups());print("  bouton",d,m.groups());sh(f"input tap {(a+c)//2} {(b+e)//2}");return True
-gps();sh("logcat -c");sh(f"am start -W -n {P}/.MainActivity");time.sleep(20)
+vues=[]
+def barre(n):
+    x=vue();m=re.search(r'text="Récits des environs"',x);d=re.search(r'text="(\d+) / (\d+)"',x)
+    ok=bool(m and d);print("  barre",n,ok,d[0] if d else "",flush=True)
+    if ok:vues.append(n);ecran(n)
+    return ok
+gps();sh("logcat -c");sh(f"am start -W -n {P}/.MainActivity")
+def cherche(n,s=25):
+    for k in range(s):
+        gps(k)
+        if barre(n):return True
+    return False
+verifier("barre à l'accueil",cherche("1-accueil-barre"))
+sh("am force-stop "+P);sh(f"run-as {P} sh -c 'rm files/bibliotheque/*.ogg'");sh(f"am start -W -n {P}/.MainActivity")
 toucher("Démarrer la visite")
-for k in range(40):gps(k);time.sleep(1)
-ecran("1-carte");x=vue()
-verifier("plus de bandeau ni de panneau","Visite libre" not in x and "reste à l" not in x and "VISITE LIBRE" not in x)
-verifier("bouton rond",bouton("Revenir à la conduite"));time.sleep(3);ecran("2-conduite")
-verifier("écran de conduite","Quitter la visite" in vue())
-verifier("retour à la carte",toucher("Voir le trajet"));time.sleep(3)
-sh("settings put system user_rotation 1")
-for k in range(12):gps(40+k);time.sleep(1)
-ecran("3-carte-paysage");verifier("bouton en paysage",bouton("Revenir à la conduite"));time.sleep(3)
+verifier("barre sur la carte",cherche("2-carte-barre"))
+if bouton("Revenir à la conduite"):
+    time.sleep(1);verifier("rien sur l'écran de conduite","Récits des environs" not in vue());ecran("3-conduite");toucher("Voir le trajet")
+def finie():return "Récits des environs" not in vue()
+verifier("la barre disparaît à la fin",attendre(finie,180));time.sleep(2);ecran("4-carte-finie")
 l=sh("logcat -d");open(out/"logcat.txt","w").write(l)
 verifier("aucun plantage","FATAL EXCEPTION" not in l)
 (out/"bilan.txt").write_text("\n".join(echecs) or "tout va bien");sys.exit(bool(echecs))
