@@ -50,7 +50,7 @@ verifier("bouton sur l'accueil",toucher("Où allez-vous ?"));time.sleep(3);gps()
 toucher("Ville, adresse ou lieu") or bouton("");sh("input text Vierzon");time.sleep(1);sh("input keyevent 111");toucher("Chercher")
 ok=attendre(lambda:"Choisissez votre destination" in vue(),40);ecran("2-resultats");print(texte(vue()))
 verifier("recherche par nom",ok)
-x=vue();c=[t for t in texte(x) if "Vierzon" in t]
+x=vue();c=[t for t in texte(x) if "Vierzon" in t and "France" in t]
 if c:toucher(c[0])
 def pret():
     gps();return "même sans réseau" in vue()

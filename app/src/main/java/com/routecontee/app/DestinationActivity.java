@@ -206,6 +206,9 @@ public final class DestinationActivity extends Activity {
 
     // ---------- départ ----------
 
+    private void alert(String text) {
+        if (!isFinishing() && !isDestroyed()) new android.app.AlertDialog.Builder(this).setMessage(text).setPositiveButton("Compris", null).show();
+    }
     private void go(boolean withWaze) {
         waze = withWaze;
         if (Destination.get(this) == null) { refresh(); return; }
@@ -226,26 +229,26 @@ public final class DestinationActivity extends Activity {
     /** La visite d'abord : c'est elle qui raconte pendant que Maps ou Waze guide. */
     private void start() {
         boolean fine = granted(Manifest.permission.ACCESS_FINE_LOCATION);
-        if (!fine && !granted(Manifest.permission.ACCESS_COARSE_LOCATION)) { say("Autorisez la localisation : sans elle, les récits ne peuvent pas se lancer en route."); return; }
-        if (PrepareService.running) { say("Attendez la fin de la préparation du trajet, ou annulez-la."); return; }
+        if (!fine && !granted(Manifest.permission.ACCESS_COARSE_LOCATION)) { alert("Autorisez la localisation : sans elle, les récits ne peuvent pas se lancer en route."); return; }
+        if (PrepareService.running) { alert("Attendez la fin de la préparation du trajet, ou annulez-la."); return; }
         if (!((LocationManager) getSystemService(LOCATION_SERVICE)).isProviderEnabled(fine ? LocationManager.GPS_PROVIDER : LocationManager.NETWORK_PROVIDER)) {
-            say("Activez la localisation du téléphone, puis réessayez.");
+            alert("Activez la localisation du téléphone, puis réessayez.");
             try { startActivity(new Intent(Settings.ACTION_LOCATION_SOURCE_SETTINGS)); } catch (ActivityNotFoundException ignored) { }
             return;
         }
         try { startForegroundService(new Intent(this, TourService.class)); }
-        catch (Exception e) { say("Impossible de démarrer la visite. Réessayez."); return; }
+        catch (Exception e) { alert("Impossible de démarrer la visite. Réessayez."); return; }
         waitForTour(30);
     }
     private void waitForTour(int tries) {
         if (TourService.running) { leave(); return; }
-        if (tries == 0) { say("La visite n’a pas démarré. Réessayez."); return; }
+        if (tries == 0) { alert("La visite n’a pas démarré. Réessayez."); return; }
         main.postDelayed(() -> waitForTour(tries - 1), 100);
     }
     private void leave() {
         Destination.Goal g = Destination.get(this);
         if (g != null && navigate(this, g, waze)) finish();
-        else say(waze ? "Waze n’est pas installé sur ce téléphone." : "Maps n’est pas installé sur ce téléphone.");
+        else alert(waze ? "Waze n’est pas installé sur ce téléphone." : "Maps n’est pas installé sur ce téléphone.");
     }
     static boolean navigate(Activity a, Destination.Goal g, boolean waze) {
         String at = String.format(Locale.US, "%.6f,%.6f", g.lat, g.lon);

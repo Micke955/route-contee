@@ -71,7 +71,11 @@ final class Places {
         if (at != null) { out.add(new Spot(label, at[0], at[1])); return out; }
         IOException problem = null;
         for (String query : new String[]{words, name}) if (!query.isEmpty() && out.isEmpty())
-            try { out = search(c, query); } catch (IOException e) { problem = e; }
+            try {
+                // Garder le nom partagé : l'adresse seule ne dit pas qu'on va au zoo.
+                String title = query.split(",")[0].trim();
+                for (Spot s : search(c, query)) out.add(s.label.startsWith(title) ? s : new Spot(title + " · " + s.label, s.lat, s.lon));
+            } catch (IOException e) { problem = e; }
         if (out.isEmpty() && view != null) out.add(new Spot(label, view[0], view[1]));
         if (out.isEmpty() && problem != null) throw problem;
         return out;
