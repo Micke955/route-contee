@@ -78,5 +78,25 @@
 "lat": 47.28361111,
 "lon": 2.95833333,
 "article": "Pouilly-sur-Loire"
+},
+"383284": {
+"lat": 47.412,
+"lon": 2.928,
+"article": "Cosne-Cours-sur-Loire"
+},
+"489878": {
+"lat": 47.075,
+"lon": 3.102,
+"article": "Pougues-les-Eaux"
+},
+"489970": {
+"lat": 47.012,
+"lon": 3.139,
+"article": "Varennes-Vauzelles"
+},
+"489833": {
+"lat": 47.141,
+"lon": 3.035,
+"article": "La Marche (Nièvre)"
 }
 }
