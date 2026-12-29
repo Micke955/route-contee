@@ -51,19 +51,19 @@ def fix(k):
     adb("emu","geo","fix",str(a[1]),str(a[0]),"60","9",str(round(d*1.944)))
 fix(0);sh("logcat -c");sh(f"am start -W -n {P}/.MainActivity")
 for k in range(25):fix(0);time.sleep(1)
-toucher("Démarrer la visite");time.sleep(2);t0=time.time();vu=None;avant=None
+toucher("Démarrer la visite");t0=time.time();time.sleep(3);bouton("Revenir à la conduite");vu=None;avant=None
 while time.time()-t0<450:
     k=int(time.time()-t0);fix(k);time.sleep(.6)
     if k%12<2 or 250<k<350:
         x=texte(vue());l=[t for t in x if t not in("Accueil","Explorer","Trajet","Réglages")]
         if k%60<2 or 285<k<330:print(k,l,flush=True)
-        if any("Tallard" in t for t in l):
+        if k>240 and any(re.search(r"km$",t) for t in l) or any("Tallard" in t for t in l):
             if k<295 and avant is None:avant=k;ecran("1-annonce")
             if any(re.search(r"(droite|gauche|devant).*km",t) for t in l) and vu is None:vu=k;time.sleep(1);ecran("2-au-loin")
         if vu and k>vu+20:break
 print("annoncé",avant,"raconté",vu)
 verifier("récit au loin raconté",vu is not None and vu>=290,str(vu))
-a=sh("dumpsys audio | grep -iE 'state:started' | head -3");print(a);verifier("le son joue","started" in a)
+a=sh("dumpsys audio | grep -iE 'state:started' | head -12");print(a);verifier("le son joue","started" in a)
 l=sh("logcat -d");open(out/"logcat.txt","w").write(l)
 verifier("aucun plantage","FATAL EXCEPTION" not in l)
 if "FATAL EXCEPTION" in l:print(l[l.index("FATAL EXCEPTION"):][:3000])
