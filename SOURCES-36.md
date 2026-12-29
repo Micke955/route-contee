@@ -59,3 +59,5 @@ Récits écrits à partir d'articles de Wikipédia (textes sous licence CC BY-SA
 - La Motte-Feuilly : https://fr.wikipedia.org/?curid=463564 (La Motte-Feuilly)
 - Le Menoux : https://fr.wikipedia.org/?curid=463533 (Le Menoux)
 - Luçay-le-Mâle, la pierre à fusil : https://fr.wikipedia.org/?curid=463504 (Luçay-le-Mâle)
+- Base américaine de Châteauroux : https://fr.wikipedia.org/?curid=1392099 (Base aérienne de Châteauroux-Déols)
+- Bommiers : https://fr.wikipedia.org/?curid=463379 (Bommiers)
