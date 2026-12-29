@@ -69,10 +69,6 @@ public class MainActivity extends Activity {
     private SeekBar seek;
     private boolean seeking;
     private RouteMapView map;
-    private TextView mapLabel,mapTitle,mapDistance;
-    private Ui.Photo mapPhoto;
-    private Button mapStories;
-    private long mapStoryId;
 
     private final Handler handler = new Handler(Looper.getMainLooper());
     private final Runnable slow = new Runnable() { public void run() { refresh(); handler.postDelayed(this, 2000); } };
@@ -202,7 +198,6 @@ public class MainActivity extends Activity {
         pauseButton = startButton = listenHome = voiceButton = locationButton = tripButton = null;
         replayButton = skipButton = progressBox = null;
         seek = null; seeking = false; map = null;
-        mapLabel=mapTitle=mapDistance=null;mapPhoto=null;mapStories=null;mapStoryId=Long.MIN_VALUE;
         content.removeAllViews();
         View view;
         switch (screen) {
@@ -358,10 +353,10 @@ public class MainActivity extends Activity {
         top.setGravity(Gravity.CENTER_VERTICAL);top.setPadding(ui.dp(14),0,ui.dp(12),0);
         top.addView(ui.icon(R.drawable.logo,38,0));
         top.addView(ui.heading("Trajet",32),ui.box(0,-2,1,10,0,0,0));
-        Button exit=ui.quiet(live?"Quitter":"Accueil");
-        exit.setOnClickListener(v->{if(live)confirmStop();else show(Screen.ACCUEIL);});
+        Button exit=ui.quiet("Accueil");
+        exit.setOnClickListener(v->show(Screen.ACCUEIL));
         top.addView(exit,ui.box(-2,48,0,0,0,0,0));
-        page.addView(top,ui.box(-1,56,0,0,0,0,0));
+        if(!live)page.addView(top,ui.box(-1,56,0,0,0,0,0)); // en visite, la carte prend tout l'écran
         if(!live&&trip==null){
             LinearLayout body=ui.column();body.setPadding(ui.dp(20),ui.dp(20),ui.dp(20),ui.dp(24));
             body.addView(ui.heading("Visite libre",34));
@@ -372,12 +367,14 @@ public class MainActivity extends Activity {
         }
         List<NarrationLogic.Poi> places=itineraryPlaces();
         List<double[]> line=live?TourService.driven():trip.route;
-        LinearLayout sub=ui.row();sub.setGravity(Gravity.CENTER_VERTICAL);
-        sub.setPadding(ui.dp(14),0,ui.dp(12),0);sub.setBackgroundColor(ui.surface);
-        sub.addView(ui.strong(live?"Visite libre":"Trajet préparé",15),ui.box(0,-2,1,0,0,0,0));
-        mapStories=ui.quiet("Récits ("+places.size()+")");
-        mapStories.setOnClickListener(v->showMapStories());sub.addView(mapStories,ui.box(-2,48,0,0,0,0,0));
-        page.addView(sub,ui.box(-1,48,0,0,0,0,0));
+        if(!live){
+            LinearLayout sub=ui.row();sub.setGravity(Gravity.CENTER_VERTICAL);
+            sub.setPadding(ui.dp(14),0,ui.dp(12),0);sub.setBackgroundColor(ui.surface);
+            sub.addView(ui.strong("Trajet préparé",15),ui.box(0,-2,1,0,0,0,0));
+            Button mapStories=ui.quiet("Récits ("+places.size()+")");
+            mapStories.setOnClickListener(v->showMapStories());sub.addView(mapStories,ui.box(-2,48,0,0,0,0,0));
+            page.addView(sub,ui.box(-1,48,0,0,0,0,0));
+        }
 
         FrameLayout frame=new FrameLayout(this);
         map=new RouteMapView(ui,live,this::showPlace);
@@ -401,23 +398,25 @@ public class MainActivity extends Activity {
         credit.setOnClickListener(v->openUrl("https://www.openstreetmap.org/copyright"));
         FrameLayout.LayoutParams credits=new FrameLayout.LayoutParams(-2,-2,Gravity.BOTTOM|Gravity.START);
         credits.setMargins(ui.dp(4),0,ui.dp(4),ui.dp(4));frame.addView(credit,credits);
+        if(live){
+            android.widget.ImageButton back=new android.widget.ImageButton(this);
+            back.setImageResource(R.drawable.nav_conduite);back.setColorFilter(ui.onAmber);
+            back.setScaleType(ImageView.ScaleType.FIT_CENTER);
+            back.setPadding(ui.dp(14),ui.dp(14),ui.dp(14),ui.dp(14));
+            back.setBackground(ui.press(ui.shape(ui.amber,28,0),28));
+            back.setContentDescription("Revenir à la conduite");
+            back.setOnClickListener(v->show(Screen.CONDUITE));
+            // Au-dessus de l'échelle et des crédits de la carte.
+            FrameLayout.LayoutParams at=new FrameLayout.LayoutParams(ui.dp(56),ui.dp(56),Gravity.START|Gravity.BOTTOM);
+            at.setMargins(ui.dp(10),0,0,ui.dp(72));frame.addView(back,at);
+            page.addView(frame,ui.box(-1,0,1,0,0,0,0));
+            return page;
+        }
         LinearLayout panel=ui.column();panel.setPadding(ui.dp(14),ui.dp(12),ui.dp(14),ui.dp(10));
         panel.setBackground(ui.shape(ui.surface,20,ui.line));
-        if(live){
-            LinearLayout story=ui.row();story.setGravity(Gravity.CENTER_VERTICAL);
-            mapPhoto=(Ui.Photo)ui.photo("",14,true);story.addView(mapPhoto,ui.box(68,68,0,0,0,12,0));
-            LinearLayout words=ui.column();
-            mapLabel=ui.strong("PROCHAIN RÉCIT",13);mapLabel.setTextColor(ui.sun?0xFF7C4200:ui.amber);words.addView(mapLabel);
-            mapTitle=ui.heading("",24);words.addView(mapTitle,ui.wide(4));
-            mapDistance=ui.note("",15);words.addView(mapDistance,ui.wide(4));
-            story.addView(words,ui.box(0,-2,1,0,0,0,0));panel.addView(story);
-            Button back=ui.primary("Revenir à la conduite");back.setOnClickListener(v->show(Screen.CONDUITE));panel.addView(back,ui.wide(10));
-            updateAtlasPanel(places);
-        }else{
-            panel.addView(ui.strong(trip.summary(),17));
-            if(line.isEmpty())panel.addView(ui.note("Tracé non enregistré. Les récits restent disponibles.",13),ui.wide(5));
-            Button prepare=ui.secondary("Gérer le trajet");prepare.setOnClickListener(v->startActivity(new Intent(this,TripActivity.class)));panel.addView(prepare,ui.wide(8));
-        }
+        panel.addView(ui.strong(trip.summary(),17));
+        if(line.isEmpty())panel.addView(ui.note("Tracé non enregistré. Les récits restent disponibles.",13),ui.wide(5));
+        Button prepare=ui.secondary("Gérer le trajet");prepare.setOnClickListener(v->startActivity(new Intent(this,TripActivity.class)));panel.addView(prepare,ui.wide(8));
         if(ui.landscape){
             LinearLayout row=ui.row();row.addView(frame,ui.box(0,-1,1,0,0,8,0));
             row.addView(panel,ui.box(250,-2,0,0,0,8,0));page.addView(row,ui.box(-1,0,1,0,0,0,0));
@@ -437,30 +436,6 @@ public class MainActivity extends Activity {
         String[] names=new String[items.size()];
         for(int i=0;i<names.length;i++){NarrationLogic.Poi p=items.get(i);names[i]=p.title+" · "+(HistoryStore.isTold(this,p.id)?"Écouté":"À écouter");}
         new AlertDialog.Builder(this).setTitle("Récits de la carte").setItems(names,(d,i)->showPlace(items.get(i))).setNegativeButton("Fermer",null).show();
-    }
-    private void updateAtlasPanel(List<NarrationLogic.Poi> places){
-        if(mapStories!=null)Ui.put(mapStories,"Récits ("+places.size()+")");
-        if(mapTitle==null)return;
-        NarrationLogic.Poi next=TourService.nextStory(),story=TourService.story();
-        NarrationLogic.Poi p=next!=null?next:story!=null&&story.id!=Jokes.ID?story:null;
-        String label=next!=null?"PROCHAIN RÉCIT":p!=null?"RÉCIT EN COURS":"VISITE LIBRE";
-        Ui.put(mapLabel,label);
-        Ui.put(mapTitle,p==null?"Le conteur reste à l’écoute.":p.title);
-        long id=p==null?0:p.id;
-        if(id!=mapStoryId){mapStoryId=id;mapPhoto.show(ui,p==null?"":p.title);}
-        double[] pos=TourService.car();
-        AtlasLocation hint=pos==null?TourService.mapFallback():null;
-        String distance=TourService.locationOff?"GPS désactivé":pos==null?
-                (hint==null?"Recherche du signal GPS…":hint.approximate?"Recherche GPS · position approximative":"Recherche GPS · dernière position connue")
-                :"La visite continue.";
-        if(p!=null&&pos!=null){
-            double meters=NarrationLogic.distance(pos[0],pos[1],p.lat,p.lon);
-            String dist=meters<1000?Math.max(10,Math.round(meters/10)*10)+" m":String.format(java.util.Locale.FRANCE,"%.1f km",meters/1000);
-            StoryCue.Where where=StoryCue.around(p,StoryCue.Mode.COTE,pos[0],pos[1],TourService.mapHeading());
-            String side=where==null?"À proximité":where.label.split(" · ")[0];
-            distance=side+" · "+dist;
-        }
-        Ui.put(mapDistance,distance);
     }
     private void showPlace(NarrationLogic.Poi p){
         new AlertDialog.Builder(this).setTitle(p.title).setMessage(p.text)
@@ -873,7 +848,6 @@ public class MainActivity extends Activity {
         if (map != null && TourService.running) {
             List<NarrationLogic.Poi> places=itineraryPlaces();
             map.update(TourService.driven(),places,TourService.car(),TourService.mapHeading(),TourService.mapSpeed(),TourService.mapFallback());
-            updateAtlasPanel(places);
         }
         if (seek == null) return;
 
