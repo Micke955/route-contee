@@ -1,26 +1,22 @@
-04|Banon (fromage);Émigration des Barcelonnettes au Mexique;Alexandra David-Néel;Transhumance;L'Homme qui plantait des arbres
-05|Tourton;Giovanni Francesco Zarbula;Queyras;Maître d'école itinérant;Génépi
-06|Socca;Pan-bagnat;Citron de Menton;Catherine Ségurane;Carnaval de Nice;Parfumerie de Grasse
-83|Liège (matériau);Tarte tropézienne;Pipe de Saint-Claude;Cogolin;Aiguines;Figue de Solliès
-84|Fruit confit;Melon de Cavaillon;Berlingot de Carpentras;Jean-Henri Fabre;Tuber melanosporum
-13|Calisson;Santon;Pétanque;Savon de Marseille;Sardine du port de Marseille;Navette de Marseille
-2A|Mazzeru;Brocciu;Mouflon corse;Vendetta;Drapeau de la Corse
-2B|Pascal Paoli;Canistrelli;Paghjella;Maisons d'Américains;Cursinu
-09|Montreur d'ours;Bethmale;Mounjetado;Orpaillage;Sabot de Bethmale
-11|Cassoulet;Blanquette de Limoux;Carnaval de Limoux;Chapellerie Espéraza;Marcelin Albert
-12|Aligot;Laguiole (couteau);Roquefort (fromage);Estofinade;Ganterie de Millau
-30|Denim;Brandade de morue;Course camarguaise;Zan (réglisse);Perrier
-31|Violette de Toulouse;Cachou Lajaunie;Pastel des teinturiers;Compagnie générale aéropostale;Brique foraine
-32|Charles de Batz de Castelmore d'Artagnan;Armagnac (eau-de-vie);Garbure;Pastis gascon;Floc de Gascogne
-34|Petit pâté de Pézenas;Grisette de Montpellier;Joute nautique languedocienne;Tielle;Chameau de Béziers
-46|Rocamadour (fromage);Cahors (AOC);Causses du Lot (race ovine);Gariotte;Pigeonnier
-48|Voyage avec un âne dans les Cévennes;Clocher de tourmente;Croquant de Mende;Sériciculture;Bertrand du Guesclin
-65|Gâteau à la broche;Haricot tarbais;Porc noir de Bigorre;Eugène Christophe;Campan
-66|Sardane;Anchois de Collioure;Fête de l'ours;Rousquille;Feux de la Saint-Jean
-81|Ail rose de Lautrec;Pays de Cocagne;Gimblette;Henri de Toulouse-Lautrec;Jean Jaurès
-82|Chasselas de Moissac;Caussade;Violon d'Ingres;Olympe de Gouges;Siège de Montauban
-24|Jacquou le Croquant;Félibrée;Tourin;Cyrano de Bergerac;Truffe du Périgord
-33|Canelé;Lamproie à la bordelaise;Clairet;Montesquieu;Pain au chocolat
-40|Sylvain Dornon;Gemmage;Course landaise;Palombière;Pastis landais
-47|Pruneau d'Agen;Tomate de Marmande;Jacques Jasmin;Moncrabeau;Fleurette de Nérac
-64|Béret;Piment d'Espelette;Poule au pot;Chistera;Gâteau basque
+08|Boudin blanc de Rethel;Ardoise;Quatre fils Aymon;Arthur Rimbaud;Galette à suc;Clouterie
+10|Andouillette de Troyes;Bonneterie;Chaource (fromage);Chrétien de Troyes;Choucroute;Rosé des Riceys
+51|Dom Pérignon;Biscuit rose de Reims;Barbe-Nicole Clicquot-Ponsardin;Potée champenoise;Muselet
+52|Coutellerie de Nogent;Langres (fromage);Denis Diderot;Osier;Joinville
+54|Bergamote de Nancy;Macaron de Nancy;Jean Lamour;Cristallerie de Baccarat;Saint Nicolas;Mirabelle de Lorraine
+55|Madeleine (gâteau);Confiture de groseilles de Bar-le-Duc;Dragée de Verdun;Ligier Richier;Voie sacrée;Jeanne d'Arc
+57|Graoully;Paul Verlaine;Cristallerie de Saint-Louis;Pâté lorrain;Mineur de fer;Boule de Noël
+67|Bretzel;Kougelhopf;Sapin de Noël;La Marseillaise;Cigogne blanche;Flammekueche;Hans Trapp
+68|Munster (fromage);Auguste Bartholdi;Papier peint;Baeckeoffe;Kelsch;Hansi
+88|Image d'Épinal;Schlitte;Bonbon des Vosges;Jeanne d'Arc;Mirecourt;Tofailles;Haxe
+25|Franc-comtois horloge comtoise;Saucisse de Morteau;Comté (fromage);Absinthe;Louis Pergaud;Barbisier;Horlogerie
+39|Vin jaune;Pipe de Saint-Claude;Louis Pasteur;Vouivre;Jouet;Rouget de Lisle
+70|Griottines;Kirsch de Fougerolles;Droguet;Cancoillotte;Beurre et l'argent;Jean-Léon Gérôme;Dentelle de Luxeuil
+90|Pierre Denfert-Rochereau;Belflore;Lion de Belfort;Épaule du ballon;Alstom;Train à grande vitesse
+75|Baguette (pain);Croque-monsieur;Poubelle;Bouquiniste;Vert-Galant;Petit rat de l'Opéra;Fontaine Wallace;Catacombes de Paris;Titi parisien
+77|Brie de Meaux;Moutarde de Meaux;Confit de pétales de roses de Provins;Sucre d'orge de Moret;Coquelicot de Nemours;Gâtinais;Bossuet
+78|Toile de Jouy;André Le Nôtre;Potager du roi;Émile Zola;Guinguette;Petite Venise;Asperge d'Argenteuil
+91|Cresson;Jean Cocteau;Méréville;Tomate de Montlhéry;Parmentier;Daudet;Autodrome de Linas-Montlhéry
+92|Porcelaine de Sèvres;Louis Renault;Robinson (Le Plessis);Cinéma Gaumont;Marie Curie;Suresnes;Rosa Bonheur
+93|Dagobert Ier;Pêches de Montreuil;Georges Méliès;Bertrand Zobrist;Blanc-manger;Stade de France;Le Bourget;Charles Lindbergh
+94|Guinguette;Nogent-sur-Marne;Doisneau;École vétérinaire d'Alfort;Vincennes chêne Saint Louis;Rose L'Haÿ;Félin
+95|Asperge d'Argenteuil;Claude Monet;Vincent van Gogh;Ganterie;Pontoise foire Saint-Martin;Cerise de Montmorency;Impressionnisme
