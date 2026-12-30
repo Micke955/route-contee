@@ -21,3 +21,4 @@ Récits écrits à partir d'articles de Wikipédia (textes sous licence CC BY-SA
 - Sassenage, la fée Mélusine : https://fr.wikipedia.org/?curid=9471106 (Cuves de Sassenage)
 - Le lac de Paladru, l'an mil : https://fr.wikipedia.org/?curid=8566 (Lac de Paladru)
 - Pontcharra, le chevalier Bayard : https://fr.wikipedia.org/?curid=479439 (Château Bayard)
+- La dernière nuit de l'évadé : https://fr.wikipedia.org/?curid=219780 (Corps (Isère))

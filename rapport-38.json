@@ -1,5 +1,40 @@
 [
 {
+"id": 219780,
+"titre": "La dernière nuit de l'évadé",
+"duree": 49.4,
+"parties": [
+{
+"score": 1.0,
+"rythme": 16.6,
+"essais": 1,
+"texte": "Le six mars mille huit cent quinze, un évadé demande une chambre à Corps. C'est Napoléon.",
+"entendu": "Le 6 mars 1815, un évadé demande une chambre à corps, c'est Napoléon."
+},
+{
+"score": 0.992,
+"rythme": 15.1,
+"essais": 1,
+"texte": "Il s'est enfui de l'île d'Elbe avec un millier d'hommes. Depuis la mer, il marche dans la montagne, par le froid. Ici, il dort quelques heures, à l'auberge. Il sait que demain, une armée l'attend sur la route. Une armée française, qui a l'ordre de l'arrêter.",
+"entendu": "Il s'est enfui de l'île d'Elbe avec un millier d'hommes.  Depuis la mer, il marche dans la montagne, par le froid.  Ici, il dort quelques heures, à l'auberge.  Il sait que demain, une armée latent sur la route.  Une armée française qui a l'ordre de l'arrêter."
+},
+{
+"score": 0.98,
+"rythme": 14.8,
+"essais": 1,
+"texte": "Le lendemain, à Laffrey, il s'avance seul, à pied, devant les fusils. Il ouvre son manteau. Personne ne tire. Les soldats jettent leur cocarde et le suivent. La route porte aujourd'hui son nom.",
+"entendu": "Le lendemain à la frais, il s'avance seul à pied devant les fusils.  Il ouvre son manteau, personne ne tire, les soldats jettent leur cocarde et le suivent.  La route porte aujourd'hui son nom."
+},
+{
+"score": 1.0,
+"rythme": 16.9,
+"essais": 2,
+"texte": "Des cyclistes s'arrêtent à Corps, le soir, les jambes en coton. Ils commandent une grande assiette, et pensent au col du lendemain. Eux aussi ont un peu peur. Eux aussi repartiront.",
+"entendu": "Des cyclistes s'arrêtent à corps. Le soir, les jambes en coton.  Ils commandent une grande assiette et pensent au col du lendemain.  Eux aussi ont un peu peur. Eux aussi repartiront."
+}
+]
+},
+{
 "id": 900000019,
 "titre": "Grenoble, les bulles de la Bastille",
 "duree": 109.2,
