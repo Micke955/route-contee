@@ -1,5 +1,47 @@
 [
 {
+"id": 391473,
+"titre": "Le parchemin et le gâteau",
+"duree": 51.7,
+"parties": [
+{
+"score": 1.0,
+"rythme": 17.0,
+"essais": 1,
+"texte": "On a peut-être retrouvé la recette d'un gâteau dans un monastère. Ou peut-être pas.",
+"entendu": "On a peut-être retrouvé la recette d'un gâteau dans un monastère, ou peut-être pas."
+},
+{
+"score": 0.982,
+"rythme": 15.5,
+"essais": 1,
+"texte": "La Creuse a une spécialité, un gâteau moelleux aux noisettes. L'histoire officielle est superbe. Un vieux parchemin, écrit en ancien français, serait sorti des murs d'un monastère, ici, à La Mazière-aux-Bons-Hommes.",
+"entendu": "La creuse a une spécialité, un gâteau moelleuse aux noisettes.  L'histoire officielle est superbe.  Un vieux parchemin écrit en ancien français  serait sorti des murs d'un monastère, ici, à la mazière au bon homme."
+},
+{
+"score": 1.0,
+"rythme": 16.4,
+"essais": 1,
+"texte": "On l'aurait traduit, et tous les pâtissiers du département auraient ressuscité la recette des moines.",
+"entendu": "On l'aurait traduit et tous les pâtissiers du département auraient ressuscité la recette des moines."
+},
+{
+"score": 0.958,
+"rythme": 15.9,
+"essais": 1,
+"texte": "Seulement, des historiens ont cherché. Pas de trace du parchemin dans les archives. Certains parlent d'une jolie publicité du vingtième siècle. Alors, vrai ou faux ?",
+"entendu": "Seulement, des historiens ont cherché pas de traces du parchemin dans les archives.  Certains parlent d'une jolie publicité du XXe siècle.  Alors vrai ou faux ?"
+},
+{
+"score": 0.994,
+"rythme": 16.5,
+"essais": 1,
+"texte": "Les Bons Hommes du village, eux, partageaient leur pain avec les pauvres. Faites comme eux. Coupez le gâteau en parts égales, goûtez, et laissez les savants se disputer. Les noisettes, au moins, sont authentiques.",
+"entendu": "Les bons hommes du village, eux, partageaient leurs pains avec les pauvres. Faites comme eux.  Coupez le gâteau en parts égales, goûtez et laissez les savants se disputer.  Les noisettes, au moins, sont authentiques."
+}
+]
+},
+{
 "id": 122559,
 "titre": "Aubusson, la tapisserie",
 "duree": 113.7,

@@ -17,3 +17,4 @@ Récits écrits à partir d'articles de Wikipédia (textes sous licence CC BY-SA
 - Guéret, les enfants de La Réunion : https://fr.wikipedia.org/?curid=51644 (Guéret)
 - Le viaduc de Busseau : https://fr.wikipedia.org/?curid=3102567 (Viaduc de Busseau)
 - Felletin : https://fr.wikipedia.org/?curid=391408 (Felletin)
+- Le parchemin et le gâteau : https://fr.wikipedia.org/?curid=391473 (La Mazière-aux-Bons-Hommes)
