@@ -1,5 +1,40 @@
 [
 {
+"id": 334704,
+"titre": "Entre les eaux",
+"duree": 46.8,
+"parties": [
+{
+"score": 0.989,
+"rythme": 17.0,
+"essais": 1,
+"texte": "Entraygues veut dire entre les eaux. Il suffit de regarder une carte pour comprendre : le Lot arrive d'un côté, la Truyère de l'autre, et le village est assis au milieu.",
+"entendu": "Entraigue veut dire entre les eaux. Il suffit de regarder une carte pour comprendre.  Le lot arrive d'un côté, la truyère de l'autre et le village est assis au milieu."
+},
+{
+"score": 0.958,
+"rythme": 15.0,
+"essais": 1,
+"texte": "Un comte a posé son château à la pointe, en douze cent soixante-dix-huit. Dès le Moyen Âge, on a jeté deux ponts, un sur chaque rivière. Puis on a lancé des bateaux. D'ici, le Lot devenait navigable.",
+"entendu": "Un compte a posé son château à la pointe en 12768.  Dès le Moyen-Âge, on a jeté deux ponts, un sur chaque rivière.  Puis on a lancé des bateaux.  D'ici, le lot devenait navigable."
+},
+{
+"score": 0.993,
+"rythme": 15.9,
+"essais": 1,
+"texte": "On chargeait le bois et le vin, on descendait avec le courant, et l'on espérait revenir.",
+"entendu": "On chargait le bois et le vin, on descendait avec le courant et l'on espérait revenir."
+},
+{
+"score": 1.0,
+"rythme": 16.6,
+"essais": 1,
+"texte": "Un pont, un bateau, deux rivières. Toute la vie du village tient là-dedans. Au printemps prochain, un enfant lancera deux bâtons, un dans chaque rivière. Il courra jusqu'à la pointe pour voir lequel arrive le premier. C'est la plus vieille course du pays.",
+"entendu": "Un pont, un bateau, deux rivières.  Toute la vie du village tient là-dedans.  Au printemps prochain, un enfant lancera deux bâtons,  un dans chaque rivière.  Il courra jusqu'à la pointe pour voir lequel arrive le premier.  C'est la plus vieille course du pays."
+}
+]
+},
+{
 "id": 44185,
 "titre": "Conques",
 "duree": 107.7,

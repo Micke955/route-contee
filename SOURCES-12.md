@@ -21,3 +21,4 @@ Récits écrits à partir d'articles de Wikipédia (textes sous licence CC BY-SA
 - Saint-Sernin, l'enfant sauvage : https://fr.wikipedia.org/?curid=601301 (Victor de l'Aveyron)
 - Le viaduc du Viaur : https://fr.wikipedia.org/?curid=996571 (Viaduc du Viaur)
 - Montpellier-le-Vieux : https://fr.wikipedia.org/?curid=1235423 (Chaos de Montpellier-le-Vieux)
+- Entre les eaux : https://fr.wikipedia.org/?curid=334704 (Entraygues-sur-Truyère)
