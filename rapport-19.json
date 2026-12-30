@@ -1,5 +1,40 @@
 [
 {
+"id": 350419,
+"titre": "L'homme nu qui sort du bois",
+"duree": 48.9,
+"parties": [
+{
+"score": 1.0,
+"rythme": 17.3,
+"essais": 1,
+"texte": "En mille neuf cent quarante-neuf, un ministre inaugure une statue. L'homme sort de la forêt. Il est tout nu, et il cache quelque chose dans sa main.",
+"entendu": "En 1949, un ministre inaugure une statue.  L'homme sort de la forêt.  Il est tout nu et il cache quelque chose dans sa main."
+},
+{
+"score": 0.969,
+"rythme": 15.4,
+"essais": 1,
+"texte": "C'est un maquisard. Et dans sa main, il y a une grenade. Autour de Neuvic, pendant la guerre, les bois étaient pleins de garçons qui avaient refusé de se soumettre.",
+"entendu": "C'est un maquizarre. Et dans sa main, il y a une grenade.  Autour de Neuvik, pendant la guerre, les bois étaient plein de garçons qui avaient refusé de se soumettre."
+},
+{
+"score": 0.986,
+"rythme": 17.3,
+"essais": 1,
+"texte": "Le maire du bourg, Henri Queuille, avait rejoint de Gaulle à Londres. Après la Libération, il a voulu ce monument. Le sculpteur l'a fait nu comme un héros grec. Peut-être parce que ces garçons n'avaient presque rien pour se défendre.",
+"entendu": "Le maire du Bourg, Henri Keuil, avait rejoint de Gaulle à Londres.  Après la libération, il a voulu ce monument.  Le sculpteur l'a fait nu comme un héros grec.  Peut-être parce que ces garçons n'avaient presque rien pour se défendre."
+},
+{
+"score": 0.989,
+"rythme": 17.3,
+"essais": 1,
+"texte": "Aujourd'hui, un grand lac brille au pied de la petite ville. L'été, d'autres jeunes sortent des bois, en maillot de bain, et courent vers l'eau. Il les regarde passer. Je crois que c'est exactement pour cela qu'il était parti.",
+"entendu": "Aujourd'hui, un grand lac brille au pied de la petite ville.  L'été, d'autres jeunes sortent des bois en maillots de bain et courent vers l'eau.  Ils les regardent passer. Je crois que c'est exactement pour cela qu'il était parti."
+}
+]
+},
+{
 "id": 98044,
 "titre": "Collonges-la-Rouge",
 "duree": 107.3,

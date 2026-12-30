@@ -16,3 +16,4 @@ Récits écrits à partir d'articles de Wikipédia (textes sous licence CC BY-SA
 - Bort-les-Orgues, le barrage et le château de Val : https://fr.wikipedia.org/?curid=517354 (Barrage de Bort-les-Orgues)
 - Curemonte, l'écrivaine et les trois châteaux : https://fr.wikipedia.org/?curid=72289 (Curemonte)
 - Sarran, le musée du président Chirac : https://fr.wikipedia.org/?curid=57278 (Sarran (Corrèze))
+- L'homme nu qui sort du bois : https://fr.wikipedia.org/?curid=350419 (Neuvic (Corrèze))
