@@ -34,4 +34,13 @@ public class AfarTest {
         RoutePath route = RoutePath.of(Arrays.asList(new double[]{47, 2}, new double[]{turn.lat, turn.lon}, new double[]{end.lat, end.lon}), null, 19_000, 900);
         assertNull(Afar.choose(Collections.singletonList(p), 47, 2, 0, 25, route));
     }
+    @Test public void storiesWrittenForTheSpotStayThere() {
+        for (String t : new String[]{"Vous approchez du milieu de la France.", "Tout le nord du Cher est à vos pieds.", "Regardez cette colline.", "Le pont que vous voyez est celui d'un autre.", "Levez la tête, dans cette église."})
+            assertTrue(t, Afar.onTheSpot(t));
+        for (String t : new String[]{"Un garçon de Cosne jouait du violoncelle.", "Elle regarde. Vous êtes nobles ? demande-t-elle.", "Et voilà une ville."})
+            assertFalse(t, Afar.onTheSpot(t));
+        NarrationLogic.Poi seen = at(1, 5, 7), told = at(2, 5, 9);
+        seen = new NarrationLogic.Poi(1, "Vu", seen.lat, seen.lon, "Regardez cette colline.", 1000);
+        assertEquals(2, choose(25, seen, told).poi.id);
+    }
 }

@@ -1,6 +1,7 @@
 package com.routecontee.app;
 
 import java.util.Collection;
+import java.util.regex.Pattern;
 
 /** Récit « au loin » : après un long silence, un lieu à l'écart de la route plutôt que rien. */
 final class Afar {
@@ -10,7 +11,12 @@ final class Afar {
     private static final double MIN_SPEED = 6;
     /** Un récit tout proche passe avant ; un lieu longé par la route choisie sera raconté en arrivant. */
     private static final double SOON = 120, ROADSIDE = 3_000;
+    /** Tournures d'un récit écrit pour qui passe devant : « vous approchez », « à vos pieds », « Regardez ». */
+    private static final Pattern ON_THE_SPOT = Pattern.compile("[Vv]ous (?:approchez|arrivez|entrez|roulez|longez|traversez|franchissez|passez (?:devant|sous|sur|près)|êtes (?:sur|dans|au|à|devant|en face))|[Qq]ue vous (?:voyez|apercevez|longez|traversez|suivez)|[Vv]ous (?:voyez|apercevez|devinez) (?:de|le|la|les|un|une|ces?|cette)\\b|(?:autour|au-dessus|en face|à côté|près) de vous|(?:à|sous) vos (?:pieds|yeux|roues)|devant vous|[Cc]ette route|(?:Regardez|Levez (?:la tête|les yeux)|Observez|Tournez la tête)");
     private Afar() { }
+
+    /** Vrai si le récit suppose qu'on a le lieu sous les yeux : il sonnerait faux à dix kilomètres. */
+    static boolean onTheSpot(String text) { return ON_THE_SPOT.matcher(text).find(); }
 
     /** @param route route choisie, ou null. @return le lieu le plus proche à l'écart du chemin, ou null. */
     static NarrationLogic.Choice choose(Collection<NarrationLogic.Poi> places, double lat, double lon, double heading, double speed, RoutePath route) {
@@ -28,6 +34,7 @@ final class Afar {
                 RoutePath.Left there = route.from(p.lat, p.lon);
                 if (there.away < ROADSIDE && there.meters < left) continue;
             }
+            if (onTheSpot(p.text)) continue;
             best = new NarrationLogic.Choice(p, d, rel);
         }
         return best;
