@@ -27,3 +27,4 @@ Récits écrits à partir d'articles de Wikipédia (textes sous licence CC BY-SA
 - Saint-Martin-Vésubie : https://fr.wikipedia.org/?curid=321257 (Saint-Martin-Vésubie)
 - Le col de Turini : https://fr.wikipedia.org/?curid=2444099 (Col de Turini)
 - Coaraze : https://fr.wikipedia.org/?curid=321448 (Coaraze)
+- L'ermite de Bousieyas : https://fr.wikipedia.org/?curid=321532 (Saint-Dalmas-le-Selvage)

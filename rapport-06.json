@@ -1,5 +1,40 @@
 [
 {
+"id": 321532,
+"titre": "L'ermite de Bousieyas",
+"duree": 45.4,
+"parties": [
+{
+"score": 1.0,
+"rythme": 16.8,
+"essais": 1,
+"texte": "Tout le monde était parti. Elle est restée.",
+"entendu": "Tout le monde était parti. Elle est restée."
+},
+{
+"score": 0.952,
+"rythme": 16.5,
+"essais": 1,
+"texte": "Bousieyas est un hameau de haute montagne, près de Saint-Dalmas-le-Selvage, sur l'une des routes les plus hautes d'Europe. L'hiver, la neige ferme tout. À la fin du dix-neuvième siècle, ils étaient encore quarante-cinq.",
+"entendu": "Bousyaya, c'est un hameau de haute montagne près de Saint-Dalma-le-Selvage,  sur l'une des routes les plus hautes d'Europe.  L'hiver, la neige ferme tout.  À la fin du XIXe siècle, ils étaient encore quarante-cinq."
+},
+{
+"score": 0.996,
+"rythme": 17.7,
+"essais": 1,
+"texte": "Puis les familles sont descendues, une par une. Dans les années soixante, il n'y avait plus qu'une vieille dame, madame Dalmas. Les journaux l'appelaient l'ermite.",
+"entendu": "Puis les familles sont descendues, une par une.  Dans les années 60, il n'y avait plus qu'une vieille dame,  madame Dalmas.  Les journaux l'appelaient Lermit."
+},
+{
+"score": 0.989,
+"rythme": 17.4,
+"essais": 1,
+"texte": "Elle avait son poêle, son bois, et tout le silence du monde. Il a fallu que sa santé lâche pour qu'elle accepte de partir. Aujourd'hui, l'été, des milliers de brebis montent brouter autour des maisons. Un soir, un berger allumera une lampe derrière une vitre. De loin, on croira qu'elle est revenue.",
+"entendu": "Elle avait son poil, son bois et tout le silence du monde.  Il a fallu que sa santé lâche pour qu'elle accepte de partir.  Aujourd'hui, l'été, des milliers de brebis montent broutés autour des maisons.  Un soir, un berger allumera une lampe derrière une vitre.  De loin, on croira qu'elle est revenue."
+}
+]
+},
+{
 "id": 146301,
 "titre": "Nice, la promenade des Anglais",
 "duree": 109.0,
