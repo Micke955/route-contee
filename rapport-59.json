@@ -1,5 +1,47 @@
 [
 {
+"id": 194518,
+"titre": "Le paysan qui agrandit la Belgique",
+"duree": 46.5,
+"parties": [
+{
+"score": 1.0,
+"rythme": 13.4,
+"essais": 1,
+"texte": "En deux mille vingt et un, un homme a agrandi la Belgique. Avec son tracteur.",
+"entendu": "En 2021, un homme a agrandi la Belgique, avec son tracteur."
+},
+{
+"score": 0.976,
+"rythme": 15.8,
+"essais": 1,
+"texte": "À Bousignies-sur-Roc, la frontière est marquée par de grosses pierres. Elles sont là depuis deux siècles. L'une d'elles gênait un agriculteur belge. Alors il l'a poussée. Un peu plus de deux mètres, côté français.",
+"entendu": "A Bousigny sur Roque, la frontière est marquée par de grosses pierres.  Elles sont là depuis deux siècles.  L'une d'elles gênait un agriculteur belge.  Alors il l'a poussée.  Un peu plus de deux mètres côté français."
+},
+{
+"score": 1.0,
+"rythme": 20.5,
+"essais": 1,
+"texte": "Des promeneurs passionnés d'histoire ont remarqué que la France avait maigri.",
+"entendu": "Des promeneurs passionnés d'histoire ont remarqué que la France avait maigri."
+},
+{
+"score": 0.95,
+"rythme": 15.9,
+"essais": 1,
+"texte": "La nouvelle a fait le tour du monde, et tout le monde a bien ri. Les frontières, ici, on connaît. À la fin du dix-huitième siècle, le bois voisin était un minuscule bout d'Autriche, entouré de France.",
+"entendu": "La Nouvelle a fait le tour du monde et tout le monde a bien ri.  Les frontières, ici, on connaît.  À la fin du XVIIIe siècle, le bois voisin était un minuscule bouddhotriche entouré de France."
+},
+{
+"score": 1.0,
+"rythme": 17.9,
+"essais": 1,
+"texte": "Aujourd'hui, les vaches regardent les pierres, passent la tête sous le fil, et broutent à l'étranger. Personne ne leur demande rien.",
+"entendu": "Aujourd'hui, les vaches regardent les pierres, passent la tête sous le fil, et broutent à l'étranger.  Personne ne leur demande rien."
+}
+]
+},
+{
 "id": 7622,
 "titre": "Une moule, une frite",
 "duree": 97.1,

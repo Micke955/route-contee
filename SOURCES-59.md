@@ -34,3 +34,4 @@ Récits écrits à partir d'articles de Wikipédia (textes sous licence CC BY-SA
 - La reine des espionnes : https://fr.wikipedia.org/?curid=197332 (Louise de Bettignies)
 - L'enfant du Mont-Noir : https://fr.wikipedia.org/?curid=15802 (Marguerite Yourcenar)
 - La berceuse : https://fr.wikipedia.org/wiki/P'tit_Quinquin (P'tit Quinquin)
+- Le paysan qui agrandit la Belgique : https://fr.wikipedia.org/?curid=194518 (Bousignies-sur-Roc)
