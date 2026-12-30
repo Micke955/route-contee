@@ -21,3 +21,6 @@ Récits écrits à partir d'articles de Wikipédia (textes sous licence CC BY-SA
 - Celui qui passe avec la charrette : https://fr.wikipedia.org/?curid=139274 (Ankou)
 - La meunière qui épousa un roi du nickel : https://fr.wikipedia.org/?curid=350261 (Lady Mond)
 - L'aviateur caché : https://fr.wikipedia.org/?curid=6564216 (Île Illiec)
+- La princesse qui est revenue : https://fr.wikipedia.org/?curid=392965 (Lamballe)
+- L'ami d'enfance : https://fr.wikipedia.org/?curid=983415 (Grève du Joint français)
+- Le pied de l'enfant : https://fr.wikipedia.org/?curid=393013 (Moncontour (Côtes-d'Armor))
