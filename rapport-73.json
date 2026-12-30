@@ -1,5 +1,47 @@
 [
 {
+"id": 165521,
+"titre": "Le curé des fleurs",
+"duree": 48.7,
+"parties": [
+{
+"score": 1.0,
+"rythme": 14.9,
+"essais": 1,
+"texte": "Là-haut, à plus de deux mille mètres, un curé a planté un jardin. Il fallait être un peu fou.",
+"entendu": "Là-haut, à plus de 2000 mètres, un curé a planté un jardin.  Il fallait être un peu fou."
+},
+{
+"score": 0.997,
+"rythme": 18.0,
+"essais": 1,
+"texte": "Au col du Petit-Saint-Bernard, on franchit les Alpes depuis toujours. Il y a un vieux cercle de pierres, une voie romaine, et un hospice fondé il y a près de mille ans pour les voyageurs perdus.",
+"entendu": "Au col du petit Saint Bernard, on franchit les Alpes depuis toujours.  Il y a un vieux cercle de pierre, une voie romaine et un hospice fondé il y a près de 1000 ans pour les voyageurs perdus."
+},
+{
+"score": 0.952,
+"rythme": 16.6,
+"essais": 1,
+"texte": "À la fin du dix-neuvième siècle, l'abbé Chanoux le dirige, avec un grand chien nommé Ruitor. Il aime les fleurs de montagne. Alors il les rassemble, face à l'hospice.",
+"entendu": "A la fin du XIXe siècle,  l'Abéchanou le dirige,  avec un grand chien nommé Ruitor.  Il aime les fleurs de montagne.  Alors il les rassemble face à l'ospice."
+},
+{
+"score": 1.0,
+"rythme": 17.2,
+"essais": 1,
+"texte": "Après lui, le jardin a compté quatre mille espèces. La guerre l'a entièrement détruit. On l'a abandonné trente ans. Puis des passionnés sont remontés avec des pelles, et le jardin a repris. L'hiver, tout dort sous plusieurs mètres de neige.",
+"entendu": "Après lui, le jardin a compté 4000 espèces.  La guerre l'a entièrement détruit.  On l'a abandonné 30 ans.  Puis des passionnés sont remontés avec des pelles.  Et le jardin a repris.  L'hiver, tout dort sous plusieurs mètres de neige."
+},
+{
+"score": 1.0,
+"rythme": 16.3,
+"essais": 1,
+"texte": "En juillet, la première fleur ouvrira un œil. Un peu comme un chien.",
+"entendu": "En juillet, la première fleur ouvrira un œil, un peu comme un chien."
+}
+]
+},
+{
 "id": 2465910,
 "titre": "Chambéry, la fontaine des Éléphants",
 "duree": 103.1,

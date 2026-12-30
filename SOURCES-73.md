@@ -20,3 +20,4 @@ Récits écrits à partir d'articles de Wikipédia (textes sous licence CC BY-SA
 - Tignes, le village sous le lac : https://fr.wikipedia.org/?curid=543062 (Barrage de Tignes)
 - Courchevel : https://fr.wikipedia.org/?curid=166963 (Courchevel)
 - Lac de Roselend et le beaufort : https://fr.wikipedia.org/?curid=558876 (Barrage de Roselend)
+- Le curé des fleurs : https://fr.wikipedia.org/?curid=165521 (Col du Petit-Saint-Bernard)
