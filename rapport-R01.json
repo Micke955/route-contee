@@ -1,0 +1,184 @@
+[
+{
+"id": 910000101,
+"titre": "Le poulet en costume tricolore",
+"duree": 45.1,
+"parties": [
+{
+"score": 1.0,
+"rythme": 15.1,
+"essais": 1,
+"texte": "En Bresse, même les poulets sont patriotes. La crête est rouge, les plumes sont blanches, et les pattes sont bleues.",
+"entendu": "En Bresse, même les poulets sont patriotes.  La crête est rouge, les plumes sont blanches et les pattes sont bleues."
+},
+{
+"score": 0.98,
+"rythme": 17.9,
+"essais": 1,
+"texte": "C'est la seule volaille de France qui ait eu droit à son appellation d'origine, comme un grand vin. Il a même fallu une loi, en mille neuf cent cinquante-sept.",
+"entendu": "C'est la seule volaille de France qui étut droit à son appellation d'origine, comme un grand vin.  Il a même fallu une loi en 1957."
+},
+{
+"score": 0.992,
+"rythme": 16.5,
+"essais": 1,
+"texte": "Elle vit dehors, dans l'herbe, elle gratte, elle court après les vers, puis elle finit sa vie au maïs et au lait. On la reconnaît à table, et l'on baisse la voix.",
+"entendu": "Elle vit dehors, dans l'herbe, elle gratte, elle court après les verres, puis elle finit sa vie au maïs et au lait.  On la reconnaît à table et l'on baisse la voix."
+},
+{
+"score": 0.992,
+"rythme": 16.4,
+"essais": 1,
+"texte": "Les paysannes d'autrefois la vendaient souvent sans y goûter. C'était l'argent de la maison. Dans un pré, ce matin, un coq a grimpé sur un tas de bois. Il est bleu, blanc, rouge, et il chante de toutes ses forces. On jurerait qu'il attend que quelqu'un se lève.",
+"entendu": "Les paysans d'autrefois l'avendaient souvent sans y goûter.  C'était l'argent de la maison.  Dans un prêt, ce matin, un coq a grimpé sur un tas de bois.  Il est bleu, blanc, rouge, et il chante de toutes ses forces.  On jurerait qu'il attend que quelqu'un se lève."
+}
+]
+},
+{
+"id": 910000104,
+"titre": "La cheminée où l'on entrait",
+"duree": 47.1,
+"parties": [
+{
+"score": 1.0,
+"rythme": 17.8,
+"essais": 1,
+"texte": "Dans les vieilles fermes de Bresse, on ne s'asseyait pas devant la cheminée. On s'asseyait dedans.",
+"entendu": "Dans les vieilles fermes de Bresse, on ne s'asseyait pas devant la cheminée.  On s'asseyait dedans."
+},
+{
+"score": 0.996,
+"rythme": 15.5,
+"essais": 1,
+"texte": "Le foyer était au milieu de la pièce, à même le sol. Au-dessus, une hotte immense, grande comme une petite chambre. On pouvait faire tout le tour du feu.",
+"entendu": "Le foyer était au milieu de la pièce, à même le sol.  Au-dessus, une hote immense, grande comme une petite chambre,  on pouvait faire tout le tour du feu."
+},
+{
+"score": 0.991,
+"rythme": 15.4,
+"essais": 1,
+"texte": "Les vieux d'un côté, les enfants de l'autre, et les jambons pendus dans la fumée. Sur le toit, cela se terminait par une drôle de tourelle, avec une croix au sommet. On les appelle les cheminées sarrasines.",
+"entendu": "Les vieux d'un côté, les enfants de l'autre et les jambons pendus dans la fumée.  Sur le toit, cela se terminait par une drôle de tourelle avec une croix au sommet.  On les appelle les cheminées sarazines."
+},
+{
+"score": 0.993,
+"rythme": 17.2,
+"essais": 1,
+"texte": "Les Sarrasins n'y sont sans doute pour rien. On disait sarrasin pour dire très, très vieux. Il en reste une trentaine. Imaginez une veillée d'hiver, tout le monde en rond, les visages rouges et le dos gelé. Chacun son tour, on se retournait. Comme les saucisses.",
+"entendu": "Les Sarasins n'y sont sans doute pour rien.  On disait Sarasins pour dire très très vieux.  Il en reste une trentaine.  Imaginez une veillée d'hiver.  Tout le monde en rond.  Les visages rouges et le dos gelé.  Chacun son tour, on se retournait.  Comme les saucisses."
+}
+]
+},
+{
+"id": 910000102,
+"titre": "Le champ qui devient un étang",
+"duree": 46.3,
+"parties": [
+{
+"score": 0.984,
+"rythme": 16.1,
+"essais": 1,
+"texte": "Un paysan de l'Ain peut semer de l'avoine, une année, là où il pêchait des carpes l'année d'avant. Et il n'a pas changé de champ.",
+"entendu": "Un paysan de l'un peut semer de la voine, une année, là où il péchait des carpes l'année d'avant, et il n'a pas changé de champ."
+},
+{
+"score": 0.993,
+"rythme": 16.2,
+"essais": 1,
+"texte": "C'est le secret de la Dombes, le pays aux mille étangs. Des hommes les ont creusés, au Moyen Âge, dans une terre qui retenait trop bien l'eau. On les remplit, on y élève du poisson.",
+"entendu": "C'est le secret de la dombe, le pays au mille étangs.  Des hommes les ont creusés au Moyen-Âge, dans une terre qui retenait trop bien l'eau.  On les remplit, on y élève du poisson."
+},
+{
+"score": 0.987,
+"rythme": 15.0,
+"essais": 1,
+"texte": "Puis on ouvre une vanne, on vide tout, et l'on cultive le fond. Ensuite, l'eau revient. Les gens d'ici ont deux mots pour cela : l'évolage, et l'assec.",
+"entendu": "Puis on ouvre une vanne, on vide tout et l'on cultive le fond.  Ensuite, l'eau revient.  Les gens d'ici ont deux mots pour cela.  Les volages et la sec."
+},
+{
+"score": 0.992,
+"rythme": 17.5,
+"essais": 1,
+"texte": "Le jour de la pêche, à l'automne, tout le village a de la boue jusqu'aux cuisses. Les hérons attendent sur le bord, très bien élevés, une patte en l'air. Ils ont compris depuis longtemps. Ici, quand on vide l'assiette, on la remplit aussitôt.",
+"entendu": "Le jour de la pêche, à l'automne, tout le village a de la boue jusqu'au cuisse.  Les hérons attendent sur le bord, très bien élevés, une pâte en l'air.  Ils ont compris depuis longtemps, ici, quand on vide l'assiette, on la remplit aussitôt."
+}
+]
+},
+{
+"id": 910000105,
+"titre": "Le bijou de la fermière",
+"duree": 51.6,
+"parties": [
+{
+"score": 0.992,
+"rythme": 15.7,
+"essais": 1,
+"texte": "Chez une fermière de la Bresse, on trouvait des sabots, deux tabliers, et un trésor.",
+"entendu": "Chez une fermière de la Bresse, on trouvait des sabots, deux tablier et un trésor."
+},
+{
+"score": 1.0,
+"rythme": 13.1,
+"essais": 1,
+"texte": "Le trésor tenait dans la main. Une croix, une broche, un collier. De l'émail bleu, vert ou rouge, avec de minuscules gouttes d'or posées dessus, une par une.",
+"entendu": "Le trésor tenait dans la main une croix, une broche, un collier,  de l'émail bleu, vert ou rouge, avec de minuscules gouttes d'or posées dessus, une par une."
+},
+{
+"score": 0.96,
+"rythme": 16.3,
+"essais": 4,
+"texte": "Les émaux bressans. Au dix-neuvième siècle, même les femmes modestes en portaient. Il existait une longue broche, avec une petite pensée, pour tenir la bavette du tablier.",
+"entendu": "Les émaux braissants, au 19e siècle, même les femmes modestes emportaient.  Il existait une longue broche avec une petite pensée pour tenir la bavette du tablier."
+},
+{
+"score": 0.972,
+"rythme": 15.5,
+"essais": 1,
+"texte": "On la recevait souvent pour son mariage. On la portait le dimanche, et on la rangeait le soir dans un mouchoir. Une fille l'avait de sa mère, qui l'avait de la sienne. À Bourg-en-Bresse, on en fabrique toujours.",
+"entendu": "On l'a recevée souvent pour son mariage.  On l'apportait le dimanche et on l'a rangé le soir dans un mouchoir.  Une fille l'avait de sa mère qui l'avait de la sienne.  À Bourg-en-Bresse, on en fabrique toujours."
+},
+{
+"score": 1.0,
+"rythme": 15.5,
+"essais": 1,
+"texte": "Et au fond d'un tiroir, quelque part, il y a une petite pensée bleue. Elle attend le prochain dimanche.",
+"entendu": "Et au fond d'un tiroir, quelque part, il y a une petite pensée bleue.  Elle attend le prochain dimanche."
+}
+]
+},
+{
+"id": 910000103,
+"titre": "La ville qui coiffait le monde",
+"duree": 46.6,
+"parties": [
+{
+"score": 0.984,
+"rythme": 17.4,
+"essais": 1,
+"texte": "Cherchez dans votre mémoire le peigne de votre enfance. Il y a de bonnes chances qu'il soit né dans la montagne de l'Ain.",
+"entendu": "Cherchez dans votre mémoire le peigne de votre enfance.  Il y a de bonnes chances qu'il soit né dans la montagne de l'Inde."
+},
+{
+"score": 0.997,
+"rythme": 16.0,
+"essais": 1,
+"texte": "À Oyonnax, l'hiver durait longtemps, et il fallait s'occuper les mains. On taillait des peignes. En bois, puis dans les cornes des bêtes. On sciait, on polissait, toute la famille s'y mettait.",
+"entendu": "A Oyonax, l'hiver durait longtemps et il fallait s'occuper les mains.  On taillait des peignes.  En bois, puis dans les cornes des bêtes.  On sciait, on polissait, toute la famille s'y mettait."
+},
+{
+"score": 1.0,
+"rythme": 15.6,
+"essais": 1,
+"texte": "Et quand le plastique est arrivé, ces gens-là ont regardé la matière nouvelle, et ils ont dit : cela, nous savons faire.",
+"entendu": "Et quand le plastique est arrivé, ces gens-là ont regardé la matière nouvelle et ils ont dit cela, nous savons faire."
+},
+{
+"score": 0.998,
+"rythme": 17.0,
+"essais": 1,
+"texte": "Alors ils ont fait des peignes par millions, puis des barrettes, des lunettes, des jouets. On appelle le coin la vallée du plastique. Ce soir, une petite fille se fera démêler les cheveux en criant très fort. Personne ne pensera à Oyonnax. C'est injuste. Mais au moins, elle sera bien coiffée.",
+"entendu": "Alors ils ont fait des peignes par millions, puis des barrettes, des lunettes, des jouets.  On appelle le coin la vallée du plastique.  Ce soir, une petite fille se fera démêler les cheveux en criant très fort.  Personne ne pensera à Oyonax. C'est injuste. Mais au moins, elle sera bien coiffée."
+}
+]
+}
+]
