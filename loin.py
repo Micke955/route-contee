@@ -3,7 +3,7 @@ import numpy as np, soundfile as sf, torch, torchaudio
 from faster_whisper import WhisperModel
 from qwen_tts import Qwen3TTSModel
 D = ["à quelques kilomètres", "à sept kilomètres environ", "à une dizaine de kilomètres", "à une douzaine de kilomètres", "à une quinzaine de kilomètres"]
-P = [f"Plus loin, {c}, {d}." for c in ("sur votre droite", "sur votre gauche", "droit devant vous") for d in D]
+P = ["Et maintenant, une histoire du pays.", "La route est calme. Écoutez donc cette histoire du pays."]
 def L(s):
     s = unicodedata.normalize("NFD", s.lower().replace("7", "sept").replace("10", "dix").replace("15", "quinze").replace(" km", " kilometres"))
     return "".join(re.findall("[a-z]+", "".join(c for c in s if not unicodedata.combining(c))))
