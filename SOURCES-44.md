@@ -17,3 +17,4 @@ Récits écrits à partir d'articles de Wikipédia (textes sous licence CC BY-SA
 - La Brière : https://fr.wikipedia.org/?curid=930684 (Parc naturel régional de Brière)
 - Pornic : https://fr.wikipedia.org/?curid=260460 (Pornic)
 - Lac de Grand-Lieu : https://fr.wikipedia.org/?curid=293870 (Lac de Grand-Lieu)
+- Le marché du sorcier : https://fr.wikipedia.org/?curid=473859 (Nozay (Loire-Atlantique))

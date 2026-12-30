@@ -1,5 +1,47 @@
 [
 {
+"id": 473859,
+"titre": "Le marché du sorcier",
+"duree": 49.5,
+"parties": [
+{
+"score": 0.938,
+"rythme": 16.4,
+"essais": 3,
+"texte": "Un fermier de Nozay avait des serpents plein ses champs. Il a appelé un sorcier. Et il a oublié de payer.",
+"entendu": "Un fermier de Nosey avait des serpents plein séchant.  Il a appelé un sorcier et il a oublié de payer."
+},
+{
+"score": 0.977,
+"rythme": 15.9,
+"essais": 1,
+"texte": "C'est la légende de la Croix-Merhan. Le sorcier arrive, il fait ce que font les sorciers, et toutes les bêtes s'en vont. Le fermier est ravi.",
+"entendu": "C'est la légende de la croix-mérone. Le sorcier arrive, il fait ce que font les sorciers, et toutes les bêtes s'en vont. Le fermier est ravie."
+},
+{
+"score": 0.997,
+"rythme": 14.4,
+"essais": 1,
+"texte": "Mais quand vient le moment de tenir sa parole, il fait celui qui ne se souvient plus. Le sorcier ne crie pas, ne menace pas. Il part. Quelque temps après, un serpent est revenu. Un seul. Il a suffi.",
+"entendu": "Mais quand vient le moment de tenir sa parole, il fait celui qui ne se souvient plus.  Le sorcier ne crie pas, ne menace pas.  Il part. Quelques temps après, un serpent est revenu. Un seul. Il a suffi."
+},
+{
+"score": 0.971,
+"rythme": 16.9,
+"essais": 1,
+"texte": "Sous ces champs dormait pourtant une vraie richesse, de l'étain, que l'on exploitait déjà il y a très longtemps. Mais les histoires de trésor, on les oublie. Celles des mauvais payeurs, jamais.",
+"entendu": "Sous ces champs d'ormez pourtant une vraie richesse de l'éteint  que l'on exploitait déjà il y a très longtemps.  Mais les histoires de trésor ont les oublie.  Celles des mauvais payeurs, jamais."
+},
+{
+"score": 1.0,
+"rythme": 17.3,
+"essais": 1,
+"texte": "Si l'on vous a rendu un service cette semaine, passez donc un petit coup de fil. Par prudence.",
+"entendu": "Si l'on vous a rendu un service cette semaine, passez donc un petit coup de fil par prudence."
+}
+]
+},
+{
 "id": 422208,
 "titre": "Nantes, le château des ducs de Bretagne",
 "duree": 94.2,
