@@ -1,5 +1,40 @@
 [
 {
+"id": 371666,
+"titre": "Huit millions de clous",
+"duree": 45.3,
+"parties": [
+{
+"score": 0.956,
+"rythme": 15.7,
+"essais": 1,
+"texte": "Un clou, ce n'est rien. Mais à Graissessac, en dix-huit cent vingt-sept, on en fabriquait huit millions par an. À la main, dans cent petits ateliers.",
+"entendu": "Un clou, ce n'est rien.  Mais à Gressé-Sac, en 1827, on en fabriquait 8 millions par an.  À la main, dans 100 petits ateliers."
+},
+{
+"score": 1.0,
+"rythme": 13.9,
+"essais": 1,
+"texte": "Pour chauffer le fer, il suffisait de se baisser : le charbon affleurait dans la montagne. Alors on a creusé. Un puits, puis un autre, jusqu'à dix.",
+"entendu": "Pour chauffer le fer, il suffisait de se baisser, le charbon affleurait dans la montagne.  Alors on a creusé un puits, puis un autre, jusqu'à dix."
+},
+{
+"score": 0.985,
+"rythme": 17.2,
+"essais": 1,
+"texte": "En février mille huit cent soixante-dix-sept, le gaz explose au puits Sainte-Barbe. Quarante-cinq mineurs ne remontent pas. Quelques années plus tard, Jean Jaurès vient ici parler aux mineurs en grève.",
+"entendu": "En février 1877, le gaz explose au Puy-Saint-de-Barbe.  45 mineurs ne remontent pas.  Quelques années plus tard, Jean Jaurès vient ici parler aux mineurs en grève."
+},
+{
+"score": 0.996,
+"rythme": 17.2,
+"essais": 1,
+"texte": "Les forges se sont tues, les puits aussi. Mais dans une vieille porte, quelque part dans la vallée, un clou de Graissessac tient bon. Il ne sait pas que tout le monde est parti.",
+"entendu": "Les forges se sont tues, les puits aussi, mais dans une vieille porte, quelque part dans la vallée,  un clou de graissé sac tient bon.  Il ne sait pas que tout le monde est parti."
+}
+]
+},
+{
 "id": 988508,
 "titre": "Montpellier, la faculté de médecine",
 "duree": 116.1,

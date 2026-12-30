@@ -21,3 +21,4 @@ Récits écrits à partir d'articles de Wikipédia (textes sous licence CC BY-SA
 - L'abbaye de Valmagne : https://fr.wikipedia.org/?curid=1096538 (Abbaye Sainte-Marie de Valmagne)
 - Le pic Saint-Loup : https://fr.wikipedia.org/?curid=52317 (Pic Saint-Loup)
 - La grotte des Demoiselles : https://fr.wikipedia.org/?curid=73892 (Grotte des Demoiselles)
+- Huit millions de clous : https://fr.wikipedia.org/?curid=371666 (Graissessac)
