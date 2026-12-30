@@ -1,5 +1,75 @@
 [
 {
+"id": 397847,
+"titre": "Le pape mis à la porte",
+"duree": 45.6,
+"parties": [
+{
+"score": 1.0,
+"rythme": 14.4,
+"essais": 1,
+"texte": "On ne met pas un pape à la porte. Sauf, dit-on, à La Rochebeaucourt.",
+"entendu": "«On ne met pas un pape à la porte, sauf, dit-on, à la Roche-Beaucourt."
+},
+{
+"score": 0.97,
+"rythme": 15.8,
+"essais": 1,
+"texte": "Au douzième siècle, deux communautés se disputent ici les pèlerins de Compostelle. D'un côté, des chanoines. De l'autre, sur le plateau d'Argentine, des moines de Cluny.",
+"entendu": "Au XIIe siècle, deux communautés se disputent ici les pèlerins de Compostelle,  d'un côté des chanoines, de l'autre sur le plateau d'Argentine, des moines de Cluny."
+},
+{
+"score": 0.95,
+"rythme": 15.3,
+"essais": 1,
+"texte": "Un pèlerin, cela dort, cela mange, et cela donne une pièce. La querelle s'envenime. D'après la tradition, en onze cent cinquante-quatre, le pape Anastase vient en personne les réconcilier.",
+"entendu": "Un pèlerin se l'adore, se la mange et se la donne une pièce, la querelle s'en venime.  D'après la tradition, en 1154, le pape Anastase vient en personne les réconcilier."
+},
+{
+"score": 0.984,
+"rythme": 16.4,
+"essais": 1,
+"texte": "Il reste une semaine. Et au bout de la semaine, les chanoines, furieux, le jettent dehors. Il aurait trouvé un lit chez des religieux, à Mareuil. La maison est devenue, bien plus tard, une boucherie. Demandez une chambre, on ne sait jamais.",
+"entendu": "Il reste une semaine, et au bout de la semaine, les chanoines, furieux, le jettent dehors.  Il aurait trouvé un liche et des religieux, à Marueil.  La maison est devenue, bien plus tard, une boucherie.  Demandez une chambre, on ne sait jamais."
+}
+]
+},
+{
+"id": 398038,
+"titre": "Quarante ans sans un mot",
+"duree": 46.1,
+"parties": [
+{
+"score": 0.993,
+"rythme": 14.8,
+"essais": 1,
+"texte": "À Thiviers, un mari et sa femme ont dîné face à face pendant quarante ans, sans se parler.",
+"entendu": "À Thivier, un mari et sa femme ont dîné face à face pendant 40 ans, sans se parler."
+},
+{
+"score": 1.0,
+"rythme": 17.1,
+"essais": 1,
+"texte": "L'histoire vient de leur petit-fils, qui savait raconter : c'est Jean-Paul Sartre. Son grand-père était médecin de campagne. Il avait épousé la fille d'un propriétaire que l'on croyait riche.",
+"entendu": "L'histoire vient de leur petit-fils, qui savait raconter, c'est Jean-Paul Sartre.  Son grand-père était médecin de campagne.  Il avait épousé la fille d'un propriétaire que l'on croyait riche."
+},
+{
+"score": 0.996,
+"rythme": 15.5,
+"essais": 1,
+"texte": "Le lendemain des noces, il découvre que le beau-père n'a pas un sou. Alors il se tait. À table, il s'exprime par signes. Le silence n'a pas empêché le ménage d'avoir trois enfants.",
+"entendu": "Le lendemain des noces, il découvre que le beau-père n'a pas un sou.  Alors il se tait. A table, il s'exprime par signe.  Le silence n'a pas empêché le ménage d'avoir trois enfants."
+},
+{
+"score": 0.989,
+"rythme": 16.9,
+"essais": 1,
+"texte": "Le petit Sartre venait à Thiviers en vacances. Il est devenu philosophe, et l'un des plus grands bavards du siècle. Il fallait bien que quelqu'un rattrape le retard. Si l'on boude dans cette voiture, c'est peut-être le moment d'arrêter.",
+"entendu": "Le petit Sartre venait à Thivière en vacances.  Il est devenu philosophe et l'un des plus grands bavards du siècle.  Il fallait bien que quelqu'un rattrape le retard.  Si l'on boute dans cette voiture, c'est peut-être le moment d'arrêter."
+}
+]
+},
+{
 "id": 3852960,
 "titre": "Lascaux",
 "duree": 108.6,

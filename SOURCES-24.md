@@ -19,3 +19,5 @@ Récits écrits à partir d'articles de Wikipédia (textes sous licence CC BY-SA
 - La Roque Saint-Christophe : https://fr.wikipedia.org/?curid=602166 (La Roque Saint-Christophe)
 - Monpazier : https://fr.wikipedia.org/?curid=397760 (Monpazier)
 - Jumilhac et la fileuse : https://fr.wikipedia.org/?curid=1798421 (Château de Jumilhac)
+- Le pape mis à la porte : https://fr.wikipedia.org/?curid=397847 (La Rochebeaucourt-et-Argentine)
+- Quarante ans sans un mot : https://fr.wikipedia.org/?curid=398038 (Thiviers)
