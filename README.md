@@ -179,9 +179,11 @@ Après cinq minutes sans récit, le conteur choisit le lieu enregistré le plus 
 
 ## Histoires du pays
 
-Une légende, un plat, un métier disparu, un personnage : ces récits courts valent partout dans un département. Ils passent en dernier, après cinq minutes de silence, quand aucun lieu n’est à raconter. Réglages → Histoires du pays quand la route est calme. Premiers départements : Allier, Cher, Indre, Loir-et-Cher, Loiret et Nièvre, cinq histoires chacun.
+Une légende, un plat, un métier disparu, un personnage : ces récits courts valent partout dans un département. Ils passent en dernier, après cinq minutes de silence, quand aucun lieu n’est à raconter. Réglages → Histoires du pays quand la route est calme. Cinq histoires par département, dans toute la France.
 
 Leur liste est dans `regions.tsv` (branche `bibliotheque`), à part de `departements.tsv` pour que les anciennes versions de l’application n’en soient pas gênées. Codes `R18`, numéros de 910000000 à 919999999.
+
+Quand une histoire du pays raconte la même chose qu’un récit de lieu, les deux numéros figurent dans `jumeaux.tsv` : qui a entendu l’un n’entendra pas l’autre.
 
 Le bouton **Raconte-moi quelque chose**, sur l’écran de conduite, lance tout de suite le meilleur récit prêt : lieu à portée, sinon lieu à moins de 15 km, sinon histoire du pays. Il marche aussi à l’arrêt.
 

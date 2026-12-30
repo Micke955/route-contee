@@ -72,7 +72,9 @@ public final class HistoryStore {
 
     public static synchronized boolean isTold(Context c, long id) {
         load(c);
-        return ids.contains(id);
+        if (ids.contains(id)) return true;
+        for (long twin : Twins.of(id)) if (ids.contains(twin)) return true; // la même histoire, racontée autrement
+        return false;
     }
 
     /** Enregistré AVANT la lecture : un récit interrompu reste mémorisé. */

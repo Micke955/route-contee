@@ -59,4 +59,11 @@ public class LibraryTest {
         assertNull(Library.home(new ArrayList<>(),47,2.4));
         for(String s:StoryCue.REGION)assertTrue(s,java.nio.file.Files.exists(java.nio.file.Paths.get("src/main/assets/voix",SimulationStories.recording(s))));
     }
+    @Test public void sameStoryIsToldOnce() {
+        Twins.use("910000104\t12\n910000105\t12\n");
+        assertEquals(java.util.Arrays.asList(910000104L,910000105L),Twins.of(12));
+        assertEquals(java.util.Collections.singletonList(12L),Twins.of(910000104));
+        assertTrue(Twins.of(99).isEmpty());
+        Twins.use("");assertTrue(Twins.of(12).isEmpty());
+    }
 }

@@ -130,7 +130,7 @@ final class Library {
         if (fresh && old) {
             try {
                 String source = NetClient.get(LISTS + name);
-                if (name.startsWith("dep") || name.startsWith("reg")) departments(source); else stories("", source); // vérifiée avant d'être gardée
+                if (name.startsWith("dep") || name.startsWith("reg")) departments(source); else if (name.equals(Twins.FILE)) Twins.parse(source); else stories("", source); // vérifiée avant d'être gardée
                 File part = new File(f.getPath() + ".part");
                 Files.write(part.toPath(), source.getBytes(StandardCharsets.UTF_8));
                 if (!part.renameTo(f)) throw new IOException("Écriture impossible");
@@ -192,6 +192,7 @@ final class Library {
         for (Story s : list) codes.add(s.department);
         try {
             List<Story> country = regional(c, codes);
+            Twins.use(list(c, Twins.FILE, true));
             int at = Math.min(8, list.size());
             for (Story s : country) if (s.department.equals(REGION + home)) list.add(at++, s); else list.add(s);
         } catch (IOException ignored) { } // elles ne doivent jamais retarder les lieux
