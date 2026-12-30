@@ -18,3 +18,6 @@ Récits écrits à partir d'articles de Wikipédia (textes sous licence CC BY-SA
 - Talmont-sur-Gironde : https://fr.wikipedia.org/?curid=59807 (Talmont-sur-Gironde)
 - Aulnay, l'église et l'éléphant : https://fr.wikipedia.org/?curid=3720573 (Église Saint-Pierre d'Aulnay)
 - Château de la Roche-Courbon : https://fr.wikipedia.org/?curid=124815 (Château de la Roche-Courbon)
+- Le cahier de monsieur Jônain : https://fr.wikipedia.org/?curid=97674 (Gémozac)
+- Un roi au cabaret : https://fr.wikipedia.org/?curid=348688 (Mirambeau (Charente-Maritime))
+- L'œuf en chocolat : https://fr.wikipedia.org/?curid=348669 (Marans (Charente-Maritime))
