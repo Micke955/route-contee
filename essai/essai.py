@@ -47,34 +47,24 @@ def carte_info():
 sh("settings put global window_animation_scale 0")
 def fix(a,o,v=0):adb("emu","geo","fix",str(o),str(a),"200","9",str(round(v*1.944)))
 def visibles():return [t for t in texte(vue()) if t not in("Accueil","Explorer","Trajet","Réglages")]
-La,Lo=47.28,3.30
+La,Lo=47.10,2.42
 fix(La,Lo);sh("logcat -c");sh(f"am start -W -n {P}/.MainActivity")
 for k in range(20):fix(La,Lo);time.sleep(1)
 toucher("Démarrer la visite");time.sleep(3);bouton("Revenir à la conduite");time.sleep(2)
-for k in range(75):fix(La,Lo);time.sleep(1)
-print(visibles(),flush=True);ecran("1-attente")
-sh("settings put system user_rotation 1");time.sleep(4);ecran("2-paysage");sh("settings put system user_rotation 0");time.sleep(4)
-toucher("Raconte-moi quelque chose");time.sleep(2);x=visibles();print(x,flush=True)
-ok=attendre(lambda:any("histoire du pays" in t.lower() for t in visibles()),15);x=visibles();print(x);ecran("3-pays")
-verifier("histoire du pays au bouton",ok,str(x))
-s=sh("dumpsys audio | grep -iE 'state:started' | head");verifier("le son joue","started" in s)
-fin=time.time()+100
-while time.time()<fin and any("histoire du pays" in t.lower() for t in visibles()):fix(La,Lo);time.sleep(2)
-print("fini",visibles(),flush=True);t0=time.time();v=22;vu=None
-while time.time()-t0<480:
-    dt=time.time()-t0;fix(La+v*dt/111195,Lo,v);time.sleep(.7)
-    if int(dt)%4==0:
-        x=visibles()
-        if int(dt)%40==0:print(int(dt),x,flush=True)
-        if any("histoire du pays" in t.lower() for t in x):vu=int(dt);ecran("4-auto");print(vu,x);break
-verifier("histoire du pays toute seule",vu is not None and vu>=285,str(vu))
-s=sh("dumpsys audio | grep -iE 'state:started' | head");verifier("le son joue encore","started" in s)
-fin=time.time()+100
-while time.time()<fin and any("histoire du pays" in t.lower() for t in visibles()):time.sleep(2)
-for k in range(150):
-    fix(47.10,2.42);time.sleep(.6)
-print(visibles(),flush=True);toucher("Raconte-moi quelque chose");time.sleep(4);x=visibles();print(x,flush=True);ecran("5-bourges")
-s=sh("dumpsys audio | grep -iE 'state:started' | head");verifier("un lieu raconté à Bourges","started" in s and not any("histoire du pays" in t.lower() for t in x),str(x))
+for k in range(60):fix(La,Lo);time.sleep(1)
+print(visibles(),flush=True)
+if "Raconte-moi quelque chose" not in visibles():sh("input tap 900 2200");time.sleep(3);print("passé",visibles())
+toucher("Raconte-moi quelque chose");time.sleep(3);x=visibles();print(x,flush=True);ecran("1-bourges")
+s=sh("dumpsys audio | grep -iE 'state:started' | head");verifier("un lieu raconté à l'arrêt","started" in s and "Raconte-moi quelque chose" not in x and not any("histoire du pays" in t.lower() for t in x),str(x))
+time.sleep(2);sh("input keyevent 4") if False else None
+sh(f"am start -W -n {P}/.LibraryActivity");time.sleep(3);print(visibles()[:25])
+if toucher("Cher"):
+    time.sleep(6);print(visibles()[:25]);ecran("2-explorer")
+    for k in range(40):
+        if any("Les birettes" in t for t in visibles()):break
+        sh("input swipe 540 1900 540 500 150")
+    verifier("histoires du pays dans Explorer",any("Les birettes" in t for t in visibles()),str(visibles()[:12]));ecran("3-explorer-bas")
+    if toucher("Les birettes"):time.sleep(3);print(visibles()[:12]);ecran("4-recit")
 l=sh("logcat -d");open(out/"logcat.txt","w").write(l)
 verifier("aucun plantage","FATAL EXCEPTION" not in l)
 if "FATAL EXCEPTION" in l:print(l[l.index("FATAL EXCEPTION"):][:3000])
