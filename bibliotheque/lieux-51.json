@@ -1,117 +1,122 @@
 {
- "67661": {
-  "lat": 49.253611,
-  "lon": 4.033889,
-  "article": "Cathédrale Notre-Dame de Reims"
- },
- "1613153": {
-  "lat": 49.243,
-  "lon": 4.042,
-  "article": "Baptême de Clovis"
- },
- "4981127": {
-  "lat": 49.2531,
-  "lon": 4.0344,
-  "article": "Palais du Tau"
- },
- "4874070": {
-  "lat": 49.2629807,
-  "lon": 4.0269291,
-  "article": "Musée de la Reddition"
- },
- "251290": {
-  "lat": 49.26061111,
-  "lon": 4.02994444,
-  "article": "Porte de Mars"
- },
- "639802": {
-  "lat": 49.26416667,
-  "lon": 4.03805556,
-  "article": "Chapelle Foujita"
- },
- "225967": {
-  "lat": 49.242,
-  "lon": 4.053,
-  "article": "Veuve Clicquot"
- },
- "3605580": {
-  "lat": 49.244,
-  "lon": 4.052,
-  "article": "Maison Pommery & Associés"
- },
- "1045623": {
-  "lat": 49.21611,
-  "lon": 4.12917,
-  "article": "Fort de la Pompelle"
- },
- "19547": {
-  "lat": 49.04027778,
-  "lon": 3.96,
-  "article": "Épernay"
- },
- "301768": {
-  "lat": 49.085,
-  "lon": 3.94444444,
-  "article": "Hautvillers"
- },
- "301498": {
-  "lat": 49.05611111,
-  "lon": 4.00444444,
-  "article": "Aÿ (Marne)"
- },
- "477636": {
-  "lat": 49.15,
-  "lon": 4.172,
-  "article": "Fau de Verzy"
- },
- "14074215": {
-  "lat": 49.1582,
-  "lon": 4.15137,
-  "article": "Phare de Verzenay"
- },
- "3586166": {
-  "lat": 48.9575,
-  "lon": 4.365,
-  "article": "Châlons-en-Champagne"
- },
- "301708": {
-  "lat": 48.9775,
-  "lon": 4.4708,
-  "article": "L'Épine (Marne)"
- },
- "47234": {
-  "lat": 49.08027778,
-  "lon": 4.76722222,
-  "article": "Bataille de Valmy"
- },
- "143933": {
-  "lat": 49.09083333,
-  "lon": 4.89805556,
-  "article": "Sainte-Menehould"
- },
- "2455080": {
-  "lat": 49.133,
-  "lon": 4.533,
-  "article": "Caporaux de Souain"
- },
- "140650": {
-  "lat": 49.053,
-  "lon": 4.495,
-  "article": "Bataille des champs Catalauniques"
- },
- "324615": {
-  "lat": 48.5825,
-  "lon": 4.75916667,
-  "article": "Lac du Der-Chantecoq"
- },
- "432840": {
-  "lat": 48.785,
-  "lon": 3.779,
-  "article": "Bataille de la Marne (1914)"
- },
- "301612": {
-  "lat": 49.1006,
-  "lon": 3.7583,
-  "article": "Châtillon-sur-Marne"
- }
+"67661": {
+"lat": 49.253611,
+"lon": 4.033889,
+"article": "Cathédrale Notre-Dame de Reims"
+},
+"1613153": {
+"lat": 49.243,
+"lon": 4.042,
+"article": "Baptême de Clovis"
+},
+"4981127": {
+"lat": 49.2531,
+"lon": 4.0344,
+"article": "Palais du Tau"
+},
+"4874070": {
+"lat": 49.2629807,
+"lon": 4.0269291,
+"article": "Musée de la Reddition"
+},
+"251290": {
+"lat": 49.26061111,
+"lon": 4.02994444,
+"article": "Porte de Mars"
+},
+"639802": {
+"lat": 49.26416667,
+"lon": 4.03805556,
+"article": "Chapelle Foujita"
+},
+"225967": {
+"lat": 49.242,
+"lon": 4.053,
+"article": "Veuve Clicquot"
+},
+"3605580": {
+"lat": 49.244,
+"lon": 4.052,
+"article": "Maison Pommery & Associés"
+},
+"1045623": {
+"lat": 49.21611,
+"lon": 4.12917,
+"article": "Fort de la Pompelle"
+},
+"19547": {
+"lat": 49.04027778,
+"lon": 3.96,
+"article": "Épernay"
+},
+"301768": {
+"lat": 49.085,
+"lon": 3.94444444,
+"article": "Hautvillers"
+},
+"301498": {
+"lat": 49.05611111,
+"lon": 4.00444444,
+"article": "Aÿ (Marne)"
+},
+"477636": {
+"lat": 49.15,
+"lon": 4.172,
+"article": "Fau de Verzy"
+},
+"14074215": {
+"lat": 49.1582,
+"lon": 4.15137,
+"article": "Phare de Verzenay"
+},
+"3586166": {
+"lat": 48.9575,
+"lon": 4.365,
+"article": "Châlons-en-Champagne"
+},
+"301708": {
+"lat": 48.9775,
+"lon": 4.4708,
+"article": "L'Épine (Marne)"
+},
+"47234": {
+"lat": 49.08027778,
+"lon": 4.76722222,
+"article": "Bataille de Valmy"
+},
+"143933": {
+"lat": 49.09083333,
+"lon": 4.89805556,
+"article": "Sainte-Menehould"
+},
+"2455080": {
+"lat": 49.133,
+"lon": 4.533,
+"article": "Caporaux de Souain"
+},
+"140650": {
+"lat": 49.053,
+"lon": 4.495,
+"article": "Bataille des champs Catalauniques"
+},
+"324615": {
+"lat": 48.5825,
+"lon": 4.75916667,
+"article": "Lac du Der-Chantecoq"
+},
+"432840": {
+"lat": 48.785,
+"lon": 3.779,
+"article": "Bataille de la Marne (1914)"
+},
+"301612": {
+"lat": 49.1006,
+"lon": 3.7583,
+"article": "Châtillon-sur-Marne"
+},
+"302147": {
+"lat": 48.7197222222,
+"lon": 3.72361111111,
+"article": "Sézanne"
+}
 }
