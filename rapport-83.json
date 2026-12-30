@@ -1,5 +1,75 @@
 [
 {
+"id": 1252506,
+"titre": "Le village rendu au silence",
+"duree": 46.8,
+"parties": [
+{
+"score": 1.0,
+"rythme": 19.4,
+"essais": 2,
+"texte": "Dans les années soixante-dix, on a demandé à un village de s'en aller.",
+"entendu": "Dans les années 70, on a demandé à un village de s'en aller."
+},
+{
+"score": 0.991,
+"rythme": 17.9,
+"essais": 1,
+"texte": "L'armée cherchait de la place. Beaucoup de place. Elle a choisi le plateau de Canjuers, trente-cinq mille hectares de pierre et de vent. C'est devenu l'un des plus grands camps militaires d'Europe de l'Ouest.",
+"entendu": "L'armée cherchait de la place. Beaucoup de place. Elle a choisi le plateau de  Kanjuès, 35 000 hectares de pierre et de vent. C'est devenu l'un des plus  grands camps militaires d'Europe de l'Ouest."
+},
+{
+"score": 0.972,
+"rythme": 14.3,
+"essais": 1,
+"texte": "Au milieu, il y avait Brovès. Une église, une fontaine, des bergers. Les habitants ont fait leurs cartons. On a même déplacé le cimetière.",
+"entendu": "Au milieu, il y avait Bravez, une église, une fontaine, déberger, les habitants ont fait leurs cartons, on a même déplacé le cimetière."
+},
+{
+"score": 1.0,
+"rythme": 16.2,
+"essais": 1,
+"texte": "Aujourd'hui, les toits sont tombés, et on ne s'y promène pas. Mais les troupeaux, eux, ont encore le droit de pâturer sur le plateau. Un matin, une brebis se perdra jusqu'à la place. Elle boira une gorgée de pluie dans la vieille fontaine.",
+"entendu": "Aujourd'hui, les toits sont tombés, et on ne s'y promène pas.  Mais les troupeaux, eux, ont encore le droit de paturer sur le plateau.  Un matin, une brebis se perdra jusqu'à la place.  Elle boira une gorgée de pluie dans la vieille fontaine."
+},
+{
+"score": 1.0,
+"rythme": 15.8,
+"essais": 1,
+"texte": "Et Brovès, pour une minute, aura de nouveau une habitante.",
+"entendu": "Et Broves pour une minute aura de nouveau une habitante."
+}
+]
+},
+{
+"id": 164116,
+"titre": "La soucoupe et le sculpteur",
+"duree": 49.7,
+"parties": [
+{
+"score": 1.0,
+"rythme": 17.4,
+"essais": 1,
+"texte": "Le huit janvier mille neuf cent quatre-vingt-un, à Trans-en-Provence, un homme travaille dans son jardin. Il dit entendre un sifflement. Puis il voit se poser une sorte d'assiette en métal.",
+"entendu": "Le 8 janvier 1981, à Trans en Provence, un homme travaille dans son jardin.  Il dit entendre un sifflement, puis il voit se poser une sorte d'assiette en métal."
+},
+{
+"score": 1.0,
+"rythme": 15.8,
+"essais": 1,
+"texte": "Cela dure quelques secondes, et l'objet repart. Au sol, il reste une trace ronde. Les gendarmes viennent. Des scientifiques du centre spatial analysent la terre et les plantes. Ils trouvent des choses bizarres, d'autres savants ne sont pas d'accord. L'affaire n'a jamais été vraiment expliquée.",
+"entendu": "Cela dure quelques secondes et l'objet repart.  Au sol, il reste une trace ronde. Les gendarmes viennent.  Des scientifiques du centre spatial analysent la terre et les plantes.  Ils trouvent des choses bizarres, d'autres savants ne sont pas d'accord.  L'affaire n'a jamais été vraiment expliquée."
+},
+{
+"score": 0.995,
+"rythme": 15.7,
+"essais": 1,
+"texte": "Trente ans plus tôt, dans ce même village, un jeune homme sans argent avait appris à souder de la ferraille. Il s'appelait César. C'est lui qui a donné son nom et sa forme aux trophées du cinéma. Alors, une assiette volante en métal, à Trans ? On aurait dû lui poser la question.",
+"entendu": "30 ans plus tôt, dans ce même village, un jeune homme sans argent avait appris à  souder de la ferraille. Il s'appelait César. C'est lui qui a donné son nom et sa forme  au trophée du cinéma. Alors, une assiette volante en métal à trans, on aurait dû  lui poser la question."
+}
+]
+},
+{
 "id": 3564978,
 "titre": "Toulon, la flotte sabordée",
 "duree": 112.7,

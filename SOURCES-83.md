@@ -20,3 +20,5 @@ Récits écrits à partir d'articles de Wikipédia (textes sous licence CC BY-SA
 - Collobrières, la chartreuse de la Verne : https://fr.wikipedia.org/?curid=3576755 (Chartreuse de la Verne)
 - Le fort de Brégançon : https://fr.wikipedia.org/?curid=1544716 (Fort de Brégançon)
 - Bargème : https://fr.wikipedia.org/?curid=390926 (Bargème)
+- Le village rendu au silence : https://fr.wikipedia.org/?curid=1252506 (Camp de Canjuers)
+- La soucoupe et le sculpteur : https://fr.wikipedia.org/?curid=164116 (Trans-en-Provence)
