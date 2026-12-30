@@ -654,6 +654,10 @@ public class MainActivity extends Activity {
             calm.addView(symbol, ui.wide(0)); calm.addView(nextView, ui.wide(12)); calm.addView(noteView, ui.wide(12));
             page.addView(calm, ui.box(-1, 0, 1, 0, 8, 0, 12));
         }
+        Button tell = ui.secondary("Raconte-moi quelque chose");
+        tell.setTextSize(17);
+        tell.setOnClickListener(v -> command(TourService.ACTION_TELL));
+        page.addView(tell, ui.box(-1, 60, 0, 0, 0, 0, 10));
         page.addView(drivingCommands(), ui.box(-1, 96, 0, 0, 0, 0, 0));
         return page;
     }
@@ -706,6 +710,8 @@ public class MainActivity extends Activity {
         first.addView(ui.note("De temps en temps, au hasard, avec la voix du conteur. Jamais juste avant un lieu à voir.", 14), ui.wide(0));
         first.addView(toggle(options, "Récits au loin après 5 minutes de silence", "loin"), ui.wide(16));
         first.addView(ui.note("Un lieu à l’écart de votre route, jusqu’à 15 km. Vous ne le verrez pas toujours.", 14), ui.wide(0));
+        first.addView(toggle(options, "Histoires du pays quand la route est calme", "pays"), ui.wide(16));
+        first.addView(ui.note("Une légende, un plat, un personnage du département, après 5 minutes de silence.", 14), ui.wide(0));
         Switch wiki = toggle(options, "Ajout de lieux Wikipédia", "wikipedia");
         ui.enable(wiki, free);
         first.addView(wiki, ui.wide(16));

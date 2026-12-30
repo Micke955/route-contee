@@ -49,4 +49,14 @@ public class LibraryTest {
         assertEquals("Derrière vous, sur la gauche.",Library.position(new NarrationLogic.Choice(null,1000,-150),true).get(0));
         assertTrue(Library.position(new NarrationLogic.Choice(null,2000,40),false).isEmpty());
     }
+    @Test public void countryStoriesBelongToADepartment() {
+        assertEquals("R18",Library.departments("R18\tCher\t47\t47\t2.4\t2.4\t5").get(0).code);
+        assertTrue(Library.regional(910001801));assertFalse(Library.regional(900000063));assertFalse(Library.regional(17000000));
+        List<Library.Story> l=new ArrayList<>(Library.stories("18",LINE));
+        l.addAll(Library.stories("36","5\t46.8\t1.7\t60\tChâteauroux\tB."));
+        l.addAll(Library.stories("R18","910001801\t46.81\t1.71\t40\tLes birettes\tC."));
+        assertEquals("36",Library.home(l,46.81,1.71));assertEquals("18",Library.home(l,47,2.4));
+        assertNull(Library.home(new ArrayList<>(),47,2.4));
+        for(String s:StoryCue.REGION)assertTrue(s,java.nio.file.Files.exists(java.nio.file.Paths.get("src/main/assets/voix",SimulationStories.recording(s))));
+    }
 }

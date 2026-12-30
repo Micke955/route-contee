@@ -44,26 +44,37 @@ def texte(x):return re.findall(r'text="([^"]+)"',x)
 def devant():return sh("dumpsys activity activities | grep -m1 -E 'topResumedActivity|mResumedActivity'").strip()
 def carte_info():
     return [t for t in texte(vue()) if re.search(r"(min|h \d\d) · .*km · \d\d:\d\d",t)]
-import json
-W=json.load(open("essai/route.json"));sh("settings put global window_animation_scale 0")
-def fix(k):
-    a,b=W[min(k,len(W)-1)],W[min(k+1,len(W)-1)];d=math.hypot((b[0]-a[0])*111195,(b[1]-a[1])*79000)
-    adb("emu","geo","fix",str(a[1]),str(a[0]),"60","9",str(round(d*1.944)))
-fix(0);sh("logcat -c");sh(f"am start -W -n {P}/.MainActivity")
-for k in range(25):fix(0);time.sleep(1)
-toucher("Démarrer la visite");t0=time.time();time.sleep(3);bouton("Revenir à la conduite");vu=None;avant=None
-while time.time()-t0<450:
-    k=int(time.time()-t0);fix(k);time.sleep(.6)
-    if k%12<2 or 250<k<350:
-        x=texte(vue());l=[t for t in x if t not in("Accueil","Explorer","Trajet","Réglages")]
-        if k%60<2 or 285<k<330:print(k,l,flush=True)
-        if k>240 and any(re.search(r"km$",t) for t in l) or any("Tallard" in t for t in l):
-            if k<295 and avant is None:avant=k;ecran("1-annonce")
-            if any(re.search(r"(droite|gauche|devant).*km",t) for t in l) and vu is None:vu=k;time.sleep(1);ecran("2-au-loin")
-        if vu and k>vu+20:break
-print("annoncé",avant,"raconté",vu)
-verifier("récit au loin raconté",vu is not None and vu>=290,str(vu))
-a=sh("dumpsys audio | grep -iE 'state:started' | head -12");print(a);verifier("le son joue","started" in a)
+sh("settings put global window_animation_scale 0")
+def fix(a,o,v=0):adb("emu","geo","fix",str(o),str(a),"200","9",str(round(v*1.944)))
+def visibles():return [t for t in texte(vue()) if t not in("Accueil","Explorer","Trajet","Réglages")]
+La,Lo=47.28,3.30
+fix(La,Lo);sh("logcat -c");sh(f"am start -W -n {P}/.MainActivity")
+for k in range(20):fix(La,Lo);time.sleep(1)
+toucher("Démarrer la visite");time.sleep(3);bouton("Revenir à la conduite");time.sleep(2)
+for k in range(75):fix(La,Lo);time.sleep(1)
+print(visibles(),flush=True);ecran("1-attente")
+sh("settings put system user_rotation 1");time.sleep(4);ecran("2-paysage");sh("settings put system user_rotation 0");time.sleep(4)
+toucher("Raconte-moi quelque chose");time.sleep(2);x=visibles();print(x,flush=True)
+ok=attendre(lambda:any("histoire du pays" in t.lower() for t in visibles()),15);x=visibles();print(x);ecran("3-pays")
+verifier("histoire du pays au bouton",ok,str(x))
+s=sh("dumpsys audio | grep -iE 'state:started' | head");verifier("le son joue","started" in s)
+fin=time.time()+100
+while time.time()<fin and any("histoire du pays" in t.lower() for t in visibles()):fix(La,Lo);time.sleep(2)
+print("fini",visibles(),flush=True);t0=time.time();v=22;vu=None
+while time.time()-t0<480:
+    dt=time.time()-t0;fix(La+v*dt/111195,Lo,v);time.sleep(.7)
+    if int(dt)%4==0:
+        x=visibles()
+        if int(dt)%40==0:print(int(dt),x,flush=True)
+        if any("histoire du pays" in t.lower() for t in x):vu=int(dt);ecran("4-auto");print(vu,x);break
+verifier("histoire du pays toute seule",vu is not None and vu>=285,str(vu))
+s=sh("dumpsys audio | grep -iE 'state:started' | head");verifier("le son joue encore","started" in s)
+fin=time.time()+100
+while time.time()<fin and any("histoire du pays" in t.lower() for t in visibles()):time.sleep(2)
+for k in range(150):
+    fix(47.10,2.42);time.sleep(.6)
+print(visibles(),flush=True);toucher("Raconte-moi quelque chose");time.sleep(4);x=visibles();print(x,flush=True);ecran("5-bourges")
+s=sh("dumpsys audio | grep -iE 'state:started' | head");verifier("un lieu raconté à Bourges","started" in s and not any("histoire du pays" in t.lower() for t in x),str(x))
 l=sh("logcat -d");open(out/"logcat.txt","w").write(l)
 verifier("aucun plantage","FATAL EXCEPTION" not in l)
 if "FATAL EXCEPTION" in l:print(l[l.index("FATAL EXCEPTION"):][:3000])

@@ -33,8 +33,14 @@ public final class HistoryStore {
                 // Récit original : pas d’article associé, on ouvre une recherche sur son titre.
                 return "https://www.google.com/search?q=" + android.net.Uri.encode(title);
             }
-            return "https://fr.wikipedia.org/?curid=" + id;
+            return article(id, title);
         }
+    }
+
+    /** Page Wikipédia du récit. Ceux placés à la main n'ont pas de numéro d'article : on cherche leur titre. */
+    static String article(long id, String title) {
+        return id >= 900_000_000L && id < 10_000_000_000L ? "https://fr.wikipedia.org/w/index.php?search=" + android.net.Uri.encode(title)
+                : "https://fr.wikipedia.org/?curid=" + id;
     }
 
     private static final String PREFS = "routecontee";
