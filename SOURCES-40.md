@@ -22,3 +22,4 @@ Récits écrits à partir d'articles de Wikipédia (textes sous licence CC BY-SA
 - Deux églises côte à côte : https://fr.wikipedia.org/?curid=465333 (Moustey)
 - La nuit où la forêt s'est couchée : https://fr.wikipedia.org/?curid=3595858 (Tempête Klaus)
 - Le village qui a changé de nom : https://fr.wikipedia.org/?curid=465234 (Eugénie-les-Bains)
+- L'autre Roquefort : https://fr.wikipedia.org/?curid=465374 (Roquefort (Landes))

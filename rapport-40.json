@@ -1,5 +1,40 @@
 [
 {
+"id": 465374,
+"titre": "L'autre Roquefort",
+"duree": 43.5,
+"parties": [
+{
+"score": 1.0,
+"rythme": 15.5,
+"essais": 1,
+"texte": "Non, ce n'est pas celui du fromage. Et ici, on a dû l'expliquer souvent.",
+"entendu": "Non, ce n'est pas celui du fromage, et ici, on a dû l'expliquer souvent."
+},
+{
+"score": 0.967,
+"rythme": 14.5,
+"essais": 1,
+"texte": "Ce Roquefort-là est dans les Landes, posé sur un rocher, là où deux rivières se rencontrent. C'est rare, un rocher, dans un pays de sable. Les vicomtes de Marsan y ont bâti leur château il y a plus de neuf cents ans.",
+"entendu": "Ce rocfort-là est dans les Landes posé sur un rocher, là où deux rivières se rencontrent.  C'est rare, un rocher dans un pays de sable.  Les vicontes de Marcent y ont bâti leur château il y a plus de 900 ans."
+},
+{
+"score": 0.87,
+"rythme": 14.1,
+"essais": 1,
+"texte": "Ensuite, tout le monde est passé : François premier, Louis quatorze, Napoléon.",
+"entendu": "Ensuite, tout le monde est passé.  François Ier, Louis XIV, Napoléon."
+},
+{
+"score": 0.998,
+"rythme": 18.5,
+"essais": 1,
+"texte": "Au pied du château coule la fontaine de sainte Radegonde. On venait y tremper ses rhumatismes, surtout le treize août. Il paraît que la source s'est arrêtée. Un matin, un promeneur entendra un petit bruit sous les pierres. Il n'osera pas y croire. Il trempera quand même le coude, au cas où.",
+"entendu": "Au pied du château coule la fontaine de Sainte-Radegonde.  On venait y tremper ses rumatismes, surtout le 13 août.  Il paraît que la source s'est arrêtée.  Un matin, un promeneur entendra un petit bruit sous les pierres.  Il n'osera pas y croire.  Il trempera quand même le coude, au cas où."
+}
+]
+},
+{
 "id": 65672,
 "titre": "Le chien du légionnaire",
 "duree": 93.1,
