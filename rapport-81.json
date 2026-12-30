@@ -1,5 +1,68 @@
 [
 {
+"id": 641667,
+"titre": "L'enfant des bois",
+"duree": 43.1,
+"parties": [
+{
+"score": 0.99,
+"rythme": 17.4,
+"essais": 1,
+"texte": "Dans les bois de Lacaune, un jour de l'an mille sept cent quatre-vingt-dix-huit, des chasseurs attrapent un drôle de gibier. C'est un garçon. Il est nu, il a une dizaine d'années, et il ne parle pas.",
+"entendu": "Dans les bois de la cône, un jour de l'an 1798,  des chasseurs attrapent un drôle de gibier.  C'est un garçon.  Il est nu, il a une dizaine d'années et il ne parle pas."
+},
+{
+"score": 0.987,
+"rythme": 15.1,
+"essais": 1,
+"texte": "Il s'échappe. On le reprend, plus loin, en Aveyron. Alors un jeune médecin, le docteur Itard, décide de l'élever. Il le nomme Victor. Il lui apprend à s'habiller, à mettre la table, à reconnaître des mots. Mais Victor ne parlera jamais vraiment.",
+"entendu": "Il s'échappe. On le reprend plus loin en avérons. Alors un jeune médecin, le docteur  Hittar, décide de l'élever. Il le nomme Victor. Il lui apprend à s'habiller, à  mettre la table, à reconnaître des mots. Mais Victor ne parlera jamais vraiment."
+},
+{
+"score": 1.0,
+"rythme": 14.2,
+"essais": 1,
+"texte": "Et souvent, le soir, il reste debout à la fenêtre, tourné vers les arbres.",
+"entendu": "Et souvent, le soir, il reste debout à la fenêtre, tourné vers les arbres."
+},
+{
+"score": 0.986,
+"rythme": 17.8,
+"essais": 1,
+"texte": "François Truffaut en a fait un film. À Lacaune, les bois sont toujours là. Quand une branche craque, on se dit que c'est un chevreuil.",
+"entendu": "François Truffaut en a fait un film.  À la cône, les bois sont toujours là.  Quand une branche craque, on se dit que c'est un chevreuil."
+}
+]
+},
+{
+"id": 9605888,
+"titre": "La boîte qui n'est pas noire",
+"duree": 42.8,
+"parties": [
+{
+"score": 0.996,
+"rythme": 16.3,
+"essais": 1,
+"texte": "Chaque avion du monde transporte un témoin qui n'oublie rien. On l'appelle la boîte noire. Et l'homme qui en a eu l'idée parmi les premiers est mort ici, dans les monts du Tarn.",
+"entendu": "Chaque avion du monde transporte un témoin qui n'oublie rien.  On l'appelle la boîte noire.  Et l'homme qui en a eu l'idée parmi les premiers est mort ici, dans les Mons du Tarn."
+},
+{
+"score": 0.979,
+"rythme": 16.4,
+"essais": 1,
+"texte": "Il s'appelait François Hussenot. C'était un ingénieur français. Avant la guerre, il invente un appareil qui enregistre le vol sur une pellicule de photo. Pour protéger la pellicule de la lumière, il faut une boîte bien fermée, noire à l'intérieur. Le nom viendrait de là.",
+"entendu": "Il s'appelait François Usnaud. C'était un ingénieur français.  Avant la guerre, il invente un appareil qui enregistre le vol sur une pellicule de photo.  Pour protéger la pellicule de la lumière, il faut une boîte bien fermée, noir à l'intérieur.  Le nom viendrait de là."
+},
+{
+"score": 0.988,
+"rythme": 15.8,
+"essais": 1,
+"texte": "Aujourd'hui, les boîtes noires sont peintes en orange vif, pour qu'on les retrouve. Là-haut, un avion passe peut-être en ce moment. Il note tout, sagement, en souhaitant que personne n'ait jamais à le lire.",
+"entendu": "Aujourd'hui, les boîtes noires sont peintes en orange vif pour qu'on les retrouve.  Là-haut, un avion passe peut-être en ce moment.  Il note tout, sagement, en souhaitant que personne n'est jamais à le lire."
+}
+]
+},
+{
 "id": 432939,
 "titre": "Albi, la cathédrale",
 "duree": 122.6,

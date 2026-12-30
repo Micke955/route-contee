@@ -18,3 +18,5 @@ Récits écrits à partir d'articles de Wikipédia (textes sous licence CC BY-SA
 - Monestiés, la Mise au tombeau : https://fr.wikipedia.org/?curid=636332 (Monestiés)
 - Vabre, le maquis de la montagne : https://fr.wikipedia.org/?curid=649607 (Maquis de Vabre)
 - Penne : https://fr.wikipedia.org/?curid=636366 (Penne (Tarn))
+- L'enfant des bois : https://fr.wikipedia.org/?curid=641667 (Lacaune (Tarn))
+- La boîte qui n'est pas noire : https://fr.wikipedia.org/?curid=9605888 (Fontrieu)
