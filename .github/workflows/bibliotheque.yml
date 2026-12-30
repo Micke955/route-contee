@@ -13,7 +13,7 @@ jobs:
     timeout-minutes: 180
     strategy:
       fail-fast: false
-      matrix: { lot: [0,1] }
+      matrix: { lot: [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17] }
     steps:
       - uses: actions/checkout@v4
       - run: read -r D N < bibliotheque/a-enregistrer.txt; echo "DEP=$D" >> $GITHUB_ENV; echo "NOM=$N" >> $GITHUB_ENV
@@ -25,7 +25,7 @@ jobs:
           pip install -q torch torchaudio --index-url https://download.pytorch.org/whl/cpu
           pip install -q qwen-tts soundfile faster-whisper num2words
       - run: mkdir -p deja audio; git fetch -q --depth 1 origin bibliotheque && git show FETCH_HEAD:$DEP.tsv > deja/$DEP.tsv || rm -f deja/$DEP.tsv
-      - run: python bibliotheque/generer.py $DEP ${{ matrix.lot }} 2
+      - run: python bibliotheque/generer.py $DEP ${{ matrix.lot }} 18
       - run: |
           shopt -s nullglob
           for f in audio/*.wav; do
