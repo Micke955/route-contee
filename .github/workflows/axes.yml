@@ -9,7 +9,7 @@ jobs:
     timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
-      - run: python3 articles.py 18 0 349647 10171397 383284 1392099 4282852 349543 463388 489878 489970 186582 407492 10805557 174794 751134 349613 349545 9070147 349596 2944688 349772 349497 463379 318550 349632 349796 349530 349616 349755 349682 349520 489884 489833 349662 463436
+      - run: python3 lieux.py
       - if: always()
         run: |
           mkdir /tmp/s && cp *.json /tmp/s; git checkout -q --orphan essai-axes-resultat && git rm -rfq . && cp /tmp/s/*.json . && git add -f *.json
