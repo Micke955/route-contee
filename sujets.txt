@@ -1,23 +1,26 @@
-29|Kouign-amann;Bagad;Ankou;Bigouden;Johnnies;Korrigan
-22|Galette-saucisse;Terre-neuvas;Coco de Paimpol;Fest-noz;François-Marie Luzel
-56|Gwerz;Cidre;Quatre-quarts;Merlin;Mousse de l'île de Groix;Thonier
-35|Marie-Angélique Duval;Robert Surcouf;Craquelin;Épagneul breton;Sainte Anne;Beurre demi-sel
-44|Petit-Beurre;Berlingot nantais;Beurre blanc;Muguet;Jules Verne;Muscadet
-49|Boule de fort;Quernons d'ardoise;Cointreau;Pâté aux prunes;Parapluie;Mouchoir de Cholet
-53|Ambroise Paré;Alfred Jarry;Port-Salut;Chouannerie;Jean Chouan;Rouge-gorge
-72|Rillettes du Mans;Marmite sarthoise;Pascal Dangin;Amédée Bollée;Poulet de Loué;Volaille de Loué
-85|Préfou;Brioche vendéenne;Mogette;Bourrine;Trouspinette;Moulins de Vendée signaux
-79|Angélique (confiserie);Tourteau fromager;Baudet du Poitou;Mélusine;Chamois (gant);Farci poitevin
-86|Broyé du Poitou;Casse-museau;Grand'Goule;René Descartes;Macaron de Montmorillon;Théophraste Renaudot
-17|Mouclade;Pineau des Charentes;Portrait;Galette charentaise;Jonchée;Âne en culotte
-16|Charentaise (chaussure);Cognac (eau-de-vie);Papeterie d'Angoulême;Cagouille;Gabarre;Cornuelle
-14|Teurgoule;Calvados (eau-de-vie);Camembert (fromage);Livarot (fromage);Guillaume le Conquérant;Tripes à la mode de Caen
-50|Dentelle;Goubelin;Barbey d'Aurevilly;Sainte-Mère;Alexandre Trauner;Parapluies de Cherbourg;Salicorne;Caramels d'Isigny
-61|Marie Harel;Point d'Alençon;Boudin noir;Charlotte Corday;Cheval;Trou normand
-76|Gustave Flaubert;Arsène Lupin;Neufchâtel (fromage);Bénédictine (liqueur);Sucre de pomme;Mascaret;Gargouille (dragon)
-27|Clos-masure;Pommes;Nicolas Poussin;Claude Monet;Jean-Pierre Blanchard;Pan de bois;Gaston Fouché
-80|Ch'ti;Hortillonnages;Ficelle picarde;Lafleur;Gâteau battu;Macarons d'Amiens
-62|Berck;Bêtises de Cambrai;Géants du Nord;Sainte-Barbe;Louis Blériot;Andouillette d'Arras;Galibot
-59|Géants du Nord;Carnaval de Dunkerque;Estaminet;Bêtises de Cambrai;Beffroi;Welsh (cuisine);Gayant;Bourle
-02|Familistère de Guise;Jean de La Fontaine;Haricot de Soissons;Maroilles (fromage);Camille Desmoulins;Vase de Soissons
-60|Crème Chantilly;Jeanne Hachette;Brosserie;Séraphine de Senlis;Tabletterie;Jeu de paume
+04|Banon (fromage);Émigration des Barcelonnettes au Mexique;Alexandra David-Néel;Transhumance;L'Homme qui plantait des arbres
+05|Tourton;Giovanni Francesco Zarbula;Queyras;Maître d'école itinérant;Génépi
+06|Socca;Pan-bagnat;Citron de Menton;Catherine Ségurane;Carnaval de Nice;Parfumerie de Grasse
+83|Liège (matériau);Tarte tropézienne;Pipe de Saint-Claude;Cogolin;Aiguines;Figue de Solliès
+84|Fruit confit;Melon de Cavaillon;Berlingot de Carpentras;Jean-Henri Fabre;Tuber melanosporum
+13|Calisson;Santon;Pétanque;Savon de Marseille;Sardine du port de Marseille;Navette de Marseille
+2A|Mazzeru;Brocciu;Mouflon corse;Vendetta;Drapeau de la Corse
+2B|Pascal Paoli;Canistrelli;Paghjella;Maisons d'Américains;Cursinu
+09|Montreur d'ours;Bethmale;Mounjetado;Orpaillage;Sabot de Bethmale
+11|Cassoulet;Blanquette de Limoux;Carnaval de Limoux;Chapellerie Espéraza;Marcelin Albert
+12|Aligot;Laguiole (couteau);Roquefort (fromage);Estofinade;Ganterie de Millau
+30|Denim;Brandade de morue;Course camarguaise;Zan (réglisse);Perrier
+31|Violette de Toulouse;Cachou Lajaunie;Pastel des teinturiers;Compagnie générale aéropostale;Brique foraine
+32|Charles de Batz de Castelmore d'Artagnan;Armagnac (eau-de-vie);Garbure;Pastis gascon;Floc de Gascogne
+34|Petit pâté de Pézenas;Grisette de Montpellier;Joute nautique languedocienne;Tielle;Chameau de Béziers
+46|Rocamadour (fromage);Cahors (AOC);Causses du Lot (race ovine);Gariotte;Pigeonnier
+48|Voyage avec un âne dans les Cévennes;Clocher de tourmente;Croquant de Mende;Sériciculture;Bertrand du Guesclin
+65|Gâteau à la broche;Haricot tarbais;Porc noir de Bigorre;Eugène Christophe;Campan
+66|Sardane;Anchois de Collioure;Fête de l'ours;Rousquille;Feux de la Saint-Jean
+81|Ail rose de Lautrec;Pays de Cocagne;Gimblette;Henri de Toulouse-Lautrec;Jean Jaurès
+82|Chasselas de Moissac;Caussade;Violon d'Ingres;Olympe de Gouges;Siège de Montauban
+24|Jacquou le Croquant;Félibrée;Tourin;Cyrano de Bergerac;Truffe du Périgord
+33|Canelé;Lamproie à la bordelaise;Clairet;Montesquieu;Pain au chocolat
+40|Sylvain Dornon;Gemmage;Course landaise;Palombière;Pastis landais
+47|Pruneau d'Agen;Tomate de Marmande;Jacques Jasmin;Moncrabeau;Fleurette de Nérac
+64|Béret;Piment d'Espelette;Poule au pot;Chistera;Gâteau basque
