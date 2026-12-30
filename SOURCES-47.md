@@ -18,3 +18,4 @@ Récits écrits à partir d'articles de Wikipédia (textes sous licence CC BY-SA
 - L'homme qui brûla son plancher : https://fr.wikipedia.org/?curid=177737 (Bernard Palissy)
 - Le président au gros ventre : https://fr.wikipedia.org/?curid=212599 (Mézin)
 - L'homme caché sous le lit : https://fr.wikipedia.org/?curid=364236 (Antonin Nompar de Caumont)
+- L'horloge de la lune : https://fr.wikipedia.org/?curid=315678 (Tournon-d'Agenais)

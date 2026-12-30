@@ -1,5 +1,40 @@
 [
 {
+"id": 315678,
+"titre": "L'horloge de la lune",
+"duree": 49.4,
+"parties": [
+{
+"score": 0.969,
+"rythme": 16.5,
+"essais": 2,
+"texte": "La plupart des horloges s'occupent du soleil. Celle de Tournon-d'Agenais s'occupe aussi de la lune.",
+"entendu": "La plupart des horloges s'occupent du soleil.  Celle de tournons d'agenées s'occupe aussi de la lune."
+},
+{
+"score": 0.946,
+"rythme": 16.3,
+"essais": 2,
+"texte": "Le village est une bastide, bâtie sur une colline en douze cent soixante et onze, au nom du roi. Sur la place, il y a un beffroi du dix-septième siècle, et dans le beffroi, un cadran qui montre les phases de la lune.",
+"entendu": "Le village est une bastide, bâti sur une colline en 1271 au nom du roi.  Sur la place, il y a un béfroid du 17e siècle et dans le béfroid,  un cadran qui montre les phases de la Lune."
+},
+{
+"score": 0.996,
+"rythme": 15.2,
+"essais": 1,
+"texte": "Croissant, quartier, pleine lune. Pour les paysans, c'était utile. On disait qu'il fallait la consulter avant de semer, de couper le bois, ou de mettre le vin en bouteilles.",
+"entendu": "croissant quartier pleine lune.  Pour les paysans, c'était utile.  On disait qu'il fallait la consulter avant de semer,  de couper le bois ou de mettre le vin en bouteille."
+},
+{
+"score": 0.982,
+"rythme": 16.4,
+"essais": 1,
+"texte": "On fait ici un dessert qui lui va bien, la tourtière. Une pâte si fine que l'on pourrait lire au travers, des pommes, un peu d'alcool. Ce soir, si la lune est ronde, quelqu'un à Tournon dira qu'il va mal dormir. Et il reprendra du dessert, pour être sûr.",
+"entendu": "On fait ici un dessert qui lui va bien, la tortillaire, une pâte si fine que l'on pourrait lire au travers, des pommes, un peu d'alcool.  Ce soir, si la lune est ronde, quelqu'un à tournons dira qu'il va mal dormir.  Et il reprendra du dessert pour être sûr."
+}
+]
+},
+{
 "id": 112869,
 "titre": "Le pruneau et les capitaines",
 "duree": 94.6,
