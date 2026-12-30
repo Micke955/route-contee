@@ -1,5 +1,40 @@
 [
 {
+"id": 2707056,
+"titre": "La princesse des sables",
+"duree": 50.7,
+"parties": [
+{
+"score": 1.0,
+"rythme": 14.8,
+"essais": 1,
+"texte": "Une fille de gendarme, née à Montigny-le-Roi, est devenue princesse au Sahara.",
+"entendu": "Une fille de gendarme, née à Montigny-le-Roi, est devenue princesse au Sahara."
+},
+{
+"score": 0.979,
+"rythme": 16.5,
+"essais": 1,
+"texte": "Aurélie Picard naît ici en mille huit cent quarante-neuf. Elle travaille à Bordeaux quand elle croise un grand chef religieux venu d'Algérie, Si Ahmed Tidjani. Il tombe amoureux.",
+"entendu": "Aurélie Picard naît ici en 1849. Elle travaille à Bordeaux quand elle  croise un grand chef religieux venu d'Algérie, si à Mette Tijani.  Il tombe amoureux."
+},
+{
+"score": 0.991,
+"rythme": 17.1,
+"essais": 1,
+"texte": "Toute l'administration est contre. Elle part quand même. Au bord du désert, à Kourdane, elle fait pousser un palais, des arbres, un potager. On vient la voir de très loin. Elle y restera presque toute sa vie.",
+"entendu": "Toute l'administration est contre. Elle part quand même.  Au bord du désert, à Courdan, elle fait pousser un palais, des arbres, un potager.  On vient la voir de très loin. Elle y restera presque toute sa vie."
+},
+{
+"score": 0.991,
+"rythme": 15.0,
+"essais": 1,
+"texte": "Le même bourg a vu naître Camille Flammarion, qui a appris les étoiles à des millions de lecteurs. L'un regardait le ciel, l'autre l'horizon. Il faut croire qu'à Montigny, sur la colline, on voit loin. Un enfant y est accoudé à une fenêtre, en ce moment. Personne ne sait encore où il ira.",
+"entendu": "Le même bourre a vu naître Camille Flamarion, qui a appris les étoiles à des millions de lecteurs.  L'un regardait le ciel, l'autre l'horizon.  Il faut croire qu'à Montigny, sur la colline, on voit loin.  Un enfant y est accoudé à une fenêtre en ce moment.  Personne ne sait encore où il ira."
+}
+]
+},
+{
 "id": 14790,
 "titre": "Le coutelier et l'Encyclopédie",
 "duree": 103.3,

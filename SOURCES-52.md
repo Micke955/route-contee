@@ -20,3 +20,4 @@ Récits écrits à partir d'articles de Wikipédia (textes sous licence CC BY-SA
 - Les chevaux et les oiseaux : https://fr.wikipedia.org/?curid=485934 (Montier-en-Der)
 - L'eau des soldats : https://fr.wikipedia.org/?curid=173533 (Bourbonne-les-Bains)
 - Les daims dans le parc : https://fr.wikipedia.org/?curid=485725 (Châteauvillain)
+- La princesse des sables : https://fr.wikipedia.org/?curid=2707056 (Val-de-Meuse)
