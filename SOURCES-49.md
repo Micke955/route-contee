@@ -17,3 +17,4 @@ Récits écrits à partir d'articles de Wikipédia (textes sous licence CC BY-SA
 - Notre-Dame de Cunault : https://fr.wikipedia.org/?curid=4583454 (Église Notre-Dame de Cunault)
 - Trélazé, l'ardoise : https://fr.wikipedia.org/?curid=201763 (Trélazé)
 - Liré, Joachim du Bellay : https://fr.wikipedia.org/?curid=139424 (Liré)
+- Des chiens qui sentaient la mer : https://fr.wikipedia.org/?curid=22464 (Pouancé)

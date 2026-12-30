@@ -1,5 +1,40 @@
 [
 {
+"id": 22464,
+"titre": "Des chiens qui sentaient la mer",
+"duree": 50.1,
+"parties": [
+{
+"score": 0.96,
+"rythme": 13.3,
+"essais": 1,
+"texte": "Autrefois, à Pouancé, on pouvait faire fortune avec du sel. Ou finir aux galères.",
+"entendu": "Autrefois, à poincé, on pouvait faire fortune avec du sel ou finir au galère."
+},
+{
+"score": 0.982,
+"rythme": 14.2,
+"essais": 1,
+"texte": "D'un côté, l'Anjou, où le sel est frappé d'un impôt énorme. De l'autre, à quelques pas, la Bretagne, où il ne coûte presque rien. Alors, la nuit, on passe. Des hommes, des femmes, des enfants, avec un sac sous la chemise.",
+"entendu": "D'un côté, l'enjou où le sel est frappé d'un impôt énorme,  de l'autre, à quelque part, la Bretagne, où il ne coûte presque rien.  Alors, la nuit, on passe, des hommes, des femmes, des enfants, avec un sac sous la chemise."
+},
+{
+"score": 0.993,
+"rythme": 18.4,
+"essais": 1,
+"texte": "On raconte que certains dressaient même des chiens. On les nourrissait en Anjou, on les lâchait en Bretagne avec un petit paquet sur le dos, et ils rentraient manger.",
+"entendu": "On raconte que certains dressaient même des chiens, on les nourrissait en enjou,  on les lâchait en Bretagne avec un petit paquet sur le dos et ils rentraient manger."
+},
+{
+"score": 0.989,
+"rythme": 14.7,
+"essais": 1,
+"texte": "En face, les gabelous guettaient. À Pouancé, il y avait un grenier à sel, avec un tribunal. La Révolution a supprimé l'impôt. Le sel est revenu sur la table, tout simplement. Au prochain repas, reprenez-en une pincée, et pensez au chien.",
+"entendu": "En face, les gabelous guettaient.  À Pouency, il y avait un grenier à sel, avec un tribunal.  La révolution a supprimé l'impôt.  Le sel est revenu sur la table, tout simplement.  Au prochain repas, reprenez-en une pincée et pensez au chien."
+}
+]
+},
+{
 "id": 665431,
 "titre": "Angers, la tapisserie de l'Apocalypse",
 "duree": 104.9,
