@@ -27,3 +27,4 @@ Récits écrits à partir d'articles de Wikipédia (textes sous licence CC BY-SA
 - L'arbre qui a changé de nom : https://fr.wikipedia.org/?curid=2935532 (Chêne d'Allouville)
 - Le village d'Emma : https://fr.wikipedia.org/?curid=84056 (Madame Bovary)
 - Le fils du notaire : https://fr.wikipedia.org/?curid=14378 (Marcel Duchamp)
+- Le petit suisse est normand : https://fr.wikipedia.org/?curid=3110924 (Gournay-en-Bray)

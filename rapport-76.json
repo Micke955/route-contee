@@ -1,5 +1,40 @@
 [
 {
+"id": 3110924,
+"titre": "Le petit suisse est normand",
+"duree": 49.3,
+"parties": [
+{
+"score": 1.0,
+"rythme": 16.1,
+"essais": 1,
+"texte": "Il n'est pas suisse. Il est né ici, dans le pays de Bray, au milieu des vaches normandes.",
+"entendu": "Il n'est pas Suisse. Il est né ici, dans le pays de Bray, au milieu des vaches normandes."
+},
+{
+"score": 0.982,
+"rythme": 15.5,
+"essais": 1,
+"texte": "Vers mille huit cent cinquante, une fermière des environs de Gournay, madame Héroult, prépare des fromages frais. Son vacher, lui, est vraiment suisse. Il lui souffle une idée de son pays : ajouter de la crème.",
+"entendu": "Vers 1850, une fermière des environs de Gournet, madame Héroult, prépare des fromages frais.  Son vachet, lui, est vraiment suisse.  Il lui souffle une idée de son pays, ajouter de la crème."
+},
+{
+"score": 0.997,
+"rythme": 16.9,
+"essais": 1,
+"texte": "C'est délicieux. Un jeune homme de Paris, Charles Gervais, flaire la bonne affaire. Il fait partir les petits rouleaux chaque jour vers les Halles, bien frais. Et le monde entier connaît la suite.",
+"entendu": "C'est délicieux. Un jeune homme de Paris, Charles Gervais, flair la bonne affaire.  Il fait partir les petits rouleaux chaque jour vers les Halles, bien frais.  Et le monde entier connaît la suite."
+},
+{
+"score": 0.988,
+"rythme": 16.8,
+"essais": 1,
+"texte": "En juin mille neuf cent quarante, les bombes ont détruit presque tout le centre de Gournay. On a mis dix ans à le relever. Demain midi, dans une cantine, un enfant déroulera le papier d'un petit suisse. Il ne saura rien du vacher. Il en demandera un deuxième.",
+"entendu": "En juin 1940, les bombes ont détruit presque tout le centre de Gournet.  On a mis dix ans à le relever.  Demain midi, dans une cantine, un enfant déroulera le papier d'un petit suisse.  Il ne saura rien du vaché. Il en demandera un deuxième."
+}
+]
+},
+{
 "id": 1769366,
 "titre": "La place du Vieux-Marché",
 "duree": 112.5,
