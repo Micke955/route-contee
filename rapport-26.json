@@ -1,5 +1,40 @@
 [
 {
+"id": 172582,
+"titre": "La télévision du hameau",
+"duree": 51.3,
+"parties": [
+{
+"score": 0.958,
+"rythme": 17.5,
+"essais": 1,
+"texte": "À l'automne mille neuf cent soixante-deux, des camions militaires montent vers Beaurières. À l'arrière, des familles entières, et quelques valises.",
+"entendu": "À l'automne 1962, des camions militaires mondes-verbourrières, à l'arrière, des familles entières et quelques valises."
+},
+{
+"score": 0.977,
+"rythme": 15.5,
+"essais": 1,
+"texte": "Ce sont des harkis. Ils ont servi dans l'armée française, en Algérie. La guerre est finie, et là-bas, leur vie est en danger. Des marins les ont aidés à traverser la mer.",
+"entendu": "Ce sont des Arquices. Ils ont servi dans l'armée française, en Algérie.  La guerre est finie. Et là-bas, leur vie est en danger.  Des marins les ont aidés à traverser la mer."
+},
+{
+"score": 0.982,
+"rythme": 15.7,
+"essais": 1,
+"texte": "On les installe ici, en montagne, dans des baraques chauffées au bois. Les hommes travaillent dans la forêt, abîmée par les incendies. Quand il pleut, on leur retire la moitié du salaire. En décembre soixante-trois, ils se mettent en grève.",
+"entendu": "On les installe ici, en montagne, dans des barraques chauffées au bois.  Les hommes travaillent dans la forêt, abîmés par les incendies.  Quand ils pleutent, on leur retire la moitié du salaire.  En décembre 63, ils se mettent en grève."
+},
+{
+"score": 0.988,
+"rythme": 16.1,
+"essais": 1,
+"texte": "On leur avait donné des poêles, des lits, et une télévision. Mais ce qu'il faut pour être chez soi, personne ne l'apporte en camion. Ils l'ont planté eux-mêmes, avec les arbres. Ces arbres-là sont grands, maintenant.",
+"entendu": "On leur avait donné des poils, des lits et une télévision.  Mais ce qu'il faut pour être chez soi, personne ne la porte en camion.  Ils l'ont planté eux-mêmes avec les arbres.  Ces arbres-là sont grands, maintenant."
+}
+]
+},
+{
 "id": 3374677,
 "titre": "Valence, les amoureux de Peynet",
 "duree": 107.3,

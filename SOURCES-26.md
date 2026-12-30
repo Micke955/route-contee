@@ -19,3 +19,4 @@ Récits écrits à partir d'articles de Wikipédia (textes sous licence CC BY-SA
 - Saoû et sa forêt : https://fr.wikipedia.org/?curid=355517 (Saou (Drôme))
 - Mirmande : https://fr.wikipedia.org/?curid=355384 (Mirmande)
 - Montbrun-les-Bains : https://fr.wikipedia.org/?curid=355392 (Montbrun-les-Bains)
+- La télévision du hameau : https://fr.wikipedia.org/?curid=172582 (Beaurières)
