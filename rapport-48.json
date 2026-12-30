@@ -1,5 +1,75 @@
 [
 {
+"id": 110606,
+"titre": "Céleste",
+"duree": 43.1,
+"parties": [
+{
+"score": 0.95,
+"rythme": 20.5,
+"essais": 1,
+"texte": "Pendant huit ans, une jeune femme de Lozère a veillé la nuit sur un homme qui écrivait dans son lit.",
+"entendu": "Pendant 8 ans, une jeune femme de Lausaire a veillé la nuit sur un homme qui écrivait dans son lit."
+},
+{
+"score": 0.978,
+"rythme": 14.6,
+"essais": 1,
+"texte": "Céleste Albaret naît à Auxillac, tout près de La Canourgue. Elle se marie, arrive à Paris, et ne connaît personne. Son mari est chauffeur. Son client, c'est Marcel Proust.",
+"entendu": "Céleste Albarette naît à Oxilac, tout près de la Canourgue.  Elle se marie, arrive à Paris et ne connaît personne.  Son mari est chauffeur.  Son client, c'est Marcel Proust."
+},
+{
+"score": 0.988,
+"rythme": 18.2,
+"essais": 1,
+"texte": "Bientôt, Céleste entre à son service. Elle apprend à marcher sans bruit, à faire du café à n'importe quelle heure, et à coller des bouts de papier au bord des pages, quand il a encore quelque chose à ajouter.",
+"entendu": "Bientôt, Céleste entre à son service.  Elle apprend un marché sans bruit, à faire du café à n'importe quelle heure et à coller  des bouts de papier au bord des pages quand il a encore quelque chose à ajouter."
+},
+{
+"score": 0.997,
+"rythme": 19.8,
+"essais": 1,
+"texte": "Il meurt en mille neuf cent vingt-deux. Elle se tait pendant cinquante ans. Puis elle raconte tout, dans un livre. L'écrivain le plus compliqué de France doit beaucoup à une fille du Causse, qui savait attendre que la lumière s'éteigne.",
+"entendu": "Il meurt en 1922.  Elle se tait pendant 50 ans.  Puis elle raconte tout dans un livre.  L'écrivain le plus compliqué de France  doit beaucoup à une fille du cause  qui savait attendre que la lumière s'éteigne."
+}
+]
+},
+{
+"id": 109699,
+"titre": "Une rivière d'Amérique",
+"duree": 46.5,
+"parties": [
+{
+"score": 0.959,
+"rythme": 14.8,
+"essais": 1,
+"texte": "Au fond des Cévennes coule une rivière américaine. Enfin, le temps d'un film.",
+"entendu": "Au fond des sévènes coulent une rivière américaine, enfin le temps d'un film"
+},
+{
+"score": 1.0,
+"rythme": 16.6,
+"essais": 1,
+"texte": "En mille neuf cent soixante et un, le réalisateur Robert Enrico cherche un décor sauvage. Son histoire se passe pendant la guerre de Sécession. Un homme va être pendu à un pont. La corde casse, il tombe à l'eau, il s'enfuit. Il court vers sa femme, il va la toucher. Et je ne vous dirai pas la suite.",
+"entendu": "En 1961, le réalisateur Robert Enrico cherche un décor sauvage.  Son histoire se passe pendant la guerre de sécession.  Un homme va être pendu à un pont.  La corde casse, il tombe à l'eau, il s'enfuit,  il court vers sa femme, il va la toucher.  Et je ne vous dirai pas la suite."
+},
+{
+"score": 1.0,
+"rythme": 14.5,
+"essais": 1,
+"texte": "Le film dure moins d'une demi-heure, il s'appelle La Rivière du hibou. Il a été tourné ici, à Cassagnas. Il a gagné le grand prix à Cannes, puis un Oscar à Hollywood. L'écrivain Stevenson, passé par là avec son âne, aurait aimé.",
+"entendu": "Le film dure moins d'une demi-heure, il s'appelle La Rivière du Hibou.  Il a été tourné ici, à Cassagnas.  Il a gagné le grand prix à Cannes, puis un Oscar à Hollywood.  L'écrivain Stevenson, passé par là avec son âne, aurait aimé."
+},
+{
+"score": 1.0,
+"rythme": 17.5,
+"essais": 1,
+"texte": "Ce soir, l'eau coule toujours sous les arbres. Elle est la seule à connaître la fin.",
+"entendu": "Ce soir, l'eau coule toujours sous les arbres.  Elle est la seule à connaître la fin."
+}
+]
+},
+{
 "id": 454384,
 "titre": "Mende, la cloche disparue",
 "duree": 112.9,

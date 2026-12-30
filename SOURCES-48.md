@@ -18,3 +18,5 @@ Récits écrits à partir d'articles de Wikipédia (textes sous licence CC BY-SA
 - Mende, le camp de Rieucros : https://fr.wikipedia.org/?curid=785076 (Camp de Rieucros)
 - Lanuéjols, le tombeau des deux frères : https://fr.wikipedia.org/?curid=137465 (Lanuéjols (Lozère))
 - La cham des Bondons : https://fr.wikipedia.org/?curid=7197052 (Cham des Bondons)
+- Céleste : https://fr.wikipedia.org/?curid=110606 (La Canourgue)
+- Une rivière d'Amérique : https://fr.wikipedia.org/?curid=109699 (Cassagnas)
