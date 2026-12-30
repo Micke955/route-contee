@@ -25,3 +25,4 @@ Récits écrits à partir d'articles de Wikipédia (textes sous licence CC BY-SA
 - Les grues et le clocher : https://fr.wikipedia.org/?curid=324615 (Lac du Der-Chantecoq)
 - La carotte de Mondement : https://fr.wikipedia.org/?curid=432840 (Bataille de la Marne (1914))
 - Le pape vigneron : https://fr.wikipedia.org/?curid=301612 (Châtillon-sur-Marne)
+- La ville brûlée par son maître : https://fr.wikipedia.org/?curid=302147 (Sézanne)

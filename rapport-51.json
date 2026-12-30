@@ -1,5 +1,40 @@
 [
 {
+"id": 302147,
+"titre": "La ville brûlée par son maître",
+"duree": 50.0,
+"parties": [
+{
+"score": 0.915,
+"rythme": 15.0,
+"essais": 1,
+"texte": "En douze cent trente, le comte de Champagne met le feu à sa propre ville.",
+"entendu": "En 1230, le Comte de Champagne met le feu à sa propre ville."
+},
+{
+"score": 0.988,
+"rythme": 15.2,
+"essais": 1,
+"texte": "Des ennemis approchent. Thibaut sait que Sézanne est mal défendue. Alors, plutôt que de la leur laisser, il ordonne de la brûler. Les habitants, on l'imagine, auraient préféré une autre idée. Ils reconstruisent.",
+"entendu": "Des ennemis approchent. Thibault sait que Cézanne est mal défendu. Alors, plutôt que de la leur laisser, il ordonne de la brûler.  Les habitants, on l'imagine, auraient préféré une autre idée. Ils reconstruisent."
+},
+{
+"score": 1.0,
+"rythme": 16.3,
+"essais": 1,
+"texte": "Et quatre siècles plus tard, un jour de l'Ascension, tout recommence. Douze cents maisons partent en fumée. Qui a fait cela ? Certains accusent un enfant dans un grenier. D'autres, une vieille dame qui faisait chauffer son eau.",
+"entendu": "Et quatre siècles plus tard, un jour de l'ascension, tout recommence.  Douze cents maisons partent en fumée.  Qui a fait cela ? Certains accusent un enfant dans un grenier, d'autres, une vieille dame  qui faisait chauffer son eau."
+},
+{
+"score": 0.994,
+"rythme": 15.2,
+"essais": 1,
+"texte": "On a donc reconstruit, encore. Tout autour, aujourd'hui, il y a des vignes de champagne. Ce soir, à Sézanne, quelqu'un mettra une casserole sur le feu. Et quelqu'un d'autre dira, par habitude : tu surveilles, hein ?",
+"entendu": "On a donc reconstruit, encore.  Tout autour aujourd'hui, il y a des vignes de champagne.  Ce soir, à Cézanne, quelqu'un mettra une casserole sur le feu.  Et quelqu'un d'autre dira, par habitude,  « Tu surveilles, hein ? »"
+}
+]
+},
+{
 "id": 67661,
 "titre": "Le sourire recousu",
 "duree": 104.2,
