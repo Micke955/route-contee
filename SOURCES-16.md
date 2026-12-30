@@ -16,3 +16,4 @@ Récits écrits à partir d'articles de Wikipédia (textes sous licence CC BY-SA
 - Saint-Amant-de-Boixe : https://fr.wikipedia.org/?curid=2485618 (Abbaye de Saint-Amant-de-Boixe)
 - Tusson : https://fr.wikipedia.org/?curid=5718218 (Tumulus de Tusson)
 - Ruffec, les héros de la coque de noix : https://fr.wikipedia.org/?curid=2758288 (Opération Frankton)
+- Le garçon qui vole : https://fr.wikipedia.org/?curid=3781054 (Barbezieux-Saint-Hilaire)

@@ -1,5 +1,40 @@
 [
 {
+"id": 3781054,
+"titre": "Le garçon qui vole",
+"duree": 46.7,
+"parties": [
+{
+"score": 0.966,
+"rythme": 15.9,
+"essais": 1,
+"texte": "Un enfant de Barbezieux a volé plus haut que tout le monde, avec un bâton.",
+"entendu": "Un enfant de barbes yeux a volé plus haut que tout le monde, avec un bâton."
+},
+{
+"score": 0.983,
+"rythme": 15.5,
+"essais": 1,
+"texte": "Renaud Lavillenie est né ici en mille neuf cent quatre-vingt-six. Son sport, c'est le saut à la perche. Pendant plus de vingt ans, un homme a paru imbattable, l'Ukrainien Sergueï Bubka.",
+"entendu": "Renaud Lavilény est né ici en 1986.  Son sport, c'est le saut à la perche.  Pendant plus de 20 ans, un homme a paru imbattable,  l'Ukrainien Sergei Bubka."
+},
+{
+"score": 0.975,
+"rythme": 15.8,
+"essais": 1,
+"texte": "En février deux mille quatorze, Lavillenie va sauter dans la ville de Bubka, à Donetsk, et devant lui. Il court, il plie la perche, il passe. Six mètres seize. Un centimètre de mieux. Bubka vient le féliciter.",
+"entendu": "En février 2014, la Villénie va sauter dans la ville de Bubka, à Donetsk, et devant lui.  Il court, il plie la perche, il passe 6 mètres 16.  1 cm de mieux, Bubka vient le féliciter."
+},
+{
+"score": 0.988,
+"rythme": 15.6,
+"essais": 1,
+"texte": "Un centimètre, c'est l'épaisseur d'un biscuit. Son petit frère, né ici lui aussi, est devenu perchiste à son tour. Alors, si vous voyez un gamin de Barbezieux courir avec un manche à balai, laissez-lui de la place.",
+"entendu": "Un centimètre, c'est l'épaisseur d'un biscuit.  Son petit frère, né ici lui aussi, est devenu perchiste à son tour.  Alors, si vous voyez un gamin de Barbesieu courir avec un manche à balais,  laissez-lui de la place."
+}
+]
+},
+{
 "id": 9835,
 "titre": "Angoulême, les remparts et la bande dessinée",
 "duree": 117.1,
