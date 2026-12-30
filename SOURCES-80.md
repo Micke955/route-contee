@@ -29,3 +29,4 @@ Récits écrits à partir d'articles de Wikipédia (textes sous licence CC BY-SA
 - Un seul chef : https://fr.wikipedia.org/?curid=328726 (Doullens)
 - Le maçon à la planche : https://fr.wikipedia.org/?curid=249899 (Ham (Somme))
 - Une grille entre deux rois : https://fr.wikipedia.org/?curid=376754 (Traité de Picquigny)
+- Le dangereux monsieur Babeuf : https://fr.wikipedia.org/?curid=329145 (Roye (Somme))

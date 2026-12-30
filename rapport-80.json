@@ -1,5 +1,47 @@
 [
 {
+"id": 329145,
+"titre": "Le dangereux monsieur Babeuf",
+"duree": 44.8,
+"parties": [
+{
+"score": 0.989,
+"rythme": 17.1,
+"essais": 1,
+"texte": "À Roye, il y avait un employé qui passait sa vie dans les vieux papiers. Et ce qu'il y lisait le mettait en colère.",
+"entendu": "À Roy, il y avait un employé qui passait sa vie dans les vieux papiers.  Et ce qu'il lisait le mettait en colère."
+},
+{
+"score": 0.962,
+"rythme": 17.9,
+"essais": 1,
+"texte": "François Noël Babeuf travaille ici avant la Révolution. Son métier est de retrouver, dans les archives, tout ce que les paysans doivent à leurs seigneurs. Il connaît les chiffres. Il connaît aussi les gens.",
+"entendu": "François-Noël Baboeuf travaille ici avant la révolution, son métier est de retrouver dans les archives tout ce que les paysans doivent à leur Seigneur.  Ils connaissent les chiffres, ils connaissent aussi les gens."
+},
+{
+"score": 1.0,
+"rythme": 19.4,
+"essais": 1,
+"texte": "Et il se pose une question : pourquoi ceux qui travaillent la terre ont-ils si peu ?",
+"entendu": "Et il se pose une question, pourquoi ceux qui travaillent la terre ont-ils si peu ?"
+},
+{
+"score": 0.992,
+"rythme": 16.2,
+"essais": 1,
+"texte": "Quand la Révolution éclate, il réclame que tout soit partagé. Il prend un prénom romain, Gracchus. Il va en prison, il en sort, il y retourne. En mille sept cent quatre-vingt-dix-sept, on le guillotine. Autour de Roye, la terre est toujours aussi bonne.",
+"entendu": "Quand la révolution éclate, il réclame que tout soit partagé, il prend un prénom romain, Gracus.  Il va en prison, il en sort, il y retourne.  En 1797, on le guillotine.  Autour de Roy, la terre est toujours aussi bonne."
+},
+{
+"score": 1.0,
+"rythme": 14.5,
+"essais": 1,
+"texte": "Et sa question, elle, n'a jamais pris la poussière.",
+"entendu": "Et sa question, elle, n'a jamais pris la poussière."
+}
+]
+},
+{
 "id": 99096,
 "titre": "La tête de Jean",
 "duree": 103.0,
