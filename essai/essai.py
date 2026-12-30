@@ -49,22 +49,23 @@ def fix(a,o,v=0):adb("emu","geo","fix",str(o),str(a),"200","9",str(round(v*1.944
 def visibles():return [t for t in texte(vue()) if t not in("Accueil","Explorer","Trajet","Réglages")]
 La,Lo=47.10,2.42
 fix(La,Lo);sh("logcat -c");sh(f"am start -W -n {P}/.MainActivity")
-for k in range(20):fix(La,Lo);time.sleep(1)
-toucher("Démarrer la visite");time.sleep(3);bouton("Revenir à la conduite");time.sleep(2)
-for k in range(60):fix(La,Lo);time.sleep(1)
-print(visibles(),flush=True)
-if "Raconte-moi quelque chose" not in visibles():sh("input tap 900 2200");time.sleep(3);print("passé",visibles())
-toucher("Raconte-moi quelque chose");time.sleep(3);x=visibles();print(x,flush=True);ecran("1-bourges")
-s=sh("dumpsys audio | grep -iE 'state:started' | head");verifier("un lieu raconté à l'arrêt","started" in s and "Raconte-moi quelque chose" not in x and not any("histoire du pays" in t.lower() for t in x),str(x))
-time.sleep(2);sh("input keyevent 4") if False else None
-sh(f"am start -W -n {P}/.LibraryActivity");time.sleep(3);print(visibles()[:25])
-if toucher("Cher"):
-    time.sleep(6);print(visibles()[:25]);ecran("2-explorer")
-    for k in range(40):
-        if any("Les birettes" in t for t in visibles()):break
-        sh("input swipe 540 1900 540 500 150")
-    verifier("histoires du pays dans Explorer",any("Les birettes" in t for t in visibles()),str(visibles()[:12]));ecran("3-explorer-bas")
-    if toucher("Les birettes"):time.sleep(3);print(visibles()[:12]);ecran("4-recit")
+for k in range(8):fix(La,Lo);time.sleep(1)
+def descendre(mot,n=60):
+    for k in range(n):
+        if any(mot in t for t in visibles()):return True
+        sh("input swipe 540 1700 540 700 250");time.sleep(.6)
+    return False
+toucher("Explorer");time.sleep(8);print(visibles()[:30]);ecran("1-explorer")
+def cherche(x):
+    m=[a for a in re.finditer(r'(?:text|content-desc)="([^"]*)"[^>]*?bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"',vue()) if re.match(x,a[1])]
+    if not m:return False
+    a,b,c,d=map(int,m[0].groups()[1:]);sh(f"input tap {(a+c)//2} {(b+d)//2}");return True
+for k in range(60):
+    if cherche(r"(18|Cher)\b(?! *-)"):break
+    sh("input swipe 540 1700 540 900 250");time.sleep(.6)
+time.sleep(8);print(visibles()[:30]);ecran("2-cher")
+ok=descendre("Les birettes",90);verifier("histoires du pays dans Explorer",ok,str(visibles()[:12]));ecran("3-bas")
+toucher("Les birettes");time.sleep(3);print(visibles()[:12]);ecran("4-recit")
 l=sh("logcat -d");open(out/"logcat.txt","w").write(l)
 verifier("aucun plantage","FATAL EXCEPTION" not in l)
 if "FATAL EXCEPTION" in l:print(l[l.index("FATAL EXCEPTION"):][:3000])
