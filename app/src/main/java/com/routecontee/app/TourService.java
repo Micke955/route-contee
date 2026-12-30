@@ -56,6 +56,7 @@ public class TourService extends Service implements LocationListener {
     public static final String ACTION_RESUME = "com.routecontee.app.RESUME";
     public static final String ACTION_REPLAY = "com.routecontee.app.REPLAY";
     public static final String ACTION_SKIP = "com.routecontee.app.SKIP";
+    public static final String ACTION_TELL = "com.routecontee.app.TELL";
     private static final String CHANNEL = "visite";
     private static final int NOTIF_ID = 42;
 
@@ -131,7 +132,7 @@ public class TourService extends Service implements LocationListener {
     private long generatingSince;
     /** Récits du conteur enregistrés d'avance pour les départements traversés. */
     private final ExecutorService libraryLoader = Executors.newSingleThreadExecutor();
-    private List<Library.Story> library=new ArrayList<>();
+    private List<Library.Story> library=new ArrayList<>(),country=new ArrayList<>();
     private final Set<Long> libraryIds=new HashSet<>();
     private Location libraryAt;
     /** Dernière position, lue aussi par le téléchargement. */
@@ -556,7 +557,8 @@ public class TourService extends Service implements LocationListener {
     }
     private void setLibrary(List<Library.Story> found) {
         if(!alive)return;
-        library=found;
+        library=new ArrayList<>();country=new ArrayList<>();
+        for(Library.Story s:found)(Library.regional(s.poi.id)?country:library).add(s);
         upNextAt=-1000;
         libraryIds.clear();
         for(Library.Story s:found)libraryIds.add(s.poi.id);
@@ -570,6 +572,34 @@ public class TourService extends Service implements LocationListener {
             if(!HistoryStore.isTold(this,s.poi.id) && Library.ready(this,s))out.add(s.poi);
         return out;
     }
+    /** Histoire du pays où l'on roule, prête et pas encore entendue ; null s'il n'y en a plus. */
+    private NarrationLogic.Poi countryReady() {
+        if(country.isEmpty() || lastLocation==null)return null;
+        String home=Library.REGION+Library.home(library,lastLocation.getLatitude(),lastLocation.getLongitude());
+        for(Library.Story s:country)
+            if(s.department.equals(home) && !HistoryStore.isTold(this,s.poi.id) && Library.ready(this,s))return s.poi;
+        return null;
+    }
+    /** « Raconte-moi quelque chose » : tout de suite, sans attendre un lieu ni la fin du silence. */
+    private void tellNow() {
+        if(currentUtterance!=null)return;
+        userPaused=false;
+        if(lastLocation==null) {nothingToTell("J’attends votre position GPS.");return;}
+        double lat=lastLocation.getLatitude(),lon=lastLocation.getLongitude();
+        List<NarrationLogic.Poi> ready=libraryReady();
+        NarrationLogic.Choice here=FreeVisit.choose(ready,lat,lon,heading,speed);
+        if(here!=null){tellLibrary(here,false);return;}
+        Destination.Goal goal=Destination.get(this);
+        NarrationLogic.Choice near=Afar.nearest(ready,lat,lon,heading,speed,goal==null?null:goal.path);
+        if(near!=null){tellLibrary(near,true);return;}
+        NarrationLogic.Poi story=countryReady();
+        if(story!=null){tellLibrary(new NarrationLogic.Choice(story,0,0),true);return;}
+        nothingToTell("Je vous ai tout raconté par ici. La suite un peu plus loin !");
+    }
+    private void nothingToTell(String why) {
+        setStatus(why);
+        android.widget.Toast.makeText(this,why,android.widget.Toast.LENGTH_LONG).show();
+    }
     private void tellLibrary(NarrationLogic.Choice choice,boolean afar) {
         NarrationLogic.Poi p=choice.poi;
         if(!obtainFocus())return;
@@ -577,9 +607,11 @@ public class TourService extends Service implements LocationListener {
             abandonFocus();setStatus("Impossible d’enregistrer l’historique : récit annulé.");return;
         }
         String file=null;
-        for(Library.Story s:library)if(s.poi.id==p.id)file=Library.audio(this,s).getPath();
+        for(List<Library.Story> l:java.util.Arrays.asList(library,country))
+            for(Library.Story s:l)if(s.poi.id==p.id)file=Library.audio(this,s).getPath();
         final String voice=file;
-        final List<String> where=afar?java.util.Collections.singletonList(StoryCue.afar(choice.relativeBearing,choice.distance)):Library.position(choice,!Float.isNaN(heading));
+        final List<String> where=Library.regional(p.id)?java.util.Collections.singletonList(StoryCue.REGION[random.nextInt(StoryCue.REGION.length)])
+                :afar && Float.isNaN(heading)?java.util.Collections.emptyList():afar?java.util.Collections.singletonList(StoryCue.afar(choice.relativeBearing,choice.distance)):Library.position(choice,!Float.isNaN(heading));
         narrate(p,()->{
             String id=newUtterance("livre-"+p.id);
             if(music())pendingRecordings.add(MUSIC);
@@ -633,13 +665,21 @@ public class TourService extends Service implements LocationListener {
         if(recorded!=null){tellLibrary(recorded,false);return;}
         if(tellArticle(loc))return;
         // Rien à portée depuis cinq minutes : un lieu à l'écart de la route vaut mieux que le silence.
-        if(afarWait(SystemClock.elapsedRealtime())>0)return;
-        NarrationLogic.Choice afar=afar(libraryReady());
-        if(afar!=null)tellLibrary(afar,true);
+        long now=SystemClock.elapsedRealtime();
+        List<NarrationLogic.Poi> ready=null;
+        if(afarWait(now)<=0) {
+            NarrationLogic.Choice afar=afar(ready=libraryReady());
+            if(afar!=null){tellLibrary(afar,true);return;}
+        }
+        // Toujours rien : une histoire du pays, valable partout dans le département.
+        if(quietWait(now,"pays")>0 || !Afar.calm(ready!=null?ready:libraryReady(),loc.getLatitude(),loc.getLongitude(),heading,speed))return;
+        NarrationLogic.Poi story=countryReady();
+        if(story!=null)tellLibrary(new NarrationLogic.Choice(story,0,0),true);
     }
     /** Millisecondes avant qu'un récit au loin soit permis. */
-    private long afarWait(long now) {
-        if(!getSharedPreferences("tour-options",0).getBoolean("loin",true))return Long.MAX_VALUE;
+    private long afarWait(long now) { return quietWait(now,"loin"); }
+    private long quietWait(long now,String option) {
+        if(!getSharedPreferences("tour-options",0).getBoolean(option,true))return Long.MAX_VALUE;
         return Math.max(0,Math.max(lastSpeechEnd,bornAt)+Math.max(Afar.AFTER,gapBetweenStories)-now);
     }
     private NarrationLogic.Choice afar(List<NarrationLogic.Poi> recorded) {
@@ -759,6 +799,7 @@ public class TourService extends Service implements LocationListener {
         NarrationLogic.Poi p=story();
         if(p==null)return null;
         if(p.id==Jokes.ID)return new StoryCue.Where("Entre deux récits",0);
+        if(Library.regional(p.id))return new StoryCue.Where("Une histoire du pays",0);
         TourService t=current;
         return t.freshPosition()?StoryCue.around(p,StoryCue.Mode.COTE,t.lastLocation.getLatitude(),t.lastLocation.getLongitude(),t.heading):null;
     }
@@ -923,7 +964,7 @@ public class TourService extends Service implements LocationListener {
     private void narrate(NarrationLogic.Poi p,Runnable start) {
         upNextAt=-1000;
         nowPoi=p;nowTitle=p.title;replay=start;focusHeld=false;
-        if(p.id!=Jokes.ID && visited.stream().noneMatch(v->v.id==p.id))visited.add(p);
+        if(p.id!=Jokes.ID && !Library.regional(p.id) && visited.stream().noneMatch(v->v.id==p.id))visited.add(p);
         start.run();
         if(currentUtterance!=null)setStatus(nowPlaying());
     }
@@ -965,6 +1006,7 @@ public class TourService extends Service implements LocationListener {
             case ACTION_RESUME: if(running)resumeTour();return true;
             case ACTION_REPLAY: if(running)replayLast();return true;
             case ACTION_SKIP: if(running)skipStory();return true;
+            case ACTION_TELL: if(running)tellNow();return true;
             default:return false;
         }
     }

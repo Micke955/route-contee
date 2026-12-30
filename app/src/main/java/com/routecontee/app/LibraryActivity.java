@@ -156,7 +156,7 @@ public final class LibraryActivity extends Activity {
         }
         Catalog c = info(open); Library.Department d = published.get(open);
         LinearLayout hero = ui.row(); LinearLayout copy = ui.column(); copy.addView(ui.note("DÉPARTEMENT " + c.code, 11)); copy.addView(ui.heading(c.name, 36), ui.wide(6));
-        copy.addView(ui.note(d == null ? "Enregistrements à venir" : d.count + " récits à découvrir", 13), ui.wide(8));
+        copy.addView(ui.note(d == null ? "Enregistrements à venir" : Math.max(d.count, contents.containsKey(open) ? contents.get(open).size() : 0) + " récits à découvrir", 13), ui.wide(8));
         hero.addView(copy, ui.box(0, -2, 1, 0, 0, 12, 0)); hero.addView(ui.illustration(Illustration.forDepartment(c.code), 22), ui.box(120, 144, 0, 0, 0, 0, 0)); page.addView(hero, ui.wide(0));
         if (d == null) { page.addView(ui.note("Ce département figure dans le catalogue. Ses enregistrements ne sont pas encore annoncés dans la bibliothèque publiée.", 15), ui.wide(20)); return; }
         List<Library.Story> stories = contents.get(open);
@@ -208,11 +208,11 @@ public final class LibraryActivity extends Activity {
         Button locate = ui.secondary("Situer le lieu"); locate.setOnClickListener(v -> {
             Uri uri = Uri.parse("geo:" + s.poi.lat + "," + s.poi.lon + "?q=" + s.poi.lat + "," + s.poi.lon + "(" + Uri.encode(s.poi.title) + ")");
             try { startActivity(new Intent(Intent.ACTION_VIEW, uri)); } catch (android.content.ActivityNotFoundException e) { new AlertDialog.Builder(this).setTitle(s.poi.title).setMessage("Latitude : " + s.poi.lat + "\nLongitude : " + s.poi.lon).setPositiveButton("Fermer", null).show(); }
-        }); page.addView(locate, ui.wide(8));
+        }); if (!Library.regional(s.poi.id)) page.addView(locate, ui.wide(8));
         TextView text = ui.text(s.poi.text, 16); text.setTextIsSelectable(true); text.setLineSpacing(0, 1.35f); page.addView(text, ui.wide(24));
         if (s.included()) return;
         Button source = ui.quiet("Article source et auteurs · Wikipédia");
-        source.setOnClickListener(v -> { try { startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse("https://fr.wikipedia.org/?curid=" + s.poi.id))); } catch (android.content.ActivityNotFoundException ignored) { } });
+        source.setOnClickListener(v -> { try { startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse(HistoryStore.article(s.poi.id, s.poi.title)))); } catch (android.content.ActivityNotFoundException ignored) { } });
         page.addView(source, ui.wide(12));
         Button credits = ui.quiet("Sources du département · CC BY-SA 4.0");
         credits.setOnClickListener(v -> { try { new AlertDialog.Builder(this).setTitle("Sources et crédits").setMessage(StoryBook.read(this, "bibliotheque/SOURCES-" + s.department + ".md")).setPositiveButton("Fermer", null).show(); } catch (IOException ignored) { } });
@@ -228,6 +228,7 @@ public final class LibraryActivity extends Activity {
                 for (Library.Department d : departments) {
                     if (Thread.currentThread().isInterrupted()) return;
                     next.put(d.code, d); List<Library.Story> stories = Library.stories(this, d.code, fresh && d.code.equals(requestedDepartment)); lists.put(d.code, stories);
+                    if (d.code.equals(requestedDepartment)) try { stories.addAll(Library.regional(this, java.util.Collections.singleton(d.code))); } catch (IOException ignored) { }
                     int n = 0; for (Library.Story s : stories) if (Library.ready(this, s)) n++; totals.put(d.code, n);
                 }
                 main.post(() -> { if (isDestroyed() || request != loadGeneration) return; published.clear(); published.putAll(next); contents.putAll(lists); counts.putAll(totals); render(); });

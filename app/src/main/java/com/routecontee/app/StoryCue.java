@@ -40,6 +40,8 @@ public final class StoryCue {
         return ahead < 0 ? "Derrière vous, sur la " + side + "." : "Sur votre " + side + ", " + distance;
     }
 
+    /** Annonces d'une histoire du pays, à écouter n'importe où dans le département. */
+    static final String[] REGION = {"Et maintenant, une histoire du pays.", "La route est calme. Écoutez donc cette histoire du pays."};
     private static final String[] AFAR = {"à quelques kilomètres", "à sept kilomètres environ", "à une dizaine de kilomètres",
             "à une douzaine de kilomètres", "à une quinzaine de kilomètres"};
     /** Annonce d'un lieu à l'écart de la route : on ne le verra sans doute pas. */

@@ -177,6 +177,14 @@ Correctifs complémentaires (relecture Claude) : le verrou de veille est renouve
 
 Après cinq minutes sans récit, le conteur choisit le lieu enregistré le plus proche à l’écart de la route, jusqu’à 15 km, et l’annonce : « Plus loin, sur votre droite, à une dizaine de kilomètres. » Jamais derrière la voiture, jamais à l’arrêt ou en dessous de 20 km/h, jamais si un lieu tout proche arrive dans les deux minutes. Un lieu situé sur le chemin est gardé pour le bon moment. Réglages → Récits au loin.
 
+## Histoires du pays
+
+Une légende, un plat, un métier disparu, un personnage : ces récits courts valent partout dans un département. Ils passent en dernier, après cinq minutes de silence, quand aucun lieu n’est à raconter. Réglages → Histoires du pays quand la route est calme. Premiers départements : Allier, Cher, Indre, Loir-et-Cher, Loiret et Nièvre, cinq histoires chacun.
+
+Leur liste est dans `regions.tsv` (branche `bibliotheque`), à part de `departements.tsv` pour que les anciennes versions de l’application n’en soient pas gênées. Codes `R18`, numéros de 910000000 à 919999999.
+
+Le bouton **Raconte-moi quelque chose**, sur l’écran de conduite, lance tout de suite le meilleur récit prêt : lieu à portée, sinon lieu à moins de 15 km, sinon histoire du pays. Il marche aussi à l’arrêt.
+
 ## v0.3 — préparer les récits d’un trajet
 
 Depuis l’accueil, **Préparer / gérer mon trajet** permet de saisir une ville de départ et une destination (préciser le pays). Choisir les résultats de localisation, puis confirmer le téléchargement. Il est également possible de saisir des coordonnées `latitude,longitude`, notamment si le téléphone n’a pas de service de recherche de villes. La préparation ne demande pas la permission GPS.

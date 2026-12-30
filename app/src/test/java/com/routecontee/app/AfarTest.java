@@ -43,4 +43,10 @@ public class AfarTest {
         seen = new NarrationLogic.Poi(1, "Vu", seen.lat, seen.lon, "Regardez cette colline.", 1000);
         assertEquals(2, choose(25, seen, told).poi.id);
     }
+    @Test public void askedForAStoryEvenWhenParked() {
+        java.util.List<NarrationLogic.Poi> l = Arrays.asList(at(1, 14, 2), at(2, -5, 3));
+        assertEquals("sans cap, le plus proche", 2, Afar.nearest(l, 47, 2, Double.NaN, 0, null).poi.id);
+        assertEquals("avec un cap, jamais derrière", 1, Afar.nearest(l, 47, 2, 0, 0, null).poi.id);
+        assertNull(Afar.nearest(Collections.singletonList(at(3, 16, 0)), 47, 2, Double.NaN, 0, null));
+    }
 }

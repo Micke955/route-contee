@@ -43,7 +43,7 @@ final class Library {
             code = p[0]; name = p[1];
             south = Double.parseDouble(p[2]); north = Double.parseDouble(p[3]); west = Double.parseDouble(p[4]); east = Double.parseDouble(p[5]);
             count = Integer.parseInt(p[6]);
-            if (!code.matches("[0-9AB]{2,3}")) throw new IllegalArgumentException("Département illisible");
+            if (!code.matches("R?[0-9AB]{2,3}")) throw new IllegalArgumentException("Département illisible");
         }
         boolean near(double lat, double lon) {
             return lat > south - MARGIN && lat < north + MARGIN && lon > west - MARGIN * 1.55 && lon < east + MARGIN * 1.55;
@@ -67,6 +67,11 @@ final class Library {
         /** Le nom suit le texte : un récit corrigé est téléchargé de nouveau. */
         String fileName() { return poi.id + "-" + SimulationStories.recording(poi.text); }
     }
+
+    /** Histoires du pays : elles valent pour tout un département, pas pour un point de la carte. */
+    private static final long REGION_FIRST = 910_000_000L, REGION_LAST = 919_999_999L;
+    static final String REGION = "R";
+    static boolean regional(long id) { return id >= REGION_FIRST && id <= REGION_LAST; }
 
     private Library() { }
     /** Collection originale, accessible hors ligne, jamais injectée dans les visites GPS. */
@@ -125,7 +130,7 @@ final class Library {
         if (fresh && old) {
             try {
                 String source = NetClient.get(LISTS + name);
-                if (name.startsWith("dep")) departments(source); else stories("", source); // vérifiée avant d'être gardée
+                if (name.startsWith("dep") || name.startsWith("reg")) departments(source); else stories("", source); // vérifiée avant d'être gardée
                 File part = new File(f.getPath() + ".part");
                 Files.write(part.toPath(), source.getBytes(StandardCharsets.UTF_8));
                 if (!part.renameTo(f)) throw new IOException("Écriture impossible");
@@ -145,6 +150,25 @@ final class Library {
     static List<Story> stories(Context c, String department, boolean fresh) throws IOException {
         return stories(department, list(c, department + ".tsv", fresh));
     }
+    /** Histoires du pays de ces départements ; aucune si le département n'en a pas encore. */
+    static List<Story> regional(Context c, java.util.Collection<String> departments) throws IOException {
+        List<Story> out = new ArrayList<>();
+        if (departments.isEmpty()) return out;
+        for (Department d : departments(list(c, "regions.tsv", true)))
+            if (departments.contains(d.code.substring(REGION.length()))) out.addAll(stories(c, d.code, true));
+        return out;
+    }
+    /** Département du récit le plus proche : assez juste pour choisir une histoire du pays. Null si on ne sait pas. */
+    static String home(List<Story> stories, double lat, double lon) {
+        String best = null;
+        double nearest = Double.POSITIVE_INFINITY;
+        for (Story s : stories) {
+            if (s.included() || regional(s.poi.id)) continue;
+            double d = NarrationLogic.distance(lat, lon, s.poi.lat, s.poi.lon);
+            if (d < nearest) { nearest = d; best = s.department; }
+        }
+        return best;
+    }
     /** Récits à moins de 50 km de ce point. */
     static List<Story> around(Context c, double lat, double lon) throws IOException {
         List<Story> out = new ArrayList<>();
@@ -162,6 +186,15 @@ final class Library {
     static boolean prepare(Context c, double lat, double lon, double heading, Consumer<List<Story>> found, BooleanSupplier stale) throws IOException {
         List<Story> list = around(c, lat, lon);
         aheadFirst(list, lat, lon, heading);
+        // Les histoires du pays où l'on roule juste après les lieux les plus proches, celles des voisins à la fin.
+        String home = home(list, lat, lon);
+        java.util.Set<String> codes = new java.util.LinkedHashSet<>();
+        for (Story s : list) codes.add(s.department);
+        try {
+            List<Story> country = regional(c, codes);
+            int at = Math.min(8, list.size());
+            for (Story s : country) if (s.department.equals(REGION + home)) list.add(at++, s); else list.add(s);
+        } catch (IOException ignored) { } // elles ne doivent jamais retarder les lieux
         found.accept(new ArrayList<>(list));
         return fetchAll(c, list, stale, Downloads::stories);
     }
@@ -197,6 +230,9 @@ final class Library {
             for (Story s : stories(c, d.code, true))
                 if (NarrationLogic.distance(lat, lon, s.poi.lat, s.poi.lon) <= ARRIVAL || RouteGeometry.distanceToRoute(s.poi.lat, s.poi.lon, fine) <= ROADSIDE) out.add(s);
         }
+        java.util.Set<String> codes = new java.util.HashSet<>();
+        for (Story s : out) codes.add(s.department);
+        try { out.addAll(regional(c, codes)); } catch (IOException ignored) { }
         return out;
     }
 
