@@ -1,0 +1,18 @@
+[
+{
+"texte": "Et maintenant, une histoire du pays.",
+"entendu": "et maintenant une histoire du pays.",
+"score": 1.0,
+"rythme": 16.1,
+"duree": 2.2,
+"essais": 1
+},
+{
+"texte": "La route est calme. Écoutez donc cette histoire du pays.",
+"entendu": "La route est calme, écoutez donc cette histoire du pays.",
+"score": 1.0,
+"rythme": 17.5,
+"duree": 3.2,
+"essais": 1
+}
+]
