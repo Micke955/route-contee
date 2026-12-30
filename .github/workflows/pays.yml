@@ -1,0 +1,12 @@
+name: Faits pour les histoires du pays
+on: { push: { branches: [essai-pays] } }
+permissions: { contents: write }
+jobs:
+  faits:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 faits.py
+      - run: |
+          git checkout -q --orphan r; git rm -rfq --cached .; git add -f faits.json
+          git -c user.name=Claude -c user.email=noreply@anthropic.com commit -qm Faits; git push -qf origin HEAD:essai-pays-resultat

@@ -1,0 +1,19 @@
+01|Poulet de Bresse;Dombes;Oyonnax;Cheminée sarrasine;Émaux bressans;Galette de Pérouges
+07|Châtaigne d'Ardèche;Caillette (cuisine);Olivier de Serres;Clinton (cépage);Moulinage;Burle (vent)
+15|Buron;Salers (race bovine);Cabrette;Bougnat;Gentiane jaune;Truffade
+26|Nougat de Montélimar;Ravioles du Dauphiné;Mistral (vent);Picodon;Suisse (pâtisserie);Lavandin
+38|Noix de Grenoble;Ganterie de Grenoble;Chartreuse (liqueur);Louis Mandrin;Gratin dauphinois;Houille blanche
+42|Fourme de Montbrison;Passementerie;Parler stéphanois;Manufrance;Râpée;Guichard (Casino)
+43|Dentelle du Puy;Lentille verte du Puy;Verveine du Velay;Béate;Bête du Gévaudan;Saugues
+63|Saint-nectaire (fromage);Coutellerie de Thiers;Bonhomme Michelin;Bourrée;Potée auvergnate;Pâte de fruits
+69|Guignol;Canut;Mère lyonnaise;Coussin de Lyon;Beaujolais nouveau;Barthélemy Thimonnier
+73|Ramoneur;Beaufort (fromage);Opinel;Crozet (pâte);Tarentaise (race bovine);Gâteau de Savoie
+74|Reblochon;Fonderie Paccard;Décolletage;Sarvan;Rissole;La Savoyarde (cloche)
+21|Kir (cocktail);Moutarde de Dijon;Pain d'épices de Dijon;Escargot de Bourgogne;Mère Folle;Époisses (fromage)
+71|Charolaise;Pôchouse;Cadole;Gaufrette mâconnaise;Alphonse de Lamartine;Saint-Vincent tournante
+89|Cadet Rousselle;Gougère;Ocre;Chablis (AOC);Charles d'Éon de Beaumont;Grès de Puisaye
+19|Clafoutis;Maugein;Mique;Jean Ségurel;Pinardier;Farcidure;Denoix
+23|Maçons de la Creuse;Creusois (gâteau);Martin Nadaud;Tapisserie d'Aubusson;Pâté de pommes de terre;Maître sonneur
+87|Feuillardier;Porcelaine de Limoges;Limousine (automobile);Limogeage;Limousine (race bovine);Ponticaud
+28|Mentchikoff;Pâté de Chartres;Chauffeurs d'Orgères;Percheron;Beauce;Cochelin
+37|Rillettes de Tours;Géline de Touraine;Poire tapée;Fouée;Nougat de Tours;Été de la Saint-Martin
