@@ -1,5 +1,40 @@
 [
 {
+"id": 411212,
+"titre": "Le bœuf qui vole",
+"duree": 47.7,
+"parties": [
+{
+"score": 0.98,
+"rythme": 11.6,
+"essais": 1,
+"texte": "À Saint-Ambroix, un bœuf a volé. Pas longtemps, il faut l'avouer.",
+"entendu": "À Saint-Embroix, un bœuf a volé.  Pas longtemps, il faut l'avouer."
+},
+{
+"score": 0.987,
+"rythme": 16.6,
+"essais": 1,
+"texte": "Au Moyen Âge, dit la légende, les vendanges ont été si bonnes que l'on ne sait plus quoi faire du vin. Le consul a une idée. Il annonce qu'un bœuf va s'envoler du haut du rocher. On accourt de partout, on a soif, on boit. Le vin est vendu. On pousse le bœuf. Et le bœuf fait ce que font les bœufs.",
+"entendu": "« Au Moyen-Âge, dit la légende, les vendanges ont été si bonnes que l'on ne sait plus  quoi faire du vin.  Le consul a une idée.  Il annonce qu'un boeuf va s'envoler du haut du rocher.  On accorde partout.  On a soif.  On boit.  Le vin est vendu.  On pousse le boeuf.  Et le boeuf fait ce que font les beux."
+},
+{
+"score": 0.973,
+"rythme": 16.5,
+"essais": 1,
+"texte": "Les gens d'Alès, affamés, seraient repartis avec les tripes. On les appelle encore les mangeurs de tripes. Et ceux de Saint-Ambroix sont restés les bœufs volants.",
+"entendu": "Les gens d'Alès, affamés, seraient repartis avec les tripes.  On les appelle encore les mangeurs de tripes.  Et ceux de Saint-Embroix sont restés les beaux volants."
+},
+{
+"score": 1.0,
+"rythme": 16.2,
+"essais": 1,
+"texte": "Chaque année, à la mi-juillet, on recommence, avec un faux bœuf et beaucoup de bruit. Un petit garçon demandera s'il a une chance, cette fois. Son père répondra : on ne sait jamais.",
+"entendu": "Chaque année, à la mi-juillet, on recommence, avec un faux bœuf et beaucoup de bruit.  Un petit garçon demandera s'il a une chance cette fois.  Son père répondra, on ne sait jamais."
+}
+]
+},
+{
 "id": 2977530,
 "titre": "Le pont du Gard",
 "duree": 113.9,

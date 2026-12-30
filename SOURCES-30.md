@@ -19,3 +19,4 @@ Récits écrits à partir d'articles de Wikipédia (textes sous licence CC BY-SA
 - Vergèze, la source Perrier : https://fr.wikipedia.org/?curid=3142651 (Perrier (eau minérale))
 - Le cirque de Navacelles : https://fr.wikipedia.org/?curid=1187154 (Cirque de Navacelles)
 - Mialet, la grotte de Trabuc : https://fr.wikipedia.org/?curid=8506694 (Grotte de Trabuc)
+- Le bœuf qui vole : https://fr.wikipedia.org/?curid=411212 (Saint-Ambroix (Gard))
