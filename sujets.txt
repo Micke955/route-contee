@@ -1,19 +1,23 @@
-01|Poulet de Bresse;Dombes;Oyonnax;Cheminée sarrasine;Émaux bressans;Galette de Pérouges
-07|Châtaigne d'Ardèche;Caillette (cuisine);Olivier de Serres;Clinton (cépage);Moulinage;Burle (vent)
-15|Buron;Salers (race bovine);Cabrette;Bougnat;Gentiane jaune;Truffade
-26|Nougat de Montélimar;Ravioles du Dauphiné;Mistral (vent);Picodon;Suisse (pâtisserie);Lavandin
-38|Noix de Grenoble;Ganterie de Grenoble;Chartreuse (liqueur);Louis Mandrin;Gratin dauphinois;Houille blanche
-42|Fourme de Montbrison;Passementerie;Parler stéphanois;Manufrance;Râpée;Guichard (Casino)
-43|Dentelle du Puy;Lentille verte du Puy;Verveine du Velay;Béate;Bête du Gévaudan;Saugues
-63|Saint-nectaire (fromage);Coutellerie de Thiers;Bonhomme Michelin;Bourrée;Potée auvergnate;Pâte de fruits
-69|Guignol;Canut;Mère lyonnaise;Coussin de Lyon;Beaujolais nouveau;Barthélemy Thimonnier
-73|Ramoneur;Beaufort (fromage);Opinel;Crozet (pâte);Tarentaise (race bovine);Gâteau de Savoie
-74|Reblochon;Fonderie Paccard;Décolletage;Sarvan;Rissole;La Savoyarde (cloche)
-21|Kir (cocktail);Moutarde de Dijon;Pain d'épices de Dijon;Escargot de Bourgogne;Mère Folle;Époisses (fromage)
-71|Charolaise;Pôchouse;Cadole;Gaufrette mâconnaise;Alphonse de Lamartine;Saint-Vincent tournante
-89|Cadet Rousselle;Gougère;Ocre;Chablis (AOC);Charles d'Éon de Beaumont;Grès de Puisaye
-19|Clafoutis;Maugein;Mique;Jean Ségurel;Pinardier;Farcidure;Denoix
-23|Maçons de la Creuse;Creusois (gâteau);Martin Nadaud;Tapisserie d'Aubusson;Pâté de pommes de terre;Maître sonneur
-87|Feuillardier;Porcelaine de Limoges;Limousine (automobile);Limogeage;Limousine (race bovine);Ponticaud
-28|Mentchikoff;Pâté de Chartres;Chauffeurs d'Orgères;Percheron;Beauce;Cochelin
-37|Rillettes de Tours;Géline de Touraine;Poire tapée;Fouée;Nougat de Tours;Été de la Saint-Martin
+29|Kouign-amann;Bagad;Ankou;Bigouden;Johnnies;Korrigan
+22|Galette-saucisse;Terre-neuvas;Coco de Paimpol;Fest-noz;François-Marie Luzel
+56|Gwerz;Cidre;Quatre-quarts;Merlin;Mousse de l'île de Groix;Thonier
+35|Marie-Angélique Duval;Robert Surcouf;Craquelin;Épagneul breton;Sainte Anne;Beurre demi-sel
+44|Petit-Beurre;Berlingot nantais;Beurre blanc;Muguet;Jules Verne;Muscadet
+49|Boule de fort;Quernons d'ardoise;Cointreau;Pâté aux prunes;Parapluie;Mouchoir de Cholet
+53|Ambroise Paré;Alfred Jarry;Port-Salut;Chouannerie;Jean Chouan;Rouge-gorge
+72|Rillettes du Mans;Marmite sarthoise;Pascal Dangin;Amédée Bollée;Poulet de Loué;Volaille de Loué
+85|Préfou;Brioche vendéenne;Mogette;Bourrine;Trouspinette;Moulins de Vendée signaux
+79|Angélique (confiserie);Tourteau fromager;Baudet du Poitou;Mélusine;Chamois (gant);Farci poitevin
+86|Broyé du Poitou;Casse-museau;Grand'Goule;René Descartes;Macaron de Montmorillon;Théophraste Renaudot
+17|Mouclade;Pineau des Charentes;Portrait;Galette charentaise;Jonchée;Âne en culotte
+16|Charentaise (chaussure);Cognac (eau-de-vie);Papeterie d'Angoulême;Cagouille;Gabarre;Cornuelle
+14|Teurgoule;Calvados (eau-de-vie);Camembert (fromage);Livarot (fromage);Guillaume le Conquérant;Tripes à la mode de Caen
+50|Dentelle;Goubelin;Barbey d'Aurevilly;Sainte-Mère;Alexandre Trauner;Parapluies de Cherbourg;Salicorne;Caramels d'Isigny
+61|Marie Harel;Point d'Alençon;Boudin noir;Charlotte Corday;Cheval;Trou normand
+76|Gustave Flaubert;Arsène Lupin;Neufchâtel (fromage);Bénédictine (liqueur);Sucre de pomme;Mascaret;Gargouille (dragon)
+27|Clos-masure;Pommes;Nicolas Poussin;Claude Monet;Jean-Pierre Blanchard;Pan de bois;Gaston Fouché
+80|Ch'ti;Hortillonnages;Ficelle picarde;Lafleur;Gâteau battu;Macarons d'Amiens
+62|Berck;Bêtises de Cambrai;Géants du Nord;Sainte-Barbe;Louis Blériot;Andouillette d'Arras;Galibot
+59|Géants du Nord;Carnaval de Dunkerque;Estaminet;Bêtises de Cambrai;Beffroi;Welsh (cuisine);Gayant;Bourle
+02|Familistère de Guise;Jean de La Fontaine;Haricot de Soissons;Maroilles (fromage);Camille Desmoulins;Vase de Soissons
+60|Crème Chantilly;Jeanne Hachette;Brosserie;Séraphine de Senlis;Tabletterie;Jeu de paume
